@@ -1,0 +1,636 @@
+{
+ "note": "Facts from the original 17 hand-read trials (diabetes, AF, heart failure, lupus). Reuse them when a line asks the same thing.",
+ "facts": {
+  "hba1c": {
+   "ask": "What was your most recent HbA1c (A1C)?",
+   "type": "range",
+   "unit": "%",
+   "options": [
+    {
+     "label": "Under 6.5%",
+     "lo": 0,
+     "hi": 6.49
+    },
+    {
+     "label": "6.5 to 6.9%",
+     "lo": 6.5,
+     "hi": 6.99
+    },
+    {
+     "label": "7.0 to 7.4%",
+     "lo": 7,
+     "hi": 7.49
+    },
+    {
+     "label": "7.5 to 7.9%",
+     "lo": 7.5,
+     "hi": 7.99
+    },
+    {
+     "label": "8.0 to 8.9%",
+     "lo": 8,
+     "hi": 8.99
+    },
+    {
+     "label": "9.0 to 9.9%",
+     "lo": 9,
+     "hi": 9.99
+    },
+    {
+     "label": "10.0 to 10.5%",
+     "lo": 10,
+     "hi": 10.5
+    },
+    {
+     "label": "Over 10.5%",
+     "lo": 10.51,
+     "hi": 25
+    }
+   ],
+   "help": "It's on your blood test results as a percent. Your family doctor's office can also tell you.",
+   "label": "HbA1c",
+   "phrases": {
+    "topic": "your HbA1c",
+    "v": "your HbA1c is {v}"
+   }
+  },
+  "lvef": {
+   "ask": "What is your ejection fraction (EF)?",
+   "type": "range",
+   "unit": "%",
+   "options": [
+    {
+     "label": "Under 25%",
+     "lo": 0,
+     "hi": 24.99
+    },
+    {
+     "label": "25 to 29%",
+     "lo": 25,
+     "hi": 29.99
+    },
+    {
+     "label": "30 to 34%",
+     "lo": 30,
+     "hi": 34.99
+    },
+    {
+     "label": "35 to 39%",
+     "lo": 35,
+     "hi": 39.99
+    },
+    {
+     "label": "40 to 49%",
+     "lo": 40,
+     "hi": 49.99
+    },
+    {
+     "label": "50% or more",
+     "lo": 50,
+     "hi": 90
+    }
+   ],
+   "help": "It's the share of blood your heart pumps out with each beat. It's measured with a heart ultrasound (an echo) and is in your echo report or cardiologist's letter.",
+   "label": "Ejection fraction",
+   "phrases": {
+    "topic": "your ejection fraction",
+    "v": "your ejection fraction is {v}"
+   }
+  },
+  "nyha": {
+   "ask": "How much does heart failure limit you day to day?",
+   "type": "range",
+   "options": [
+    {
+     "label": "Not at all",
+     "lo": 1,
+     "hi": 1
+    },
+    {
+     "label": "I get tired or breathless with ordinary activity, like stairs",
+     "lo": 2,
+     "hi": 2
+    },
+    {
+     "label": "Even light activity does it",
+     "lo": 3,
+     "hi": 3
+    },
+    {
+     "label": "I'm breathless even at rest",
+     "lo": 4,
+     "hi": 4
+    }
+   ],
+   "label": "Heart failure symptoms",
+   "phrases": {
+    "topic": "how much heart failure limits you",
+    "v": {
+     "1": "heart failure doesn't limit you",
+     "2": "ordinary activity like stairs leaves you breathless or tired",
+     "3": "even light activity leaves you breathless",
+     "4": "you're breathless even at rest"
+    }
+   }
+  },
+  "treatment_stable": {
+   "ask": "Has your diabetes treatment stayed the same for the last 3 months?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "The same medicines at the same doses, or diet and exercise alone.",
+   "label": "Diabetes treatment unchanged 3 months",
+   "phrases": {
+    "topic": "whether your diabetes treatment has changed lately",
+    "yes": "your diabetes treatment hasn't changed in 3 months",
+    "no": "your diabetes treatment changed in the last 3 months"
+   }
+  },
+  "insulin": {
+   "ask": "Do you use insulin?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes, I use it now",
+     "value": "now"
+    },
+    {
+     "label": "I stopped in the last 3 months",
+     "value": "recent"
+    },
+    {
+     "label": "No, not in the last 3 months",
+     "value": "no"
+    }
+   ],
+   "label": "Insulin",
+   "phrases": {
+    "topic": "whether you use insulin",
+    "now": "you use insulin now",
+    "recent": "you stopped insulin in the last 3 months",
+    "no": "you haven't used insulin in the last 3 months"
+   }
+  },
+  "metformin_1500": {
+   "ask": "Do you take metformin, at least 1,500 mg a day?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Check your prescription label. For example, 500 mg three times a day is 1,500 mg.",
+   "label": "Metformin 1,500 mg or more",
+   "phrases": {
+    "topic": "your metformin dose",
+    "yes": "you take at least 1,500 mg of metformin a day",
+    "no": "you take less than 1,500 mg of metformin a day, or none"
+   }
+  },
+  "glp1": {
+   "ask": "Have you taken a GLP-1 medicine, like Ozempic, Rybelsus, Wegovy, Trulicity or Mounjaro?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes, I take one now",
+     "value": "now"
+    },
+    {
+     "label": "Yes, but I stopped in the last 6 months",
+     "value": "recent"
+    },
+    {
+     "label": "No, not in the last 6 months",
+     "value": "no"
+    }
+   ],
+   "label": "GLP-1 medicine",
+   "phrases": {
+    "topic": "whether you've taken a GLP-1 medicine",
+    "now": "you take a GLP-1 medicine now",
+    "recent": "you stopped a GLP-1 medicine in the last 6 months",
+    "no": "you haven't taken a GLP-1 medicine in the last 6 months"
+   }
+  },
+  "t1d_dka": {
+   "ask": "Apart from type 2, have you been told you have another kind of diabetes (not counting diabetes during pregnancy), or had diabetic ketoacidosis (DKA)?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Type 1 diabetes or DKA",
+   "phrases": {
+    "topic": "whether you've had another kind of diabetes or DKA",
+    "yes": "you've had another kind of diabetes besides type 2, or DKA",
+    "no": "you haven't had any other kind of diabetes or DKA"
+   }
+  },
+  "pancreatitis": {
+   "ask": "Have you ever had pancreatitis (an inflamed pancreas)?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Past pancreatitis",
+   "phrases": {
+    "topic": "whether you've had pancreatitis",
+    "yes": "you've had pancreatitis",
+    "no": "you've never had pancreatitis"
+   }
+  },
+  "severe_hypo": {
+   "ask": "In the last 6 months, has your blood sugar dropped so low you needed someone's help? Or do you have trouble noticing lows?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Severe low blood sugar",
+   "phrases": {
+    "topic": "whether you've had severe low blood sugar",
+    "yes": "you've had a severe low, or have trouble noticing lows",
+    "no": "you haven't had a severe low in 6 months and you notice your lows"
+   }
+  },
+  "mtc_men2": {
+   "ask": "Have you or a close relative had medullary thyroid cancer or MEN2?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Both are rare. If you're not sure, choose \"I don't know\" and the study team will ask.",
+   "label": "Medullary thyroid cancer or MEN2",
+   "phrases": {
+    "topic": "whether you or a relative have had medullary thyroid cancer or MEN2",
+    "yes": "you or a close relative have had medullary thyroid cancer or MEN2",
+    "no": "neither you nor a close relative has had medullary thyroid cancer or MEN2"
+   }
+  },
+  "eye_treatment": {
+   "ask": "Are you being treated, or about to be, for diabetes-related eye problems?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "For example, eye injections or laser treatment because of diabetes.",
+   "label": "Diabetic eye treatment",
+   "phrases": {
+    "topic": "whether you're being treated for diabetic eye problems",
+    "yes": "you're being treated, or about to be treated, for diabetic eye problems",
+    "no": "you're not being treated for diabetic eye problems, and none is planned"
+   }
+  },
+  "weight_stable": {
+   "ask": "How much has your weight changed in the last 3 months, up or down?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Less than 3 kg",
+     "value": "under3"
+    },
+    {
+     "label": "3 to 5 kg",
+     "value": "3to5"
+    },
+    {
+     "label": "More than 5 kg",
+     "value": "over5"
+    }
+   ],
+   "label": "Weight change in 3 months",
+   "phrases": {
+    "topic": "how much your weight has changed",
+    "under3": "your weight changed by less than 3 kg in the last 3 months",
+    "3to5": "your weight changed by 3 to 5 kg in the last 3 months",
+    "over5": "your weight changed by more than 5 kg in the last 3 months"
+   }
+  },
+  "weight_attempt": {
+   "ask": "Have you ever tried to lose weight with diet or exercise and it didn't work?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Tried to lose weight",
+   "phrases": {
+    "topic": "whether you've tried to lose weight",
+    "yes": "you've tried to lose weight without success",
+    "no": "you haven't tried to lose weight with diet or exercise"
+   }
+  },
+  "obesity_surgery": {
+   "ask": "Have you had, or are you planning, weight-loss surgery or a gastric band or balloon?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Weight-loss surgery",
+   "phrases": {
+    "topic": "whether you've had weight-loss surgery",
+    "yes": "you've had, or plan, weight-loss surgery",
+    "no": "you haven't had weight-loss surgery and aren't planning it"
+   }
+  },
+  "recent_cv": {
+   "ask": "In the last 3 months, have you had a heart attack, stroke, mini-stroke, unstable angina, or a hospital stay for heart failure?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Recent heart event",
+   "phrases": {
+    "topic": "whether you've had a recent heart attack or stroke",
+    "yes": "you've had a heart attack, stroke or similar in the last 3 months",
+    "no": "you haven't had a heart attack, stroke or similar in the last 3 months"
+   }
+  },
+  "hf_dx": {
+   "ask": "Have you been diagnosed with heart failure?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Heart failure",
+   "phrases": {
+    "topic": "whether you have heart failure",
+    "yes": "you have heart failure",
+    "no": "you don't have heart failure"
+   }
+  },
+  "has_af": {
+   "ask": "Do you also have atrial fibrillation (AF)?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Atrial fibrillation",
+   "phrases": {
+    "topic": "whether you have atrial fibrillation",
+    "yes": "you have atrial fibrillation",
+    "no": "you don't have atrial fibrillation"
+   }
+  },
+  "af_type": {
+   "ask": "Which best describes your AF?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "It comes and goes, and stops on its own within a week",
+     "value": "paroxysmal"
+    },
+    {
+     "label": "Episodes last longer than a week",
+     "value": "persistent"
+    },
+    {
+     "label": "It has been constant for over a year",
+     "value": "longstanding"
+    },
+    {
+     "label": "My doctors have stopped trying to restore a normal rhythm",
+     "value": "permanent"
+    }
+   ],
+   "label": "Type of AF",
+   "phrases": {
+    "topic": "what kind of AF you have",
+    "paroxysmal": "your AF comes and goes within a week",
+    "persistent": "your AF episodes last longer than a week",
+    "longstanding": "your AF has been constant for over a year",
+    "permanent": "your AF is permanent"
+   }
+  },
+  "af_stress": {
+   "ask": "Did your AF first appear in the last 5 weeks, during an operation or a hospital stay for another illness?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "AF began during surgery or illness",
+   "phrases": {
+    "topic": "how your AF started",
+    "yes": "your AF first appeared in the last 5 weeks, during an operation or hospital stay",
+    "no": "your AF didn't first appear during an operation or hospital stay in the last 5 weeks"
+   }
+  },
+  "anticoag": {
+   "ask": "Are you taking a blood thinner like apixaban (Eliquis), rivaroxaban (Xarelto), edoxaban or warfarin, and have you been for at least 3 months?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Blood thinner for 3+ months",
+   "phrases": {
+    "topic": "whether you take a blood thinner",
+    "yes": "you've been taking a blood thinner for at least 3 months",
+    "no": "you're not taking a blood thinner, or started less than 3 months ago"
+   }
+  },
+  "antiarrhythmic": {
+   "ask": "Do you take a heart rhythm medicine like amiodarone, flecainide, propafenone, sotalol or dronedarone?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Heart rhythm medicine",
+   "phrases": {
+    "topic": "whether you take a heart rhythm medicine",
+    "yes": "you take a heart rhythm medicine",
+    "no": "you don't take a heart rhythm medicine"
+   }
+  },
+  "prior_ablation": {
+   "ask": "Have you had a catheter ablation for AF?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Past AF ablation",
+   "phrases": {
+    "topic": "whether you've had an AF ablation",
+    "yes": "you've had an AF ablation",
+    "no": "you haven't had an AF ablation"
+   }
+  },
+  "hf_hosp": {
+   "ask": "When were you last in hospital for heart failure?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "I'm in hospital now, or left in the last 30 days",
+     "value": "now"
+    },
+    {
+     "label": "1 to 3 months ago",
+     "value": "1-3m"
+    },
+    {
+     "label": "3 to 12 months ago",
+     "value": "3-12m"
+    },
+    {
+     "label": "Not in the last year, or never",
+     "value": "none"
+    }
+   ],
+   "label": "Last heart failure hospital stay",
+   "phrases": {
+    "topic": "your last hospital stay for heart failure",
+    "now": "you're in hospital for heart failure now, or left in the last 30 days",
+    "1-3m": "your last heart failure hospital stay was 1 to 3 months ago",
+    "3-12m": "your last heart failure hospital stay was 3 to 12 months ago",
+    "none": "you haven't been in hospital for heart failure in the last year"
+   }
+  },
+  "loop_diuretic": {
+   "ask": "Do you take a water pill like furosemide (Lasix) or bumetanide on a regular schedule?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Regular water pill",
+   "phrases": {
+    "topic": "whether you take a water pill regularly",
+    "yes": "you take a water pill on a regular schedule",
+    "no": "you don't take a water pill on a regular schedule"
+   }
+  },
+  "mra": {
+   "ask": "Do you take spironolactone or eplerenone?",
+   "type": "choice",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "label": "Spironolactone or eplerenone",
+   "phrases": {
+    "topic": "whether you take spironolactone or eplerenone",
+    "yes": "you take spironolactone or eplerenone",
+    "no": "you don't take spironolactone or eplerenone"
+   }
+  }
+ }
+}

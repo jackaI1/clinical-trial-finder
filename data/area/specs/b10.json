@@ -1,0 +1,4295 @@
+{
+ "batch": "b10",
+ "facts": {
+  "b10_sci_months": {
+   "ask": "When did your spinal cord injury happen?",
+   "type": "range",
+   "label": "Time since spinal cord injury",
+   "options": [
+    {
+     "label": "More than 2 years ago",
+     "lo": 24.01,
+     "hi": 1200
+    },
+    {
+     "label": "1 to 2 years ago",
+     "lo": 12.01,
+     "hi": 24
+    },
+    {
+     "label": "6 to 12 months ago",
+     "lo": 6.01,
+     "hi": 12
+    },
+    {
+     "label": "3 to 6 months ago",
+     "lo": 3,
+     "hi": 6
+    },
+    {
+     "label": "Less than 3 months ago",
+     "lo": 0,
+     "hi": 2.99
+    }
+   ],
+   "help": "Count from the day of the injury, or the day it started if it came from an illness.",
+   "phrases": {
+    "topic": "when your spinal cord injury happened",
+    "v": {
+     "24.01": "your spinal cord injury was more than 2 years ago",
+     "12.01": "your spinal cord injury was 1 to 2 years ago",
+     "6.01": "your spinal cord injury was 6 to 12 months ago",
+     "3": "your spinal cord injury was 3 to 6 months ago",
+     "0": "your spinal cord injury was less than 3 months ago"
+    }
+   }
+  },
+  "b10_sci_level": {
+   "ask": "What is the level of your spinal cord injury?",
+   "type": "choice",
+   "label": "Spinal cord injury level",
+   "options": [
+    {
+     "label": "High neck (C1 to C4)",
+     "value": "c1_4"
+    },
+    {
+     "label": "Low neck (C5 to C8)",
+     "value": "c5_8"
+    },
+    {
+     "label": "Upper back (T1 to T6)",
+     "value": "t1_6"
+    },
+    {
+     "label": "Mid to lower back (T7 to T12)",
+     "value": "t7_12"
+    },
+    {
+     "label": "Low back or lower (L1 or below)",
+     "value": "lumbar"
+    }
+   ],
+   "help": "Your rehab team calls it the neurological level, a letter and number like C6 or T4. It's in your rehab or spine doctor's notes.",
+   "phrases": {
+    "topic": "the level of your spinal cord injury",
+    "c1_4": "your spinal cord injury is at C1 to C4",
+    "c5_8": "your spinal cord injury is at C5 to C8",
+    "t1_6": "your spinal cord injury is at T1 to T6",
+    "t7_12": "your spinal cord injury is at T7 to T12",
+    "lumbar": "your spinal cord injury is at L1 or below"
+   }
+  },
+  "b10_ais": {
+   "ask": "What is your AIS (ASIA) grade for your spinal cord injury?",
+   "type": "choice",
+   "label": "AIS grade",
+   "options": [
+    {
+     "label": "A: no feeling or movement below the injury",
+     "value": "A"
+    },
+    {
+     "label": "B: some feeling, but no movement below the injury",
+     "value": "B"
+    },
+    {
+     "label": "C: some movement below the injury, but most of those muscles can't lift against gravity",
+     "value": "C"
+    },
+    {
+     "label": "D: most muscles below the injury can lift against gravity",
+     "value": "D"
+    },
+    {
+     "label": "E: feeling and movement are back to normal",
+     "value": "E"
+    }
+   ],
+   "help": "AIS is the ASIA Impairment Scale. Your rehab team or spine doctor can tell you your latest grade.",
+   "phrases": {
+    "topic": "your AIS grade",
+    "A": "your AIS grade is A",
+    "B": "your AIS grade is B",
+    "C": "your AIS grade is C",
+    "D": "your AIS grade is D",
+    "E": "your AIS grade is E"
+   }
+  },
+  "b10_sci_traumatic": {
+   "ask": "What caused your spinal cord injury?",
+   "type": "choice",
+   "label": "Cause of spinal cord injury",
+   "options": [
+    {
+     "label": "An accident, fall or other injury",
+     "value": "trauma"
+    },
+    {
+     "label": "An illness, like a tumour, infection, inflammation or a blood vessel problem",
+     "value": "other"
+    }
+   ],
+   "phrases": {
+    "topic": "what caused your spinal cord injury",
+    "trauma": "your spinal cord injury came from an accident or injury",
+    "other": "your spinal cord injury came from an illness"
+   }
+  },
+  "b10_ventilator": {
+   "ask": "Do you use a ventilator (breathing machine)?",
+   "type": "choice",
+   "label": "Ventilator",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "A CPAP machine for sleep apnea doesn't count.",
+   "phrases": {
+    "topic": "whether you use a ventilator",
+    "yes": "you use a ventilator",
+    "no": "you don't use a ventilator"
+   }
+  },
+  "b10_implant": {
+   "ask": "Do you have an implanted device with a battery or pump, like a baclofen pump, a nerve or spinal cord stimulator, or a pacemaker?",
+   "type": "choice",
+   "label": "Implanted pump or stimulator",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Metal plates, rods or screws without a battery don't count here.",
+   "phrases": {
+    "topic": "whether you have an implanted pump or stimulator",
+    "yes": "you have an implanted pump, stimulator or pacemaker",
+    "no": "you don't have an implanted pump, stimulator or pacemaker"
+   }
+  },
+  "b10_botox_months": {
+   "ask": "When did you last have Botox injections into your bladder?",
+   "type": "range",
+   "label": "Last bladder Botox",
+   "options": [
+    {
+     "label": "Never",
+     "lo": 999,
+     "hi": 999
+    },
+    {
+     "label": "More than a year ago",
+     "lo": 12.01,
+     "hi": 998
+    },
+    {
+     "label": "9 to 12 months ago",
+     "lo": 9,
+     "hi": 12
+    },
+    {
+     "label": "6 to 9 months ago",
+     "lo": 6,
+     "hi": 8.99
+    },
+    {
+     "label": "1 to 6 months ago",
+     "lo": 1,
+     "hi": 5.99
+    },
+    {
+     "label": "In the last month",
+     "lo": 0,
+     "hi": 0.99
+    }
+   ],
+   "help": "These are injections into the bladder wall or the bladder outlet, done with a scope by a urologist.",
+   "phrases": {
+    "topic": "when you last had bladder Botox injections",
+    "v": {
+     "999": "you've never had bladder Botox injections",
+     "12.01": "your last bladder Botox was more than a year ago",
+     "9": "your last bladder Botox was 9 to 12 months ago",
+     "6": "your last bladder Botox was 6 to 9 months ago",
+     "1": "your last bladder Botox was 1 to 6 months ago",
+     "0": "you had bladder Botox in the last month"
+    }
+   }
+  },
+  "b10_seizures": {
+   "ask": "Have you ever had seizures or epilepsy?",
+   "type": "choice",
+   "label": "Seizures",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "A single seizure from a high fever as a young child doesn't count.",
+   "phrases": {
+    "topic": "whether you've had seizures",
+    "yes": "you've had seizures or epilepsy",
+    "no": "you've never had seizures or epilepsy"
+   }
+  },
+  "b10_bc_msp": {
+   "ask": "Do you live in British Columbia and have BC Medical Services Plan (MSP) coverage?",
+   "type": "choice",
+   "label": "BC resident with MSP",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you live in BC with MSP coverage",
+    "yes": "you live in BC and have MSP coverage",
+    "no": "you don't live in BC with MSP coverage"
+   }
+  },
+  "b10_dbs": {
+   "ask": "Have you had deep brain stimulation (DBS) surgery?",
+   "type": "choice",
+   "label": "Deep brain stimulation",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "DBS puts thin wires in the brain, connected to a battery under the skin of the chest.",
+   "phrases": {
+    "topic": "whether you've had deep brain stimulation surgery",
+    "yes": "you've had deep brain stimulation (DBS) surgery",
+    "no": "you haven't had deep brain stimulation (DBS) surgery"
+   }
+  }
+ },
+ "trials": {
+  "NCT00670735": {
+   "groups": [
+    "neuro_other",
+    "child_health"
+   ],
+   "short": "Records of hydrocephalus surgery in children",
+   "summary": "Collects information about every operation for hydrocephalus (fluid build-up in the brain) done at the network's children's hospitals, to build a research database. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child having an operation for hydrocephalus at a network hospital (any of the operations below counts)",
+     "src": "Neurosurgical hydrocephalus patient events include any operation for the treatment of documented hydrocephalus",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: a shunt from the brain to the belly (VP shunt)",
+     "src": "Ventriculoperitoneal shunt",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: a shunt from the brain to the heart (VA shunt)",
+     "src": "Ventriculoatrial shunt",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: a shunt from the brain to the lining of the lung (pleural shunt)",
+     "src": "Ventriculopleural shunt",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: a shunt for an arachnoid cyst, or a subdural, lumbar or scalp (subgaleal) shunt",
+     "src": "Arachnoid cyst shunts",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: a shunt replaced after an infection was treated",
+     "src": "Shunts replaced after treatment of infection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: a shunt exposed during an operation but not changed",
+     "src": "Shunts exposed during an operations but not revised",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: an endoscopic third ventriculostomy (ETV)",
+     "src": "Endoscopic third ventriculostomies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Counts: an Ommaya reservoir or other ventricular access device",
+     "src": "Ommaya reservoir(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only a temporary drain, like an external ventricular drain (EVD)",
+     "src": "External ventricular drain(s)",
+     "test": null
+    }
+   ]
+  },
+  "NCT01574053": {
+   "groups": [
+    "parkinsons",
+    "healthy"
+   ],
+   "short": "Long-term registry of people and families affected by Huntington's disease",
+   "summary": "Follows people who carry the Huntington's disease gene, their relatives, and people without the gene, with yearly visits and samples, to learn how the disease changes over time. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Carriers: you carry the Huntington's disease (HD) gene change",
+     "src": "Carriers: This group comprises the primary study population",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or controls: you don't carry the HD gene change",
+     "src": "Controls: This group comprises the comparator study population",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Manifest HD group: you carry the gene and have signs the study doctor says are HD",
+     "src": "Manifest/Motor-manifest HD: Carriers with clinical features",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pre-manifest group: you carry the gene but don't have signs of HD yet",
+     "src": "Pre-Manifest/-Motor-manifest HD: Carriers without clinical features",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Genotype unknown group: a blood relative of a carrier who hasn't had the HD gene test",
+     "src": "Genotype Unknown: This group includes a first or second degree relative",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Genotype negative group: a blood relative of a carrier whose HD gene test was negative",
+     "src": "Genotype Negative: This group includes a first or second degree relative",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Family control group: a family member not related by blood, like a spouse, partner or caregiver",
+     "src": "Family Control: Family members or individuals not related by blood",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Community control group: no link to HD and didn't grow up in a family with HD",
+     "src": "Community Controls: Individuals unrelated to HD carriers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Movements like HD (chorea) but a negative HD gene test",
+     "src": "Individuals with choreic movement disorders in the context of a negative test",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Community controls only: a major brain or nerve disease, like stroke, Parkinson's or MS",
+     "src": "For Community Controls: those individuals with a major central nervous system disorder",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older, unless you have HD that started in childhood (juvenile-onset HD)",
+     "src": "Participants under 18 may be eligible to participate",
+     "test": null
+    }
+   ]
+  },
+  "NCT01635569": {
+   "groups": [
+    "anxiety",
+    "child_health"
+   ],
+   "short": "Group family therapy for children and teens with OCD",
+   "summary": "Tests group cognitive-behavioural therapy (CBT) that includes parents, for children and teens with obsessive-compulsive disorder (OCD). Some families wait for the program and are compared with those who start it.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 5 to 18",
+     "src": "Male or female, aged 5-18 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       5,
+       18
+      ]
+     ],
+     "say": "You need to be 5 to 18 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Child and parent able to agree to take part",
+     "src": "Ability of subject and parent to provide informed assent/consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks English",
+     "src": "English-speaking",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you speak English."
+    },
+    {
+     "kind": "need",
+     "text": "OCD that started in childhood and is moderate to severe (CY-BOCS score 16 or more)",
+     "src": "Current DSM IV-TR Axis I diagnosis of childhood-onset OCD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, psychosis, intellectual disability, autism or a similar developmental disorder, or substance use problems now or in the past",
+     "src": "Current diagnosis of bipolar disorder, psychosis",
+     "test": null
+    }
+   ]
+  },
+  "NCT04994015": {
+   "groups": [
+    "parkinsons"
+   ],
+   "short": "Genetic testing registry for people with Parkinson's disease",
+   "summary": "Offers genetic testing for 7 genes linked to Parkinson's disease, shares the results with you, and stores the data for future research. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Group 1 (open): Parkinson's disease, at least a probable diagnosis by standard criteria",
+     "src": "Meet Movement Disorder Society (MDS) Clinical Diagnostic Criteria",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to have genetic testing and to be told the results",
+     "src": "Willingness to undergo genetic testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent, in writing or online",
+     "src": "Capacity to give full informed consent in writing or electronically",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do study activities, like online, in-person or paper surveys",
+     "src": "Able to perform study activities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2 (not open now): family members of group 1, only if the lab asks for more testing",
+     "src": "Family members of Study Population 1 may be invited",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A different parkinsonism disorder, like MSA, PSP, Lewy body dementia or corticobasal syndrome, or parkinsonism from medicines or other causes",
+     "src": "Diagnosis of an atypical parkinsonian disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood transfusion in the last 3 months",
+     "src": "Individuals who have received a blood transfusion within the past 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active blood cancer, like lymphoma or leukemia",
+     "src": "Individuals who have active hematologic malignancies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bone marrow transplant in the last 5 years",
+     "src": "Individuals who have had a bone marrow transplant within the past 5 years",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you had a bone marrow transplant in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Under age 18",
+     "src": "Under the age of 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    }
+   ]
+  },
+  "NCT05065216": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "DM199 (rinvecalinase alfa) for moderate stroke from a blocked small artery",
+   "summary": "Tests a new medicine, DM199, given within 24 hours of a moderate stroke caused by a blocked small or medium artery, for people who can't have a clot-removal procedure. Some people get a placebo (a dummy drug).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 90",
+     "src": "Participant is between 18 and 90 years of age inclusive",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       90
+      ]
+     ],
+     "say": "You need to be 18 to 90 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Weight 40 to 166 kg",
+     "src": "Participant weight is 40 kg to 166 kg inclusive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Treatment can start within 24 hours of the stroke starting (or when last seen well)",
+     "src": "Participant to be randomized and treatment initiated within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A moderate stroke (NIHSS score 5 to 15), checked by the study team",
+     "src": "Participant has NIHSS ≥5 and ≤15 at approximately the time of randomization",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Also counts: a milder stroke at first that got worse to an NIHSS score of 5 to 15",
+     "src": "The participant initially presents with an NIHSS score below 5 but clinically worsens",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Repeat brain scan shows no bleeding (for strokes that got worse)",
+     "src": "Participant meets all other inclusion and exclusion criteria, including repeat brain imaging",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do all daily activities without help before the stroke (mRS 0 or 1)",
+     "src": "Participant had a pre-morbid mRS score of 0 to 1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you got clot-busting medicine: it was within 4.5 hours, at least 6 hours have passed, and the stroke is still moderate",
+     "src": "If participant has received fibrinolytic treatment for AIS within 4.5 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Clot-busting medicine only: NIHSS score was 15 or less before it",
+     "src": "Participant's initial NIHSS score prior to fibrinolytics was ≤15",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Clot-busting medicine only: 6 or more hours later, the NIHSS score is still 5 to 15",
+     "src": "At least six hours after fibrinolytics, the participant has NIHSS score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Clot-busting medicine only: the score improved by less than 4 points, or got worse",
+     "src": "The participant's NIHSS score showed less than a 4-point improvement",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Clot-busting medicine only: a repeat brain scan shows no bleeding",
+     "src": "Participant meets all other inclusion and exclusion criteria including repeat brain imaging",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You or a legal representative can give informed consent",
+     "src": "Participant and/or legally authorized representative is able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow the study plan, in the study doctor's view",
+     "src": "Participant is willing and able to comply with the study protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke caused by bleeding in the brain",
+     "src": "participant has imaging confirmed hemorrhage stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blocked large artery in the brain or neck on scans",
+     "src": "Participant has image findings with symptomatic large vessel occlusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A large area of brain already damaged on scans (ASPECTS 0 to 5)",
+     "src": "Participant has large core of established infarction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having, or about to have, a procedure to pull out the clot (thrombectomy) for this stroke",
+     "src": "Participant has or will receive MT for their current AIS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tear in an artery in the neck, suspected or confirmed",
+     "src": "Participant has suspected or confirmed extracranial arterial dissection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the brain stem or cerebellum (back of the brain)",
+     "src": "Participant has imaging findings and/or symptoms consistent with a brain stem or cerebellar stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure after the stroke started (top number under 100 or average under 65)",
+     "src": "Participant has any recorded SBP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an ACE inhibitor blood pressure pill (like ramipril) and unable or unwilling to switch for about a month",
+     "src": "Participant is currently prescribed angiotensin-converting enzyme inhibitor (ACEi)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Last dose of an ACE inhibitor less than 24 hours before the study drug",
+     "src": "the last dose of the ACE inhibitor medication is reported to have been taken",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious allergic reaction in the past, like swelling (angioedema) or anaphylaxis, that needed a hospital stay",
+     "src": "Participant has a history of clinically significant allergic reactions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hereditary angioedema (HAE), suspected or confirmed, or taking medicines for it",
+     "src": "Participant has a diagnosis or suspected diagnosis of hereditary angioedema",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live 1 year or less",
+     "src": "Life expectancy estimated at ≤1 year prior to enrollment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection that needs IV treatment or a hospital stay",
+     "src": "Participant has clinical evidence of an active infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "(Simple infections treated with antibiotic pills, like a bladder or sinus infection, are OK)",
+     "src": "Treatment of uncomplicated infections with oral antibiotics would not be an exclusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alpha-1 antitrypsin deficiency",
+     "src": "Participant has known alpha 1-antitrypsin deficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding (people who agree to stop breastfeeding may be considered)",
+     "src": "Participant is pregnant or nursing",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding, unless you agree to stop breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Able to get pregnant and not willing to use birth control and have a pregnancy test",
+     "src": "Participants of child-bearing potential must agree to use medically acceptable contraceptive measures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to use highly effective birth control until after the Day 90 visit, if sexually active",
+     "src": "Participants participating in sexual activity must agree to use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Donating sperm during the study",
+     "src": "Participants are prohibited from sperm donation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study of an experimental drug or device now, or in the last 30 days",
+     "src": "Participant is currently participating in or has participated in a study using an investigational device",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Veins that aren't good enough for the IV drip or blood tests",
+     "src": "Participant does not have sufficient venous access",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to do the study tests and follow-up visits",
+     "src": "Participant is unable or unwilling to comply with protocol requirements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that the study doctor thinks makes it unsafe",
+     "src": "Participant has any other medical condition which in the opinion of the Investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT05089604": {
+   "groups": [
+    "transplant",
+    "liver",
+    "parkinsons"
+   ],
+   "short": "Once-daily or twice-daily tacrolimus to reduce tremor after liver transplant",
+   "summary": "Compares two approved forms of tacrolimus, an anti-rejection medicine, after a first liver transplant: a once-daily tablet (Envarsus) and the usual twice-daily capsule. It checks which causes less shaking (tremor).",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Getting your first liver transplant",
+     "src": "Recipients of a first-time liver transplant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney function (eGFR) over 30 on the day tacrolimus starts",
+     "src": "eGFR more than 30 ml/min on the day of tacrolimus initiation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to start tacrolimus within 7 days after the transplant",
+     "src": "All patients who are eligible to initiate Tacrolimus within 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A previous organ transplant",
+     "src": "Recipients of prior organ transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing dialysis before or after the liver transplant",
+     "src": "Need for hemodialysis either prior or following liver transplantation",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you need dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A liver from a living donor, or part of a liver (split liver)",
+     "src": "Recipients of living donor liver or split deceased donor liver allografts",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A liver and kidney transplant together",
+     "src": "Recipients of combined liver/kidney transplants",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A liver from a donor with hepatitis C virus in the blood",
+     "src": "Recipients receiving liver allografts from donors with HCV viremia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Tremor before the transplant, like essential tremor, Parkinson's or a similar condition",
+     "src": "Patients with a history of tremor prior to transplantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines known to cause tremor, like dopamine-blocking drugs",
+     "src": "Patients receiving concomitant medications known to induce tremors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An overactive thyroid on blood tests",
+     "src": "Baseline TSH, T3, T4 indicating hyperthyroidism",
+     "test": null
+    }
+   ]
+  },
+  "NCT05244408": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Blood tests to predict recovery after a new spinal cord injury",
+   "summary": "Collects blood samples in the first days after a spinal cord injury or spine fracture, to find blood markers that show how severe the injury is and predict recovery. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 or older",
+     "src": "Male or Female ≥ 19 years of age",
+     "test": [
+      "age",
+      ">=",
+      19
+     ],
+     "say": "You need to be at least 19."
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: a spinal cord injury from a blunt injury (not a gunshot or stab wound)",
+     "src": "Blunt (non-penetrating) traumatic spinal cord injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: complete or incomplete injury (AIS A, B, C or D) when first checked",
+     "src": "Baseline neurologic impairment deemed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: injury to the spine between the skull base (C0) and L1",
+     "src": "Bony spinal level involvement between C0 and L1 inclusive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: first blood sample taken within 24 hours of the injury",
+     "src": "Ability to have initial blood sample drawn within 24 hours of injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An IV or other line in place for taking blood samples",
+     "src": "Have either an arterial line, central line, or intravenous line",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to give informed consent",
+     "src": "Able and willing to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Control group only: a broken spine between C0 and L1 without spinal cord injury",
+     "src": "Traumatic spinal fracture between C0 and L1 without spinal cord injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Control group only: first blood sample taken within 24 hours of the injury",
+     "src": "Collection of initial blood sample within 24 hours of injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A spinal cord injury from a penetrating wound, like a gunshot or stab",
+     "src": "Penetrating spinal cord injury (e.g. gunshot, stab)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A spinal cord injury that affects feeling only, not movement",
+     "src": "Spinal cord injury with sensory deficit only",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A spine injury below L1",
+     "src": "Spinal injury below L1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only a pinched nerve root, without a broken spine",
+     "src": "Isolated radiculopathy without fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only an injury to the nerves at the bottom of the spine (cauda equina)",
+     "src": "Isolated cauda equina injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clotting or bleeding disorder, like hemophilia or von Willebrand disease",
+     "src": "Pre-existing thromboembolic disease or coagulopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor thinks makes the study unsafe",
+     "src": "Have any other medical condition that in the investigator's opinion",
+     "test": null
+    }
+   ]
+  },
+  "NCT05369520": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Skin-surface spinal cord stimulation for long-term spinal cord injury",
+   "summary": "Tests stimulating the spinal cord through pads on the skin, over the mid back or the low back, to see if it helps bladder, bowel, sexual and blood pressure problems after a long-standing spinal cord injury.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Live in BC with active MSP coverage",
+     "src": "Resident of British Columbia, Canada with active provincial medical services plan",
+     "test": [
+      "b10_bc_msp",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you live in BC and have MSP coverage."
+    },
+    {
+     "kind": "need",
+     "text": "Age 19 to 60",
+     "src": "Male or female, 19-60 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       19,
+       60
+      ]
+     ],
+     "say": "You need to be 19 to 60 years old."
+    },
+    {
+     "kind": "need",
+     "text": "A spinal cord injury from an accident or injury, at T6 or higher, that isn't getting worse and left no movement below it",
+     "src": "Chronic traumatic SCI (non-progressive, with complete motor paralysis)",
+     "test": [
+      "all",
+      [
+       [
+        "b10_sci_traumatic",
+        "map",
+        {
+         "trauma": true,
+         "other": false
+        }
+       ],
+       [
+        "b10_sci_level",
+        "map",
+        {
+         "c1_4": true,
+         "c5_8": true,
+         "t1_6": true,
+         "t7_12": false,
+         "lumbar": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if your spinal cord injury came from an accident or injury and is at T6 or higher."
+    },
+    {
+     "kind": "need",
+     "text": "Injury more than 1 year ago, and no spine surgery in the last 6 months",
+     "src": "post injury, at least 6 months from any spinal surgery",
+     "test": [
+      "all",
+      [
+       [
+        "b10_sci_months",
+        ">",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need your spinal cord injury to be more than a year ago."
+    },
+    {
+     "kind": "need",
+     "text": "AIS grade A or B",
+     "src": "American Spinal Injury Association Impairment Scale (AIS) A, B.",
+     "test": [
+      "b10_ais",
+      "map",
+      {
+       "A": true,
+       "B": true,
+       "C": false,
+       "D": false,
+       "E": false
+      }
+     ],
+     "say": "You can only take part if your AIS grade is A or B."
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord problems like spasticity are under steady control",
+     "src": "Stable management of spinal cord related clinical issues",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bladder, bowel or sexual problems",
+     "src": "Experience bladder, or bowel, or sexual dysfunction.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No painful muscle or joint problem, unhealed fracture, pressure sore or active infection that could affect testing",
+     "src": "No painful musculoskeletal dysfunction, unhealed fracture, pressure sore",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant, breastfeeding or planning a pregnancy",
+     "src": "For women of childbearing potential, not intending to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test, monthly tests, and birth control (or no sex) until 28 days after treatment",
+     "src": "Use adequate contraception, or complete abstinence from sexual activities, during the period of the trial",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you use combined hormonal birth control: keep the same kind during the study",
+     "src": "If using combined hormonal contraception, a stable regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men with a partner who could get pregnant: use birth control (or no sex) until 28 days after treatment",
+     "src": "For sexually active males with female partners of childbearing potential",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Must provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to come to all clinic visits and do the study steps",
+     "src": "Willing and able to comply with all clinic visits and study-related procedures.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and fill in questionnaires, in English or with an interpreter",
+     "src": "Able to understand and complete study-related questionnaires",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to be able to fill in questionnaires in English, or with an interpreter."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a ventilator to breathe",
+     "src": "Ventilator dependent.",
+     "test": [
+      "b10_ventilator",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you need a ventilator."
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of damage to the nerves at the bottom of the spinal cord (conus or cauda equina injury)",
+     "src": "Signs of lower motor neuron damage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe anemia or low blood volume on a blood test in the last 6 months",
+     "src": "Severe anemia or hypovolemia as measured by hematocrit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart, lung, bladder or kidney disease not caused by the SCI, a swollen kidney (hydronephrosis) or blocking kidney stones",
+     "src": "History of cardiovascular, respiratory, bladder, or renal disease unrelated to SCI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures or epilepsy in the past, or headaches that keep coming back",
+     "src": "History of seizures/epilepsy or recurring headaches.",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures or epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "Depression that isn't treated and is significant, or ongoing drug misuse",
+     "src": "Clinically significant, unmanaged, depression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A baclofen pump in the spine (intrathecal baclofen pump)",
+     "src": "Intrathecal baclofen pump.",
+     "test": [
+      "b10_implant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a baclofen pump."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 60 mg of baclofen pills a day",
+     "src": "Oral baclofen dose greater than 60mg.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Botox injections into the bladder or bladder outlet in the last 6 months",
+     "src": "Individuals that have received intradetrusor or intrasphincter onabotulinumtoxinA injections",
+     "test": [
+      "b10_botox_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you had bladder Botox in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Metal implanted in the skull (dental implants are OK), or a pacemaker, stimulator or medicine pump in the body",
+     "src": "Any implanted metal (other than dental implants) in the skull",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted pump, stimulator or pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery to implant electrodes",
+     "src": "Past electrode implantation surgery.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A member of the study team, or their close family",
+     "src": "Member of the investigational team or his/her immediate family.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe sudden medical problem, or a medicine or treatment the study doctor thinks would interfere",
+     "src": "Presence of severe acute medical issue and use of any specific medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergic or sensitive to both blue dye and beetroot powder",
+     "src": "Known allergies or sensitivities to both blue dye and beetroot powder.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blocked bowel, known or suspected",
+     "src": "Known or suspected gastrointestinal obstruction.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active inflammatory bowel disease (Crohn's or colitis), or a hole in the bowel in the past",
+     "src": "Persons with active inflammatory bowel disease or a history of bowel perforation.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06587841": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Skin-surface spinal cord stimulation soon after spinal cord injury",
+   "summary": "Tests stimulating the spinal cord through pads on the skin to help bladder, bowel, sexual and blood pressure function, and spasticity, after a spinal cord injury. Some people get a sham (fake) stimulation for comparison.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Vancouver site: live in BC with active MSP coverage, and age 19 to 65",
+     "src": "Be a resident of either British Columbia",
+     "test": [
+      "all",
+      [
+       [
+        "b10_bc_msp",
+        "is",
+        "yes"
+       ],
+       [
+        "age",
+        "between",
+        [
+         19,
+         65
+        ]
+       ]
+      ]
+     ],
+     "say": "You can only take part if you live in BC with MSP coverage and are 19 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury 3 to 6 months ago, or more than 12 months ago",
+     "src": "Subacute (time since injury 3-6 months) or chronic",
+     "test": [
+      "any",
+      [
+       [
+        "b10_sci_months",
+        "between",
+        [
+         3,
+         6
+        ]
+       ],
+       [
+        "b10_sci_months",
+        ">=",
+        12
+       ]
+      ]
+     ],
+     "say": "You can only take part if your spinal cord injury was 3 to 6 months ago, or more than a year ago."
+    },
+    {
+     "kind": "need",
+     "text": "AIS grade A or B, with the injury between C5 and T10",
+     "src": "ASIA Impairment Scale (AIS) A or B at spinal segments C5-T10",
+     "test": [
+      "all",
+      [
+       [
+        "b10_ais",
+        "map",
+        {
+         "A": true,
+         "B": true,
+         "C": false,
+         "D": false,
+         "E": false
+        }
+       ],
+       [
+        "b10_sci_level",
+        "map",
+        {
+         "c1_4": false,
+         "c5_8": true,
+         "t1_6": true,
+         "lumbar": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if your AIS grade is A or B and your injury is between C5 and T10."
+    },
+    {
+     "kind": "need",
+     "text": "Bladder problems that are on record",
+     "src": "Documented impaired LUT function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant, breastfeeding or planning a pregnancy",
+     "src": "Women of childbearing potential must not be intending to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test first",
+     "src": "Women of childbearing potential must have a confirmed negative pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: use birth control (or no sex) until 28 days after treatment",
+     "src": "Women of childbearing potential must agree to use adequate contraception",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men with a partner who could get pregnant: use birth control until 28 days after treatment",
+     "src": "Sexually active males with female partners of childbearing potential",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Must provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Come to all visits, keep your usual bowel and bladder routines, and tell the study before starting new medicines for them",
+     "src": "Agrees to comply with all planned visits and assessments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe depression or disabling PTSD on screening questionnaires, or as judged by the study doctor",
+     "src": "Clinically significant depression with thoughts of suicidal ideation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bladder surgery in the past, like a bladder enlargement or a urine stoma",
+     "src": "History of bladder augmentation or continent or incontinent urinary stoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of damage to the nerves at the bottom of the spinal cord (conus or cauda equina injury)",
+     "src": "Exhibits signs of lower motor neuron injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Botox injections into the bladder or bladder outlet in the last 9 months",
+     "src": "History of intradetrusor or intrasphincter onabotulinumtoxinA injections within 9 months",
+     "test": [
+      "b10_botox_months",
+      ">=",
+      9
+     ],
+     "say": "You can't take part if you had bladder Botox in the last 9 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Using a medicine or treatment the study doctor thinks would affect the results",
+     "src": "Concurrent use of any medication or treatment that in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems, social or emotional problems, or other conditions that would stop you finishing the study",
+     "src": "Presence of cognitive impairments, social/psychological problems",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe sudden medical problem that would affect testing, like a deep pressure sore or diabetes that isn't controlled",
+     "src": "Presence of severe acute medical issues that interfere with testing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker, metal in the trunk or spine, a spinal medicine pump (like a baclofen pump) or an implanted nerve stimulator",
+     "src": "Implanted Cardiac pacemaker",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted pump, stimulator or pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical condition the study doctor thinks puts you at risk",
+     "src": "Medical condition that may put the participant at risk",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In, or planning to join, another research study that could affect the results",
+     "src": "Participation in or plans to participate in another research study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06705790": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Pelvic floor muscle training for bladder, bowel and sexual function after SCI",
+   "summary": "Tests a pelvic floor muscle training program for people with an incomplete spinal cord injury, to see if it is practical and helps bladder, bowel and sexual function.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 or older",
+     "src": "Are at least 19 years of age.",
+     "test": [
+      "age",
+      ">=",
+      19
+     ],
+     "say": "You need to be at least 19."
+    },
+    {
+     "kind": "need",
+     "text": "A spinal cord injury at T12 or higher, at least 12 months ago, that isn't getting worse and left some movement below it (motor-incomplete)",
+     "src": "Have a non-progressive, motor-incomplete spinal cord injury",
+     "test": [
+      "all",
+      [
+       [
+        "b10_ais",
+        "map",
+        {
+         "A": false,
+         "B": false,
+         "C": true,
+         "D": true
+        }
+       ],
+       [
+        "b10_sci_level",
+        "map",
+        {
+         "c1_4": true,
+         "c5_8": true,
+         "t1_6": true,
+         "t7_12": true,
+         "lumbar": false
+        }
+       ],
+       [
+        "b10_sci_months",
+        ">=",
+        12
+       ],
+       [
+        "any",
+        [
+         [
+          "b10_sci_traumatic",
+          "is",
+          "trauma"
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can only take part if your injury is at T12 or higher, was at least a year ago, and left some movement below it (AIS C or D)."
+    },
+    {
+     "kind": "need",
+     "text": "Bladder, bowel or sexual problems caused by the spinal cord injury",
+     "src": "Have symptoms of bladder, bowel, and/or sexual dysfunction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord health problems like spasticity or nerve pain are under steady control",
+     "src": "Have stable management of spinal cord related secondary health concerns",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks and understands English",
+     "src": "Are able to speak and understand English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you speak and understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant now, pregnant in the last 6 months, or planning a pregnancy in the next 6 months",
+     "src": "Are currently pregnant, have been pregnant within the past 6 months",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery on the bladder, urinary or genital organs in the last 12 months",
+     "src": "Have had urogenital surgery within the past 12 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bladder Botox in the last 4 weeks, or expecting it in the next 6 months",
+     "src": "Have received Botox bladder injections within the past 4 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "b10_botox_months",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had bladder Botox in the last month."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe medical problem the study doctor thinks would interfere, like pressure sores, heart disease or diabetes that isn't managed",
+     "src": "Have presence of severe medical issue that in the investigator's judgement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Permanent metal in the head (fillings are OK), or a pacemaker, stimulator or implanted medicine pump",
+     "src": "Have any permanent metal fixtures in their head",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted pump, stimulator or pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures in the past, medicines that make seizures more likely, or headaches that keep coming back",
+     "src": "Have a history of seizures, are taking medications that lower the seizure threshold",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures or epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes exercise unsafe for you",
+     "src": "Have a condition for which exercise is contraindicated.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07147296": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Implanted spinal cord stimulator (ARC-IM) for low blood pressure after SCI",
+   "summary": "Tests an implanted spinal cord stimulator to steady low blood pressure after a long-standing spinal cord injury. After surgery, some people get active stimulation and some get a sham (inactive) setting for 3 months.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "Aged 18 years or above, and no older than 75 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be 18 to 75 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Blood pressure drops when tilted upright on a tilt-table test (orthostatic hypotension)",
+     "src": "Clinical evidence of Orthostatic Hypotension",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low blood pressure while sitting (average top number 110 or less) without compression garments or medicine",
+     "src": "Clinical evidence of sustained hypotension",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Symptoms from low blood pressure, on a questionnaire",
+     "src": "Evidence of symptomatic hypotension as determined by a non-zero OHSA total score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A spinal cord injury between C2 and T6",
+     "src": "A Spinal cord injury at the neurologic level between C2 and T6 inclusive.",
+     "test": [
+      "b10_sci_level",
+      "map",
+      {
+       "c5_8": true,
+       "t1_6": true,
+       "t7_12": false,
+       "lumbar": false
+      }
+     ],
+     "say": "You can only take part if your spinal cord injury is between C2 and T6."
+    },
+    {
+     "kind": "need",
+     "text": "AIS grade A, B, C or D",
+     "src": "American Spinal Injury Association (ASIA) Impairment Scale (AIS) classification A, B, C, or D.",
+     "test": [
+      "b10_ais",
+      "map",
+      {
+       "A": true,
+       "B": true,
+       "C": true,
+       "D": true,
+       "E": false
+      }
+     ],
+     "say": "You can only take part if your AIS grade is A, B, C or D."
+    },
+    {
+     "kind": "need",
+     "text": "A spinal cord injury from an accident or injury, at least 12 months ago, that isn't getting worse",
+     "src": "Traumatic (non-progressive) chronic spinal cord injury with minimum 12 months post-injury",
+     "test": [
+      "all",
+      [
+       [
+        "b10_sci_traumatic",
+        "map",
+        {
+         "trauma": true,
+         "other": false
+        }
+       ],
+       [
+        "b10_sci_months",
+        ">=",
+        12
+       ]
+      ]
+     ],
+     "say": "You can only take part if your spinal cord injury came from an accident or injury at least a year ago."
+    },
+    {
+     "kind": "need",
+     "text": "Spinal canal wide enough for the implant on MRI",
+     "src": "Average A-P diameter of the sponal canal",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Steady medical, physical and mental health, in the study team's view",
+     "src": "Stable medical, physical, and psychological condition",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Same blood pressure medicine doses for the last 30 days",
+     "src": "Stable dose of blood pressure medication for 30-days prior to enrollment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stopped long-term high blood pressure medicines at least 30 days before (medicines for autonomic dysreflexia are OK)",
+     "src": "Subjects who are on long-term antihypertensive treatment must discontinue",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you need a caregiver every day, they come to study visits with you",
+     "src": "If the subject requires daily continuous support from a personal caregiver",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give informed consent",
+     "src": "Willing and able to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow all study steps and available for the whole study",
+     "src": "Stated willingness to comply with all study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to use the study devices as instructed",
+     "src": "Willing and able to comply with the instructions for use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A spinal cord injury caused by an autoimmune disease",
+     "src": "Subject has an autoimmune etiology of spinal cord dysfunction/injury.",
+     "test": [
+      "b10_sci_traumatic",
+      "map",
+      {
+       "trauma": true
+      }
+     ],
+     "say": "You can't take part if your spinal cord injury was caused by an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Conditions that make the surgery riskier",
+     "src": "Subject has diseases and conditions that would increase the morbidity and mortality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure before the spinal cord injury",
+     "src": "Subject has a history of physiologic hypotension prior to SCI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unexpected blood pressure swings caused by medicines",
+     "src": "Subject has a history of unexpected blood pressure instability related to medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to pause blood thinners or antiplatelet medicines around surgery",
+     "src": "Inability to withhold antiplatelet/anticoagulation agents perioperatively.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or stroke in the last 6 months",
+     "src": "History of myocardial infarction or cerebrovascular event within the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack, stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart rhythm problems that are long-term or keep coming back",
+     "src": "History of chronic/recurrent severe cardiac arrythmias",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant heart problems found on a heart monitor at screening, like atrial fibrillation",
+     "src": "Evidence of clinically significant underlying cardiac conditions on Holter monitoring",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of poor blood flow to the heart, or a long QT interval, on an ECG at screening",
+     "src": "Evidence of ischemic changes or prolonged QT interval",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure, or a weak heart pump (EF under 40%) on an echo",
+     "src": "Subjects with a known diagnosis of heart failure",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney, liver or other disease, in the study doctor's view",
+     "src": "Current renal/kidney, hepatic, or other concomitant disorders deemed severe",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a ventilator all the time",
+     "src": "Requires continuous ventilator support.",
+     "test": [
+      "b10_ventilator",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you need a ventilator all the time."
+    },
+    {
+     "kind": "cant",
+     "text": "Scans from the last 12 months that show the stimulator wires can't be placed",
+     "src": "Imaging (MRI, CT, X-ray) findings within the last 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergic to materials used in implants",
+     "src": "Known allergic reaction to implanted materials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing skin-surface spinal cord stimulation treatment",
+     "src": "Requires continuous/frequent/any transcutaneous spinal cord stimulation treatment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any active implanted medical device, like a baclofen pump or pacemaker",
+     "src": "Has any active implanted medical device",
+     "test": [
+      "b10_implant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an implanted pump, stimulator or pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have an MRI before surgery",
+     "src": "Inability to receive a pre-operative MRI.",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or planning to",
+     "src": "Female subject who is pregnant, breastfeeding or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A deep pressure sore (stage 3 or 4)",
+     "src": "Presence of pressure sore at time of screening or baseline graded stage 3 or 4",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In, or planning to join, another drug or device study or registry that could affect the results",
+     "src": "Subject is enrolled or intends to participate in another clinical drug and/or device study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions that could stop you taking part or following up, like severe nerve pain, depression, substance use or serious mental illness",
+     "src": "Presence of other anatomic or comorbid conditions",
+     "test": null
+    }
+   ]
+  },
+  "NCT07519928": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Pelvic floor muscle training during inpatient rehab for spinal cord injury",
+   "summary": "Tests whether a pelvic floor muscle training program can be added to inpatient spinal cord injury rehab at GF Strong, and whether it helps bladder, bowel and sexual function.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 or older",
+     "src": "Are at least 19 years of age.",
+     "test": [
+      "age",
+      ">=",
+      19
+     ],
+     "say": "You need to be at least 19."
+    },
+    {
+     "kind": "need",
+     "text": "A spinal cord injury from an accident or an illness",
+     "src": "Have a traumatic or non-traumatic SCI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to tighten the muscles around the anus on purpose",
+     "src": "Are able to perform a voluntary anal contraction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bladder or urinary problems from the spinal cord injury",
+     "src": "Present with bladder or urinary tract dysfunction from SCI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An inpatient at GF Strong Rehabilitation Centre now, expected to stay at least 6 more weeks",
+     "src": "Are a current inpatient at GF Strong Rehabilitation Center",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks and understands English",
+     "src": "Are able to speak and understand English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you speak and understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of nerve damage at the very bottom of the spinal cord (lower motor neuron injury)",
+     "src": "Present with symptoms of lower motor neuron injury to the sacral segments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition besides the SCI that affects the pelvic floor muscles or pelvic organs",
+     "src": "Present with any other condition besides SCI that impacts the pelvic floor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to have Botox injections into the bladder in the next 3 months",
+     "src": "Are planning to receive intra-detrusor Botox injections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain injury or other condition that makes it hard to follow instructions",
+     "src": "Have a brain injury or other condition that interferes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using a ventilator",
+     "src": "Are using a ventilator",
+     "test": [
+      "b10_ventilator",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use a ventilator."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe spasticity (muscle tightness or spasms) that isn't managed, or stiff joints (contractures)",
+     "src": "Have severe and unmanaged spasticity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to transfer to or lie on a physical therapy table",
+     "src": "Are unable to tolerate transfers to or lie on a physical therapy table",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe pain that would get in the way of the training",
+     "src": "Experience severe pain that interferes",
+     "test": null
+    }
+   ]
+  },
+  "NCT05552157": {
+   "groups": [
+    "dementia",
+    "healthy"
+   ],
+   "short": "Drugs to prevent inherited early-onset Alzheimer's disease (DIAN-TU)",
+   "summary": "Tests experimental drugs that target amyloid, a protein that builds up in Alzheimer's, in people who have or may have a gene change that causes early-onset Alzheimer's but have no memory problems yet. Some people get a placebo (a dummy drug).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "You and a study partner (or your legal representative) can give written informed consent",
+     "src": "Provide written informed consent, signed, and dated by the participant and study partner",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participant is at least 18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: not pregnant, and not trying to get pregnant or breastfeeding until 20 weeks after the last dose",
+     "src": "Must agree not to try to become pregnant from the time of signed ICF",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative blood pregnancy test at screening",
+     "src": "Must have a negative serum pregnancy test at screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: not breastfeeding until 20 weeks after the last dose",
+     "src": "Must agree not to breastfeed from the time of signed ICF",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant and your partner isn't sterilized: use highly effective birth control until 20 weeks after the last dose",
+     "src": "If partner is not sterilized, must agree to use highly effective contraceptive measures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You carry an APP, PSEN1 or PSEN2 gene change that causes inherited Alzheimer's, or don't know but such a change runs in your family",
+     "src": "Participant is a carrier of a mutation in an APP, PSEN1, or PSEN2 gene",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You're 11 to 25 years younger than the age memory problems are expected to start in your family or gene type",
+     "src": "Participant is -25 to -11 years from predicted age of cognitive symptom onset",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Normal memory and thinking now (CDR-SB score 0)",
+     "src": "Cognitive status of participant is normal (CDR-SB 0).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fluent in a language the study tests are available in, with normal learning ability before any illness",
+     "src": "Fluency in DIAN-TU trial approved language",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Eyesight and hearing good enough to do the memory and clinical tests",
+     "src": "Adequate visual and auditory abilities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Same doses of your regular medicines for at least 30 days (short-term medicines like antibiotics are OK)",
+     "src": "Receiving stable doses of medication(s) for the treatment of non-excluded medical condition(s)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A study partner who knows you well and can answer questions about your memory and daily life at visits",
+     "src": "Has a study partner who in the PI's judgment can provide accurate information",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree not to donate blood during the study and for a while after",
+     "src": "Agrees not to donate blood or blood products for transfusion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Likely to follow the study plan and finish the study, in the study doctor's view",
+     "src": "In the opinion of the PI, the participant will be compliant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to do all study tests and procedures",
+     "src": "Willing to complete all study-related testing, evaluations, and procedures.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another brain or mental health condition that could affect thinking or the study, like a seizure disorder, schizophrenia or bipolar disorder",
+     "src": "Significant neurologic disease (other than AD) or psychiatric disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "(Conditions that are controlled or long past, like childhood fever seizures, are OK if they don't affect thinking)",
+     "src": "Disorders that are controlled medically or remote history of these disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of suicide or current major depression (stable mild depression and antidepressants are OK)",
+     "src": "At high risk for suicide, e.g., significant suicidal ideation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke, narrowed brain or neck arteries, or a strong stroke risk (like AF on blood thinners, or a recent mini-stroke) that may affect thinking",
+     "src": "History of clinically evident stroke or history of clinically important carotid",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug use disorder now or in the past year",
+     "src": "Alcohol or substance use sufficient to meet DSM-V criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant problems on a brain MRI, like tiny bleeds, bruising, brain damage or aneurysms",
+     "src": "History of or Baseline (V2) visit brain MRI scan indicative of any other significant abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An implant or metal in the body that rules out MRI, like some pacemakers, aneurysm clips or ear implants",
+     "src": "Presence of certain implanted medical devices, such as some pacemakers",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart problems the study doctor thinks would interfere, like uncontrolled high blood pressure, past heart attack, heart failure, AF or long QT",
+     "src": "Cardiovascular complications such as uncontrolled hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver or kidney problems the study doctor thinks would interfere",
+     "src": "Hepatic or renal abnormalities that in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B in the past year, hepatitis C that wasn't treated, or a brain infection like syphilis or Lyme",
+     "src": "History of Human Immunodeficiency Virus (HIV) infection",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Several or severe drug allergies, strong allergies, severe skin reactions to medicines, or sensitivity to the PET scan dyes",
+     "src": "History of clinically significant multiple or severe drug allergies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Immune-weakening medicines like steroid pills in the last 90 days (inhalers, nose sprays and creams are OK), or chemotherapy in the last 3 years",
+     "src": "Treatment with immunosuppressive medications",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a daily steroid pill."
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid problem or low vitamin B12 that matters medically",
+     "src": "Current clinically significant abnormalities of thyroid function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that isn't stable or well controlled (you may be checked again after 3 months)",
+     "src": "Unstable or poorly controlled diabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe obesity with other health problems, or that rules out MRI",
+     "src": "Morbid obesity with significant comorbidities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner now, like warfarin, dabigatran, rivaroxaban or apixaban (low-dose aspirin is OK)",
+     "src": "Current use of anticoagulants",
+     "test": [
+      "anticoag",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take a blood thinner."
+    },
+    {
+     "kind": "cant",
+     "text": "An anti-amyloid antibody drug (like lecanemab or donanemab) in the last 6 months",
+     "src": "Have been exposed to a monoclonal antibody targeting Aβ peptide",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other experimental drug in the last 3 months",
+     "src": "Received any other investigational pharmacological treatment within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "(Approved Alzheimer's medicines and other medicines may be allowed)",
+     "src": "Use of approved treatments for AD and other medications may be permitted",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Veins that aren't good enough for blood draws or IV",
+     "src": "Lack of sufficient venous access.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood test results that matter medically",
+     "src": "Clinically relevant abnormalities in hematology, coagulation, or clinical chemistry.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cancer the study doctor thinks is likely to come back and affect the study",
+     "src": "History of cancer that the investigator believes has high risk of recurrence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition likely to change your thinking or put you at special risk",
+     "src": "Any other medical condition that could be expected to progress, recur, or change",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study, even a non-drug one, now or in the last month, without approval",
+     "src": "Currently, or within the last month prior to screening, participated in a clinical study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The \"Dutch\" APP E693Q gene change",
+     "src": "Participants with the \"Dutch\" APP E693Q mutation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to complete the first study visit with test scores that fit the study",
+     "src": "Unable to complete baseline visit (V2) procedures",
+     "test": null
+    }
+   ]
+  },
+  "NCT05667142": {
+   "groups": [
+    "epilepsy"
+   ],
+   "short": "XEN1101 added on for generalized tonic-clonic seizures",
+   "summary": "Tests a new seizure medicine, XEN1101, added to current seizure medicines for people aged 12 and older with generalized tonic-clonic seizures that aren't controlled. Some people get a placebo (a dummy drug).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "You (and a parent or guardian, for teens) give written informed consent",
+     "src": "Subject is properly informed of the nature and risks of the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 12 or older, with a BMI of 40 or less",
+     "src": "Subject is ≥12 years of age with a BMI ≤40 kg/m2 at Visit 1.",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        12
+       ],
+       [
+        "bmi",
+        "<=",
+        40
+       ]
+      ]
+     ],
+     "say": "You need to be at least 12 and have a BMI of 40 or less."
+    },
+    {
+     "kind": "need",
+     "text": "Tried at least 2 seizure medicines at proper doses without staying seizure-free",
+     "src": "Subject must have had adequate trials of at least 2 ASMs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Generalized tonic-clonic seizures from generalized epilepsy for at least 1 year, approved by an expert review group",
+     "src": "Subject has probable or possible PGTCS",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On steady doses of 1 to 3 allowed seizure medicines for at least 3 months",
+     "src": "Subject is on a stable dose of 1 to 3 allowable current ASMs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep an accurate seizure diary",
+     "src": "Subject is able to keep accurate seizure diaries.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Status epilepticus (a seizure that wouldn't stop) in the last 12 months",
+     "src": "Subject has had status epilepticus within the 12 months prior to Visit 1.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures in the last 12 months that came in clusters too close together to count",
+     "src": "Subject has history of repetitive seizures within the 12-month period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Non-epileptic (psychogenic) seizures in the last 10 years",
+     "src": "Subject has a history of non-epileptic psychogenic seizures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Also having focal-onset seizures",
+     "src": "Subject has a concomitant diagnosis of focal-onset seizures (FOS).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A developmental and epileptic encephalopathy, like Lennox-Gastaut syndrome, now or in the past",
+     "src": "Subject has presence or history of a developmental and epileptic encephalopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures caused by something else, like drugs or alcohol, infection, a tumour, MS or another brain disease that is getting worse",
+     "src": "Subject has seizures secondary to drug or alcohol use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Brain surgery for seizures in the last year, or radiosurgery in the last 2 years",
+     "src": "Subject has history of neurosurgery for seizures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia or other psychosis, bipolar disorder, another serious mental illness, or major depression that isn't controlled",
+     "src": "Subject has schizophrenia and other psychotic disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lab, exam, vital sign or ECG problems the study doctor thinks rule you out",
+     "src": "Subject has any clinically significant laboratory abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long QT syndrome, a long QT on the ECG, or a family history of sudden death with no known cause",
+     "src": "History or presence of long QT syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Personal circumstances that, in the study doctor's view, would stop you following the study",
+     "src": "Any personal circumstance that, in the opinion of the investigator, prevents adherence",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Before starting the study drug: at least 1 tonic-clonic seizure in each of the last two 4-week periods, on record",
+     "src": "During the last 56 days that preceded the randomization visit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Before starting the study drug: filled in the study e-diary on at least 80% of days",
+     "src": "Study eDiary was completed a minimum of 80% of all applicable days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No change to your seizure medicines in the 3 months before starting, and planning to keep them the same",
+     "src": "Subject did not change dose of, stop, or initiate any new ASM(s)",
+     "test": null
+    }
+   ]
+  },
+  "NCT06226805": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "BB-031 for a new stroke from a blocked brain artery",
+   "summary": "Tests the safety of a single dose of a new medicine, BB-031, given within 24 hours of a stroke caused by a blocked artery in the front of the brain. Some people get a placebo (a dummy drug).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A stroke caused by a blocked blood vessel (ischemic stroke), happening now",
+     "src": "Clinical diagnosis of acute ischemic stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A blocked artery in the front part of the brain",
+     "src": "Anterior circulation intra-cranial occlusion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stroke symptoms that aren't mild (NIHSS score over 3)",
+     "src": "NIHSS score \\>3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stroke symptoms started within the last 24 hours",
+     "src": "Onset of stroke symptoms within 24 hours of enrollment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A large stroke on scans",
+     "src": "Large volume ischemic stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding in the brain now on scans, or in the past",
+     "src": "Intracranial hemorrhage on baseline imaging or previous intracranial hemorrhage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-standing blocked brain artery",
+     "src": "Chronic intracranial occlusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weight over 125 kg",
+     "src": "Weight \\>125kg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already given clot-busting medicine or certain anti-clotting drugs (GP IIb/IIIa inhibitors)",
+     "src": "Administration of thrombolytic drug or glycoprotein IIb/IIIa inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding or clotting disorder, high bleeding risk, or bleeding that isn't controlled",
+     "src": "Ongoing clinically significant coagulopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another stroke in the last 90 days",
+     "src": "Prior stroke within 90 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have a CT or MR scan of the blood vessels",
+     "src": "Unable to undergo a CTA or MRA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known severe kidney disease",
+     "src": "Known severe renal disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known allergy to anything in BB-031",
+     "src": "Known hypersensitivity to any constituent of BB-031",
+     "test": null
+    }
+   ]
+  },
+  "NCT06320431": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "Standard-dose or low-dose tenecteplase clot-buster for stroke",
+   "summary": "Compares the usual dose of tenecteplase, a clot-busting medicine, with a lower dose for people who reach hospital within 4.5 hours of a disabling stroke caused by a blocked blood vessel.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A disabling stroke from a blocked blood vessel, within 4.5 hours of symptoms starting, that may be helped by clot-busting medicine",
+     "src": "All patients with disabling AIS presenting within 4.5 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent given as local law and the ethics board require",
+     "src": "Consent process completed as per national laws and regulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any firm reason you can't have clot-busting medicine, like active bleeding, recent brain surgery or head injury, or bleeding in the brain",
+     "src": "Any absolute contraindication for IV thrombolysis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A minor stroke with symptoms that aren't disabling",
+     "src": "Minor stroke patients with non-disabling symptoms.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06463587": {
+   "groups": [
+    "neuromuscular"
+   ],
+   "short": "Cladribine pills for generalized myasthenia gravis",
+   "summary": "Tests a new form of cladribine, a pill that calms the immune system, for people with myasthenia gravis that causes muscle weakness in the body. Some people get a placebo (a dummy drug) at first.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults of ≥ 18 years of age at the time of signing the informed consent.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Myasthenia gravis with weakness beyond the eyes (MGFA class II to IVa)",
+     "src": "Diagnosis of Myasthenia Gravis with generalized muscle weakness",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Includes people with AChR or MuSK antibodies",
+     "src": "In participants positive for Acetylcholine receptor antibody",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Includes people without AChR or MuSK antibodies, or with LRP4 antibodies",
+     "src": "In participants that are autoantibody seronegative",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Daily-life symptom score (MG-ADL) of 6 or more, mostly from symptoms beyond the eyes, and steady during screening with no flare-up",
+     "src": "Has a Screening and Baseline MG-ADL score more than or equal to",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take steroid pills: the same dose for at least 3 months, and no more than 20 mg of prednisone a day (or the same strength of another steroid)",
+     "src": "If treated with oral corticosteroids: should be on a stable daily dose",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take pyridostigmine (Mestinon) or neostigmine: the same dose for at least 3 months, within the study's limits",
+     "src": "If treated with acetylcholinesterase inhibitor should be on a stable daily dose",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Weight 40 kg or more",
+     "src": "Have a body weight \\>= 40 kilograms",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Other study rules may also apply",
+     "src": "Other protocol defined inclusion criteria could apply",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another immune disorder, or any condition needing long-term steroid pills or shots (well-controlled thyroid disease is OK)",
+     "src": "Immunologic disorder other than MG or any other condition requiring chronic oral",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that causes muscle weakness like MG, such as Lambert-Eaton syndrome, a muscle disease or muscular dystrophy",
+     "src": "Molecularly characterized or suspected congenital myasthenic syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active serious infection, or an infection needing a hospital stay, IV treatment or antibiotic pills in the last 8 weeks",
+     "src": "Active, clinically significant viral, bacterial, or fungal infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active tuberculosis (TB) now or in the past, or a latent TB infection that is untreated or still being treated",
+     "src": "Has a history of or current diagnosis of active tuberculosis (TB)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer now or in the past, or signs of cancer at screening",
+     "src": "Active malignancy, or history of cancer or signs of malignancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Non-steroid immune medicines for MG, like azathioprine, mycophenolate, methotrexate, cyclosporine or tacrolimus, in the last 4 weeks",
+     "src": "Treatment with nonsteroidal immunosuppressants, used in gMG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "FcRn or complement blockers, like eculizumab, efgartigimod, ravulizumab, rozanolixizumab, zilucoplan or nipocalimab, in the last 8 weeks",
+     "src": "Treatment with FcRn or complement inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery to remove the thymus in the last 6 months",
+     "src": "History of thymectomy within 6 months prior to Screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Generalized seizures in the past (childhood fever seizures are OK)",
+     "src": "History of generalized seizures",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had generalized seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "No immunity to chickenpox (varicella) on a blood test at screening",
+     "src": "Negative or indeterminate for Varicella Zoster Virus antibodies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A myasthenic crisis (breathing or swallowing emergency) in the last 12 months",
+     "src": "History of myasthenic crisis in the last 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Frequent infections (3 or more a year) in the last 2 years",
+     "src": "History of recurrent infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stopped a non-steroid immune medicine for MG in the last 6 months",
+     "src": "Discontinuation of treatment with any non-steroidal immunosuppressants",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a non-steroid immune medicine for MG at a dose above the study's limits",
+     "src": "If treated with non-steroidal immunosuppressants for gMG, the dose at Screening higher",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An experimental drug in the last 6 months, or cladribine at any time",
+     "src": "Participation in clinical study of any investigational drug within 6 months",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Other study rules may also rule you out",
+     "src": "Other protocol defined exclusion criteria could apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT06518824": {
+   "groups": [
+    "parkinsons",
+    "dementia"
+   ],
+   "short": "Theta-rhythm deep brain stimulation for thinking in Parkinson's",
+   "summary": "Tests whether setting an existing deep brain stimulator to a slower (theta) rhythm helps thinking skills in people with Parkinson's disease. It is compared with usual settings and with the stimulator off.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A deep brain stimulator in the subthalamic nucleus (STN DBS)",
+     "src": "Those with STN DBS devices",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Brain scans from before and after the DBS surgery",
+     "src": "Those with pre- and post-operative imaging",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 months since the DBS surgery",
+     "src": "Those that are at least 3 months post-operative",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to do the thinking tasks, because of language or dementia",
+     "src": "Those unable to complete the cognitive task",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant problems from the DBS",
+     "src": "Those with significant DBS complications",
+     "test": null
+    }
+   ]
+  },
+  "NCT06576089": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "A supportive, aphasia-friendly way to join a stroke rehab trial",
+   "summary": "Tests a supported, women-centred and aphasia-friendly way of inviting people into a stroke rehab trial of maraviroc (a medicine) or placebo, compared with the usual way of inviting people.",
+   "kind": "Tests a new way of inviting people into research",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A first stroke from a blocked blood vessel in the front part of the brain",
+     "src": "Primary ischemic anterior circulation stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "The study medicine starts 5 days to 8 weeks after the stroke",
+     "src": "after stroke on the date of medication (Maraviroc or placebo) start",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Weakness on one side of the body that needs inpatient rehab",
+     "src": "Hemiparesis requiring inpatient rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Someone can help with daily rehab practice and rides when needed",
+     "src": "Assistance available for daily rehabilitation training practice",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Enough language skills to understand the consent form and remember therapy",
+     "src": "Adequate language skills to understand Informed Consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Some movement in the weak arm and fingers, or the weak hip",
+     "src": "At least one of the following: some shoulder abduction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needed help with daily life before the stroke (mRS 2 or more)",
+     "src": "Pre-stroke modified Rankin score ≥2",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to be able to go back to living outside a care facility",
+     "src": "Limited resources or illness that will not enable a return",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dementia",
+     "src": "History of dementia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis now or in the past, or high liver test results",
+     "src": "History of hepatitis or elevated hepatic transaminases or bilirubin",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney problems, or kidney function (eGFR) under 60",
+     "src": "History of renal insufficiency or creatinine clearance",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        60
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 60."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer or another long-term illness that makes surviving a year unlikely or would get in the way of exercise",
+     "src": "Cancer or other chronic illness that makes 1-year survival unlikely",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious disabling disease before the stroke, like Parkinson's, severe brain injury or an amputation",
+     "src": "Existing pre-stroke serious disabling disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure caused by the stroke",
+     "src": "Seizure related to stroke",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you had a seizure from the stroke."
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy, new or long-term",
+     "src": "Acute or chronic epilepsy",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking carbamazepine, phenobarbital or phenytoin",
+     "src": "Currently taking any of the following anticonvulsant medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant, breastfeeding, or positive test for pregnancy at baseline",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Able to get pregnant and not using birth control the study accepts",
+     "src": "Women of childbearing potential who are not using one highly effective form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV",
+     "src": "Known HIV positivity",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking ketoconazole, itraconazole, voriconazole, rifampin, clarithromycin, or rifabutin with an HIV protease inhibitor",
+     "src": "Currently taking any of the following antifungal and/or antibacterial medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking St. John's wort",
+     "src": "Currently taking St. John's Wort",
+     "test": null
+    }
+   ]
+  },
+  "NCT06641466": {
+   "groups": [
+    "headache"
+   ],
+   "short": "Rimegepant around your period to prevent menstrual migraine",
+   "summary": "Tests rimegepant, a migraine medicine, taken in the days around a period to prevent menstrual migraine attacks in women. Some people get a placebo (a dummy drug).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Regular periods, with cycles 24 to 34 days long",
+     "src": "Participant has regular menstrual cycles ≥24 days and ≤34 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Migraine (with or without aura) for at least 1 year, diagnosed by standard criteria",
+     "src": "A minimum 1-year history of migraine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Migraine attacks linked to your period for at least 3 months",
+     "src": "A history of menstrual migraine attacks of at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 migraine around your period in 2 of your last 3 cycles",
+     "src": "Participant reported history of experiencing at least 1 migraine attack",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take a daily migraine prevention medicine that is allowed: the same dose for at least 3 months, with no planned change",
+     "src": "If the participant is receiving a permitted background continuous prophylactic migraine medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 6 migraine days a month outside the days around your period, in the last 3 months",
+     "src": "Greater than 6 migraine days per month that are outside of the perimenstrual period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic migraine, or more than 14 headache days a month on average in the last 3 months",
+     "src": "A diagnosis of chronic migraine or a history of more than 14 headache days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Retinal, basilar or hemiplegic migraine in the past",
+     "src": "History of retinal migraine, basilar migraine or hemiplegic migraine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia, bipolar disorder or borderline personality disorder now",
+     "src": "Current diagnosis of schizophrenia, bipolar, or borderline personality disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another pain condition (like fibromyalgia), another significant brain or nerve disorder, or other conditions like severe period pain",
+     "src": "Other pain syndromes (eg, fibromyalgia, complex regional pain syndrome)",
+     "test": null
+    }
+   ]
+  },
+  "NCT06721949": {
+   "groups": [
+    "viral_resp"
+   ],
+   "short": "Taurine supplement for long COVID",
+   "summary": "Tests taurine, an amino acid supplement, for people with long COVID symptoms. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "COVID-19 at least 3 months ago, shown by a test or judged likely by the study doctor",
+     "src": "Positive COVID-19 test by nasopharyngeal swab RT-PCR test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you're being treated for symptoms: the same treatment for at least 4 weeks",
+     "src": "If participants have treatable symptoms, they should have had a stable regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "COVID symptoms still there more than 3 months after it started, lasting at least 2 months",
+     "src": "Lingering COVID-19 symptoms beyond 3 months from onset of acute COVID",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You still have long COVID symptoms when you join",
+     "src": "Lingering symptoms from COVID-19 present at the time of randomization.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant and are sexually active: use highly effective birth control (or no sex) during treatment",
+     "src": "Individuals of childbearing potential (as assessed by the overseeing Investigator)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent and follow the study plan",
+     "src": "Must be able to provide informed consent and both willing and able to comply",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stopped medicines for tiredness or thinking, like modafinil, sildenafil, guanfacine, NAC or ADHD stimulants, at least 4 weeks before",
+     "src": "Medications prescribed for treating fatigue or cognition have been discontinued",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needed a breathing machine (ventilator) or ECMO for COVID-19",
+     "src": "Patients who had mechanical ventilation or extracorporeal membrane oxygen (ECMO)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Organ failure now, an organ transplant, or being in hospital now",
+     "src": "Current end-organ failure, organ transplantation, or current hospitalization",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't take taurine",
+     "src": "Contraindications to the study intervention.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already taking the study supplement",
+     "src": "Currently already on study intervention(s).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study that tests a treatment (studies that only collect information are OK)",
+     "src": "Co-enrolment in another interventional trial",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Currently pregnant or breastfeeding.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "In another trial treating thinking or memory problems from long COVID",
+     "src": "The participant is currently enrolled in another clinical trial to treat neurocognitive symptoms",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another trial for long COVID thinking problems."
+    }
+   ]
+  },
+  "NCT06777277": {
+   "groups": [
+    "repro_other"
+   ],
+   "short": "Couple therapy for low sexual interest or arousal",
+   "summary": "Tests cognitive-behavioural couple therapy for couples where one partner has ongoing, upsetting low sexual desire or arousal. Some couples wait and are compared with those who get therapy.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "One partner is a cisgender woman, a trans woman, or a gender-diverse person assigned female at birth",
+     "src": "One member of the couple must identify as a cisgender woman",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One partner has sexual interest/arousal disorder (low desire or arousal that is upsetting)",
+     "src": "One member of the couple must meet diagnostic criteria for SIAD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Both partners are fluent in English or French",
+     "src": "Both partners must be fluent in English or French",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can only take part if you and your partner speak English or French fluently."
+    },
+    {
+     "kind": "need",
+     "text": "Both partners have lived together in a committed relationship for at least a year (with a partner of any gender)",
+     "src": "Both partners must be in a committed, cohabiting relationship for at least one year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant, breastfeeding, or gave birth in the last year",
+     "src": "Pregnancy, breastfeeding or one year postpartum",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No sexual experience before",
+     "src": "No prior sexual experience",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe relationship distress or conflict, found at the first interview",
+     "src": "Severe relational distress or conflict",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being treated for low desire or arousal now, or in couple or sex therapy",
+     "src": "Are currently undergoing treatment for SIAD",
+     "test": null
+    }
+   ]
+  },
+  "NCT06854731": {
+   "groups": [
+    "rehab",
+    "dementia"
+   ],
+   "short": "Home exercise program to prevent falls in older adults with memory concerns",
+   "summary": "Tests a home exercise program with coaching to build habits, against health education classes, to prevent falls in older adults who have fallen before and have mild memory or thinking concerns.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 to 89",
+     "src": "aged between 65 and 89 years",
+     "test": [
+      "age",
+      "between",
+      [
+       65,
+       89
+      ]
+     ],
+     "say": "You need to be 65 to 89 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Live in Greater Vancouver, at home (not in a nursing home or extended care)",
+     "src": "live in Greater Vancouver, British Columbia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A fall in the last 12 months that wasn't from fainting",
+     "src": "experienced a non-syncopal fall in the prior 12 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lower scores on a balance, walking and chair-rise test (SPPB 9 or less out of 12)",
+     "src": "scored ≤ 9/12 on the SPPB",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You feel your memory or thinking has slipped, and score 18 to 25 out of 30 on a memory test (MoCA)",
+     "src": "have subjective cognitive impairment based on interview",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk, with or without a cane or walker",
+     "src": "are able to walk with or without a gait aid",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to manage most daily tasks like shopping, cooking and money (IADL 6 or more out of 8)",
+     "src": "Instrumental Activities of Daily Living Scale (IADL)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Safe to exercise, based on a health questionnaire (PAR-Q+)",
+     "src": "are able to safely engage in exercise as indicated by the Physical Activity Readiness Questionnaire",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand, speak and read English well enough for the tests",
+     "src": "are able to understand, speak, and read English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you can read and speak English."
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with dementia, a brain disease that gets worse over time (like Parkinson's), or a stroke",
+     "src": "have been diagnosed with dementia, a neurodegenerative disease, or stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Doing strength and balance exercises 2 or more times a week in the last 3 months",
+     "src": "report engaging in strength and balance training exercises",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe depression on a screening questionnaire",
+     "src": "have severe depression based on a score",
+     "test": null
+    }
+   ]
+  },
+  "NCT06944522": {
+   "groups": [
+    "parkinsons"
+   ],
+   "short": "Bemdaneprocel stem-cell brain implant for Parkinson's disease",
+   "summary": "Tests bemdaneprocel, nerve cells grown from stem cells and placed in the brain during surgery, for Parkinson's disease. Some people get a sham (pretend) surgery instead.",
+   "kind": "Tests a cell treatment against a sham surgery",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Parkinson's disease, clearly diagnosed by standard criteria",
+     "src": "Diagnosis of clinically established PD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 45 to 75",
+     "src": "Individual of any sex ≥45 to ≤75 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       45,
+       75
+      ]
+     ],
+     "say": "You need to be 45 to 75 years old."
+    },
+    {
+     "kind": "need",
+     "text": "A strong, clear response to Parkinson's medicine on a movement exam",
+     "src": "Robust and clear response to DA therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with Parkinson's at least 4 but less than 12 years ago",
+     "src": "years from time of PD diagnosis at informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your symptoms improve with levodopa",
+     "src": "Must demonstrate responsiveness to levodopa therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Taking medicine for Parkinson's symptoms",
+     "src": "Receiving medical therapy for the treatment of PD symptoms",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2.5 hours a day of \"off\" time, when medicine isn't working well",
+     "src": "≥2.5 hours of daily OFF-time",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Vaccines up to date as advised for people with a weakened immune system",
+     "src": "Vaccinated per current national guidelines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parkinson's with repeated falls",
+     "src": "PD presenting with recurrent falls",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mitochondrial disorder, epilepsy, stroke, MS, or signs of another brain disease like MSA, PSP, corticobasal degeneration or Lewy body dementia",
+     "src": "Diagnosis of primary mitochondrial disorder, epilepsy, stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious or unstable physical, brain or mental illness that could affect the study, in the study doctor's view",
+     "src": "Any current or relevant previous history of serious, severe, or unstable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gene therapy or cell therapy for a brain or nerve condition in the past",
+     "src": "History of gene therapy or cell therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past pump treatment for Parkinson's into the gut or under the skin",
+     "src": "Prior treatment with intrajejunal or subcutaneous infusion therapies for PD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past brain surgery or radiation, including DBS or lesion surgery, or past surgery inside the spinal cord covering",
+     "src": "Prior surgical or radiation therapy to the brain, including deep brain stimulation",
+     "test": [
+      "all",
+      [
+       [
+        "b10_dbs",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had deep brain stimulation surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have surgery, general anesthesia, cell therapy, immune-suppressing drugs, or PET or MRI scans",
+     "src": "Contraindication to surgery, general anesthesia, cell therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B or HIV ever; active hepatitis C, CMV, syphilis or latent TB (treated and cured TB, syphilis or hepatitis C are OK)",
+     "src": "Any history or evidence of infection with HBV or HIV",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that was active in the last 5 years",
+     "src": "Current or previously active malignant disease within the past 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term medicine that suppresses the immune system",
+     "src": "Chronic immunosuppressive therapy",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a daily steroid pill."
+    },
+    {
+     "kind": "cant",
+     "text": "Another experimental treatment recently",
+     "src": "Receipt of another investigational therapy within 5 half-lives",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to follow the study plan for any reason",
+     "src": "Unable to comply with study requirements for any reason",
+     "test": null
+    }
+   ]
+  },
+  "NCT06976216": {
+   "groups": [
+    "dementia"
+   ],
+   "short": "KarXT (xanomeline-trospium) for memory and thinking in Alzheimer's",
+   "summary": "Tests KarXT, a capsule that combines xanomeline and trospium, for memory and thinking problems in people with mild or moderate Alzheimer's dementia. Some people get a placebo (a dummy drug).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Alzheimer's disease at the mild or moderate dementia stage, confirmed by tests for Alzheimer's changes",
+     "src": "Participants must have a confirmed diagnosis of Alzheimer's disease (AD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A memory test (MMSE) score of 12 to 22 at screening",
+     "src": "Participants must have an Mini-Mental State Examination (MMSE) score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A caregiver who spends about 10 or more hours a week with you, comes to all visits and helps with your medicines",
+     "src": "Participants must have a designated caregiver",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take donepezil, rivastigmine, galantamine or memantine: the same dose for at least 12 weeks, and keep it the same",
+     "src": "Participants on acetyl choline esterase inhibitors (AChEIs) and/or memantine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious medical problems, like any liver problem, trouble emptying the bladder, gallbladder disease, eGFR under 50, or unstable blood pressure",
+     "src": "Participants must not present with any significant or severe medical conditions",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        50
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 50."
+    },
+    {
+     "kind": "cant",
+     "text": "A main mental health diagnosis like major depression, schizoaffective or bipolar disorder, or severe mental health symptoms",
+     "src": "Participants must not have any primary psychiatric diagnoses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia or long-term psychosis in the past, KarXT before, or anti-amyloid treatment for Alzheimer's in the last 6 months",
+     "src": "Participants must not have a history of schizophrenia or other chronic psychosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain MRI at screening showing other significant problems",
+     "src": "Participants must not have significant pathological findings on brain magnetic resonance imaging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other study rules also apply",
+     "src": "Other protocol-defined Inclusion/Exclusion criteria apply.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07095244": {
+   "groups": [
+    "fracture_ortho",
+    "child_health"
+   ],
+   "short": "Iron and nutrition program before hip surgery in children",
+   "summary": "Tests a nutrition program before hip or pelvis surgery (VDRO or pelvic osteotomy) in children, including iron for those with low iron or anemia, to see if it lowers the need for blood transfusions. Results are compared with children who had the surgery before.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child booked for hip (VDRO) or pelvic osteotomy surgery",
+     "src": "All patients scheduled for VDRO and/or pelvic osteotomy surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Records-only group: children who had this surgery between February 2022 and December 2024",
+     "src": "All patients who had VDRO and/or pelvic osteotomy surgery between February 2022",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 0 to 18",
+     "src": "Ages 0-18 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       0,
+       18
+      ]
+     ],
+     "say": "You need to be 18 or younger."
+    },
+    {
+     "kind": "need",
+     "text": "Children with or without a movement condition like cerebral palsy can join; not those in conflicting studies",
+     "src": "Note that the investigators will include patients who do or do not have a diagnosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 3 months",
+     "src": "Patients who have undergone a major surgical intervention in the last 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nutrition program with iron testing and treatment in the last 3 months",
+     "src": "Patients who have received a nutritional intervention that includes iron testing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't take iron by mouth or tube",
+     "src": "Patients in whom oral/enteral iron supplementation is contraindicated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding disorder",
+     "src": "Patients who have a bleeding disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking erythropoietin (EPO)",
+     "src": "Patients taking erythropoietin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The child and family can't read and understand English (they still get the same nutrition care)",
+     "src": "Patients who cannot read and understand English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you can read and understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "(The surveys and interviews are in English only)",
+     "src": "Patients and their families who cannot read and understand English will be excluded",
+     "test": null
+    }
+   ]
+  },
+  "NCT07121660": {
+   "groups": [
+    "child_health",
+    "fracture_ortho"
+   ],
+   "short": "Recovery after spine or hip surgery in children with neurological impairment",
+   "summary": "Follows how children with severe neurological impairment recover their daily function after major spine or hip surgery at BC Children's Hospital, compared with typically developing children. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child with severe neurological impairment, with movement and communication levels II to V (GMFCS and CFCS)",
+     "src": "Children with severe neurological impairment (SNI)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having major spine or hip surgery (over 90 minutes) at BC Children's Hospital",
+     "src": "undergoing major orthopaedic surgical management of musculoskeletal pathology",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 5 to 18 at the time of surgery",
+     "src": "between 5 and 18 years",
+     "test": [
+      "age",
+      "between",
+      [
+       5,
+       18
+      ]
+     ],
+     "say": "You need to be 5 to 18 years old at the time of surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Movement and communication both at level I (no impairment)",
+     "src": "GMFCS level = I and CFCS level = I",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents or caregivers who don't speak English",
+     "src": "Non-English-speaking Parents/Caregivers",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if the parents or caregivers speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: typically developing children (GMFCS I and CFCS I) having the same kind of surgery",
+     "src": "Neurotypically developing children (GMFCS I and CFCS I)",
+     "test": null
+    }
+   ]
+  },
+  "NCT07160634": {
+   "groups": [
+    "neuromuscular",
+    "child_health"
+   ],
+   "short": "SGT-003 gene therapy for boys with Duchenne muscular dystrophy who can walk",
+   "summary": "Tests a one-time gene therapy infusion, SGT-003, for boys with Duchenne muscular dystrophy (DMD) who can still walk. Everyone gets the gene therapy at some point; the order with a placebo (a dummy infusion) is random.",
+   "kind": "Tests a new gene therapy against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to walk",
+     "src": "Participant is ambulatory.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with DMD, with a gene test showing a DMD-causing change",
+     "src": "Established clinical diagnosis of DMD and documented DMD gene mutation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No antibodies to AAV9 (the virus shell used to deliver the gene) on a blood test",
+     "src": "Negative for antibodies against adeno-associated virus serotype 9",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Taking a daily steroid pill (prednisone or deflazacort) at a steady dose for at least 6 months",
+     "src": "On a stable daily oral regimen of at least 0.5 mg/kg/day prednisone",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you take a daily steroid like prednisone or deflazacort."
+    },
+    {
+     "kind": "need",
+     "text": "Meets the study's time limit for a 10-metre walk or run",
+     "src": "Meet 10-meter walk/run time criteria.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Meets the study's time limit for getting up from lying on the floor",
+     "src": "Meet time to rise from supine criteria.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Weight 50 kg or less",
+     "src": "Participant has bodyweight ≤50 kg.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gene therapy or gene editing, now or in the past",
+     "src": "Current or prior treatment with an approved or investigational gene transfer drug",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vamorolone, givinostat, exon-skipping drugs (like eteplirsen), ataluren, or any experimental drug in the last 6 months",
+     "src": "Exposure to vamorolone, givinostat",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "A DMD gene change in certain areas (exons 1 to 11, 42 to 45 or 57 to 69) on the genetic report",
+     "src": "Established clinical diagnosis of DMD that is associated with any deletion variant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other study rules also apply",
+     "src": "Other Inclusion/Exclusion criteria to be applied as per protocol.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07364019": {
+   "groups": [
+    "dementia",
+    "healthy"
+   ],
+   "short": "Brain Health PRO: an online program to lower dementia risk",
+   "summary": "Tests a 6-month online education program about lifestyle changes that may lower the risk of dementia, for adults aged 50 to 80 with at least one risk factor. Some people start the program right away and some start later.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Give informed consent online",
+     "src": "Completion and documentation of the electronic Informed Consent Process",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Good enough English or French for online tests and the program",
+     "src": "Sufficient proficiency in English or French",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to be able to use English or French well enough for the online program."
+    },
+    {
+     "kind": "need",
+     "text": "Regular use of a computer or tablet with internet, a desktop or laptop at least every 6 months, and email",
+     "src": "Technical ability to participate in an online educational program and remote assessments",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a computer or tablet with internet you can use."
+    },
+    {
+     "kind": "need",
+     "text": "Eyesight good enough for the online program and memory tests",
+     "src": "Sufficient vision to participate in an online educational program",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 50 to 80",
+     "src": "Ages 50-80",
+     "test": [
+      "age",
+      "between",
+      [
+       50,
+       80
+      ]
+     ],
+     "say": "You need to be 50 to 80 years old."
+    },
+    {
+     "kind": "need",
+     "text": "At least one dementia risk: close family with dementia, high school or less, high blood pressure or cholesterol, BMI over 30, or not active",
+     "src": "Classified as being at increased risk of dementia based on at least one of the following",
+     "test": [
+      "any",
+      [
+       [
+        "bmi",
+        ">",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have at least one dementia risk factor, like a BMI over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with dementia",
+     "src": "Individuals who have a clinical diagnosis of Dementia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In a Brain Health PRO study now or in the past",
+     "src": "Individuals who are currently participating in or have participated in a past study involving BHPro",
+     "test": null
+    }
+   ]
+  },
+  "NCT07844655": {
+   "groups": [
+    "parkinsons"
+   ],
+   "short": "Online yoga, voice and support program for PSP and CBD",
+   "summary": "Tests an 8-week online program of chair yoga, voice exercises and peer support groups for people with progressive supranuclear palsy (PSP) or corticobasal degeneration (CBD), and how it affects wellbeing and caregiver strain.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age over 18",
+     "src": "Age over 18 years.",
+     "test": [
+      "age",
+      ">",
+      18
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "Progressive supranuclear palsy (PSP) or corticobasal degeneration (CBD), diagnosed by standard criteria",
+     "src": "PSP or CBD diagnosis based on Movement Disorder Society criteria.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant memory or thinking problems",
+     "src": "Significant cognitive impairment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to fill in online questionnaires or understand study instructions",
+     "src": "Inability to fill in electronic questionnaires",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A health reason exercise isn't safe for you, on a health questionnaire (PAR-Q+)",
+     "src": "Any contraindication for exercise based on the Physical Activity Readiness",
+     "test": null
+    }
+   ]
+  }
+ }
+}

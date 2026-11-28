@@ -1,4 +1,5 @@
 import { DATA } from './data.js';
+import { PRESETS } from './presets.js';
 import { assess, evalTest, factsIn, isKnown, nextQuestion, rank, reqStatus, trialsFor } from './engine.js';
 
 // Typing is off unless an AI endpoint is configured (see ai/README.md).
@@ -83,10 +84,12 @@ function scrollDown() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
   });
 }
-function offer(options) {
+function offer(options, lead) {
   choicesEl.innerHTML = '';
+  if (lead) choicesEl.append(lead);
   for (const o of options) {
-    const b = el('button', { type: 'button', class: 'choice' + (o.quiet ? ' quiet' : '') + (o.file ? ' file' : '') }, o.file ? fileIcon() : null, o.label);
+    const b = el('button', { type: 'button', class: 'choice' + (o.quiet ? ' quiet' : '') + (o.file ? ' file' : '') }, o.file ? fileIcon() : null, o.label,
+      o.count != null ? el('span', { class: 'n', 'aria-label': `${o.count} ${o.count === 1 ? 'trial' : 'trials'}`, text: String(o.count) }) : null);
     b.addEventListener('click', async () => {
       if (state.busy) return;
       state.busy = true;
@@ -147,9 +150,11 @@ function renderPanel() {
   const trials = trialsFor(DATA, state.condition);
   const live = trials.filter(t => assess(t, state.facts).notmet === 0);
   narrow.hidden = false;
-  $('narrow-text').textContent = `${live.length} of ${trials.length} ${conditionName()} ${trials.length === 1 ? 'trial' : 'trials'} in Vancouver still possible`;
+  const label = DATA.conditions.find(c => c.id === state.condition).label;
+  $('narrow-text').textContent = `${live.length} of ${trials.length} ${trials.length === 1 ? 'trial' : 'trials'} for ${label.charAt(0).toLowerCase() + label.slice(1)} still possible`;
   const tubes = $('tubes');
   tubes.innerHTML = '';
+  tubes.classList.toggle('many', trials.length > 16);
   for (const t of trials) {
     const r = assess(t, state.facts);
     const tube = el('span', { class: 'tube' + (r.notmet ? ' out' : ''), title: t.title });
@@ -161,21 +166,94 @@ function renderPanel() {
 // ---------- the conversation
 
 async function start() {
-  sayNow('Hi. I can help you find clinical trials that are recruiting in Vancouver.',
+  sayNow(`Hi. I can help you find clinical trials recruiting near Vancouver. I know all ${DATA.trials.length} that have a recruiting site within ${DATA.radius_km || 50} km of downtown.`,
     'Tell me about yourself, and add any medical files you have. Let\'s start with your condition. What are you living with?');
   offerConditions();
 }
 
-function offerConditions(only) {
-  const list = DATA.conditions.filter(c => !only || only.includes(c.id));
-  offer([...list.map(c => ({ label: c.label, run: () => chooseCondition(c) })),
-    ...(only ? [] : [{ label: 'Something else', quiet: true, run: somethingElse }])]);
+const conditionChoice = c => ({ label: c.label, count: c.count, run: () => chooseCondition(c) });
+
+// Words someone might type for a condition: its label plus the trials' own condition names.
+function matches(query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const scored = DATA.conditions.map(c => {
+    const label = `${c.label} ${c.name}`.toLowerCase();
+    const keys = (c.keywords || []).join(' ').toLowerCase();
+    if (!words.every(w => label.includes(w) || keys.includes(w))) return null;
+    // A match in the group's own name beats one in a trial's condition list.
+    return { c, score: words.filter(w => label.includes(w)).length };
+  }).filter(Boolean);
+  return scored.sort((a, b) => b.score - a.score || b.c.count - a.c.count).slice(0, 10).map(x => x.c);
 }
 
-async function somethingElse() {
-  you('Something else');
-  await say('This demo covers type 2 diabetes, atrial fibrillation, heart failure and lupus. Pick one to try it with made-up answers.');
-  offerConditions();
+function searchBox() {
+  const input = el('input', { type: 'search', class: 'find', placeholder: 'Search conditions, like "breast" or "Crohn\'s"', 'aria-label': 'Search conditions', autocomplete: 'off' });
+  const wrap = el('div', { class: 'findwrap' }, input);
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) return offerConditions(undefined, { keep: wrap });
+    const found = matches(q);
+    offerConditions(found.length ? found.map(c => c.id) : [], { keep: wrap, searching: true });
+  });
+  return wrap;
+}
+
+function offerConditions(only, { keep, searching } = {}) {
+  const fresh = !only && !state.condition && !Object.keys(state.facts).length;
+  if (only) {
+    const list = only.map(id => DATA.conditions.find(c => c.id === id));
+    const items = list.map(conditionChoice);
+    if (searching && !items.length) items.push({ label: 'No condition matches that. Clear the search to browse.', quiet: true, run: async () => offerConditions() });
+    return offer(items, keep);
+  }
+  offer([...DATA.categories.map(cat => ({ label: cat.label, count: cat.count, run: () => chooseCategory(cat) })),
+    ...(fresh ? [{ label: 'Or try a simulated patient', quiet: true, run: pickPreset }] : [])], keep || searchBox());
+  if (keep) keep.querySelector('input').focus();
+}
+
+async function chooseCategory(cat) {
+  if (cat.groups.length === 1) return chooseCondition(DATA.conditions.find(c => c.id === cat.groups[0]));
+  you(cat.label);
+  await say('Which of these is closest?');
+  offer([...cat.groups.map(id => conditionChoice(DATA.conditions.find(c => c.id === id))),
+    { label: 'Back', quiet: true, run: async () => { you('Back'); offerConditions(); } }]);
+}
+
+// Only ask how long someone has had it when a trial in that group asks.
+const usesDuration = id => trialsFor(DATA, id).some(t => t.reqs.some(r => factsIn(r.test).has('years_dx')));
+
+// ---------- simulated patients: descriptions an AI model read ahead of time (see presets.js)
+
+async function pickPreset() {
+  you('Try a simulated patient');
+  await say('Pick a made-up patient. Each one wrote a description in their own words, and Claude Sonnet 5.5 read it ahead of time to pull out the facts trials ask about. The result is saved here, so nothing is sent.');
+  offer([...PRESETS.map(p => ({ label: p.label, run: () => usePreset(p) })),
+    { label: 'Back', quiet: true, run: async () => { you('Back'); offerConditions(); } }]);
+}
+
+async function usePreset(p) {
+  you(p.text);
+  if (p.condition) state.condition = p.condition;
+  const c = DATA.conditions.find(x => x.id === p.condition);
+  const found = [];
+  for (const [key, fact] of Object.entries(p.facts)) {
+    if (!DATA.questions[key]) continue;
+    setFact(key, { ...fact, source: 'You wrote' });
+    found.push(`${factLabel(key)}: ${display(key, state.facts[key])}`);
+  }
+  for (const [k, v] of Object.entries(c?.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
+  if (c) found.unshift(`Condition: ${c.label}`);
+  await say({ typingLabel: 'AI reading your description' },
+    found.length ? `The AI pulled out ${found.length} ${found.length === 1 ? 'fact' : 'facts'}:` : 'The AI didn\'t find any facts it could use.',
+    found.length ? el('ul', { class: 'found' }, found.map(f => el('li', { text: f }))) : null,
+    el('p', { class: 'help', text: 'Anything not clearly stated is left blank, so I\'ll ask about it instead of guessing.' }));
+  renderPanel();
+  if (!state.condition) {
+    await say('It didn\'t find a diagnosis, so it didn\'t pick a condition for you. To keep going, pick one to try with made-up answers.');
+    return offerConditions(DATA.conditions.map(x => x.id));
+  }
+  if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx');
+  return askNext();
 }
 
 async function chooseCondition(c) {
@@ -184,7 +262,8 @@ async function chooseCondition(c) {
   for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
   renderPanel();
   if (state.filesAdded.length) return askArea();
-  await ask('years_dx');
+  if (usesDuration(c.id)) return ask('years_dx');
+  await askFiles();
 }
 
 async function askFiles(again = false) {
@@ -373,8 +452,8 @@ function showResults(focusId) {
 
   if (!fits.length) {
     resultsEl.append(el('div', { class: 'nomatch' }, el('h3', { text: 'No trial fits right now' }),
-      el('p', { text: `None of the ${conditionName()} trials recruiting in Vancouver today fit what you told me. Trials open and close every week, so this changes.` }),
-      el('p', { text: 'This demo only covers trials with a Vancouver site.' }),
+      el('p', { text: 'None of the trials in this group fit what you told me. Trials open and close every week, so this changes.' }),
+      el('p', { text: `This demo covers trials with a recruiting site within ${DATA.radius_km || 50} km of downtown Vancouver.` }),
       el('div', { class: 'actions' }, el('button', { type: 'button', class: 'btn', onclick: reset, text: 'Start over' }))));
   } else {
     resultsEl.append(card(fits[state.index], state.index, fits.length));
@@ -388,11 +467,20 @@ function showResults(focusId) {
   requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
 }
 
-function card({ trial, result: r, km }, i, n) {
+const SETTING = {
+  hospital: 'People join this study during a hospital stay, surgery, birth or an emergency, so you can\'t sign up ahead of time. Ask your care team if it comes up.',
+  clinic: 'Only patients of the clinic or program running it can join. Ask your own specialist.',
+};
+
+function card({ trial, result: r, km, site }, i, n) {
   const fitText = { strong: 'Everything you could check is met', worth: 'Worth asking about', notfit: 'Not a fit right now' }[r.fit];
   const area = DATA.areas.find(a => a.id === state.facts.area?.value);
-  const where = !trial.named_site ? `${trial.site}, Vancouver. The listing doesn't name the exact site.`
-    : km != null && area?.place ? `${trial.site}, about ${Math.max(1, Math.round(km))} km from ${area.place}` : trial.site;
+  const sites = trial.sites || [];
+  const name = site?.name || trial.site || 'Vancouver';
+  const generic = /^(research site|site|investigational site|clinical site)\b/i.test(name) || name === trial.site && trial.named_site === false;
+  const others = sites.length > 1 ? ` (${sites.length} sites nearby)` : '';
+  const where = generic ? `${name}, ${site?.city || 'Vancouver'}. The listing doesn't name the exact site.`
+    : km != null && area?.place ? `${name}, about ${Math.max(1, Math.round(km))} km from ${area.place}${others}` : `${name}${others}`;
   const pct = v => `${(100 * v) / r.total}%`;
   const fill = el('div', { class: 'fill grow', role: 'img', 'aria-label': `${r.met} confirmed, ${r.ask} you could answer, ${r.team} checked by the study team, ${r.notmet} not met` },
     el('span', { class: 'met', style: `width:${pct(r.met)}` }), el('span', { class: 'ask', style: `width:${pct(r.ask)}` }),
@@ -407,6 +495,7 @@ function card({ trial, result: r, km }, i, n) {
         el('button', { type: 'button', 'aria-label': 'Next closest match', disabled: i === n - 1, onclick: () => { state.index++; showResults(); }, text: '›' }))),
     el('h3', {}, el('a', { href: trial.url, target: '_blank', rel: 'noopener', text: trial.title })),
     el('p', { class: 'site', text: where }),
+    SETTING[trial.setting] ? el('p', { class: 'setting', text: SETTING[trial.setting] }) : null,
     el('div', { class: 'score' },
       el('div', { class: 'big' }, String(r.percent), el('small', { text: '%' })),
       el('p', { class: 'score-say', text: `of the ${r.total} requirements listed below confirmed. ${r.team ? `${r.team} can only be checked by the study team at screening.` : ''}` }),
@@ -507,7 +596,7 @@ if (AI_ENDPOINT) {
       state.busy = false;
     }
     if (!state.condition) offerConditions();
-    else if (!state.facts.years_dx) await ask('years_dx');
+    else if (!state.facts.years_dx && usesDuration(state.condition)) await ask('years_dx');
     else await askNext();
   });
 }

@@ -1,0 +1,770 @@
+{
+ "note": "Shared questions any trial spec can use. Each fact is asked at most once, with tiles. Every question also gets 'I don't know' and 'I'd rather not say' automatically. Range facts store lo/hi numbers; 'never' is stored as 999 so 'at least N months ago' tests pass. Phrases complete the sentences 'You can only take part if ...' and 'You can't take part if ...'.",
+ "facts": {
+  "sex": {
+   "ask": "What sex were you assigned at birth?",
+   "type": "choice",
+   "label": "Sex",
+   "options": [
+    {
+     "label": "Female",
+     "value": "female"
+    },
+    {
+     "label": "Male",
+     "value": "male"
+    }
+   ],
+   "help": "Studies ask this because some treatments act differently in female and male bodies.",
+   "phrases": {
+    "topic": "your sex",
+    "female": "you're female",
+    "male": "you're male"
+   }
+  },
+  "pregnant": {
+   "ask": "Are you pregnant, breastfeeding, or planning a pregnancy?",
+   "type": "choice",
+   "label": "Pregnancy",
+   "options": [
+    {
+     "label": "Pregnant now",
+     "value": "pregnant"
+    },
+    {
+     "label": "Breastfeeding",
+     "value": "breastfeeding"
+    },
+    {
+     "label": "Planning a pregnancy",
+     "value": "planning"
+    },
+    {
+     "label": "None of these",
+     "value": "no"
+    }
+   ],
+   "help": "Many studies exclude pregnancy because a new treatment's effect on a baby isn't known yet.",
+   "phrases": {
+    "topic": "whether you're pregnant, breastfeeding or planning a pregnancy",
+    "pregnant": "you're pregnant",
+    "breastfeeding": "you're breastfeeding",
+    "planning": "you're planning a pregnancy",
+    "no": "you're not pregnant, breastfeeding or planning a pregnancy"
+   }
+  },
+  "cancer_spread": {
+   "ask": "Has your cancer spread beyond where it started?",
+   "type": "choice",
+   "label": "Cancer spread",
+   "options": [
+    {
+     "label": "No, it's only where it started",
+     "value": "local"
+    },
+    {
+     "label": "Only to nearby lymph nodes",
+     "value": "nodes"
+    },
+    {
+     "label": "Yes, to other parts of my body",
+     "value": "metastatic"
+    }
+   ],
+   "help": "Your cancer doctor's notes may call spread to other organs 'metastatic' or 'stage 4'.",
+   "phrases": {
+    "topic": "whether your cancer has spread",
+    "local": "your cancer is only where it started",
+    "nodes": "your cancer has spread only to nearby lymph nodes",
+    "metastatic": "your cancer has spread to other parts of your body"
+   }
+  },
+  "cancer_course": {
+   "ask": "Where are you with cancer treatment?",
+   "type": "choice",
+   "label": "Treatment so far",
+   "options": [
+    {
+     "label": "Newly diagnosed, no treatment yet",
+     "value": "new"
+    },
+    {
+     "label": "Having my first treatment now",
+     "value": "first"
+    },
+    {
+     "label": "Finished treatment, no sign of cancer now",
+     "value": "remission"
+    },
+    {
+     "label": "It came back or kept growing after treatment",
+     "value": "progressed"
+    }
+   ],
+   "phrases": {
+    "topic": "where you are with treatment",
+    "new": "you're newly diagnosed and haven't had treatment yet",
+    "first": "you're having your first treatment now",
+    "remission": "you've finished treatment and there's no sign of cancer now",
+    "progressed": "your cancer came back or kept growing after treatment"
+   }
+  },
+  "ecog": {
+   "ask": "How much does your health limit your daily activities?",
+   "type": "range",
+   "label": "Daily activity (ECOG)",
+   "options": [
+    {
+     "label": "Not at all, I'm fully active",
+     "lo": 0,
+     "hi": 0
+    },
+    {
+     "label": "I can't do hard physical work, but I can do light work",
+     "lo": 1,
+     "hi": 1
+    },
+    {
+     "label": "I'm up and about more than half the day, but can't work",
+     "lo": 2,
+     "hi": 2
+    },
+    {
+     "label": "I'm in bed or a chair more than half the day",
+     "lo": 3,
+     "hi": 3
+    },
+    {
+     "label": "I'm in bed or a chair almost all day",
+     "lo": 4,
+     "hi": 4
+    }
+   ],
+   "help": "Cancer doctors call this your ECOG performance status, from 0 (fully active) to 4.",
+   "phrases": {
+    "topic": "how much your health limits your daily activities",
+    "v": {
+     "0": "you're fully active",
+     "1": "you can do light work but not hard physical work",
+     "2": "you're up and about more than half the day but can't work",
+     "3": "you're in bed or a chair more than half the day",
+     "4": "you're in bed or a chair almost all day"
+    }
+   }
+  },
+  "prior_chemo": {
+   "ask": "Have you had chemotherapy for this cancer?",
+   "type": "choice",
+   "label": "Chemotherapy before",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you've had chemotherapy",
+    "yes": "you've had chemotherapy for this cancer",
+    "no": "you haven't had chemotherapy for this cancer"
+   }
+  },
+  "prior_io": {
+   "ask": "Have you had a checkpoint immunotherapy drug like pembrolizumab (Keytruda), nivolumab (Opdivo), atezolizumab (Tecentriq), durvalumab (Imfinzi) or ipilimumab (Yervoy)?",
+   "type": "choice",
+   "label": "Immunotherapy before",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you've had immunotherapy",
+    "yes": "you've had a checkpoint immunotherapy drug like Keytruda or Opdivo",
+    "no": "you haven't had a checkpoint immunotherapy drug like Keytruda or Opdivo"
+   }
+  },
+  "brain_mets": {
+   "ask": "Has cancer spread to your brain?",
+   "type": "choice",
+   "label": "Spread to the brain",
+   "options": [
+    {
+     "label": "No",
+     "value": "no"
+    },
+    {
+     "label": "Yes, it was treated and is stable",
+     "value": "treated"
+    },
+    {
+     "label": "Yes, not treated yet, and no symptoms",
+     "value": "untreated"
+    },
+    {
+     "label": "Yes, and it's growing or causing symptoms",
+     "value": "active"
+    }
+   ],
+   "phrases": {
+    "topic": "whether cancer has spread to your brain",
+    "no": "cancer hasn't spread to your brain or spinal cord",
+    "treated": "cancer spread to your brain but was treated and is stable",
+    "active": "cancer in your brain is growing or causing symptoms",
+    "untreated": "cancer has spread to your brain, isn't treated yet and causes no symptoms"
+   }
+  },
+  "other_cancer_years": {
+   "ask": "Apart from {condition}, have you had any cancer? If so, when did that treatment end? Don't count skin cancers other than melanoma.",
+   "type": "range",
+   "label": "Other cancer before",
+   "options": [
+    {
+     "label": "No, never",
+     "lo": 999,
+     "hi": 999
+    },
+    {
+     "label": "Yes, more than 5 years ago",
+     "lo": 5.01,
+     "hi": 998
+    },
+    {
+     "label": "Yes, 3 to 5 years ago",
+     "lo": 3,
+     "hi": 5
+    },
+    {
+     "label": "Yes, 2 to 3 years ago",
+     "lo": 2,
+     "hi": 2.99
+    },
+    {
+     "label": "Yes, in the last 2 years",
+     "lo": 0,
+     "hi": 1.99
+    }
+   ],
+   "help": "Early cell changes that were removed (like in the cervix) don't count either. Most studies allow those.",
+   "phrases": {
+    "topic": "whether you've had another cancer",
+    "v": {
+     "999": "you've never had another cancer",
+     "5.01": "your other cancer was treated more than 5 years ago",
+     "3": "your other cancer was treated 3 to 5 years ago",
+     "2": "your other cancer was treated 2 to 3 years ago",
+     "0": "you were treated for another cancer in the last 2 years"
+    }
+   }
+  },
+  "hiv": {
+   "ask": "Do you have HIV?",
+   "type": "choice",
+   "label": "HIV",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have HIV",
+    "yes": "you have HIV",
+    "no": "you don't have HIV"
+   }
+  },
+  "hepatitis": {
+   "ask": "Do you have hepatitis B or C right now (not cured)?",
+   "type": "choice",
+   "label": "Hepatitis B or C",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have hepatitis B or C",
+    "yes": "you have hepatitis B or C now",
+    "no": "you don't have hepatitis B or C now"
+   }
+  },
+  "autoimmune": {
+   "ask": "In the last 2 years, have you needed treatment for an autoimmune disease, like lupus, rheumatoid arthritis, Crohn's, colitis or MS?",
+   "type": "choice",
+   "label": "Autoimmune disease treated",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Thyroid hormone pills or insulin don't count.",
+   "phrases": {
+    "topic": "whether you've needed treatment for an autoimmune disease",
+    "yes": "you've needed treatment for an autoimmune disease in the last 2 years",
+    "no": "you haven't needed treatment for an autoimmune disease in the last 2 years"
+   }
+  },
+  "steroids": {
+   "ask": "Do you take a steroid pill like prednisone or dexamethasone every day?",
+   "type": "choice",
+   "label": "Daily steroid pills",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Inhalers, creams and eye drops don't count.",
+   "phrases": {
+    "topic": "whether you take steroid pills every day",
+    "yes": "you take steroid pills every day",
+    "no": "you don't take steroid pills every day"
+   }
+  },
+  "transplant": {
+   "ask": "Have you had an organ or bone marrow transplant?",
+   "type": "choice",
+   "label": "Transplant",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you've had a transplant",
+    "yes": "you've had an organ or bone marrow transplant",
+    "no": "you haven't had an organ or bone marrow transplant"
+   }
+  },
+  "mi_months": {
+   "ask": "When did you last have a heart attack?",
+   "type": "range",
+   "label": "Last heart attack",
+   "options": [
+    {
+     "label": "Never",
+     "lo": 999,
+     "hi": 999
+    },
+    {
+     "label": "More than a year ago",
+     "lo": 12.01,
+     "hi": 998
+    },
+    {
+     "label": "6 to 12 months ago",
+     "lo": 6,
+     "hi": 12
+    },
+    {
+     "label": "3 to 6 months ago",
+     "lo": 3,
+     "hi": 5.99
+    },
+    {
+     "label": "In the last 3 months",
+     "lo": 0,
+     "hi": 2.99
+    }
+   ],
+   "phrases": {
+    "topic": "when you last had a heart attack",
+    "v": {
+     "999": "you've never had a heart attack",
+     "12.01": "your last heart attack was more than a year ago",
+     "6": "your last heart attack was 6 to 12 months ago",
+     "3": "your last heart attack was 3 to 6 months ago",
+     "0": "you had a heart attack in the last 3 months"
+    }
+   }
+  },
+  "stroke_months": {
+   "ask": "When did you last have a stroke or mini-stroke (TIA)?",
+   "type": "range",
+   "label": "Last stroke or TIA",
+   "options": [
+    {
+     "label": "Never",
+     "lo": 999,
+     "hi": 999
+    },
+    {
+     "label": "More than a year ago",
+     "lo": 12.01,
+     "hi": 998
+    },
+    {
+     "label": "6 to 12 months ago",
+     "lo": 6,
+     "hi": 12
+    },
+    {
+     "label": "3 to 6 months ago",
+     "lo": 3,
+     "hi": 5.99
+    },
+    {
+     "label": "In the last 3 months",
+     "lo": 0,
+     "hi": 2.99
+    }
+   ],
+   "phrases": {
+    "topic": "when you last had a stroke",
+    "v": {
+     "999": "you've never had a stroke or mini-stroke",
+     "12.01": "your last stroke or mini-stroke was more than a year ago",
+     "6": "your last stroke or mini-stroke was 6 to 12 months ago",
+     "3": "your last stroke or mini-stroke was 3 to 6 months ago",
+     "0": "you had a stroke or mini-stroke in the last 3 months"
+    }
+   }
+  },
+  "egfr": {
+   "ask": "What is your kidney function number (eGFR)?",
+   "type": "range",
+   "label": "eGFR",
+   "options": [
+    {
+     "label": "Under 15",
+     "lo": 0,
+     "hi": 14.99
+    },
+    {
+     "label": "15 to 19",
+     "lo": 15,
+     "hi": 19.99
+    },
+    {
+     "label": "20 to 24",
+     "lo": 20,
+     "hi": 24.99
+    },
+    {
+     "label": "25 to 29",
+     "lo": 25,
+     "hi": 29.99
+    },
+    {
+     "label": "30 to 44",
+     "lo": 30,
+     "hi": 44.99
+    },
+    {
+     "label": "45 to 59",
+     "lo": 45,
+     "hi": 59.99
+    },
+    {
+     "label": "60 or more",
+     "lo": 60,
+     "hi": 150
+    }
+   ],
+   "help": "It's on most blood test results, in mL/min. Higher is better.",
+   "phrases": {
+    "topic": "your eGFR",
+    "v": "your eGFR is {v}"
+   }
+  },
+  "dialysis": {
+   "ask": "Are you on dialysis?",
+   "type": "choice",
+   "label": "Dialysis",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you're on dialysis",
+    "yes": "you're on dialysis",
+    "no": "you're not on dialysis"
+   }
+  },
+  "cirrhosis": {
+   "ask": "Have you been told you have cirrhosis (scarring of the liver)?",
+   "type": "choice",
+   "label": "Cirrhosis",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have cirrhosis",
+    "yes": "you have cirrhosis",
+    "no": "you don't have cirrhosis"
+   }
+  },
+  "diabetes": {
+   "ask": "Do you have diabetes?",
+   "type": "choice",
+   "label": "Diabetes",
+   "options": [
+    {
+     "label": "No",
+     "value": "no"
+    },
+    {
+     "label": "Yes, type 1",
+     "value": "type1"
+    },
+    {
+     "label": "Yes, type 2",
+     "value": "type2"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have diabetes",
+    "no": "you don't have diabetes",
+    "type1": "you have type 1 diabetes",
+    "type2": "you have type 2 diabetes"
+   }
+  },
+  "bmi": {
+   "ask": "What is your BMI?",
+   "type": "range",
+   "label": "BMI",
+   "options": [
+    {
+     "label": "Under 18.5",
+     "lo": 0,
+     "hi": 18.49
+    },
+    {
+     "label": "18.5 to 22.9",
+     "lo": 18.5,
+     "hi": 22.99
+    },
+    {
+     "label": "23 to 24.9",
+     "lo": 23,
+     "hi": 24.99
+    },
+    {
+     "label": "25 to 26.9",
+     "lo": 25,
+     "hi": 26.99
+    },
+    {
+     "label": "27 to 29.9",
+     "lo": 27,
+     "hi": 29.99
+    },
+    {
+     "label": "30 to 34.9",
+     "lo": 30,
+     "hi": 34.99
+    },
+    {
+     "label": "35 to 39.9",
+     "lo": 35,
+     "hi": 39.99
+    },
+    {
+     "label": "40 to 45",
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "label": "Over 45",
+     "lo": 45.01,
+     "hi": 90
+    }
+   ],
+   "help": "BMI is your weight in kilograms divided by your height in metres, squared. Clinic notes often list it.",
+   "phrases": {
+    "topic": "your BMI",
+    "v": "your BMI is {v}"
+   }
+  },
+  "smoking": {
+   "ask": "Do you smoke or vape nicotine?",
+   "type": "choice",
+   "label": "Smoking",
+   "options": [
+    {
+     "label": "Yes, now",
+     "value": "current"
+    },
+    {
+     "label": "I used to, but quit",
+     "value": "former"
+    },
+    {
+     "label": "Never",
+     "value": "never"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you smoke",
+    "current": "you smoke or vape now",
+    "former": "you used to smoke but quit",
+    "never": "you've never smoked"
+   }
+  },
+  "other_trial": {
+   "ask": "Are you in another study right now that tests a treatment?",
+   "type": "choice",
+   "label": "In another study",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you're in another treatment study",
+    "yes": "you're in another study that tests a treatment",
+    "no": "you're not in another treatment study"
+   }
+  },
+  "english": {
+   "ask": "Can you read and speak English well enough to fill in forms?",
+   "type": "choice",
+   "label": "English",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "your English",
+    "yes": "you can read and speak English well enough to fill in forms",
+    "no": "you can't read and speak English well enough to fill in forms"
+   }
+  },
+  "mri_ok": {
+   "ask": "Can you have an MRI scan? That means no pacemaker or metal implant that rules it out, and being OK lying still in a tight space.",
+   "type": "choice",
+   "label": "Can have an MRI",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you can have an MRI",
+    "yes": "you can have an MRI scan",
+    "no": "you can't have an MRI scan"
+   }
+  },
+  "healthy": {
+   "ask": "Do you have any long-term health conditions, or take prescription medicine every day?",
+   "type": "choice",
+   "label": "Long-term conditions",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Birth control pills and vitamins don't count.",
+   "phrases": {
+    "topic": "whether you have long-term health conditions",
+    "yes": "you have a long-term condition or take daily prescription medicine",
+    "no": "you're healthy and don't take daily prescription medicine"
+   }
+  },
+  "device": {
+   "ask": "Do you have a pacemaker, a defibrillator (ICD) or an implanted heart monitor?",
+   "type": "choice",
+   "label": "Heart device",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have a heart device",
+    "yes": "you have a pacemaker, defibrillator or implanted heart monitor",
+    "no": "you don't have a pacemaker, defibrillator or implanted heart monitor"
+   }
+  },
+  "smartphone": {
+   "ask": "Do you have a smartphone or computer with internet you can use?",
+   "type": "choice",
+   "label": "Smartphone or computer",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have a smartphone or computer",
+    "yes": "you have a smartphone or computer with internet",
+    "no": "you don't have a smartphone or computer with internet"
+   }
+  }
+ }
+}
