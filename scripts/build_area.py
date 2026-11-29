@@ -1,0 +1,399 @@
+"""Build the trial finder's data for every recruiting trial near Vancouver.
+
+Combines the 17 hand-read trials (scripts/demo_spec.py) with the spec files in
+data/area/specs/, checks every quote against the snapshot in
+data/metro_vancouver.json, adds the registry's age and sex limits where the
+criteria text doesn't state them, and writes web/trial-finder/data.js.
+
+    python3 scripts/build_area.py            # write the data file
+    python3 scripts/build_area.py --check    # fail if it is out of date
+    python3 scripts/build_area.py --partial  # skip trials whose spec isn't written yet
+"""
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build_demo import MASKING, comparison_text, phase_text, rule_sentence  # noqa: E402
+from demo_questions import AREAS, CONDITIONS, FILES, PHRASES, PRIORITY, QUESTIONS  # noqa: E402
+from demo_spec import TRIALS  # noqa: E402
+
+AREA = ROOT / 'data' / 'area'
+SNAPSHOT = ROOT / 'data' / 'metro_vancouver.json'
+OLD_SOURCE = ROOT / 'data' / 'demo_trials_source.json'
+OUTPUT = ROOT / 'web' / 'trial-finder' / 'data.js'
+# Answers that picking a condition already gives, so the page never asks them.
+IMPLIED = {'t2d': {'diabetes': 'type2'}, 't1d': {'diabetes': 'type1'}}
+CORE_ORDER = ['age', 'sex', 'cancer_spread', 'cancer_course', 'ecog', 'brain_mets', 'prior_chemo', 'prior_io',
+              'other_cancer_years', 'pregnant', 'egfr', 'bmi', 'diabetes', 'mi_months', 'stroke_months', 'dialysis',
+              'transplant', 'hiv', 'hepatitis', 'autoimmune', 'steroids', 'cirrhosis', 'device', 'smoking',
+              'healthy', 'other_trial', 'mri_ok', 'english', 'smartphone']
+
+
+def norm_map(text):
+    """Normalized text plus, for each normalized character, its index in the original."""
+    out, idx, prev_space = [], [], False
+    swap = {'‘': "'", '’': "'", '“': '"', '”': '"'}
+    for i, ch in enumerate(text):
+        if ch == '\\':
+            continue
+        ch = swap.get(ch, ch)
+        if ch.isspace():
+            if prev_space or not out:
+                continue
+            ch, prev_space = ' ', True
+        else:
+            prev_space = False
+        out.append(ch.casefold())
+        idx.append(i)
+    return ''.join(out), idx
+
+
+def norm(s):
+    return norm_map(s)[0].strip()
+
+
+def quote_for(text, src):
+    """The whole criterion line that src points into, cleaned for display."""
+    ntext, idx = norm_map(text)
+    pos = ntext.find(norm(src))
+    if pos < 0:
+        return None
+    start = idx[pos]
+    line_start = text.rfind('\n', 0, start) + 1
+    line_end = text.find('\n', start)
+    line = text[line_start:line_end if line_end != -1 else len(text)].strip()
+    return re.sub(r'^[*\-•\s]*(\d+[.)]\s*)?', '', line).replace('\\', '').strip()
+
+
+def years(value):
+    if not value:
+        return None
+    n, unit = value.split()[0], value.split()[1].lower() if len(value.split()) > 1 else 'years'
+    n = float(n)
+    return round(n / {'year': 1, 'years': 1, 'month': 12, 'months': 12, 'week': 52, 'weeks': 52, 'day': 365, 'days': 365}.get(unit, 1), 3)
+
+
+def fmt(v):
+    return f'{v:g}' if v >= 1 else (f'{round(v * 12)} months' if v >= 1 / 12 else f'{round(v * 365)} days')
+
+
+def registry_age(e):
+    lo, hi = years(e.get('minimumAge')), years(e.get('maximumAge'))
+    if lo is None and hi is None:
+        return None
+    quote = f"Registry age range: {e.get('minimumAge') or 'no minimum'} to {e.get('maximumAge') or 'no maximum'}"
+    if lo is not None and hi is not None:
+        hi_cap = hi + 0.99 if hi >= 1 else hi
+        return dict(kind='need', text=f'Age {fmt(lo)} to {fmt(hi)}', quote=quote, test=['age', 'between', [lo, hi_cap]],
+                    rule=f'You need to be between {fmt(lo)} and {fmt(hi)} years old.' if lo >= 1 else f'You need to be between {fmt(lo)} and {fmt(hi)} old.')
+    if lo is not None:
+        return dict(kind='need', text=f'Age {fmt(lo)} or older', quote=quote, test=['age', '>=', lo],
+                    rule=f'You need to be at least {fmt(lo)}.')
+    hi_cap = hi + 0.99 if hi >= 1 else hi
+    return dict(kind='need', text=f'Age {fmt(hi)} or younger', quote=quote, test=['age', '<=', hi_cap],
+                rule=f'You need to be {fmt(hi)} or younger.')
+
+
+def registry_sex(e):
+    s = e.get('sex')
+    if s not in ('FEMALE', 'MALE'):
+        return None
+    v = s.lower()
+    return dict(kind='need', text=f'{"Women" if v == "female" else "Men"} only (sex assigned at birth)',
+                quote=f'Registry: {"female" if v == "female" else "male"} participants only', test=['sex', 'is', v],
+                rule=f'This study is only for people whose sex assigned at birth is {v}.')
+
+
+def facts_in(test, out):
+    if not test:
+        return out
+    if test[0] in ('all', 'any'):
+        for t in test[1]:
+            facts_in(t, out)
+    elif test[0] != 'team':
+        out.add(test[0])
+    return out
+
+
+PLAN = re.compile(r'plan|intend|wish|desire|become pregnant|get pregnant|conceiv', re.I)
+CONTRA = re.compile(r'contracept|birth control|childbearing|child-bearing|reproductive potential', re.I)
+NURSE = re.compile(r'breast|lactat|nursing', re.I)
+STUDY = re.compile(r'(participat|enrol|taking part)\w*\b.{0,60}\b(another|other|concurrent|any|second|different)\b.{0,40}\b(study|studies|trial|trials|investigation|research)', re.I)
+
+
+def answers(op, value, keys):
+    return {k: (k == value) for k in keys} if op == 'is' else {k: value.get(k) for k in keys}
+
+
+def fix_test(test, quote):
+    """Rules from the accuracy audits, applied to every row.
+
+    Pregnancy: the question has separate answers for pregnant, breastfeeding and planning. A row that
+    rules out pregnancy only rules out breastfeeding when its wording says so, and planning only when it
+    says plan or intend (a contraception rule leaves planning for the study team).
+    Brain spread: a row that failed "not treated or growing" now fails only "growing or causing
+    symptoms"; untreated spread with no symptoms goes to the study team.
+    Another study: being in another study only fails a row about taking part in another study."""
+    if not test:
+        return test
+    if test[0] in ('all', 'any'):
+        return [test[0], [fix_test(x, quote) for x in test[1]]]
+    if test[0] == 'team':
+        return test
+    fact, op, value = test
+    if fact == 'pregnant' and (op == 'is' and value in ('yes', 'no') or op == 'map' and set(value) <= {'yes', 'no'}):
+        old = answers(op, value, ('yes', 'no'))
+        if old['no'] is True:
+            new = {'no': True, 'pregnant': False if old['yes'] is not False or 'pregnan' in quote.lower() else None,
+                   'breastfeeding': False if NURSE.search(quote) else True,
+                   'planning': False if PLAN.search(quote) else (None if CONTRA.search(quote) else True)}
+            if old['yes'] is None and 'pregnan' not in quote.lower():
+                new['pregnant'] = None
+        else:
+            new = {'no': old['no'], 'pregnant': old['yes'],
+                   'breastfeeding': old['yes'] if NURSE.search(quote) else old['no'],
+                   'planning': old['yes'] if PLAN.search(quote) else old['no']}
+        return ['pregnant', 'map', {k: v for k, v in new.items() if v is not None}]
+    if fact == 'brain_mets' and op in ('is', 'map'):
+        old = answers(op, value, ('no', 'treated', 'active'))
+        new = dict(old)
+        # any spread excluded (treated too) means untreated is excluded; otherwise untreated goes to the team
+        new['untreated'] = False if old['treated'] is False and old['active'] is False else (None if old['active'] is False else old['active'])
+        return ['brain_mets', 'map', {k: v for k, v in new.items() if v is not None}]
+    if fact == 'other_trial' and not STUDY.search(quote):
+        res = answers(op, value, ('yes', 'no')) if op == 'is' else dict(value)
+        res.pop('yes', None)
+        res = {k: v for k, v in res.items() if v is not None}
+        return ['other_trial', 'map', res] if res else None
+    return test
+
+
+def fix_say(say, quote, test):
+    if say and 'pregnant' in json.dumps(test) and not PLAN.search(quote):
+        say = re.sub(r'pregnant, breastfeeding,? or (are )?planning (a pregnancy|to become pregnant|a baby)', 'pregnant or breastfeeding', say)
+        say = re.sub(r'pregnant,? or (are )?planning (a pregnancy|to become pregnant|a baby)', 'pregnant', say)
+        say = re.sub(r',? or (are )?planning (a pregnancy|to become pregnant|a baby)', '', say)
+    return say
+
+
+def tuples_to_lists(x):
+    if isinstance(x, (tuple, list)):
+        return [tuples_to_lists(i) for i in x]
+    if isinstance(x, dict):
+        return {k: tuples_to_lists(v) for k, v in x.items()}
+    return x
+
+
+def build(partial=False):
+    snap = json.loads(SNAPSHOT.read_text(encoding='utf-8'))
+    studies = {s['nctId']: s for s in snap['studies']}
+    old = {s['nctId']: s for s in json.loads(OLD_SOURCE.read_text(encoding='utf-8'))['studies']}
+    groups_doc = json.loads((AREA / 'groups.json').read_text(encoding='utf-8'))
+    core = json.loads((AREA / 'facts_core.json').read_text(encoding='utf-8'))['facts']
+
+    questions = {k: dict(v) for k, v in QUESTIONS.items()}
+    phrases = {k: dict(v) for k, v in PHRASES.items()}
+    for key, q in core.items():
+        questions[key] = {k: v for k, v in q.items() if k != 'phrases'}
+        phrases[key] = q['phrases']
+
+    specs, batch_facts = {}, {}
+    for path in sorted((AREA / 'specs').glob('b*.json')):
+        spec = json.loads(path.read_text(encoding='utf-8'))
+        for key, q in (spec.get('facts') or {}).items():
+            batch_facts[key] = q
+        for nct, t in spec.get('trials', {}).items():
+            specs[nct] = t
+    alias_doc = json.loads((AREA / 'fact_aliases.json').read_text(encoding='utf-8')) if (AREA / 'fact_aliases.json').exists() else {}
+    aliases = alias_doc.get('aliases', {})
+    for key, q in list(batch_facts.items()) + list(alias_doc.get('facts', {}).items()):
+        if key in aliases:
+            continue
+        questions[key] = {k: v for k, v in q.items() if k != 'phrases'}
+        phrases[key] = q['phrases']
+
+    def alias(test):
+        """Rewrite a test on a merged question onto the shared one, value by value."""
+        if not test:
+            return test
+        if test[0] in ('all', 'any'):
+            return [test[0], [alias(t) for t in test[1]]]
+        if test[0] == 'team':
+            return test
+        fact, op, value = test
+        a = aliases.get(fact)
+        if not a:
+            return test
+        if isinstance(a, str):
+            return [a, op, value]
+        to, vmap = a['to'], {k: [v] if isinstance(v, str) else v for k, v in a['values'].items()}
+        # old result for each old answer: 'is' passes one answer and fails the rest; 'map' is explicit, unlisted stays open
+        old = {k: (k == value) for k in vmap} if op == 'is' else {k: value.get(k) for k in vmap}
+        new_vals = [o['value'] for o in questions[to]['options']]
+        out = {}
+        for nv in new_vals:
+            res = {old[k] for k, targets in vmap.items() if nv in targets}
+            if len(res) == 1:
+                r = res.pop()
+                if r is not None:
+                    out[nv] = r
+        return [to, 'map', out]
+
+    ov_doc = json.loads((AREA / 'overrides.json').read_text(encoding='utf-8')) if (AREA / 'overrides.json').exists() else {'rows': []}
+
+    def override(nct, r):
+        for o in ov_doc['rows']:
+            if o['trial'] != nct:
+                continue
+            if o.get('match_test_fact'):
+                if o['match_test_fact'] in facts_in(r.get('test'), set()):
+                    return o
+            elif o['text'] and r['text'].startswith(o['text']):
+                return o
+        return None
+
+    trials, problems, applied = [], [], set()
+    known = set(questions) | {'area'}
+    for nct, s in studies.items():
+        hand = TRIALS.get(nct)
+        spec = specs.get(nct)
+        if not hand and not spec:
+            if partial:
+                continue
+            problems.append(f'{nct}: no spec')
+            continue
+        text = s['eligibility']['eligibilityCriteria'] or ''
+        reqs = []
+        if hand:
+            for r in hand['reqs']:
+                if r.get('registry'):
+                    reqs.append(dict(kind='need', text=r['text'], quote=registry_age(s['eligibility'])['quote'] if registry_age(s['eligibility']) else 'Registry age range',
+                                     test=tuples_to_lists(r['test']), rule=rule_sentence(r)))
+                    continue
+                q = quote_for(text, r['src']) or quote_for(old[nct]['eligibility']['eligibilityCriteria'], r['src'])
+                if q is None:
+                    problems.append(f'{nct}: hand src not found: {r["src"][:60]!r}')
+                    continue
+                test = fix_test(tuples_to_lists(r['test']), q)
+                reqs.append(dict(kind=r['kind'], text=r['text'], quote=q, test=test, rule=fix_say(rule_sentence(r), q, test) if test else None))
+            meta = dict(groups=hand['groups'], short=hand['short'], summary=hand['summary'], kind=hand['kind'], setting='community')
+        else:
+            for r in spec['reqs']:
+                q = quote_for(text, r['src'])
+                if q is None:
+                    problems.append(f'{nct}: src not found: {r["src"][:60]!r}')
+                    continue
+                if re.fullmatch(r'(none|n/a|not applicable)\.?', q.strip(), re.I):
+                    continue   # "Exclusion criteria: None" isn't a requirement
+                o = override(nct, r)
+                say = r.get('say')
+                if o:
+                    test = o['test'] if 'test' in o else fix_test(alias(r.get('test')), q)
+                    say = o.get('say', say)
+                    applied.add(id(o))
+                else:
+                    test = fix_test(alias(r.get('test')), q)
+                if test == ['team']:
+                    test = None
+                reqs.append(dict(kind=r['kind'], text=r['text'], quote=q, test=test, rule=fix_say(say, q, test) if test else None))
+            meta = spec
+        used = set()
+        for r in reqs:
+            facts_in(r['test'], used)
+        if 'age' not in used:
+            a = registry_age(s['eligibility'])
+            if a:
+                reqs.insert(0, a)
+        if 'sex' not in used:
+            x = registry_sex(s['eligibility'])
+            if x:
+                reqs.insert(1 if reqs and reqs[0]['quote'].startswith('Registry age') else 0, x)
+        used = set()
+        for r in reqs:
+            facts_in(r['test'], used)
+        if used - known:
+            problems.append(f'{nct}: unknown facts {sorted(used - known)}')
+        seen, sites = set(), []
+        for site in s['sites']:
+            name = site.get('facility') or site.get('city')
+            if name in seen:
+                continue
+            seen.add(name)
+            sites.append(dict(name=name, city=site.get('city'), at=site['at']))
+        trials.append(dict(
+            id=nct, title=meta['short'], officialTitle=s['briefTitle'], groups=meta['groups'], summary=meta['summary'],
+            kind=meta['kind'], setting=meta.get('setting', 'community'), phase=phase_text(s), comparison=comparison_text(s),
+            blinding=MASKING.get(s['masking']) if s['studyType'] == 'INTERVENTIONAL' else None,
+            enrollment=s['enrollment'], healthy=bool(s['eligibility'].get('healthyVolunteers')), sites=sites,
+            url='https://clinicaltrials.gov/study/' + nct, reqs=reqs, hand=bool(hand)))
+    for o in ov_doc['rows']:
+        if id(o) not in applied and not partial:
+            problems.append(f"override never matched: {o['trial']} {o.get('text') or o.get('match_test_fact')}")
+    if problems and not partial:
+        raise SystemExit('\n'.join(problems))
+    for p in problems:
+        print('warning:', p, file=sys.stderr)
+
+    # Conditions: every group that has at least one trial, with words people might type.
+    demo_cond = {c['id']: c for c in CONDITIONS}
+    count = Counter(g for t in trials for g in t['groups'])
+    words = {}
+    for t in trials:
+        s = studies[t['id']]
+        for g in t['groups']:
+            words.setdefault(g, Counter()).update(c.lower() for c in s['conditions'] + s['keywords'][:3])
+    categories, conditions = [], []
+    for cat in groups_doc['categories']:
+        ids = []
+        for g in cat['groups']:
+            if not count[g['id']]:
+                continue
+            ids.append(g['id'])
+            c = dict(id=g['id'], label=g['label'], name=g['name'], category=cat['id'], count=count[g['id']],
+                     keywords=[w for w, _ in words[g['id']].most_common(12)])
+            implied = dict(demo_cond.get(g['id'], {}).get('facts') or {})
+            implied.update(IMPLIED.get(g['id'], {}))
+            if implied:
+                c['facts'] = implied
+            conditions.append(c)
+        if ids:
+            categories.append(dict(id=cat['id'], label=cat['label'], groups=ids, count=len({t['id'] for t in trials if set(t['groups']) & set(ids)})))
+
+    use = Counter(f for t in trials for r in t['reqs'] for f in facts_in(r['test'], set()))
+    priority = list(dict.fromkeys(PRIORITY + CORE_ORDER + [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0]))]))
+    priority = [k for k in priority if k in questions]
+    used_any = set(use) | {'area', 'years_dx', 'age'} | {f for file in FILES for f in file['facts']}
+    questions = {k: v for k, v in questions.items() if k in used_any}
+    phrases = {k: v for k, v in phrases.items() if k in questions}
+    data = dict(retrieved=snap['retrieved_at'][:10], radius_km=50, categories=categories, conditions=conditions, areas=AREAS,
+                questions=questions, phrases=phrases, priority=priority, files=FILES, trials=trials)
+    body = json.dumps(tuples_to_lists(data), ensure_ascii=False, separators=(',', ':'))
+    return ('// Generated by scripts/build_area.py from data/metro_vancouver.json and data/area/specs. Do not edit by hand.\n'
+            f'export const DATA = {body};\n'), len(trials), problems
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--partial', action='store_true')
+    ap.add_argument('--output', default=str(OUTPUT))
+    a = ap.parse_args()
+    content, n, _ = build(a.partial)
+    out = Path(a.output)
+    if a.check:
+        if not out.exists() or out.read_text(encoding='utf-8') != content:
+            ap.exit(1, f'{out} is out of date. Run python3 scripts/build_area.py\n')
+        print(f'{out} is up to date')
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(content, encoding='utf-8')
+    print(f'Wrote {out}: {n} trials, {len(content) // 1024} KB')
+
+
+if __name__ == '__main__':
+    main()

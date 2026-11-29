@@ -1,4 +1,4 @@
-"""Build web/trial-finder/data.js from the hand-read trial requirements.
+"""Check the 17 hand-read trial requirements (scripts/demo_spec.py).
 
 Checks that every quoted source line really appears in that trial's criteria
 text, that every test uses a known fact and operator, and that every fact can
@@ -169,18 +169,13 @@ def build():
 
 
 def main():
+    # The page's data now comes from scripts/build_area.py, which uses these 17 hand-read trials
+    # alongside the rest. This script still checks every hand-read quote and test on its own.
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
-    args = parser.parse_args()
-    content = build()
-    if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != content:
-            parser.exit(1, f'{OUTPUT} is out of date. Run python3 scripts/build_demo.py\n')
-        print(f'{OUTPUT} is up to date')
-        return
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(content, encoding='utf-8')
-    print(f'Wrote {OUTPUT}')
+    parser.add_argument('--check', action='store_true', help='kept for compatibility; the build always just checks')
+    parser.parse_args()
+    build()
+    print(f'All {len(TRIALS)} hand-read trials check out. Build the page data with python3 scripts/build_area.py')
 
 
 if __name__ == '__main__':

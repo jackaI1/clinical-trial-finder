@@ -120,11 +120,24 @@ export function distanceKm(a, b) {
 
 // Matches first (best fit, then most of the trial we could check, then
 // closest), and trials that are not a fit right now last.
+// The trial's nearest recruiting site to where the person lives. Older data
+// has a single trial.at instead of a site list.
+export function nearestSite(trial, at) {
+  const sites = trial.sites || (trial.at ? [{ name: trial.site, at: trial.at }] : []);
+  let best = null;
+  for (const s of sites) {
+    const km = distanceKm(at, s.at);
+    if (km != null && (!best || km < best.km)) best = { site: s, km };
+  }
+  return best || { site: sites[0] || null, km: null };
+}
+
 export function rank(data, facts, condition, sort = 'fit') {
   const area = data.areas.find(a => a.id === facts.area?.value);
-  const list = trialsFor(data, condition).map(trial => ({
-    trial, result: assess(trial, facts), km: distanceKm(area?.at, trial.at),
-  }));
+  const list = trialsFor(data, condition).map(trial => {
+    const near = nearestSite(trial, area?.at);
+    return { trial, result: assess(trial, facts), km: near.km, site: near.site };
+  });
   // Trials whose listing doesn't name a site have no distance and sort after the rest.
   const dist = x => (x.km == null ? Number.MAX_VALUE : x.km);
   const byFit = (a, b) => b.result.percent - a.result.percent || a.result.ask - b.result.ask || dist(a) - dist(b);

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DATA } from '../../web/trial-finder/data.js';
-import { assess, evalTest, nextQuestion, rank, reqStatus } from '../../web/trial-finder/engine.js';
+import { assess, distanceKm, evalTest, nextQuestion, rank, reqStatus } from '../../web/trial-finder/engine.js';
 
 const fact = (value, source = 'You said') => (typeof value === 'object' ? { ...value, source } : { value, source });
 
@@ -69,7 +69,12 @@ test('a failed line moves a trial to not a fit, and distance sorting works', () 
   const known = byDistance.filter(k => k != null);
   assert.deepEqual([...known].sort((a, b) => a - b), known);
   assert.deepEqual(byDistance.slice(known.length).filter(k => k != null), []);
-  assert.ok(fits.every(x => (x.trial.named_site ? x.km > 40 : x.km === null)));
+  // Distance is to each trial's nearest recruiting site.
+  const at = DATA.areas.find(a => a.id === 'fraser_valley').at;
+  for (const x of fits) {
+    const nearest = Math.min(...x.trial.sites.map(s => distanceKm(at, s.at)));
+    assert.equal(x.km, nearest);
+  }
 });
 
 test('location can rule a trial out: the urine salt study is only for the VCH and Providence area', () => {

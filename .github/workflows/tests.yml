@@ -30,7 +30,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check every demo quote against the trial text and the data file is current
-        run: python scripts/build_demo.py --check
+      - name: Check the hand-read trials
+        run: python scripts/build_demo.py
+      - name: Check every batch spec, every quote against the trial text, and that the page data is current
+        run: |
+          for f in data/area/specs/b*.json; do python scripts/check_spec.py "$f" > /dev/null || { python scripts/check_spec.py "$f"; exit 1; }; done
+          python scripts/build_area.py --check
       - name: Test the demo's matching logic and the typing worker
         run: node --test tests/js/*.test.mjs

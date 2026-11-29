@@ -1,0 +1,379 @@
+{
+ "note": "Batches wrote some of the same questions separately. Each alias points an old question to one shared question; answers are mapped value by value, and an answer that could mean two different things leaves the line open.",
+ "facts": {
+  "sci_level": {
+   "ask": "Where on your spine is your spinal cord injury?",
+   "type": "choice",
+   "label": "Spinal cord injury level",
+   "options": [
+    {
+     "label": "High neck, C1 to C4",
+     "value": "c1_4"
+    },
+    {
+     "label": "Neck, C5 or C6",
+     "value": "c5_6"
+    },
+    {
+     "label": "Lower neck, C7 or C8",
+     "value": "c7_8"
+    },
+    {
+     "label": "Upper back, T1 to T6",
+     "value": "t1_6"
+    },
+    {
+     "label": "Middle back, T7 to T10",
+     "value": "t7_10"
+    },
+    {
+     "label": "Lower back, T11 or T12",
+     "value": "t11_12"
+    },
+    {
+     "label": "Low back, L1 or below",
+     "value": "lumbar"
+    },
+    {
+     "label": "I don't have a spinal cord injury",
+     "value": "none"
+    }
+   ],
+   "help": "Your rehab team or spine doctor can tell you. It's the lowest part of your spinal cord that still works normally.",
+   "phrases": {
+    "topic": "the level of your spinal cord injury",
+    "c1_4": "your injury is at C1 to C4",
+    "c5_6": "your injury is at C5 or C6",
+    "c7_8": "your injury is at C7 or C8",
+    "t1_6": "your injury is at T1 to T6",
+    "t7_10": "your injury is at T7 to T10",
+    "t11_12": "your injury is at T11 or T12",
+    "lumbar": "your injury is at L1 or below",
+    "none": "you don't have a spinal cord injury"
+   }
+  },
+  "sci_months": {
+   "ask": "When did your spinal cord injury happen?",
+   "type": "range",
+   "label": "Time since injury",
+   "options": [
+    {
+     "label": "Less than 1 month ago",
+     "lo": 0,
+     "hi": 0.99
+    },
+    {
+     "label": "1 to 3 months ago",
+     "lo": 1,
+     "hi": 2.99
+    },
+    {
+     "label": "3 to 6 months ago",
+     "lo": 3,
+     "hi": 5.99
+    },
+    {
+     "label": "6 to 12 months ago",
+     "lo": 6,
+     "hi": 12
+    },
+    {
+     "label": "1 to 2 years ago",
+     "lo": 12.01,
+     "hi": 24
+    },
+    {
+     "label": "More than 2 years ago",
+     "lo": 24.01,
+     "hi": 1200
+    }
+   ],
+   "phrases": {
+    "topic": "when your spinal cord injury happened",
+    "v": "your spinal cord injury was {v}"
+   }
+  },
+  "attr": {
+   "ask": "Have you been told you have transthyretin (ATTR) amyloidosis, or that you carry a TTR gene change that can cause it?",
+   "type": "choice",
+   "label": "ATTR amyloidosis",
+   "options": [
+    {
+     "label": "Yes, it affects my heart",
+     "value": "heart"
+    },
+    {
+     "label": "Yes, it affects my nerves",
+     "value": "nerves"
+    },
+    {
+     "label": "Yes, it affects both",
+     "value": "both"
+    },
+    {
+     "label": "I carry the gene change but have no signs",
+     "value": "carrier"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have ATTR amyloidosis",
+    "heart": "you have ATTR amyloidosis that affects your heart",
+    "nerves": "you have ATTR amyloidosis that affects your nerves",
+    "both": "you have ATTR amyloidosis that affects your heart and nerves",
+    "carrier": "you carry a TTR gene change but have no signs of amyloidosis",
+    "no": "you don't have ATTR amyloidosis or a TTR gene change"
+   }
+  },
+  "lung_gene": {
+   "ask": "Has testing found a gene change (a \"driver\" mutation) in your lung cancer? If so, which one?",
+   "type": "choice",
+   "label": "Lung cancer gene change",
+   "options": [
+    {
+     "label": "EGFR, a common kind (exon 19 or L858R)",
+     "value": "egfr_common"
+    },
+    {
+     "label": "EGFR, a less common kind",
+     "value": "egfr_uncommon"
+    },
+    {
+     "label": "ALK",
+     "value": "alk"
+    },
+    {
+     "label": "ROS1",
+     "value": "ros1"
+    },
+    {
+     "label": "KRAS G12C",
+     "value": "kras_g12c"
+    },
+    {
+     "label": "Another one (like BRAF, MET, RET or HER2)",
+     "value": "other"
+    },
+    {
+     "label": "Testing found none",
+     "value": "none"
+    }
+   ],
+   "help": "It's in your pathology or biomarker report. Your oncologist can tell you.",
+   "phrases": {
+    "topic": "whether your lung cancer has a gene change",
+    "egfr_common": "your lung cancer has a common EGFR change",
+    "egfr_uncommon": "your lung cancer has a less common EGFR change",
+    "alk": "your lung cancer has an ALK change",
+    "ros1": "your lung cancer has a ROS1 change",
+    "kras_g12c": "your lung cancer has a KRAS G12C change",
+    "other": "your lung cancer has a less common gene change",
+    "none": "testing found no driver gene change in your lung cancer"
+   }
+  },
+  "ostomy": {
+   "ask": "Do you have a stoma (an opening on your belly with an ostomy bag), or an internal pouch made from your bowel (J-pouch)?",
+   "type": "choice",
+   "label": "Stoma or pouch",
+   "options": [
+    {
+     "label": "Yes, a stoma",
+     "value": "stoma"
+    },
+    {
+     "label": "Yes, a J-pouch",
+     "value": "pouch"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you have a stoma or pouch",
+    "stoma": "you have a stoma (ostomy)",
+    "pouch": "you have a J-pouch",
+    "no": "you don't have a stoma or J-pouch"
+   }
+  }
+ },
+ "aliases": {
+  "b09_sci_level": {
+   "to": "sci_level",
+   "values": {
+    "c1c6": [
+     "c1_4",
+     "c5_6"
+    ],
+    "c7c8": "c7_8",
+    "t1t6": "t1_6",
+    "t7t10": "t7_10",
+    "t11": [
+     "t11_12",
+     "lumbar"
+    ],
+    "none": "none"
+   }
+  },
+  "b10_sci_level": {
+   "to": "sci_level",
+   "values": {
+    "c1_4": "c1_4",
+    "c5_8": [
+     "c5_6",
+     "c7_8"
+    ],
+    "t1_6": "t1_6",
+    "t7_12": [
+     "t7_10",
+     "t11_12"
+    ],
+    "lumbar": "lumbar"
+   }
+  },
+  "b09_sci_months": "sci_months",
+  "b10_sci_months": "sci_months",
+  "b10_ais": {
+   "to": "b09_sci_ais",
+   "values": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E"
+   }
+  },
+  "b07_attr": {
+   "to": "attr",
+   "values": {
+    "heart": "heart",
+    "nerves": "nerves",
+    "both": "both",
+    "no": [
+     "no",
+     "carrier"
+    ]
+   }
+  },
+  "b08_attr": {
+   "to": "attr",
+   "values": {
+    "heart": [
+     "heart",
+     "both"
+    ],
+    "nerves": "nerves",
+    "carrier": "carrier",
+    "no": "no"
+   }
+  },
+  "b05_lung_gene": {
+   "to": "lung_gene",
+   "values": {
+    "egfr": [
+     "egfr_common",
+     "egfr_uncommon"
+    ],
+    "alk": "alk",
+    "ros1": "ros1",
+    "kras_g12c": "kras_g12c",
+    "other": "other",
+    "none": "none"
+   }
+  },
+  "b06_lung_gene": {
+   "to": "lung_gene",
+   "values": {
+    "egfr_common": "egfr_common",
+    "egfr_uncommon": "egfr_uncommon",
+    "kras_g12c": "kras_g12c",
+    "other": [
+     "alk",
+     "ros1",
+     "other"
+    ],
+    "none": "none"
+   }
+  },
+  "b15_ild": {
+   "to": "b17_ild_type",
+   "values": {
+    "ipf": "ipf",
+    "other": [
+     "hp",
+     "ctd",
+     "nsip",
+     "other"
+    ],
+    "none": "none"
+   }
+  },
+  "b12_ostomy": {
+   "to": "ostomy",
+   "values": {
+    "yes": [
+     "stoma",
+     "pouch"
+    ],
+    "no": "no"
+   }
+  },
+  "b13_ostomy": {
+   "to": "ostomy",
+   "values": {
+    "yes": "stoma",
+    "no": [
+     "pouch",
+     "no"
+    ]
+   }
+  },
+  "b13_bowel_surgery": {
+   "to": "b12_bowel_surgery",
+   "values": {
+    "no": "never",
+    "recent": [
+     "under3",
+     "3to6"
+    ],
+    "past": "over6"
+   }
+  },
+  "b14_asthma": {
+   "to": "b16_asthma",
+   "values": {
+    "yes": [
+     "now",
+     "child"
+    ],
+    "no": "no"
+   }
+  },
+  "b14_home_oxygen": {
+   "to": "b15_oxygen",
+   "values": {
+    "allday": "most",
+    "some": "some",
+    "no": "no"
+   }
+  },
+  "b16_home_oxygen": {
+   "to": "b15_oxygen",
+   "values": {
+    "no": "no",
+    "activity": "some",
+    "longterm": "most"
+   }
+  },
+  "b11_seizure": {
+   "to": "b10_seizures",
+   "values": {
+    "yes": "yes",
+    "no": "no"
+   }
+  }
+ }
+}

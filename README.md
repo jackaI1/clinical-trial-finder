@@ -6,7 +6,7 @@ I built this because I wanted to understand how software can tell whether a pers
 
 The part I cared about most was not guessing. If a line has an exception ("unless approved by the investigator"), a time window, a sub-list or wording the parser doesn't know, it stays unknown and the sentence is shown as is. The program also never says someone is eligible for a whole trial. It answers line by line and leaves the rest for a person to read.
 
-You can try it in your browser at **[jacklai.ca/projects/trial-finder](https://jacklai.ca/projects/trial-finder/)**. Pick a condition, add a made-up medical file, answer a few questions, and it shows the Vancouver trials you look like a fit for, with every requirement checked off or left for the study team. More on how that works [below](#the-trial-finder-demo).
+You can try it in your browser at **[jacklai.ca/projects/trial-finder](https://jacklai.ca/projects/trial-finder/)**. It covers every trial recruiting within 50 km of Vancouver (578 of them). Pick a condition, add a made-up medical file, answer a few questions, and it shows the trials you look like a fit for, with every requirement checked off or left for the study team. More on how that works [below](#the-trial-finder-demo).
 
 Working on this gave me ideas for making trial matching better for both patients and study teams. I wrote them down in [Ideas for making trial matching better](#ideas-for-making-trial-matching-better).
 
@@ -96,7 +96,7 @@ For the type 2 diabetes example, the report asks one question, "Have you been di
 
 ## The trial finder demo
 
-The command line tool answers "which lines does this patient meet?". I wanted to see what the same idea feels like for a patient, so I built [a small web page](https://jacklai.ca/projects/trial-finder/) for 17 trials recruiting in Vancouver: 6 for type 2 diabetes, 4 for atrial fibrillation, 5 for heart failure and 1 for lupus. The last one is a study looking for early heart failure in people who don't have it yet, so it shows up for both diabetes and AF.
+The command line tool answers "which lines does this patient meet?". I wanted to see what the same idea feels like for a patient, so I built [a web page](https://jacklai.ca/projects/trial-finder/) for every trial with a recruiting site within 50 km of downtown Vancouver: 578 trials on November 28, 2026, in 85 condition groups from breast cancer to spinal cord injury. You pick a group (or search for one), and each tile shows how many trials it has. It started with 17 hand-read trials for diabetes, AF, heart failure and lupus; how the rest were added is [below](#covering-every-trial-near-vancouver).
 
 It starts with your condition and how long you've had it, then offers made-up medical files (a family doctor's letter, blood test results, a cardiology note, a rheumatology note) and pulls out what trials ask about. After that it asks one question at a time. Each time, it picks the question that would settle lines in the most trials that are still possible, and it never asks more than 8. The diabetes trials have 80 requirements between them, but someone who adds the sample doctor's letter and blood test answers 5 to 8 questions. With the heart files it's 2 or fewer, and sometimes none. Answers are tiles, like "7.0 to 7.4%", and every question has "I don't know" and "I'd rather not say", which leave that line for the study team instead of counting against you. A panel on the side shows everything it has learned and where each fact came from.
 
@@ -104,7 +104,21 @@ The last screen shows one trial at a time with a big number: the share of the tr
 
 Everything runs in the browser. Nothing is sent anywhere or saved, and the fonts are served from the same site, so the page makes no outside requests once it loads.
 
-The trial rules aren't parsed automatically here. I read each trial's criteria and wrote them as checks in [`scripts/demo_spec.py`](scripts/demo_spec.py), each with the exact text it came from. [`scripts/build_demo.py`](scripts/build_demo.py) confirms every quote really appears in that trial's text in [data/demo_trials_source.json](data/demo_trials_source.json) before it writes the page's data, and CI fails if the data file is out of date. The page itself is plain HTML, CSS and JavaScript in [web/trial-finder](web/trial-finder) with no build step, and [`engine.js`](web/trial-finder/engine.js) holds the matching logic that the JavaScript tests cover.
+### Covering every trial near Vancouver
+
+The trial rules aren't parsed by the command line parser here. The parser only handles age, sex, diagnoses and a few labs, and a patient page needs every line in plain English.
+
+1. [`scripts/fetch_area.py`](scripts/fetch_area.py) downloads every recruiting study with a recruiting Canadian site within 50 km of downtown Vancouver ([data/metro_vancouver.json](data/metro_vancouver.json), contacts left out). 578 of the 701 the API returned had one.
+2. I wrote the format first: a shared list of questions a patient can answer ([data/area/facts_core.json](data/area/facts_core.json)), the condition groups ([data/area/groups.json](data/area/groups.json)), a guide ([docs/area_spec_guide.md](docs/area_spec_guide.md)) and a checker ([`scripts/check_spec.py`](scripts/check_spec.py)).
+3. The 17 original trials are still the ones I read myself ([`scripts/demo_spec.py`](scripts/demo_spec.py)). For the other 561, 19 Claude Opus 5.5 agents each took a batch of 15 to 38 trials, read every criterion line and wrote it as a plain requirement, an exact quote, and a check (or no check, when only the study team can settle it). Each batch had to pass the checker: every quote must appear in that trial's text, every question must exist, every check must be well formed, and nearly every line must be covered. The specs are in [data/area/specs](data/area/specs).
+4. Batches sometimes wrote the same question twice (three versions of "do you use oxygen at home?"). [data/area/fact_aliases.json](data/area/fact_aliases.json) merges them, mapping answers value by value, and an answer that could mean two things leaves the line open rather than guessing.
+5. [`scripts/build_area.py`](scripts/build_area.py) puts it all together, adds the registry's age and sex limits where the text doesn't state them, and writes the page's data. CI fails if any batch fails the checker or the data file is out of date.
+
+That gives 9,396 requirements, 2,648 of which a patient can answer from tiles. The rest stay with the study team. 83 trials enrol people in hospital (during surgery, intensive care or birth) and 48 only take patients of one clinic, and the page says so on their cards.
+
+**Audits.** Two separate reviewers each checked 100 randomly sampled checks against the trial's wording ([data/area/audit_sample.json](data/area/audit_sample.json), [data/area/audit_sample_2.json](data/area/audit_sample_2.json)). Neither found a check pointing the wrong way, but each found 6 that were too strict: they could rule someone out that the trial doesn't. The biggest cause was one shared question, "Are you pregnant, breastfeeding, or planning a pregnancy?", which counted planning against people in trials that only exclude pregnancy. It now has separate answers, and a line only rules out breastfeeding or planning when its own wording says so. The fixes that apply to every trial are rules in `fix_test` in `build_area.py`; one-off fixes are in [data/area/overrides.json](data/area/overrides.json). The details are in [docs/audits.md](docs/audits.md).
+
+The page itself is plain HTML, CSS and JavaScript in [web/trial-finder](web/trial-finder) with no build step, and [`engine.js`](web/trial-finder/engine.js) holds the matching logic that the JavaScript tests cover. It measures distance to each trial's nearest recruiting site.
 
 ### Turning on typing
 

@@ -1,0 +1,3046 @@
+{
+ "batch": "b17",
+ "facts": {
+  "b17_ild_type": {
+   "ask": "What kind of interstitial lung disease (lung scarring) do you have?",
+   "type": "choice",
+   "label": "Type of lung scarring",
+   "options": [
+    {
+     "label": "Idiopathic pulmonary fibrosis (IPF)",
+     "value": "ipf"
+    },
+    {
+     "label": "Chronic hypersensitivity pneumonitis (from breathing in things like mould or bird proteins)",
+     "value": "hp"
+    },
+    {
+     "label": "From an autoimmune disease, like scleroderma, rheumatoid arthritis or myositis",
+     "value": "ctd"
+    },
+    {
+     "label": "Idiopathic NSIP (nonspecific interstitial pneumonia with no known cause)",
+     "value": "nsip"
+    },
+    {
+     "label": "Another kind, or my doctors couldn't name the type",
+     "value": "other"
+    },
+    {
+     "label": "I don't have lung scarring",
+     "value": "none"
+    }
+   ],
+   "help": "Your lung specialist's letter names the type. If more than one fits, choose the main one.",
+   "phrases": {
+    "topic": "the type of lung scarring you have",
+    "ipf": "you have idiopathic pulmonary fibrosis (IPF)",
+    "hp": "you have chronic hypersensitivity pneumonitis",
+    "ctd": "your lung scarring comes from an autoimmune disease",
+    "nsip": "you have idiopathic NSIP",
+    "other": "you have another or unnamed type of lung scarring",
+    "none": "you don't have lung scarring"
+   }
+  },
+  "b17_antifibrotic": {
+   "ask": "Do you take nintedanib (Ofev) or pirfenidone (Esbriet) pills for lung scarring?",
+   "type": "choice",
+   "label": "Ofev or Esbriet",
+   "options": [
+    {
+     "label": "Yes, nintedanib (Ofev) now",
+     "value": "nintedanib"
+    },
+    {
+     "label": "Yes, pirfenidone (Esbriet) now",
+     "value": "pirfenidone"
+    },
+    {
+     "label": "I stopped one in the last 3 months",
+     "value": "recent"
+    },
+    {
+     "label": "I stopped more than 3 months ago",
+     "value": "past"
+    },
+    {
+     "label": "No, never",
+     "value": "never"
+    }
+   ],
+   "help": "These pills slow lung scarring. Check your prescription labels.",
+   "phrases": {
+    "topic": "whether you take nintedanib or pirfenidone",
+    "nintedanib": "you take nintedanib (Ofev) now",
+    "pirfenidone": "you take pirfenidone (Esbriet) now",
+    "recent": "you stopped nintedanib or pirfenidone in the last 3 months",
+    "past": "you stopped nintedanib or pirfenidone more than 3 months ago",
+    "never": "you've never taken nintedanib or pirfenidone"
+   }
+  },
+  "b17_biologic": {
+   "ask": "Have you taken a biologic medicine for psoriasis, arthritis, Crohn's or colitis, like Humira, Enbrel, Remicade, Stelara, Cosentyx, Taltz, Skyrizi, Tremfya or Actemra?",
+   "type": "choice",
+   "label": "Biologic medicine",
+   "options": [
+    {
+     "label": "Yes, I take one now",
+     "value": "now"
+    },
+    {
+     "label": "Yes, I stopped in the last 6 months",
+     "value": "recent"
+    },
+    {
+     "label": "Yes, I stopped more than 6 months ago",
+     "value": "past"
+    },
+    {
+     "label": "No, never",
+     "value": "never"
+    }
+   ],
+   "help": "Biologics are usually given as a shot or an IV drip. Copies like biosimilars count too.",
+   "phrases": {
+    "topic": "whether you've taken a biologic medicine",
+    "now": "you take a biologic medicine now",
+    "recent": "you stopped a biologic medicine in the last 6 months",
+    "past": "you stopped a biologic medicine more than 6 months ago",
+    "never": "you've never taken a biologic medicine"
+   }
+  },
+  "b17_hiv_suppressed": {
+   "ask": "Has your HIV viral load stayed undetectable (under 50) on every test in the past year?",
+   "type": "choice",
+   "label": "HIV viral load",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Your HIV doctor or clinic can tell you. Answer only if you have HIV.",
+   "phrases": {
+    "topic": "your HIV viral load",
+    "yes": "your HIV viral load has stayed undetectable for the past year",
+    "no": "your HIV viral load hasn't stayed undetectable for the past year"
+   }
+  }
+ },
+ "trials": {
+  "NCT03800017": {
+   "groups": [
+    "lung_fibrosis",
+    "healthy"
+   ],
+   "short": "Leg muscles and extra oxygen during exercise in lung scarring (ILD)",
+   "summary": "Looks at how leg muscles work in people with interstitial lung disease (lung scarring), and whether breathing extra oxygen eases muscle tiredness and breathlessness during exercise. Healthy people of similar age take part for comparison.",
+   "kind": "Tests extra oxygen against ordinary air during exercise tests",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 80",
+     "src": "Age 40-80 years (inclusive)",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       80
+      ]
+     ],
+     "say": "You need to be 40 to 80."
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring group: IPF, idiopathic fibrotic NSIP, chronic hypersensitivity pneumonitis, or a close unclassified type (team diagnosis)",
+     "src": "A multidisciplinary diagnosis of idiopathic pulmonary fibrosis",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ipf": true,
+       "nsip": true,
+       "hp": true,
+       "ctd": null,
+       "other": null
+      }
+     ],
+     "say": "For the lung scarring group, you need IPF, idiopathic NSIP or chronic hypersensitivity pneumonitis."
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring group: scarring shown on a detailed CT scan",
+     "src": "Fibrosis on high resolution computed tomography (HRCT)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring group: a good fit for pulmonary rehab (a lung exercise program)",
+     "src": "Appropriate candidate for pulmonary rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring group: able to walk at least 50 metres in a 6-minute walk test",
+     "src": "6 minute walk distance 50m or more",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring group: oxygen level 92% or higher at rest without extra oxygen",
+     "src": "Oxygen saturation ≥ 92% by pulse oximetry",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring group: health stable for the last 6 weeks",
+     "src": "Clinically stable for the preceding 6 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and write English fluently",
+     "src": "Can fluently read and write in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and write English fluently."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: age 40 to 80",
+     "src": "Age 40-80 (inclusive)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: normal breathing test results (80% to 120% of predicted)",
+     "src": "Normal pulmonary function (80-120% predicted)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no lung or heart disease",
+     "src": "No lung or cardiovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring group: a health problem that makes exercise testing unsafe, such as serious heart, muscle, bone or nerve disease",
+     "src": "Contraindication to exercise testing (e.g. significant cardiovascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring group: another serious illness outside the lungs that could limit exercise or oxygen levels",
+     "src": "Other significant extra-pulmonary disease that, based on clinical assessment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring group: very low breathing test results (FVC under 50% or DLCO under 25%)",
+     "src": "Forced vital capacity (FVC) less than 50%",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring group: in a pulmonary rehab program now or in the last 6 months",
+     "src": "Concurrent or recent participation (less than 6 months) in a pulmonary rehabilitation program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring group: more than 10 mg of prednisone a day for over 2 weeks in the 3 months before the first visit",
+     "src": "Use of prednisone greater than 10 mg/day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring group: significant emphysema on CT or breathing tests",
+     "src": "Significant emphysema (less than 10% volume on HRCT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: smoking now, or more than 10 pack-years of smoking in the past",
+     "src": "Currently smoking or previously smoked more than 10 pack-years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: a health condition that makes exercise unsafe",
+     "src": "Any medical conditions that prevents them for exercising safely",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: a pacemaker or any metal or electronic device inside the body",
+     "src": "Cardiac pacemaker or any metal or electronic inside the body",
+     "test": null
+    }
+   ]
+  },
+  "NCT04299945": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Beetroot juice and exercise in lung scarring (ILD)",
+   "summary": "Tests whether drinking beetroot juice rich in nitrate helps people with fibrotic interstitial lung disease exercise longer. For comparison, some people drink beetroot juice with the nitrate removed (a placebo).",
+   "kind": "Tests a diet supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed by a specialist team with IPF, idiopathic fibrotic NSIP, chronic hypersensitivity pneumonitis, or an unclassified type close to these",
+     "src": "A multidisciplinary diagnosis of idiopathic pulmonary fibrosis",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ipf": true,
+       "nsip": true,
+       "hp": true,
+       "ctd": null,
+       "other": null,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have IPF, idiopathic NSIP or chronic hypersensitivity pneumonitis."
+    },
+    {
+     "kind": "need",
+     "text": "Scarring shown on a detailed CT scan",
+     "src": "Fibrosis on high resolution computed tomography (HRCT)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Oxygen level 92% or higher at rest without extra oxygen",
+     "src": "Oxygen saturation ≥92% by pulse oximetry",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Health stable for the last 6 weeks",
+     "src": "Clinically stable for the preceding 6 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and write English fluently",
+     "src": "Can fluently read and write in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and write English fluently."
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem that makes exercise testing unsafe, such as serious heart, muscle, bone or nerve disease",
+     "src": "Contraindication to exercise testing (e.g. significant cardiovascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious lung or other illness that could limit exercise or oxygen levels",
+     "src": "Other significant pulmonary or extra-pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very low breathing test results (FVC under 50% or DLCO under 25%)",
+     "src": "FVC \\<50% or DLCO \\<25%",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 10 mg of prednisone a day for over 2 weeks in the 3 months before the first visit",
+     "src": "Use of prednisone \\>10 mg/day for \\>2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker or any metal or electronic device inside the body",
+     "src": "Cardiac pacemaker or any metal or electronics inside of the body",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker or any metal or electronic device inside your body."
+    }
+   ]
+  },
+  "NCT06855329": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Following people with lung scarring that isn't IPF for 2 years",
+   "summary": "Follows people with fibrotic interstitial lung disease other than IPF for 2 years, collecting scans, breathing tests and samples to better predict whose scarring will get worse. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 80, with lung scarring that isn't IPF: from autoimmune disease, hypersensitivity pneumonitis, or another idiopathic type",
+     "src": "Age 18-80 years with a diagnosis of non-IPF fibrosing ILD",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         80
+        ]
+       ],
+       [
+        "b17_ild_type",
+        "map",
+        {
+         "ctd": true,
+         "hp": true,
+         "nsip": true,
+         "ipf": false,
+         "none": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to be 18 to 80 and have lung scarring that isn't IPF, such as from an autoimmune disease, hypersensitivity pneumonitis or NSIP."
+    },
+    {
+     "kind": "need",
+     "text": "Fibrotic lung scarring confirmed by the study doctor",
+     "src": "Diagnosis of Fibrotic ILD as determined by site investigator.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study's visits and tests",
+     "src": "Willingness to comply with study procedures and follow-up.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Provide written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring first diagnosed more than 5 years before the first visit",
+     "src": "Site diagnosis of fibrosing ILD \\>5 years prior to Visit 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only very mild scarring on the CT scan (under 5% of the lung)",
+     "src": "Minimal ILD, defined as reticular opacities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Emphysema in more than 15% of the lung, or more emphysema than scarring",
+     "src": "Extent of emphysema \\>15% of total lung volume",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer in the past year (skin cancer other than melanoma that only needs local treatment is OK)",
+     "src": "Active malignancy within one year prior to Visit 1",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      1
+     ],
+     "say": "You can't take part if you've had active cancer in the past year."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to do full breathing tests (spirometry and DLCO)",
+     "src": "Inability to complete full PFT (spirometry and DLCO)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking nintedanib (Ofev) or nerandomilast at the first visit",
+     "src": "Taking nintedanib or nerandomilast at Visit 1.",
+     "test": [
+      "all",
+      [
+       [
+        "b17_antifibrotic",
+        "map",
+        {
+         "nintedanib": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take nintedanib (Ofev) or nerandomilast."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or planning a pregnancy during the study",
+     "src": "Pregnancy at screening or plans to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "In a treatment study for lung scarring now, or had a study drug in the last 4 weeks",
+     "src": "Participation in an interventional clinical trial for fibrotic ILD",
+     "test": null
+    }
+   ]
+  },
+  "NCT06951217": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Continuing an inhaled medicine after an earlier Avalyn lung scarring study",
+   "summary": "Lets people who finished an earlier Avalyn study of an inhaled medicine for lung scarring keep taking the inhaled medicine (such as AP01) and be followed for safety. Everyone gets the medicine.",
+   "kind": "Extension: keeps giving a study medicine to people from an earlier study",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Took part in an earlier Avalyn inhaled study for progressive pulmonary fibrosis (people with IPF can't join in Canada)",
+     "src": "Previously participated in an Avalyn-sponsored inhaled antifibrotic clinical study",
+     "test": [
+      "all",
+      [
+       [
+        "b17_ild_type",
+        "map",
+        {
+         "ipf": false,
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you finished an earlier Avalyn study for progressive pulmonary fibrosis. People with IPF can't join in Canada."
+    },
+    {
+     "kind": "need",
+     "text": "Finished the last treatment visit of that study on the full dose (study medicine or placebo)",
+     "src": "Previous participation is defined as: Having completed the final visit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use highly effective birth control and not donate eggs or sperm during the study and for 90 days after, if you could have children",
+     "src": "Male subjects and female subjects of childbearing potential (FOCBP) agree to use highly effective contraception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not in an earlier Avalyn study, or taken off it early (including stopping the medicine but still coming to visits)",
+     "src": "Have not previously participated in an Avalyn-sponsored inhaled antifibrotic lead-in study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An asthma or COPD flare treated with steroid pills or shots in the last 3 months",
+     "src": "Subjects who experienced an exacerbation of asthma or of chronic obstructive pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sudden flare of lung scarring in the last 3 months",
+     "src": "Subjects who experienced an acute exacerbation of IPF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study now, or had a different study drug in the last 30 days (being in a registry is OK)",
+     "src": "Participation in a concurrent clinical study or in a clinical study in which any other investigational",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to pirfenidone or the study medicine's other ingredients",
+     "src": "History of hypersensitivity and/or allergic reaction to pirfenidone",
+     "test": null
+    }
+   ]
+  },
+  "NCT07194382": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Inhaled nintedanib (AP02) for idiopathic pulmonary fibrosis",
+   "summary": "Tests two doses of nintedanib breathed in through a nebulizer twice a day for 12 weeks in people with idiopathic pulmonary fibrosis (IPF). Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 or older",
+     "src": "Male or female patients aged ≥40 years",
+     "test": [
+      "age",
+      ">=",
+      40
+     ],
+     "say": "You need to be at least 40."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with idiopathic pulmonary fibrosis (IPF) in the last 5 years",
+     "src": "Diagnosis of idiopathic pulmonary fibrosis (IPF) as defined by American Thoracic Society",
+     "test": [
+      "all",
+      [
+       [
+        "b17_ild_type",
+        "is",
+        "ipf"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have IPF diagnosed in the last 5 years."
+    },
+    {
+     "kind": "need",
+     "text": "CT scan (and biopsy, if you had one) shows a pattern that fits IPF",
+     "src": "Combination of High-Resolution Computerized Tomography (HRCT) pattern",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stable and suitable for the study, based on an exam, heart tracing (ECG) and blood tests",
+     "src": "In a stable condition and suitable for study participation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breathing test (FVC) at least 45% of predicted",
+     "src": "Forced vital capacity (FVC) ≥45% predicted of normal",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung diffusion test (DLCO) between 30% and 80% of predicted",
+     "src": "Lung diffusion test (DLCO) corrected for hemoglobin (Hgb) ≥30% and ≤80%",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use highly effective birth control until 90 days after the last dose, if you could have children",
+     "src": "Women and men of childbearing potential must use highly effective contraception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking nintedanib (Ofev) or pirfenidone (Esbriet) pills now or in the last 3 months, or ever taking both together",
+     "src": "Current treatment with oral nintedanib, oral pirfenidone",
+     "test": [
+      "b17_antifibrotic",
+      "map",
+      {
+       "nintedanib": false,
+       "pirfenidone": false,
+       "recent": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've taken nintedanib or pirfenidone pills in the last 3 months, or both together."
+    },
+    {
+     "kind": "cant",
+     "text": "A breathing test ratio (FEV1/FVC) of 0.7 or higher before using an inhaler, as the trial lists it (the study team will check)",
+     "src": "FEV1/FVC) ratio ≥0.7 based on pre-bronchodilator value",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart disease, bleeding problems, or significant liver or kidney disease",
+     "src": "Participants with a history of serious cardiovascular disease, bleeding problems",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have serious heart disease, bleeding problems, or significant liver or kidney disease such as needing dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Diverticular disease (pouches in the bowel), or stomach or bowel surgery in the last 4 weeks",
+     "src": "History of diverticular disease or abdominal surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the past 5 years (the study allows certain types)",
+     "src": "History of cancer within the past 5 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years, unless it's a type the study allows."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking in the last 3 months, not willing to stop smoking, or using street drugs",
+     "src": "Participants who have smoked within the past 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Female participants who are pregnant or nursing",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Took any study drug, including for IPF, in the last 30 days",
+     "src": "Use of any investigational drugs including those for IPF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules in the full study plan (the study team will check)",
+     "src": "Further inclusion/exclusion criteria apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT04474847": {
+   "groups": [
+    "vascular",
+    "immune_other"
+   ],
+   "short": "Abatacept for giant cell arteritis",
+   "summary": "Tests whether weekly abatacept shots help people with new or returning giant cell arteritis (inflamed arteries, often in the head) stay in remission. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis (GCA), newly diagnosed or come back",
+     "src": "A diagnosis of newly diagnosed or relapsing GCA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Meets 3 of 5 standard GCA criteria, including a temporal artery finding or a biopsy or scan that shows GCA",
+     "src": "A patient will be said to have GCA by meeting 3 of 5",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "GCA criterion: started at age 50 or older",
+     "src": "Age at disease onset ≥ 50 years.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "GCA criterion: new head pain",
+     "src": "New onset or new type of localized pain in the head.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "GCA criterion: high inflammation blood test (ESR or CRP)",
+     "src": "ESR of \\> 40 mm in the first hour",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "GCA criterion: tender or weak pulse in the temple artery",
+     "src": "Temporal artery abnormality (i.e., temporal artery tenderness",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "GCA criterion: biopsy, ultrasound or artery scan showing GCA",
+     "src": "Temporal artery or large vessel biopsy showing vasculitis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signs of active GCA in the past 8 weeks",
+     "src": "GCA with evidence of active disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow the treatment and follow-up visits",
+     "src": "They must be willing and able to comply with treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use effective birth control during treatment, if you could have children",
+     "src": "Both women and men who are of child-bearing potential",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "They must be willing and able to provide written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needed a hospital stay or IV antibiotics in the last 60 days",
+     "src": "Any acute infection within 60 days prior to randomization that required hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection treated with antibiotic or antiviral pills in the last 30 days",
+     "src": "Any acute infection within 30 days prior to randomization that required oral",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-lasting or repeated bacterial infections, such as kidney or bone infections or bronchiectasis",
+     "src": "Patients with history of chronic or recurrent bacterial infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shingles more than once, widespread shingles or herpes, or eye shingles. Any shingles or herpes must have cleared over 60 days ago",
+     "src": "Patients with a history of recurrent herpes zoster",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past body-wide fungal infection, like histoplasmosis or blastomycosis",
+     "src": "Patients with a history of systemic fungal infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An immune deficiency you were born with",
+     "src": "Patients with a history of primary immunodeficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active tuberculosis (TB) now, even if being treated",
+     "src": "Current clinical, radiographic or laboratory evidence of active TB",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past active TB that wasn't fully treated",
+     "src": "A history of active TB unless there is documentation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive TB test (latent TB), unless the chest X-ray is clear and the TB is being treated or was treated",
+     "src": "Patients with a positive TB screening test indicative of latent TB",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Latent TB detail: X-ray clear and at least 4 weeks of treatment done before joining",
+     "src": "Have no evidence of current TB based on chest x-ray",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Patients who are pregnant or who are nursing infants.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to follow the study's rules",
+     "src": "Inability to comply with study guidelines.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood counts (platelets, white cells, neutrophils or hematocrit under the study's limits)",
+     "src": "Cytopenia: platelet count",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor kidney function (creatinine clearance 20 mL/min or less)",
+     "src": "Renal insufficiency defined by a creatinine clearance",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "egfr",
+        ">=",
+        20
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your kidney function number is 20 or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver blood tests (AST or ALT) more than 3 times normal",
+     "src": "AST or ALT \\> 3 times above normal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another severe, worsening or uncontrolled illness that the study doctor thinks makes the study unsafe",
+     "src": "Other severe, progressive, or uncontrolled disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer now or in the past 5 years (cured skin squamous or basal cell cancer or early cervical cancer is OK), or a screening test that may show cancer",
+     "src": "Patients who have a present malignancy or previous malignancy within the last 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug or device in the last 30 days",
+     "src": "Receipt of an investigational agent or device within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine (like MMR, chickenpox or yellow fever) in the last 3 months",
+     "src": "A live vaccination within 3 months before randomization.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to stop immune-suppressing pills like azathioprine, mycophenolate, leflunomide, hydroxychloroquine or tacrolimus before starting",
+     "src": "Patients on non-biologic immunosuppressants must discontinue",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cyclophosphamide or a similar medicine in the last 8 weeks",
+     "src": "Patients who had received an alkylating agent such as cyclophosphamide",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Etanercept (Enbrel) in the last 4 weeks, or adalimumab (Humira), certolizumab, golimumab or infliximab in the last 8 weeks",
+     "src": "Patients who have been treated within 4 weeks of randomization with etanercept",
+     "test": [
+      "b17_biologic",
+      "map",
+      {
+       "never": true,
+       "past": true
+      }
+     ],
+     "say": "You can't take part if you took Enbrel in the last 4 weeks, or Humira, Cimzia, Simponi or Remicade in the last 8 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "Tocilizumab (Actemra), sirukumab or a JAK inhibitor pill in the last 8 weeks",
+     "src": "Patients who have been treated within 8 weeks of randomization with anti-IL-6 agents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Anakinra (Kineret) in the last 4 weeks",
+     "src": "Patients who have been treated within 4 weeks of randomization with anakinra.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Rituximab (Rituxan) in the last 6 months",
+     "src": "Patients who have received prior treatment with rituximab",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever treated with abatacept (Orencia) or CTLA4-Ig",
+     "src": "Patients who have received prior treatment with abatacept or CTLA4-Ig.",
+     "test": [
+      "b17_biologic",
+      "map",
+      {
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've ever had abatacept (Orencia)."
+    },
+    {
+     "kind": "cant",
+     "text": "Will need steroid pills or IV steroids during the study for something other than GCA",
+     "src": "Patients who will require oral or IV glucocorticoid treatment during the trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to abatacept or its ingredients",
+     "src": "Hypersensitivity to abatacept and/or its excipients.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another vasculitis or related disease, like Takayasu arteritis, granulomatosis with polyangiitis, sarcoidosis, lupus or rheumatoid arthritis",
+     "src": "Presence of any of the following disease processes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lymphoma or another cancer that looks like vasculitis",
+     "src": "Lymphoma, lymphomatoid granulomatosis, or other type of malignancy",
+     "test": null
+    }
+   ]
+  },
+  "NCT04762134": {
+   "groups": [
+    "infection_other"
+   ],
+   "short": "Doxycycline to prevent syphilis, gonorrhea and chlamydia in gbMSM",
+   "summary": "Compares taking the antibiotic doxycycline every day with taking it only after sex, to prevent syphilis, gonorrhea and chlamydia in gay, bisexual and other men who have sex with men, including men living with HIV.",
+   "kind": "Compares two ways of using a medicine already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Male, age 18 or older",
+     "src": "Males, ≥ 18 years of age;",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "age",
+        ">=",
+        18
+       ]
+      ]
+     ],
+     "say": "You need to be male and at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Sex (oral or anal, with or without a condom) with more than one male partner in the past 12 months",
+     "src": "Any sexual activity (i.e. oral sex",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Plan to keep having sex with more than one male partner in the next 12 months",
+     "src": "Intention to remain sexually active with more than one male partner",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Syphilis, gonorrhea or chlamydia diagnosed and treated at least once in the past 12 months",
+     "src": "At least one prior episode of a previously diagnosed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to doxycycline or other tetracycline antibiotics",
+     "src": "Known allergy to doxycycline or tetracyclines;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking doxycycline or tetracycline long-term or on and off (for example, for acne or a bone infection)",
+     "src": "Existing chronic or intermittent tetracycline or doxycycline use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that lower doxycycline levels, like barbiturates, phenytoin or carbamazepine",
+     "src": "Use of medications which could lower doxycycline levels",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking isotretinoin (Accutane) now",
+     "src": "Individuals currently using isotretinoin;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Able to become pregnant",
+     "src": "Any individual capable of becoming pregnant.",
+     "test": [
+      "sex",
+      "map",
+      {
+       "male": true
+      }
+     ],
+     "say": "You can't take part if you can become pregnant."
+    }
+   ]
+  },
+  "NCT05200429": {
+   "groups": [
+    "bronchiectasis_cf"
+   ],
+   "short": "Long-term effects of CF modulator medicines like Trikafta",
+   "summary": "Follows people with cystic fibrosis across Canada who are starting or switching a CFTR modulator medicine, using routine care records, surveys and samples to learn how well these medicines work over time. The study itself gives no treatment.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prescribed a CF modulator medicine (like Trikafta) and planning to start it, or switch to another one, within 30 days",
+     "src": "Prescribed a CFTR modulator therapy and planning to commence",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part of the Canadian Cystic Fibrosis Registry",
+     "src": "Participates in the Canadian Cystic Fibrosis Registry (CCFR)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent from you, or from a parent or guardian along with your agreement",
+     "src": "Informed consent by participant, or parent/legal guardian",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known medical reason you can't take CF modulator medicines",
+     "src": "Known contraindications to CFTR modulator therapy",
+     "test": null
+    }
+   ]
+  },
+  "NCT06100744": {
+   "groups": [
+    "arthritis",
+    "psoriasis",
+    "child_health"
+   ],
+   "short": "Risankizumab or adalimumab for juvenile psoriatic arthritis",
+   "summary": "Tests the safety of risankizumab (Skyrizi) shots in children and teens aged 5 to 17 with juvenile psoriatic arthritis. About 1 in 4 get adalimumab (Humira), a medicine already approved for it, instead.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Juvenile psoriatic arthritis, diagnosed at least 3 months before screening",
+     "src": "Diagnosis of juvenile psoriatic arthritis (jPsA)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Active arthritis (swelling, or painful and limited movement) in 3 or more joints",
+     "src": "Active Disease in \\>= 3 joints",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Methotrexate, sulfasalazine, leflunomide or hydroxychloroquine didn't work well enough after at least 2 months, or caused side effects",
+     "src": "Have had an inadequate response (lack of efficacy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another autoimmune or rheumatic disease, including other types of juvenile arthritis (JIA), or an overlap syndrome",
+     "src": "Have any other autoimmune disease, rheumatic disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A TNF blocker (like Humira or Enbrel) or IL-23 blocker (like Skyrizi or Tremfya) that didn't work well enough",
+     "src": "Prior inadequate response to treatments in the anti-TNF or IL-23",
+     "test": [
+      "b17_biologic",
+      "map",
+      {
+       "never": true
+      }
+     ],
+     "say": "You can't take part if a TNF blocker or IL-23 blocker didn't work well enough."
+    }
+   ]
+  },
+  "NCT06191159": {
+   "groups": [
+    "breast_cancer",
+    "surgery_anesthesia"
+   ],
+   "short": "Scalpel, electrocautery or PlasmaBlade for mastectomy incisions",
+   "summary": "Compares how the scar looks when the first skin cut for a mastectomy is made with a scalpel, standard electrocautery or a PEAK PlasmaBlade. It's for people having a total mastectomy without breast reconstruction at the same time.",
+   "kind": "Compares surgical tools already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a total mastectomy (removal of the whole breast), with or without lymph node surgery in the armpit",
+     "src": "Patients having a total mastectomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having breast reconstruction during the same surgery",
+     "src": "Patients having immediate breast reconstruction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory breast cancer",
+     "src": "Patients with a diagnosis of inflammatory breast cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past keloid scars (raised, overgrown scars)",
+     "src": "History of keloid scar formation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue disorder, like scleroderma or rheumatoid arthritis affecting the skin",
+     "src": "History of connective tissue disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An earlier surgical cut where the mastectomy will be done",
+     "src": "Patients with prior incision at the planned mastectomy site.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known allergy to stitches (sutures)",
+     "src": "Patients with known suture hypersensitivity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now",
+     "src": "Patients with evidence of current infection",
+     "test": null
+    }
+   ]
+  },
+  "NCT06382051": {
+   "groups": [
+    "psoriasis",
+    "arthritis"
+   ],
+   "short": "A new psoriatic arthritis screening questionnaire for psoriasis",
+   "summary": "Tests whether adding two questions and pictures to the PEST questionnaire helps find psoriatic arthritis in adults with moderate to severe plaque psoriasis. No medicine is tested.",
+   "kind": "Tests a new screening questionnaire",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Moderate to severe plaque psoriasis, and your doctor thinks you could start a biologic medicine",
+     "src": "Moderate-to-severe plaque PsO patients who are candidates for bDMARDs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult patients at the time of informed consent signature",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and follow the study's instructions",
+     "src": "Patients able to understand and willing to comply",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in Canada",
+     "src": "Residents of Canada",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Screened positive for psoriatic arthritis on the PEST questionnaire before",
+     "src": "Patients who have previously screened positive for PsA through PEST.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with psoriatic arthritis",
+     "src": "Patients who have been diagnosed with PsA.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with another inflammatory arthritis, like rheumatoid arthritis, reactive arthritis or ankylosing spondylitis",
+     "src": "Patients who have been diagnosed with inflammatory arthritis unrelated to PsA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A biologic medicine for psoriasis or any other condition in the last 6 months",
+     "src": "Patients treated with a bDMARD for moderate-to-severe plaque PsO",
+     "test": [
+      "b17_biologic",
+      "map",
+      {
+       "now": false,
+       "recent": false,
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've taken a biologic medicine in the last 6 months."
+    }
+   ]
+  },
+  "NCT07650916": {
+   "groups": [
+    "hiv"
+   ],
+   "short": "Longer-lasting cabotegravir and rilpivirine shots for HIV",
+   "summary": "Compares new ultra long-acting cabotegravir and rilpivirine shots with the current long-acting versions in adults and teens whose HIV is controlled on daily pills.",
+   "kind": "Compares a new form of a medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "HIV-1, age 12 or older, weighing over 35 kg",
+     "src": "Adults and adolescents with HIV-1 infection aged 12 years",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "yes"
+       ],
+       [
+        "age",
+        ">=",
+        12
+       ]
+      ]
+     ],
+     "say": "You need to have HIV-1, be at least 12 and weigh more than 35 kg."
+    },
+    {
+     "kind": "need",
+     "text": "HIV viral load under 50 on tests in the 12 months before screening",
+     "src": "Documented HIV-1 RNA measurements \\<50 copies/mL in the 12 months",
+     "test": [
+      "b17_hiv_suppressed",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if your HIV viral load has stayed under 50 for the past year."
+    },
+    {
+     "kind": "need",
+     "text": "HIV viral load under 50 at the screening test",
+     "src": "HIV-1 RNA \\<50 copies/mL at screening assessment.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On your current daily HIV pills for at least 6 months without a break",
+     "src": "Must be on current daily oral antiretroviral regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any past change of HIV medicines was for side effects, access or convenience, not because treatment stopped working",
+     "src": "Any prior switch in therapy must have occurred",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV that resists certain drug classes (INSTI or NNRTI) on testing",
+     "src": "Any evidence of primary resistance based on the presence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An HIV immune-therapy vaccine in the last 90 days",
+     "src": "Treatment with an HIV-1 immunotherapeutic vaccine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had long-acting HIV treatment or prevention (such as shots like Cabenuva or Apretude)",
+     "src": "Any history of receiving long-acting therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had injectable cabotegravir or rilpivirine",
+     "src": "Previous exposure to injectable CAB and/or injectable RPV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other serious health problems that aren't under control (heart, liver, kidney, brain or mental health)",
+     "src": "Significant uncontrolled or clinically relevant comorbidities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules in the full study plan (the study team will check)",
+     "src": "Other protocol defined Inclusion/Exclusion criteria may apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT06056297": {
+   "groups": [
+    "blood_disorder",
+    "immune_other"
+   ],
+   "short": "Mavorixafor for chronic neutropenia with repeated infections",
+   "summary": "Tests whether mavorixafor pills raise neutrophil counts and reduce infections in people 12 and older with chronic neutropenia (low infection-fighting white blood cells) that is congenital, autoimmune or of unknown cause. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Chronic neutropenia (low neutrophils) for 6+ months that is congenital, autoimmune or of unknown cause, not from medicines, infection or cancer",
+     "src": "Diagnosis of congenital or acquired primary autoimmune and idiopathic chronic neutropenic",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Congenital types that count include gene-related forms, Barth, Cohen, Kostmann and Shwachman-Diamond syndromes, and GSD1b",
+     "src": "Congenital Neutropenia, including but not limited to these classifications",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Congenital type: lasting (not cyclic) neutropenia from a gene change like ELANE, CSF3R, CXCR2 or WAS",
+     "src": "Isolated with a permanent (non-cyclic) presentation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Congenital type: with problems outside the blood, like Barth, Cohen or Kostmann syndrome",
+     "src": "Associated with extra-hematologic manifestations",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Congenital type: linked to a metabolic disorder, like glycogen storage disease 1b",
+     "src": "Associated with metabolic disorders, for example",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Congenital type: Shwachman-Diamond syndrome",
+     "src": "Shwachman-Diamond syndrome",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Acquired types that count: chronic idiopathic neutropenia or primary autoimmune neutropenia (the study may approve others)",
+     "src": "Acquired Primary Neutropenia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Acquired type: chronic idiopathic neutropenia (no known cause)",
+     "src": "Chronic idiopathic neutropenia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Acquired type: primary autoimmune neutropenia",
+     "src": "Primary autoimmune neutropenia. Other chronic neutropenia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Neutrophil count (ANC) under 1,000 at screening and on repeat tests, with no body-wide infection",
+     "src": "Have an ANC \\<1000 cells/µL during screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 infections in the past 12 months",
+     "src": "Prior history of recurrent and/or serious infections during the 12 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Infections that count: ones that needed antibiotics (IV or pills)",
+     "src": "Infection requiring the use of antibiotics",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or ones that needed a health care visit (emergency, urgent care, family doctor or hospital stay)",
+     "src": "Infection requiring a visit to healthcare facility",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The study doctor thinks the infections are likely linked to your neutropenia",
+     "src": "Infections considered by the Investigator to be likely related",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If on G-CSF (like filgrastim) or similar: on it for the past 12 months with infections still happening, at a steady dose for 4+ weeks",
+     "src": "Participants who are on G-CSF or other active background therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep G-CSF or other background treatment doses the same during the study",
+     "src": "Participants must be willing to keep their G-CSF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Neutropenia caused by something else, like an enlarged spleen, infection, cancer, autoimmune disease, poor nutrition or medicines",
+     "src": "A diagnosis of secondary neutropenia including those due to",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Aplastic anemia",
+     "src": "Aplastic anemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "WHIM syndrome",
+     "src": "Warts, hypogammaglobulinemia, infections, and myelokathexis (WHIM) syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Certain other neutropenias: cyclic, or linked to immune problems (like CVID or GATA2 deficiency) or bone marrow failure (like Fanconi anemia)",
+     "src": "Certain CNs, including but not limited to these classifications are excluded",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Neutropenia linked to the Duffy-null blood type (once called benign ethnic neutropenia), unless a congenital neutropenia gene change is also found",
+     "src": "Neutropenia associated with a Duffy-null phenotype",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical or personal condition that could make the study unsafe or interfere with it, in the study doctor's opinion",
+     "src": "A medical or personal condition that may potentially compromise the safety",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 1 dose of mavorixafor in the past",
+     "src": "Received more than 1 dose of mavorixafor in the past.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another CXCR4 blocker medicine (like plerixafor) in the past 6 months",
+     "src": "Received C-X-C chemokine receptor 4 (CXCR4) antagonist",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking long-acting G-CSF (like pegfilgrastim), unless you have confirmed congenital neutropenia",
+     "src": "Participants taking pegylated-G-CSF unless",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug in the last 30 days (longer for some drugs)",
+     "src": "Participant is currently taking or has taken other investigational drug",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules in the full study plan (the study team will check)",
+     "src": "Other protocol-defined inclusion and exclusion criteria may apply.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06560606": {
+   "groups": [
+    "arthritis",
+    "child_health"
+   ],
+   "short": "Predicting which biologic medicines work for children with arthritis",
+   "summary": "Collects samples and health information from children and teens with juvenile idiopathic arthritis (JIA) who are newly diagnosed, starting or stopping biologic medicines, or have unusual severe disease, to build tests that predict which treatment will work. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or younger",
+     "src": "≤18 years\\*",
+     "test": [
+      "age",
+      "<=",
+      18
+     ],
+     "say": "You need to be 18 or younger."
+    },
+    {
+     "kind": "need",
+     "text": "Group 1 (new JIA): active arthritis thought to be JIA, or JIA diagnosed in the last 6 months",
+     "src": "Active objective arthritis suspected to be JIA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 1: no treatment yet except anti-inflammatory pain medicines (NSAIDs)",
+     "src": "Treatment naïve except for NSAIDs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Groups 2 and 3: JIA diagnosed by standard (ILAR) criteria, any type",
+     "src": "JIA diagnosis as per ILAR criteria (all subtypes)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2 (starting biologics): active arthritis",
+     "src": "Active arthritis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2: for systemic JIA, active disease even without arthritis",
+     "src": "For sJIA, active disease not necessarily with arthritis.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2: starting, restarting or switching a biologic medicine (for example, the last one didn't work or caused side effects)",
+     "src": "Time of start, restart or switch biologic therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 3 (stopping biologics): JIA that is not active",
+     "src": "Inactive disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 3: stopping or tapering a biologic because the JIA is inactive",
+     "src": "Discontinuing/tapering biologics for inactive disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 4 (unusual cases): unexplained body-wide inflammation with joint pain or arthritis",
+     "src": "Unexplained systemic inflammation with arthritis/arthralgia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 4: a strong chance that genes play a role",
+     "src": "High suspicion of genetic contribution",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 4: severe disease that's hard to control (for example, several biologics haven't worked)",
+     "src": "Severely affected patients with difficult to control disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Groups 1 and 4: arthritis explained by another diagnosis",
+     "src": "Arthritis explained by another diagnosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Group 1: a joint injection less than 4 weeks before joining",
+     "src": "Joint injections as previous treatment less than 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Group 2: arthritis explained by any other cause",
+     "src": "Arthritis explained by any other cause",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Group 2: starting biologics only for eye inflammation (uveitis)",
+     "src": "Start on biologics as an indication for uveitis only",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Group 3: a plan that takes more than 12 months to fully stop biologics",
+     "src": "Tapering scheme \\> 12 months to complete biologics stop",
+     "test": null
+    }
+   ]
+  },
+  "NCT06654752": {
+   "groups": [
+    "bronchiectasis_cf",
+    "child_health"
+   ],
+   "short": "Two antibiotic approaches for CF lung flare-ups in children",
+   "summary": "Compares starting antibiotic pills right away with a tailored approach (antibiotic pills only if needed) for lung flare-ups treated at home in children and teens with cystic fibrosis.",
+   "kind": "Compares two ways of using treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Main and non-modulator groups: age 6 to 18",
+     "src": "For main cohort and non-HEMT cohort: age 6 to \\<19 years",
+     "test": [
+      "age",
+      "between",
+      [
+       3,
+       18
+      ]
+     ],
+     "say": "You need to be 3 to 18."
+    },
+    {
+     "kind": "need",
+     "text": "Preschool group: age 3 to 5",
+     "src": "For preschool cohort: age 3 to \\<6 years",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cystic fibrosis confirmed by symptoms plus a sweat test of 60 or higher or two CF gene changes",
+     "src": "Documentation of a CF diagnosis as evidenced by one or more clinical features",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent from a parent or the participant (and the child's agreement when old enough), and able to follow the study",
+     "src": "Written informed consent (and assent when applicable)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Main and preschool groups: taking a highly effective CF modulator (like Trikafta) for at least 3 months",
+     "src": "For main cohort and preschool cohort: Taking HEMT for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Non-modulator group: can't take a modulator due to CF genes, or off one 3+ months with no plan to start in a year (not on Symdeko or Orkambi)",
+     "src": "For non-HEMT cohort: not eligible for HEMT based on CFTR genotype",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Main and non-modulator groups: able to do good, repeatable breathing tests (spirometry)",
+     "src": "For main cohort and non-HEMT cohort: able to perform acceptable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Main and non-modulator groups: lung function (ppFEV1) at least 50% of predicted",
+     "src": "For main cohort and non-HEMT cohort: ppFEV1 ≥ 50% predicted",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to get text messages and use the internet",
+     "src": "Ability to receive text messages and access the internet",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to get text messages and use the internet."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that the study doctor thinks would make the study unsafe or affect the results",
+     "src": "Presence of a condition or abnormality that in the opinion of the Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antibiotic pills or IV antibiotics now or in the last 14 days (you can be checked again 21 days after finishing)",
+     "src": "Receiving an acute course of oral or IV antibiotics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid pills or IV steroids now or in the last 14 days (you can be checked again 21 days after finishing)",
+     "src": "Treatment with systemic corticosteroids at enrollment or within the 14 days",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're taking steroid pills now."
+    },
+    {
+     "kind": "cant",
+     "text": "A past organ transplant (like lungs or liver)",
+     "src": "History of solid organ transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had an organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Mycobacterium abscessus found in a lung culture in the past 12 months",
+     "src": "History of positive culture for Mycobacterium abscessus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being treated now for non-tuberculous mycobacteria (NTM)",
+     "src": "Treatment with antibiotics for any non-tuberculous mycobacteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Three or more lung flare-ups treated with IV antibiotics in the past 12 months",
+     "src": "Three or more IV antibiotic-treated PEx",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking long-term antibiotic pills other than azithromycin",
+     "src": "Treatment with chronic oral antibiotics other than azithromycin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid treatment for allergic bronchopulmonary aspergillosis (ABPA) in the past 12 months",
+     "src": "Treatment with systemic corticosteroids for allergic bronchopulmonary aspergillosis",
+     "test": null
+    }
+   ]
+  },
+  "NCT06679140": {
+   "groups": [
+    "viral_resp"
+   ],
+   "short": "Ibuzatrelvir pills for COVID-19 in people at risk of severe illness",
+   "summary": "Tests whether 5 days of ibuzatrelvir pills help adults and teens with COVID-19 who are at high risk of getting very sick but don't need a hospital. Some people get a placebo; usual care is still allowed.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, or age 12 to 17 and weighing at least 40 kg",
+     "src": "12 to \\<18 years of age, weighing at least 40 kg",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18, or 12 to 17 and weigh at least 40 kg."
+    },
+    {
+     "kind": "need",
+     "text": "Risk factors for severe COVID-19: 2 if age 12 to 64 (under 50, one must be a weak immune system), 1 if 65 to 74, none if 75 or older",
+     "src": "Presence of risk factors for progression to severe COVID-19",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        75
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need risk factors for severe COVID-19, unless you're 75 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Age 12 to 49: at least 2 risk factors, one being a moderately weakened immune system",
+     "src": "12 to 49 years of age with at least two risk factors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 50 to 64: at least 2 risk factors",
+     "src": "50 to 64 years of age with at least two risk factors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 65 to 74: at least 1 risk factor",
+     "src": "65 to 74 years of age with at least one risk factor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 75 or older: no risk factors needed",
+     "src": "For participants 75 years of age or older",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk factors that count: BMI 35+, smoking now, long-term lung or heart disease, diabetes, mild to moderate kidney problems, and others",
+     "src": "BMI ≥35 kg/m2; Current smoker; Chronic lung disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "COVID-19 confirmed by a rapid test in the last day, symptoms that started no more than 5 days ago, and at least 1 symptom on the day you join",
+     "src": "Confirmed SARS-CoV-2 infection as determined by RAT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Unable or unwilling to take Paxlovid (nirmatrelvir/ritonavir)",
+     "src": "Participants must be unable or unwilling to take nirmatrelvir/ritonavir.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing, or likely to need, a hospital stay within 24 hours",
+     "src": "Current need or anticipated need for hospitalization within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On dialysis, or severe kidney disease (eGFR under 30)",
+     "src": "Receiving dialysis or have known severe renal impairment",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "egfr",
+        ">=",
+        30
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis or your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Active liver disease with liver tests above the study's limits, or severe liver damage (Child-Pugh C)",
+     "src": "Active liver disease with AST or ALT \\>3 ULN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another active body-wide infection besides COVID-19",
+     "src": "Suspected or confirmed concurrent active systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ongoing long COVID",
+     "src": "Ongoing Long COVID or Post Acute Sequelae",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severely weakened immune system",
+     "src": "Severely immunocompromised.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another illness that needed a hospital stay or surgery in the last 7 days, or was life-threatening in the last 30 days",
+     "src": "Any comorbidity requiring hospitalization and/or surgery within 7 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or another reason you can't take the study medicines",
+     "src": "History of hypersensitivity or other contraindication to any of the components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical or mental health condition, or abnormal lab result, that makes the study unsafe in the study doctor's view",
+     "src": "Any medical or psychiatric condition including recent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines the study doesn't allow",
+     "src": "Current use of any prohibited concomitant medication(s).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another COVID-19 antiviral or antibody (like Paxlovid, remdesivir or molnupiravir) in the last 30 days, or COVID plasma in the last 12 months",
+     "src": "Has received any other antiviral for the treatment of COVID-19",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A COVID-19 vaccine in the last 4 months, or planning one in the next 5 weeks",
+     "src": "Received any dose of a COVID-19 vaccine within 4 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug or vaccine in the last 30 days",
+     "src": "Previous administration of an investigational product (drug or vaccine)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in this study before, or in another ibuzatrelvir study",
+     "src": "Prior participation in this clinical trial or any other clinical trial of ibuzatrelvir.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Study site or sponsor staff involved in the study, or their family members",
+     "src": "Investigator site staff directly involved in the conduct of the study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06819969": {
+   "groups": [
+    "lung_other",
+    "substance_use",
+    "healthy"
+   ],
+   "short": "Lung health in teens and adults who vape, smoke or do neither",
+   "summary": "Compares lung tests, scans and exercise tests in teens and adults who vape, smoke cigarettes, do both, or do neither, to find early signs of lung harm from vaping. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Teen group: age 12 to 18",
+     "src": "Aged ≥12 and \\<19 years old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Teen group: either don't smoke or vape at all, or only vape (no cigarettes)",
+     "src": "Either 1) use neither combustible cigarettes nor e-cigarettes",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Adult group: age 19 or older",
+     "src": "Aged ≥19 years old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Adult group: don't smoke or vape, only smoke cigarettes, only vape, or do both now",
+     "src": "Fall into one of the following categories",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't do breathing tests or an exercise test",
+     "src": "Contraindication to pulmonary function testing and cardiopulmonary exercise testing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoked cannabis in the last month, or more than 1 joint-year of cannabis smoking in total",
+     "src": "Have smoked combustible cannabis within the last month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Teen group: smoked cigarettes in the last 6 months",
+     "src": "Have smoked combustible cigarettes within the last 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Teen group: a long-term lung disease diagnosed by a doctor, like asthma, cystic fibrosis or bronchopulmonary dysplasia",
+     "src": "Have a physician-diagnosed chronic lung disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give written consent",
+     "src": "Inability to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Adult group: being treated for lung cancer now",
+     "src": "Currently undergoing treatment for lung cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any type of vape liquid is OK (nicotine, THC or CBD)",
+     "src": "No limitations will be placed on the type of e-liquids",
+     "test": null
+    }
+   ]
+  },
+  "NCT06925321": {
+   "groups": [
+    "serious_infection"
+   ],
+   "short": "Fosmanogepix for serious mould infections",
+   "summary": "Compares fosmanogepix, given by IV or as pills, with standard antifungal treatment in adults with invasive mould infections. People whose earlier treatment didn't work or wasn't tolerated all get fosmanogepix.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Proven or probable invasive mould infection: Aspergillus (if options are limited), Fusarium, Lomentospora, Mucorales or another resistant mould",
+     "src": "Diagnosis of proven or probable Invasive mold infection (IMI)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your condition allows the source of the infection to be properly controlled",
+     "src": "Patient's condition allows for appropriate infection source control measures.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood cancer that isn't responding to treatment",
+     "src": "Refractory hematologic malignancy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic aspergillosis, an aspergilloma (fungus ball), or allergic bronchopulmonary aspergillosis",
+     "src": "Chronic aspergillosis, aspergilloma, or allergic bronchopulmonary aspergillosis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Mucormycosis linked to COVID-19",
+     "src": "Coronavirus disease 2019 (COVID-19) associated mucormycosis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Group A only: an infection with more than one type of fungus",
+     "src": "Invasive fungal disease caused by more than one fungal pathogen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very limited ability to care for yourself (Karnofsky score under 20)",
+     "src": "Patients with a Karnofsky Performance Status \\< 20",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing, or expected to need, dialysis or blood filtering",
+     "src": "Requirement, or anticipated requirement, for hemodialysis",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Known HIV",
+     "src": "Patients with known human immunodeficiency virus infection.",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Ongoing brain or nerve disorders",
+     "src": "Ongoing neurological disorders.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Receiving hospice or comfort care only",
+     "src": "Patients receiving hospice/comfort care only.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other medical or mental health conditions (the study team will check)",
+     "src": "Other medical or psychiatric condition.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines the study doesn't allow",
+     "src": "Current use of any prohibited concomitant medication(s).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug now or in the last 30 days",
+     "src": "Current/ previous administration of an investigational drug within 30 days.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in a fosmanogepix study before",
+     "src": "Prior enrollment in this or any previous study of fosmanogepix.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe liver problems",
+     "src": "Moderate or severe hepatic impairment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Patient who is pregnant or lactating.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to fosmanogepix, manogepix or their ingredients",
+     "src": "Known hypersensitivity to fosmanogepix",
+     "test": null
+    }
+   ]
+  },
+  "NCT07176767": {
+   "groups": [
+    "sleep",
+    "child_health"
+   ],
+   "short": "Insomnia and CPAP use in children and teens with sleep apnea",
+   "summary": "Follows children and teens with obstructive sleep apnea who are starting positive airway pressure (PAP, like CPAP) to learn how insomnia affects how much they use it. The study itself gives no treatment.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 8 to 18",
+     "src": "Children aged 8-18 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       8,
+       18
+      ]
+     ],
+     "say": "You need to be 8 to 18."
+    },
+    {
+     "kind": "need",
+     "text": "Obstructive sleep apnea with 5 or more breathing pauses an hour on a sleep study",
+     "src": "Obstructive apnea-hypopnea index ≥ 5/hour",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Newly prescribed a PAP machine (like CPAP)",
+     "src": "Newly prescribed PAP therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A developmental disability that makes it too hard to answer questionnaires",
+     "src": "Developmental disability precluding ability to answer questionnaires",
+     "test": null
+    }
+   ]
+  },
+  "NCT07215273": {
+   "groups": [
+    "serious_infection"
+   ],
+   "short": "EL219 vs standard IV antifungals for early mould infections",
+   "summary": "Compares a new antifungal, EL219, with standard IV antifungals (liposomal amphotericin B or voriconazole) for early treatment of mould infections in adults in hospital with weakened immune systems.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Willing and able to provide written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years and older, of any gender, race, or ethnicity",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "At risk for fungal infections because of a weakened immune system, for example:",
+     "src": "Are at risk for invasive fungal infections (IFIs)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk example: a bone marrow or stem cell transplant from a donor",
+     "src": "Receipt of a blood or marrow transplant (BMT) from an allogeneic donor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk example: an active blood cancer",
+     "src": "Active hematologic malignancy.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk example: very low neutrophils (under 500) for more than 10 days recently",
+     "src": "Recent neutropenia with absolute neutrophil count",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk example: steroids at fairly high doses (0.3 mg/kg a day of prednisone or similar) for more than 3 weeks",
+     "src": "Receipt of corticosteroids at mean minimum doses",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk example: other immune-suppressing medicines (like cyclosporin or TNF blockers) in the last 3 months",
+     "src": "Receipt of other recognized T-cell immunosuppressants",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Risk example: a severe inherited immune deficiency",
+     "src": "Inherited severe immunodeficiency",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Suspected or confirmed mould infection, shown by one or both of the following:",
+     "src": "Has suspected or confirmed mould infection (IMI)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An approved lab test (blood, lung fluid or urine) that suggests a mould infection",
+     "src": "Results of an assay having regulatory clearance in Europe",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or a chest CT scan in the last 7 days with changes not explained by another germ",
+     "src": "Abnormal findings on chest computed tomography (CT) scan",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An IV line in place, or one placed before treatment",
+     "src": "Must have IV access in place",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the dosing, visits and required tests",
+     "src": "Must be willing to adhere to dosing, study visit schedule",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women who could become pregnant: highly effective birth control from 30 days before screening until 2 months after the study drug",
+     "src": "A woman of childbearing potential (WOCBP) must agree to use",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or women who can't become pregnant: after surgery (hysterectomy, ovaries removed or tubes tied) or after menopause",
+     "src": "A female of non-childbearing potential must be surgically sterile",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Negative pregnancy tests during the hospital stay and the day before the study drug, if you could become pregnant",
+     "src": "A WOCBP must have a negative pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women: no egg donation during the study and for 2 months after",
+     "src": "Females must agree not to donate eggs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men: a vasectomy, no sex, or a double barrier method (like condom plus spermicide), and no sperm donation for 120 days after",
+     "src": "Male participants must be vasectomized",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antifungal treatment for more than 96 hours before joining (preventive azole or echinocandin is OK)",
+     "src": "Participant has received prior antifungal treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active, lab-confirmed body-wide bacterial infection still being treated with antibiotics",
+     "src": "Active, microbiologically confirmed systemic bacterial infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lab results outside the study's limits, such as:",
+     "src": "Participants with 1 or more of the following laboratory abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver test (ALT) 5 times normal or more",
+     "src": "Alanine aminotransferase (ALT) ≥5 × upper limit of normal (ULN).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bilirubin 5 times normal or more (not counting Gilbert's syndrome)",
+     "src": "Total serum bilirubin ≥5 × ULN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor kidney function (creatinine 2 mg/dL or more, or creatinine clearance 30 or less)",
+     "src": "Serum creatinine ≥2 mg/dL or creatinine clearance (CrCL) ≤30 mL/minute.",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your kidney function number is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Known cirrhosis (scarring) of the liver",
+     "src": "Known cirrhosis of the liver",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure that limits you a lot (NYHA class III or IV)",
+     "src": "Known New York Heart Association (NYHA) Class III or Class IV heart failure.",
+     "test": [
+      "any",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "nyha",
+        "<=",
+        2
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure that limits you a lot (class III or IV)."
+    },
+    {
+     "kind": "cant",
+     "text": "Reduced lung function (DLCO or FEV1 65% of predicted or lower) or oxygen level 82% or lower on room air",
+     "src": "Diagnosed reduced lung function with either diffusion capacity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On hemodialysis or peritoneal dialysis",
+     "src": "Receiving either hemodialysis or peritoneal dialysis.",
+     "test": [
+      "dialysis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Long QT syndrome in you or your family, or a long QT interval on an ECG",
+     "src": "Personal or family history of long QT interval",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "If voriconazole is the comparison: taking medicines that interact with it (like rifampin, phenytoin, carbamazepine, ritonavir or St. John's wort)",
+     "src": "If the Investigator chooses voriconazole as Comparator therapy, current or projected use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "If voriconazole is the comparison: rare inherited sugar-digesting problems (like galactose intolerance)",
+     "src": "If the Investigator chooses voriconazole as Comparator therapy, history of hereditary problems",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to EL219 or polyene antifungals (or to voriconazole, if it's the comparison)",
+     "src": "Known hypersensitivity to EL219 Powder for Injection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergic reaction to an mRNA COVID-19 vaccine or products with PEG",
+     "src": "History of severe allergic response to mRNA-based",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug recently, or plans to use one before the day-56 safety visit (some other studies may be allowed)",
+     "src": "Previous participation in any study using an investigational drug",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past lung transplant",
+     "src": "Prior recipient of orthotopic lung transplant.",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a lung transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "About to move to hospice or comfort care, such as with cancer not responding to treatment or multi-organ failure",
+     "src": "Imminent transition to hospice or withdrawn care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant, breastfeeding, or planning a pregnancy within 2 months after the study drug",
+     "src": "Female participants who are pregnant or lactating or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy soon."
+    },
+    {
+     "kind": "cant",
+     "text": "The lead study doctor decides you shouldn't take part",
+     "src": "The Principal Investigator (PI) determines the participant should not participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unlikely to come back for follow-up visits, for example because you live far from the site",
+     "src": "Considered unlikely to follow up for required days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Living in an institution by a court or official order, or dependent on the sponsor or study doctor",
+     "src": "Persons committed to an institution by virtue of an order",
+     "test": null
+    }
+   ]
+  },
+  "NCT07219173": {
+   "groups": [
+    "copd_asthma"
+   ],
+   "short": "Brenipatide for uncontrolled moderate to severe asthma",
+   "summary": "Tests different doses of brenipatide against a placebo in adults with moderate to severe asthma that isn't well controlled. The study lasts about 65 weeks.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Asthma diagnosed by a doctor, and on a prescribed controller medicine for at least 12 months",
+     "src": "Physician-diagnosed asthma who have received",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Asthma not well controlled (asthma control questionnaire score 1.5 or higher at 2 of 3 visits)",
+     "src": "Participants must have an asthma control questionnaire-6",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 severe asthma attack treated with steroid pills or shots in the past 12 months",
+     "src": "History of 1 severe asthma exacerbation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma caused by your work (occupational asthma)",
+     "src": "An established diagnosis of occupational asthma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another important lung condition besides asthma, including:",
+     "src": "Known pre-existing, clinically important lung condition other than asthma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic lung infection",
+     "src": "chronic respiratory infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bronchiectasis",
+     "src": "bronchiectasis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pulmonary fibrosis (lung scarring)",
+     "src": "pulmonary fibrosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergic bronchopulmonary aspergillosis (ABPA)",
+     "src": "allergic bronchopulmonary aspergillosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Emphysema",
+     "src": "emphysema",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic bronchitis",
+     "src": "chronic bronchitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eosinophilic granulomatosis with polyangiitis (EGPA)",
+     "src": "eosinophilic granulomatosis with polyangiitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "COPD",
+     "src": "chronic obstructive pulmonary disease, and",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Conditions that mimic asthma, like vocal cord dysfunction",
+     "src": "other mimics of asthma, that is, vocal cord dysfunction.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A current or recent infection (from 30 days before screening up to the start)",
+     "src": "Have a current or recent acute, active infection.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07243652": {
+   "groups": [
+    "viral_resp",
+    "child_health"
+   ],
+   "short": "As-needed follow-up after a child's hospital stay for bronchiolitis",
+   "summary": "Compares two ways of helping hospital doctors and families choose follow-up visits only when needed, instead of automatically, after a baby or toddler's hospital stay for bronchiolitis.",
+   "kind": "Tests ways to help doctors and families skip unneeded follow-up visits",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Child in hospital mainly for bronchiolitis, going home from a general children's ward (not intensive care, emergency or a step-down unit)",
+     "src": "Primary diagnosis of bronchiolitis, discharged by a generalist inpatient service",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born before 28 weeks, or has chronic lung disease, serious heart disease, an immune deficiency or a neuromuscular disease",
+     "src": "Children with a history of gestational age",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Going home on oxygen",
+     "src": "Children being discharged with home oxygen therapy",
+     "test": null
+    }
+   ]
+  },
+  "NCT07435012": {
+   "groups": [
+    "skin_other"
+   ],
+   "short": "TH07 scalp solution for male-pattern hair loss",
+   "summary": "Tests a new scalp solution, TH07, for male-pattern hair loss in men aged 18 to 49. It's compared with minoxidil 5% (a standard treatment) and a placebo, applied daily for 24 weeks.",
+   "kind": "Tests a new medicine against a placebo and a standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Male, age 18 to 49",
+     "src": "Males, 18 to 49 years of age on the date of enrollment.",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "age",
+        "between",
+        [
+         18,
+         49
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be male and 18 to 49."
+    },
+    {
+     "kind": "need",
+     "text": "Male-pattern hair loss at Norwood stage III vertex to V",
+     "src": "Presenting with androgenic alopecia measured as III vertex",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 19 to 35",
+     "src": "Body Mass Index (BMI) in the range of 19 to 35",
+     "test": [
+      "bmi",
+      "between",
+      [
+       19,
+       35
+      ]
+     ],
+     "say": "Your BMI needs to be 19 to 35."
+    },
+    {
+     "kind": "need",
+     "text": "No hair loss treatment (pills or scalp products) in the last 90 days",
+     "src": "Not administered any systemic or topical treatment for AGA during the last 90 days.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow these rules during the study:",
+     "src": "Willing to comply with the following restrictions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No other hair loss treatments",
+     "src": "Any systemic or topical treatment of any system of medicine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No hair dyes, texturizers or relaxers",
+     "src": "Hair dyes, hair texturizers, relaxers etc.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No new vitamins or supplements",
+     "src": "Any new vitamins or nutritional supplements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No tattoos on the scalp area",
+     "src": "Tattooing in the trial target area.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No blood donations",
+     "src": "Blood donations.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No store-bought hair restorers",
+     "src": "OTC hair restorers.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Keep a pregnant partner from touching skin where the medicine may be",
+     "src": "Do not expose your pregnant partner",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No other drug or device studies",
+     "src": "Participation in any other drug or device trials during the course of this trial.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Allowed: plain or anti-dandruff shampoos and styling products (no styling products on visit days)",
+     "src": "Non-medicated \\& anti-dandruff shampoos",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Allowed: your current vitamins and supplements",
+     "src": "Current regimen (if any) of vitamins and nutritional supplements.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent and follow all study rules",
+     "src": "Willing and able to provide written informed consent for participation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your own smartphone (Android or iPhone) with internet that you know how to use, plus a personal email address",
+     "src": "Availability of and usage familiarity with a personal mobile phone",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need your own smartphone with internet and an email address."
+    },
+    {
+     "kind": "cant",
+     "text": "Past scalp treatment for hair loss, such as:",
+     "src": "History of scalp treatment including though not limited to",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hair transplant or hair extension surgery",
+     "src": "Hair transplant or extension surgery.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hair weaving",
+     "src": "Hair weaving.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Laser or light therapy on the scalp in the last 6 months",
+     "src": "Laser or light therapy on the scalp in the last 6 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Micro-needling, mesotherapy or PRP injections on the scalp in the last 6 months",
+     "src": "Micro-needling or intradermal therapy (mesotherapy)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other surgery for hair loss",
+     "src": "5-Any other surgical treatment for hair loss",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A shaved scalp, or wearing a tight wig or hair extensions",
+     "src": "1.Shaved scalp. 2-Use of occlusive wig",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to a study medicine, or a history of serious drug allergy or allergies that could affect the results",
+     "src": "Known or presumed hypersensitivity to any trial treatment medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious health condition that could cause hair loss or affect the results",
+     "src": "Any other significant abnormalities indicating of severe",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using, or likely to use, certain medicines listed in the study plan",
+     "src": "History or likelihood of use of any of the specified medicines.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Certain medical conditions listed in the study plan",
+     "src": "History or clinical diagnosis of any of the specified medical conditions.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In a drug or device study in the last 90 days",
+     "src": "Participation in any investigational or marketed drug or device trial in the last 90 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other reason the study doctor thinks you aren't suitable",
+     "src": "Any other condition that in the opinion of the investigator",
+     "test": null
+    }
+   ]
+  }
+ }
+}
