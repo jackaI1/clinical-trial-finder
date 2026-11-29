@@ -17,6 +17,9 @@ OPS = {'>=', '>', '<=', '<', 'between', 'is', 'map'}
 RESERVED = {'age', 'years_dx', 'area'}   # asked by the page itself
 KINDS = {'need', 'cant'}
 SETTINGS = {'community', 'hospital', 'clinic'}
+# The pregnancy question used to be yes/no. Specs written then still say 'yes';
+# build_area.py's fix_test turns those rows into the four-answer form.
+LEGACY_PREGNANT = {'yes'}
 
 
 def norm(s):
@@ -80,6 +83,8 @@ def check_test(test, facts, where, errors, used):
             errors.append(f'{where}: {fact} is a range fact; use >=, >, <=, < or between')
             return
         values = {o['value'] for o in q['options']}
+        if fact == 'pregnant':
+            values |= LEGACY_PREGNANT
         if op == 'is' and value not in values:
             errors.append(f'{where}: {fact} has no value {value!r} (values: {sorted(values)})')
         if op == 'map':
