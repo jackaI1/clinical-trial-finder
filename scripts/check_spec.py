@@ -89,7 +89,7 @@ def check_test(test, facts, where, errors, used, merged=frozenset()):
     if fact in merged and fact not in facts:
         used.add(fact)
         return   # an older batch's question that the build maps onto a shared one
-    if fact in ('age',):
+    if fact in ('age', 'years_dx'):
         pass
     elif fact not in facts:
         errors.append(f'{where}: unknown fact {fact!r} (define it in "facts" with your batch prefix, or use a shared one; '

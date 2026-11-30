@@ -130,6 +130,7 @@ def facts_in(test, out):
 PLAN = re.compile(r'plan|intend|wish|desire|become pregnant|get pregnant|conceiv', re.I)
 CONTRA = re.compile(r'contracept|birth control|childbearing|child-bearing|reproductive potential', re.I)
 NURSE = re.compile(r'breast|lactat|nursing', re.I)
+PARENT = re.compile(r'\b(parents?|caregivers?|guardians?|mothers?|fathers?)\s+(of|to|who|whose)\b', re.I)
 STUDY = re.compile(r'(participat|enrol|taking part)\w*\b.{0,60}\b(another|other|concurrent|any|second|different)\b.{0,40}\b(study|studies|trial|trials|investigation|research)', re.I)
 
 
@@ -314,6 +315,9 @@ def build(partial=False):
             facts_in(r['test'], used)
         if 'age' not in used:
             a = registry_age(s['eligibility'])
+            if a and PARENT.search(' '.join(r['text'] for r in reqs if r['kind'] == 'need')) and (years(s['eligibility'].get('maximumAge')) or 99) < 18:
+                # The registry's ages are the child's, but a parent or caregiver is the one taking part.
+                a = dict(kind='need', text=f"The child is {a['text'][4:].replace('or older', 'or older').lower()}", quote=a['quote'], test=None, rule=None)
             if a:
                 reqs.insert(0, a)
         if 'sex' not in used:
