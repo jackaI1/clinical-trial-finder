@@ -1,0 +1,4977 @@
+{
+ "batch": "b35",
+ "facts": {
+  "b35_first_stroke": {
+   "ask": "How many strokes have you had?",
+   "type": "choice",
+   "label": "Number of strokes",
+   "options": [
+    {
+     "label": "One stroke",
+     "value": "one"
+    },
+    {
+     "label": "Two or more strokes",
+     "value": "more"
+    },
+    {
+     "label": "I haven't had a stroke",
+     "value": "none"
+    }
+   ],
+   "help": "Count strokes a doctor confirmed, including bleeding in the brain. A mini-stroke (TIA) whose symptoms went away within a day doesn't count.",
+   "phrases": {
+    "topic": "how many strokes you've had",
+    "one": "you've had only one stroke",
+    "more": "you've had two or more strokes",
+    "none": "you haven't had a stroke"
+   }
+  },
+  "b35_arm": {
+   "ask": "Since your stroke, how well can you move and use your weaker arm and hand?",
+   "type": "choice",
+   "label": "Arm and hand after stroke",
+   "options": [
+    {
+     "label": "Same as before my stroke: it moves and feels normal",
+     "value": "normal"
+    },
+    {
+     "label": "A bit weaker, clumsier or numb, but I use it for most things",
+     "value": "mild"
+    },
+    {
+     "label": "Much weaker or hard to use, but I can grasp and move some things",
+     "value": "moderate"
+    },
+    {
+     "label": "I can only move it a little",
+     "value": "slight"
+    },
+    {
+     "label": "I can't move it at all",
+     "value": "no_move"
+    }
+   ],
+   "help": "Answer for the arm and hand on the side your stroke affected most. Your therapist can help if you're not sure.",
+   "phrases": {
+    "topic": "how well you can use your arm and hand since your stroke",
+    "normal": "your arm and hand work as they did before your stroke",
+    "mild": "your arm or hand is a bit weaker, clumsier or numb since your stroke",
+    "moderate": "your arm or hand is much weaker or hard to use since your stroke",
+    "slight": "you can only move your weaker arm or hand a little",
+    "no_move": "you can't move your weaker arm or hand at all"
+   }
+  },
+  "b35_hormonal_bc": {
+   "ask": "In the last 3 months, have you used hormonal birth control, like the pill, patch, ring, shot, implant or a hormonal IUD (like Mirena or Kyleena)?",
+   "type": "choice",
+   "label": "Hormonal birth control",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "A copper IUD or condoms don't count, since they have no hormones.",
+   "phrases": {
+    "topic": "whether you've used hormonal birth control in the last 3 months",
+    "yes": "you've used hormonal birth control in the last 3 months",
+    "no": "you haven't used hormonal birth control in the last 3 months"
+   }
+  }
+ },
+ "trials": {
+  "NCT05185492": {
+   "groups": [
+    "hf",
+    "coronary",
+    "critical_care"
+   ],
+   "short": "Registry of people treated for cardiogenic shock",
+   "summary": "Collects information on people treated for cardiogenic shock (when the heart suddenly can't pump enough blood) at specialized centres, to learn how care and outcomes can improve.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Cardiogenic shock is the main diagnosis, including shock from a heart attack or from sudden worsening of heart failure",
+     "src": "Primary diagnosis of cardiogenic shock at time of index evaluation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "People whose shock came with a cardiac arrest, or from a large lung clot straining the right side of the heart, can also join",
+     "src": "Patients with cardiac arrest complicating cardiogenic shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shock not caused by the heart, such as from infection (sepsis), blood loss or a severe allergic reaction",
+     "src": "Patients with shock not due to primary cardiac etiology will be excluded",
+     "test": null
+    }
+   ]
+  },
+  "NCT05908591": {
+   "groups": [
+    "pregnancy",
+    "sleep",
+    "healthy"
+   ],
+   "short": "Sleep breathing and blood vessel health in pregnancy",
+   "summary": "Follows pregnant people with sleep and heart health tests over 8 days at two points in pregnancy, to see how breathing problems during sleep relate to blood vessel health and pregnancy complications.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "over 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant, and 20 to 24 weeks along when you join",
+     "src": "pregnant (20-24 weeks gestation at enrollment)",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": true,
+         "planning": false,
+         "no": false
+        }
+       ],
+       [
+        "b23_weeks_pregnant",
+        "between",
+        [
+         20,
+         24.99
+        ]
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're pregnant and 20 to 24 weeks along when you join."
+    },
+    {
+     "kind": "cant",
+     "text": "Working shifts that went past 11 pm in the last month",
+     "src": "worked shift work past 11pm in the previous month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sleep disorder diagnosed by a doctor",
+     "src": "previously diagnosed with a sleep disorder by a physician",
+     "test": [
+      "b60_sleep_disorder",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if a doctor has told you that you have a sleep disorder."
+    }
+   ]
+  },
+  "NCT06679543": {
+   "groups": [
+    "healthy",
+    "sleep"
+   ],
+   "short": "Effect of a short night's sleep on the heart during cycling",
+   "summary": "Studies healthy adults after a normal night's sleep and after a night of shortened sleep, measuring how much blood the heart pumps and blood pressure during cycling.",
+   "kind": "Tests how the body responds to less sleep",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "No known heart, blood vessel or metabolic disease (like diabetes), and no sleep disorder",
+     "src": "Free of known cardiovascular or metabolic diseases or sleep disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b58_cvd",
+        "is",
+        "no"
+       ],
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b60_sleep_disorder",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you don't have heart or blood vessel disease, diabetes or a sleep disorder."
+    },
+    {
+     "kind": "need",
+     "text": "No smoking in the past 3 months",
+     "src": "No history of smoking (within the past 3 months)",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "never": true
+      }
+     ],
+     "say": "You can only take part if you haven't smoked in the past 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Cleared for exercise on a standard readiness questionnaire (PAR-Q+)",
+     "src": "Able to engage in physical activity assessed through",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No long-term prescription medicines, except birth control pills",
+     "src": "No prescription of chronic medications other than oral contraceptives",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't take prescription medicine every day, apart from birth control pills."
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow the study's sleep plan before every visit",
+     "src": "Able to abide by sleep protocols for all visits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not allergic to ultrasound gel",
+     "src": "Individuals who are not allergic to ultrasound gel",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant",
+     "src": "Individuals who are not pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart, blood vessel or metabolic disease, or a sleep disorder",
+     "src": "Individuals diagnosed with cardiovascular or metabolic disease or sleep disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b58_cvd",
+        "is",
+        "no"
+       ],
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b60_sleep_disorder",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart or blood vessel disease, diabetes or a sleep disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking in the past 3 months",
+     "src": "Has a history of smoking (within the past 3 months)",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've smoked in the past 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Not cleared for exercise on the PAR-Q+ questionnaire",
+     "src": "Not ready to engage in physical activity as assessed by the PAR-Q+",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking long-term prescription medicines other than birth control pills",
+     "src": "Individuals prescribed chronic medications other than oral contraceptives",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take prescription medicine every day, apart from birth control pills."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to follow the sleep plan for any visit",
+     "src": "Unable to abide by sleep protocols for any testing visit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to ultrasound gel",
+     "src": "Allergic to ultrasound gel",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT06472986": {
+   "groups": [
+    "spinal_cord",
+    "rehab"
+   ],
+   "short": "Rehab plus spinal stimulation for arm use after neck spinal cord injury",
+   "summary": "Tests intensive arm and hand therapy combined with electrical stimulation of the spinal cord through the skin, in adults with a long-standing spinal cord injury in the neck.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Long-standing neck spinal cord injury (C1 to C8), from any cause, with some feeling or movement left below it (AIS B, C, D or some A)",
+     "src": "Individuals with chronic traumatic and non-traumatic cervical SCI",
+     "test": [
+      "all",
+      [
+       [
+        "sci_level",
+        "map",
+        {
+         "c1_4": true,
+         "c5_6": true,
+         "c7_8": true,
+         "t1_6": false,
+         "t7_10": false,
+         "t11_12": false,
+         "lumbar": false,
+         "none": false
+        }
+       ],
+       [
+        "b09_sci_ais",
+        "map",
+        {
+         "B": true,
+         "C": true,
+         "D": true,
+         "E": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if your spinal cord injury is in your neck (C1 to C8) and graded AIS B, C or D (some AIS A injuries also qualify)."
+    },
+    {
+     "kind": "need",
+     "text": "Age over 18",
+     "src": "Adults more than 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "At least 6 months since the injury",
+     "src": "At least 6 months post-spinal cord injury",
+     "test": [
+      "sci_months",
+      ">=",
+      6
+     ],
+     "say": "You can only take part if your spinal cord injury was at least 6 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Arm strength within the study's range on the standard spinal cord injury exam (arm motor score 2 to 15)",
+     "src": "A score of 2 - 15 on the upper extremity motor score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hand strength within the study's range on a hand test (GRASSP 5 to 40) on at least one side",
+     "src": "A score between 5 - 40 on GRASSP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Medically stable",
+     "src": "Individuals who are medically stable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other problem affecting the arms",
+     "src": "Individuals with any other upper extremity deficit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent yourself",
+     "src": "Unable to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take part in an intensive outpatient rehab program",
+     "src": "Unable to participate in an intensive rehabilitation outpatient program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Muscle stiffness (spasticity) that limits elbow or wrist movement by more than half",
+     "src": "Spasticity that limits the range of motion",
+     "test": null
+    }
+   ]
+  },
+  "NCT06596369": {
+   "groups": [
+    "spinal_cord",
+    "stroke",
+    "rehab"
+   ],
+   "short": "Spinal stimulation through the skin for arm use after spinal injury or stroke",
+   "summary": "Tests electrical stimulation of the spinal cord through the skin, with arm and hand exercises, in adults with a neck spinal cord injury or a past stroke, and studies how different settings affect the nervous system.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: age 18 to 75, with a spinal cord injury",
+     "src": "individuals aged 18 to 75 years of age who have suffered a spinal cord injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: injury in the neck (C3 to C8)",
+     "src": "cervical level injury (C3 to C8)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury group: at least 1 year since the injury",
+     "src": "at least 1-year post-injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Both groups: if you take a muscle relaxant (like baclofen, tizanidine or gabapentin), the same dose for at least 4 weeks before screening",
+     "src": "for individuals taking medications for spasmolysis or muscle relaxation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stroke group: age 18 to 75, with any type of stroke that left your arm weak but still able to move somewhat",
+     "src": "individuals aged 18-75 years of age who have suffered any type of stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stroke group: at least 6 months since the stroke",
+     "src": "≥ 6 months post-stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stroke group: at least 4 months since your last Botox (botulinum toxin) shot, and none until 2 months after the study",
+     "src": "At least 4 months since last BoNT injection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "pregnant women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble speaking or understanding language (aphasia or dysphasia)",
+     "src": "aphasia or dysphasia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe muscle stiffness (Modified Ashworth score 3 or higher)",
+     "src": "spasticity grade Modified Ashworth Scale",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An implant such as a pacemaker, defibrillator, eye implant, brain or vagus nerve stimulator, or medicine pump",
+     "src": "participants with active or inactive implants including cardiac pacemakers",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted device with a battery or pump, like a pacemaker, a stimulator or a medicine pump."
+    },
+    {
+     "kind": "cant",
+     "text": "Metal implanted in your head",
+     "src": "participants with conductive, ferromagnetic or other magnetic-sensitive metals",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had seizures or epilepsy",
+     "src": "participants with a history of seizures or epilepsy",
+     "test": [
+      "b10_seizures",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had seizures or epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine that can make seizures more likely",
+     "src": "participants taking any medication which may reduce seizure threshold",
+     "test": null
+    }
+   ]
+  },
+  "NCT05595668": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Prism goggle game at home for spatial neglect after stroke",
+   "summary": "Tests a home game played while wearing prism goggles to treat spatial neglect (not noticing things on one side) after a stroke on the right side of the brain. Some people get goggles with weaker prisms for comparison.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A stroke on the right side of the brain, confirmed by a clinician",
+     "src": "Have experienced a right hemisphere stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mild to severe spatial neglect (trouble noticing things on one side)",
+     "src": "Experience mild to severe symptoms of neglect",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Be willing and able to consent to participate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Medically stable",
+     "src": "Be medically stable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Normal vision, or normal with glasses or contacts, by your own report",
+     "src": "Have self-reported normal to corrected-to-normal vision",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to point to targets on a computer screen",
+     "src": "Be able to point to targets presented on a computer screen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Live within 2 hours of Halifax",
+     "src": "Live within a two-hour radius of Halifax",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another brain or nerve condition, such as dementia, MS or epilepsy",
+     "src": "Other existing neurological disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have dementia."
+    }
+   ]
+  },
+  "NCT04559373": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Virtual reality and outdoor training for community walking after stroke",
+   "summary": "Tests a program that combines virtual reality practice in a simulated mall and streets with real outdoor walking practice, for people who still have trouble walking in the community after a stroke.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 74, with normal hearing and vision (glasses are OK)",
+     "src": "aged from 40 to 74 years, with normal/corrected visual and auditory acuity",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         40,
+         74
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 40 to 74."
+    },
+    {
+     "kind": "need",
+     "text": "Your first stroke, on one side of the upper brain, 9 to 24 months ago",
+     "src": "First-ever supratentorial unilateral stroke 9-24 months ago",
+     "test": [
+      "all",
+      [
+       [
+        "b35_first_stroke",
+        "map",
+        {
+         "one": true,
+         "more": false,
+         "none": false
+        }
+       ],
+       [
+        "stroke_months",
+        "between",
+        [
+         9,
+         24
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if this was your first stroke and it was 9 to 24 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Mild to moderate weakness on one side (Chedoke-McMaster stage 4 to 6 for posture, leg and foot)",
+     "src": "Mild-to-moderate hemiparesis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk on your own (a cane or walker is OK) for at least 1 minute, at a slow-to-moderate speed",
+     "src": "Ability to walk independently with/without walking aids for at least 1 min",
+     "test": [
+      "all",
+      [
+       [
+        "b61_walk",
+        "map",
+        {
+         "helper": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be able to walk on your own for at least 1 minute; a cane or walker is OK."
+    },
+    {
+     "kind": "need",
+     "text": "Thinking and memory normal or only mildly affected (MoCA score 22 or higher)",
+     "src": "Intact or mildly affected cognitive function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Visual attention and perception normal to moderately affected (Behavioural Inattention Test)",
+     "src": "Intact to moderately affected visual-perceptual function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that affect walking",
+     "src": "Subjects with comorbidities interfering with walking",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that affect seeing or visual perception",
+     "src": "Subjects with comorbidities interfering with visual perception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No medical clearance to exercise",
+     "src": "Subjects without medical clearance for exercise",
+     "test": null
+    }
+   ]
+  },
+  "NCT06296082": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Dry needling or Botox for stiff ankle muscles after stroke",
+   "summary": "Compares one Botox (botulinum toxin) treatment with 12 weekly dry needling sessions for stiff calf muscles (spasticity) in people who had a first stroke in the last year.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "aged 18-75 years.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be 18 to 75."
+    },
+    {
+     "kind": "need",
+     "text": "Mild stiffness (spasticity) in the calf muscles after stroke (Modified Ashworth score 1 to 2)",
+     "src": "post-stroke spasticity in ankle plantar flexors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "This was your first stroke",
+     "src": "first stroke.",
+     "test": [
+      "b35_first_stroke",
+      "map",
+      {
+       "one": true,
+       "more": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if this was your first stroke."
+    },
+    {
+     "kind": "need",
+     "text": "Stroke in the last 12 months",
+     "src": "0-12 months evolution.",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       0,
+       12
+      ]
+     ],
+     "say": "You can only take part if your stroke was in the last 12 months."
+    },
+    {
+     "kind": "need",
+     "text": "No past Botox or dry needling for spasticity",
+     "src": "no previous BTX-A or DN treatment for spasticity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ankle can be moved at least about 20 degrees by someone else, with the knee slightly bent",
+     "src": "ankle passive range of motion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk without another person's help (a cane or walker is OK)",
+     "src": "independent ambulation with or without aids",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk without another person's help; a cane or walker is OK."
+    },
+    {
+     "kind": "cant",
+     "text": "Medical conditions that would make the results hard to interpret",
+     "src": "medical conditions interfering with data interpretation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have Botox or dry needling",
+     "src": "contraindications for BTX-A or DN treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A change in your anti-spasticity medicine dose in the 3 months before joining, or during the study",
+     "src": "changes in anti-spasticity medication dosage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "pregnant or breastfeeding.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT06386510": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Tongue nerve stimulation with strength training for arm weakness after stroke",
+   "summary": "Tests arm strength training combined with a device that stimulates nerves in the tongue, in people with lasting arm weakness after a stroke. Some people get a fake (sham) stimulation for comparison.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "be ≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A stroke on one side of the upper brain",
+     "src": "have had a unilateral supratentorial stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "More than 6 months since the stroke",
+     "src": "be in a chronic stage of recovery",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       6,
+       998
+      ]
+     ],
+     "say": "You can only take part if your stroke was more than 6 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Some movement has come back in the weaker arm (Fugl-Meyer arm score 25 or more out of 66)",
+     "src": "present some UL motor recovery",
+     "test": [
+      "b35_arm",
+      "map",
+      {
+       "no_move": false
+      }
+     ],
+     "say": "You can only take part if you can move your weaker arm at least a little."
+    },
+    {
+     "kind": "need",
+     "text": "Not in rehab therapy now",
+     "src": "are not involved in rehabilitation treatments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe arm stiffness (Modified Ashworth score over 3)",
+     "src": "significant spasticity at UL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major loss of feeling in the arm",
+     "src": "major sensory deficit at UL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Strong neglect of the weaker side (on a line-crossing test)",
+     "src": "hemineglect (\\> 70% of unshaded lines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble planning movements (apraxia)",
+     "src": "apraxia (score \\>2.5 on the Alexander test)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain or nerve condition not caused by stroke",
+     "src": "a neurological disorder other than stroke-related",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another parkinsonism."
+    },
+    {
+     "kind": "cant",
+     "text": "Bone or joint problems in the arm",
+     "src": "orthopedic problems at UL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thinking or memory problems (low score on the Mini-Cog test)",
+     "src": "cognitive impairment (score \\<2/5 on the Mini-Cog)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Strong arm pain (6 or more out of 10)",
+     "src": "significant pain intensity at UL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No muscle response to magnetic brain stimulation (checked by the study team)",
+     "src": "absence of MEP (peak-to-peak",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have tongue stimulation or magnetic brain stimulation (TMS)",
+     "src": "contraindications to CN-NINM and TMS",
+     "test": null
+    }
+   ]
+  },
+  "NCT06495450": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Virtual reality treadmill training for people living with stroke",
+   "summary": "Compares 3 months of training on a virtual reality treadmill that lets you walk in any direction with traditional exercise, in people at least 6 months after a stroke.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Stroke at least 6 months ago",
+     "src": "Stroke ≥ 6 months ago (confirmed with chart review)",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       6,
+       998
+      ]
+     ],
+     "say": "You can only take part if your stroke was at least 6 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Live within 50 km of Halifax",
+     "src": "Living within 50 km of Halifax",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk on your own or with someone watching (Functional Ambulation Category 3 or more)",
+     "src": "Functional Ambulation Category of 3 or greater",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk, on your own or with someone close by."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light to moderate exercise for at least 15 minutes",
+     "src": "Ability to participate in low-moderate intensity aerobic",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No vision problems that glasses don't fix, and no spatial neglect",
+     "src": "No uncorrected visual deficits or spatial neglect",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No heart, bone, joint or nerve disease other than stroke that affects walking or balance",
+     "src": "No cardiovascular, orthopedic, or neurological diseases other than stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can follow simple instructions",
+     "src": "Can follow simple instructions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not very prone to motion sickness (score under 27 on a motion sickness scale)",
+     "src": "Score of \\< 27 on the adapted Motion Sickness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable serious medical condition",
+     "src": "Unstable serious medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Resting blood pressure over 180/100",
+     "src": "Resting blood pressure \\>180/100mmHg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart rhythm problem that hasn't been treated",
+     "src": "History of abnormal untreated heart rhythm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition, like long-term low back pain, that would stop you doing the exercises without big changes",
+     "src": "Condition limiting ability to complete or tolerate the exercises",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious other illness that would affect taking part, like active cancer or severe heart disease",
+     "src": "Serious comorbid condition that would affect participation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe hearing or speech loss that would make virtual reality hard to use",
+     "src": "Severe loss of hearing or speech",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weighing more than 264 lb (120 kg)",
+     "src": "Participant weight more than 264 lbs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of a long QT interval on a heart tracing, or taking a medicine that can cause it",
+     "src": "History of QT prolongation",
+     "test": null
+    }
+   ]
+  },
+  "NCT06498011": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Combined feeling, movement and thinking training for the arm after stroke",
+   "summary": "Compares a training program that combines feeling, movement and thinking exercises with a standard home arm exercise program (GRASP), in people more than 6 months after a stroke.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A stroke diagnosed by a doctor",
+     "src": "Clinical diagnosis of stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "More than 6 months since the stroke",
+     "src": "Must be more than 6 months post-stroke",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       6,
+       998
+      ]
+     ],
+     "say": "You can only take part if your stroke was more than 6 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Age over 18",
+     "src": "Must be above 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Some weakness or loss of feeling in an arm or hand",
+     "src": "Must have some motor and/or somatosensory deficits",
+     "test": [
+      "b35_arm",
+      "map",
+      {
+       "normal": false
+      }
+     ],
+     "say": "You can only take part if your stroke has left an arm or hand weaker, clumsier or numb."
+    },
+    {
+     "kind": "cant",
+     "text": "A past brain or spinal cord condition other than stroke",
+     "src": "A prior history of central nervous system dysfunction",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another parkinsonism."
+    },
+    {
+     "kind": "cant",
+     "text": "Arm problems caused by something other than stroke",
+     "src": "Upper limb deficits resulting from non-stroke pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to cooperate, follow instructions or give consent",
+     "src": "Inability to cooperate, follow instructions or provide consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT06604143": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Two hand training methods for finger movement after stroke",
+   "summary": "Compares two kinds of hand training after a stroke: one teaches reaching movement goals any way that works, the other teaches better movement technique. Brain scans show how the brain changes.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "Over 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Your first stroke, on one side of the brain, from a clot or a bleed",
+     "src": "Diagnosis of first time unilateral ischemic or hemorrhagic",
+     "test": [
+      "all",
+      [
+       [
+        "b35_first_stroke",
+        "map",
+        {
+         "one": true,
+         "more": false,
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if this was your first stroke."
+    },
+    {
+     "kind": "need",
+     "text": "Stroke more than 6 months and less than 2 years ago",
+     "src": "Stroke occurrence: \\> 6 months and \\< 2 years",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       6,
+       24
+      ]
+     ],
+     "say": "You can only take part if your stroke was 6 months to 2 years ago."
+    },
+    {
+     "kind": "need",
+     "text": "Able to move your fingers on your own (Chedoke-McMaster hand stage 3 or more)",
+     "src": "Able to perform active finger movements",
+     "test": [
+      "b35_arm",
+      "map",
+      {
+       "no_move": false
+      }
+     ],
+     "say": "You can only take part if you can move your weaker hand at least a little."
+    },
+    {
+     "kind": "cant",
+     "text": "A history of a developmental, nerve or brain condition, or a major mental health condition",
+     "src": "History of developmental, neurological, or major psychiatric disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another parkinsonism."
+    },
+    {
+     "kind": "cant",
+     "text": "Thinking or memory problems (MoCA score under 23)",
+     "src": "Cognitive deficits (\\< 23/30 Montreal Cognitive Assessment)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble planning movements (apraxia)",
+     "src": "Apraxia (\\<2SD mean Waterloo Apraxia test)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Neglect of one side (on a standard neglect test)",
+     "src": "Neglect (\\> 40/100, Sunnybrook Neglect Assessment Procedure)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the cerebellum (the back part of the brain that controls balance)",
+     "src": "Cerebellar stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A muscle, bone or joint injury that affects movement",
+     "src": "Musculoskeletal injury affecting motor performance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to sit in a chair and exercise for long periods",
+     "src": "Inability to sit in a chair and perform exercises",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI",
+     "src": "Contraindications to MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    }
+   ]
+  },
+  "NCT06621771": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Piano playing to improve hand use early after stroke",
+   "summary": "Compares 6 weeks of piano training with extra standard occupational therapy, both added to usual rehab, for hand use in people in the first months after a stroke.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Normal hearing and vision (glasses are OK)",
+     "src": "Have normal/corrected visual and auditory acuity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your first stroke, on one side of the upper brain, 1 to 24 weeks ago",
+     "src": "Present a first-ever supratentorial unilateral stroke (1-24 weeks post-stroke)",
+     "test": [
+      "all",
+      [
+       [
+        "b35_first_stroke",
+        "map",
+        {
+         "one": true,
+         "more": false,
+         "none": false
+        }
+       ],
+       [
+        "stroke_months",
+        "between",
+        [
+         0.25,
+         5.6
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if this was your first stroke and it was 1 to 24 weeks ago."
+    },
+    {
+     "kind": "need",
+     "text": "Some separate movement of the arm and fingers (Chedoke-McMaster arm and hand stage 3 to 6)",
+     "src": "Present some capacity of dissociation of arm and finger movements",
+     "test": [
+      "b35_arm",
+      "map",
+      {
+       "normal": false,
+       "no_move": false
+      }
+     ],
+     "say": "You can only take part if your weaker arm and hand can move but aren't back to normal."
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow simple instructions",
+     "src": "Have the capacity to follow simple instructions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Piano group only: no professional piano experience",
+     "src": "Have no professional piano experience",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Loss of part of your field of vision, neglect of one side, dementia, or moderate to severe thinking problems (MoCA under 18)",
+     "src": "Presence of visual field defect, hemineglect as well as dementia",
+     "test": [
+      "all",
+      [
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have dementia."
+    }
+   ]
+  },
+  "NCT06780995": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Power training exercise for people living with stroke",
+   "summary": "Compares a 10-week power training program (strength exercises done at faster speeds) with a standard strength training program, in people at least 6 months after a stroke.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 or older",
+     "src": "≥19 years old",
+     "test": [
+      "age",
+      ">=",
+      19
+     ],
+     "say": "You need to be 19 or older."
+    },
+    {
+     "kind": "need",
+     "text": "At least 6 months since the stroke",
+     "src": "≥6 months poststroke",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       6,
+       998
+      ]
+     ],
+     "say": "You can only take part if your stroke was at least 6 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk more than 10 metres, with or without a cane or walker",
+     "src": "able to walk \\>10 meters with or without an assistive device",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk more than 10 metres; a cane or walker is OK."
+    },
+    {
+     "kind": "need",
+     "text": "Mild to moderate disability from the stroke (modified Rankin score 3 or less)",
+     "src": "have mild to moderate stroke severity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No major thinking problems that would make exercise unsafe",
+     "src": "without significant cognitive impairment that would preclude safe exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart-related reason not to exercise, like unstable angina, uncontrolled high blood pressure or uncontrolled heart rhythm problems",
+     "src": "Any contraindications to exercise for people with cardiovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In stroke rehab now, or planning to start",
+     "src": "Actively engaged in or have made plans to engage in stroke rehabilitation services",
+     "test": null
+    }
+   ]
+  },
+  "NCT06987682": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Spinal stimulation with balance training after stroke",
+   "summary": "Tests balance training combined with electrical stimulation of the spinal cord through the skin, in people more than a year after a stroke. Some people get a fake (sham) stimulation for comparison.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Aged 18 years or greater",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A stroke in the middle cerebral artery area of the brain, more than 1 year ago",
+     "src": "Diagnosed with a middle cerebral artery stroke \\>1 year ago",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        "between",
+        [
+         12.01,
+         998
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your stroke was more than a year ago."
+    },
+    {
+     "kind": "need",
+     "text": "Living in the community, not in long-term care or a hospital",
+     "src": "Community-dwelling",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to stand on your own for 60 seconds",
+     "src": "Able to stand independently for 60 seconds",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand spoken English",
+     "src": "Able to understand spoken English",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to be able to understand spoken English."
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that strongly affects your balance, like an inner-ear balance disorder or vision loss",
+     "src": "Any condition other than stroke that significantly affects their postural control",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past broken leg bone from a minor fall (fragility fracture)",
+     "src": "A prior lower extremity fragility fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Botox (botulinum toxin) shots in the legs planned during the study",
+     "src": "A planned injection of botulinum toxin to the legs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve damage in the legs",
+     "src": "Peripheral nerve damage in the legs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have electrical stimulation, like an implanted device, active cancer, uncontrolled epilepsy, pregnancy or an active vein clot",
+     "src": "Contraindications for electrical stimulation",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": true,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted device with a battery or pump, or if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have magnetic brain stimulation (TMS), like seizures or metal in the head",
+     "src": "Contraindications for TMS",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures or epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "Spinal stimulation through the skin (tSCS) in the past 2 years",
+     "src": "Previous participation in tSCS within the past 2 years",
+     "test": null
+    }
+   ]
+  },
+  "NCT07143162": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Online and in-person yoga for people living with stroke",
+   "summary": "Tests a yoga program for people living with stroke in Nova Scotia, with classes held both online and in person.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "adult (aged 18 or older)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 months since the stroke",
+     "src": "minimum of three months post stroke",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       3,
+       998
+      ]
+     ],
+     "say": "You can only take part if your stroke was at least 3 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Live in Nova Scotia",
+     "src": "residing in Nova Scotia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk at least 10 metres on your own, with someone watching, or with a walking aid or brace",
+     "src": "capable of walking at least 10-metres independently",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk at least 10 metres; a cane, walker or brace is OK."
+    },
+    {
+     "kind": "need",
+     "text": "Medically stable for 8 weeks before the first visit",
+     "src": "medically stable for eight weeks prior to the baseline visit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow a three-step instruction",
+     "src": "able to follow a three-step command",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe neglect of one side, or other issues affecting your safety in class",
+     "src": "Participants with severe neglect or other issues affecting their safety",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart, bone, joint or nerve disease other than stroke that affects walking, balance or getting around",
+     "src": "Participants with cardiovascular, orthopedic, or neurological diseases other than stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No stable, reliable internet connection",
+     "src": "Participants who do not have a stable and reliable internet connection",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't have a device with internet you can use."
+    }
+   ]
+  },
+  "NCT07201974": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Virtual reality walking practice during stroke rehab",
+   "summary": "Tests personalized virtual reality walking practice, given as part of usual therapy, for people in stroke rehab at the Jewish Rehabilitation Hospital in Laval.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Referred by the stroke rehab team at the Jewish Rehabilitation Hospital (Laval) for walking problems",
+     "src": "Eligible patients with stroke referred by clinicians of the inpatient and outpatient stroke rehabilitation programs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 40 to 74",
+     "src": "be aged between 40 and 74 years",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       74
+      ]
+     ],
+     "say": "You need to be 40 to 74."
+    },
+    {
+     "kind": "need",
+     "text": "Normal hearing and vision (glasses are OK)",
+     "src": "have normal/corrected visual and auditory acuity present",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your first stroke, on one side of the upper brain, 1 to 24 weeks ago",
+     "src": "present a first-ever supratentorial unilateral stroke of 1-24 weeks duration",
+     "test": [
+      "all",
+      [
+       [
+        "b35_first_stroke",
+        "map",
+        {
+         "one": true,
+         "more": false,
+         "none": false
+        }
+       ],
+       [
+        "stroke_months",
+        "between",
+        [
+         0.25,
+         5.6
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if this was your first stroke and it was 1 to 24 weeks ago."
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk on your own (a cane or walker is OK) for at least 1 minute, at a slow-to-moderate speed",
+     "src": "present the ability to walk independently with/without walking aids",
+     "test": [
+      "all",
+      [
+       [
+        "b61_walk",
+        "map",
+        {
+         "helper": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be able to walk on your own for at least 1 minute; a cane or walker is OK."
+    },
+    {
+     "kind": "need",
+     "text": "Thinking and memory normal or only mildly affected (MoCA score 22 or higher)",
+     "src": "present intact or mildly affected cognitive function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Visual attention and perception normal to moderately affected (Behavioural Inattention Test)",
+     "src": "present intact to moderately affected visual- perceptual function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that affect walking",
+     "src": "Subjects with comorbidities interfering with walking",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that affect seeing or visual perception",
+     "src": "Subjects with comorbidities interfering with visual perception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No medical clearance to exercise",
+     "src": "Subjects without medical clearance for exercise",
+     "test": null
+    }
+   ]
+  },
+  "NCT07467785": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Home telerehab with game-like arm exercises after stroke",
+   "summary": "Tests 8 weeks of home arm and hand exercises using wearable sensors and games, with a therapist checking in remotely, for stroke survivors in Alberta who didn't get outpatient arm rehab. Some people start right away and others start later.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Not referred to, or in, outpatient rehab for your arm now",
+     "src": "Not currently referred to, or participating in, upper extremity outpatient rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A confirmed stroke, from a clot or a bleed",
+     "src": "A confirmed stroke diagnosis (ischemic or hemorrhagic)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Moderate to severe weakness or trouble using an arm",
+     "src": "Have moderate-to-severe upper limb impairment",
+     "test": [
+      "b35_arm",
+      "map",
+      {
+       "normal": false
+      }
+     ],
+     "say": "You can only take part if your stroke has left an arm or hand weaker or harder to use."
+    },
+    {
+     "kind": "need",
+     "text": "Live at home",
+     "src": "Live at home",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Internet and a device for video visits with clinicians",
+     "src": "Have access to internet and appropriate devices to have a virtual assessment",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a smartphone or computer with internet you can use."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "≥ 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Referred to, or in, outpatient rehab for your arm now",
+     "src": "Referred to or currently participating in upper extremity outpatient rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe thinking, communication or medical problems that would make home exercise unsafe",
+     "src": "Severe cognitive, communication, or medical comorbidities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No internet or device for video visits",
+     "src": "Don't have access to internet and appropriate devices",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't have a smartphone or computer with internet you can use."
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "\\< 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    }
+   ]
+  },
+  "NCT07759791": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Online coaching to get back to valued activities after stroke",
+   "summary": "Compares online coaching that helps people set and reach goals for activities they value with a computer brain-training program, in adults 3 to 12 months after a first stroke who have finished rehab.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Living in the community (at home or in a retirement home)",
+     "src": "Be living in the community (home, retirement home)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Finished publicly funded rehab",
+     "src": "Have completed publicly funded rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "3 to 12 months since your first stroke",
+     "src": "Are 3 to 12 months post-first stroke.",
+     "test": [
+      "all",
+      [
+       [
+        "b35_first_stroke",
+        "map",
+        {
+         "one": true,
+         "more": false,
+         "none": false
+        }
+       ],
+       [
+        "stroke_months",
+        "between",
+        [
+         3,
+         12
+        ]
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had one stroke and it was 3 to 12 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Able to communicate in English",
+     "src": "Be able to communicate in English",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to be able to communicate in English."
+    },
+    {
+     "kind": "need",
+     "text": "Good enough understanding and memory for coaching (FIM scores of 3 or more at rehab discharge)",
+     "src": "Have adequate comprehension and memory to participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable major mental health condition, or a condition where the brain slowly breaks down (neurodegenerative)",
+     "src": "We will exclude individuals with unstable major psychiatric conditions",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another parkinsonism."
+    }
+   ]
+  },
+  "NCT07469163": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Split-belt treadmill training early after stroke",
+   "summary": "Tests how much training on a split-belt treadmill (each leg moves at its own speed), with virtual reality, people can handle in a day in the first 3 months after a stroke.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A stroke from a clot or a bleed",
+     "src": "Ischemic or hemorrhagic stroke survivors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "This was your first stroke",
+     "src": "First stroke",
+     "test": [
+      "b35_first_stroke",
+      "map",
+      {
+       "one": true,
+       "more": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if this was your first stroke."
+    },
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "Over 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Between 1 week and 3 months since the stroke",
+     "src": "Between one week and three months post-stroke",
+     "test": [
+      "stroke_months",
+      "between",
+      [
+       0.25,
+       3
+      ]
+     ],
+     "say": "You can only take part if your stroke was 1 week to 3 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand task instructions",
+     "src": "can understand task instructions.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of a serious nerve or brain disease, like MS or Parkinson's",
+     "src": "History of significant neurological diseases",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another parkinsonism."
+    },
+    {
+     "kind": "cant",
+     "text": "Bone or joint problems in the legs, like severe knee arthritis",
+     "src": "Orthopedic issues in lower extremities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pain bad enough to stop you doing treadmill activities",
+     "src": "Excessive pain preventing participants",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the cerebellum (the back part of the brain that controls balance)",
+     "src": "Cerebellar stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weighing more than 560 lb (254 kg)",
+     "src": "Body weight more than 560 lbs",
+     "test": null
+    }
+   ]
+  },
+  "NCT07065903": {
+   "groups": [
+    "stroke",
+    "critical_care"
+   ],
+   "short": "Nimodipine blood levels after a burst brain aneurysm",
+   "summary": "Measures how much nimodipine, the standard medicine after bleeding from a burst brain aneurysm (subarachnoid hemorrhage), gets into the blood of people in hospital, and how levels relate to complications.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 85",
+     "src": "Age 18-85 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       85
+      ]
+     ],
+     "say": "You need to be 18 to 85."
+    },
+    {
+     "kind": "need",
+     "text": "Bleeding around the brain from a burst aneurysm (aneurysmal subarachnoid hemorrhage)",
+     "src": "Diagnosis of aneurysmal SAH",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gives informed consent",
+     "src": "Provision of informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Being treated with nimodipine",
+     "src": "Treated with nimodipine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Has a line in a blood vessel when blood samples are taken",
+     "src": "Presence of intravascular catheter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected hospital stay under 48 hours",
+     "src": "Anticipated hospital length of stay",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding around the brain that isn't from an aneurysm",
+     "src": "Non-aneurysmal SAH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not being treated with nimodipine",
+     "src": "Not treated with nimodipine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in custody (prison or jail)",
+     "src": "Incarceration",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arriving at hospital more than 96 hours after the bleed started",
+     "src": "Delayed presentation to the hospital",
+     "test": null
+    }
+   ]
+  },
+  "NCT05447559": {
+   "groups": [
+    "heart_surgery",
+    "surgery_anesthesia"
+   ],
+   "short": "How long to give antibiotics after heart surgery",
+   "summary": "Compares giving the antibiotic cefazolin only during heart surgery with continuing it for 24 or 48 hours afterward, to prevent wound and other infections. Some people get a placebo after surgery instead of more antibiotic.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult having heart surgery through the breastbone (median sternotomy)",
+     "src": "Adult patients undergoing cardiac surgery involving a median sternotomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Age \\<18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Extremely high surgery risk, not expected to survive without the operation (ASA class 5)",
+     "src": "American Society of Anesthesiology (ASA) 5",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (GFR) under 40, or on any kind of dialysis",
+     "src": "Subjects with GFR \\<40mL/min/1.73m2",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        40
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 40 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery for a known or suspected heart valve infection (endocarditis) or a deep breastbone wound infection",
+     "src": "Surgery for suspected or proven endocarditis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to cefazolin",
+     "src": "Documented cefazolin hypersensitivity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRSA (a resistant staph germ) found on or in you in the 12 months before surgery",
+     "src": "Documented methicillin resistant Staphylococcus aureus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having a heart transplant",
+     "src": "Cardiac transplantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery to put in a heart pump (VAD) or other mechanical heart support",
+     "src": "Procedures involving insertion ventricular assist device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery that doesn't open the breastbone",
+     "src": "Procedures not involving a median sternotomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in this study (CALIPSO)",
+     "src": "Patients previously enrolled and randomised to the CALIPSO trial",
+     "test": null
+    }
+   ]
+  },
+  "NCT03446326": {
+   "groups": [
+    "rhythm"
+   ],
+   "short": "Heart pumping at different paced heart rates in people with pacemakers",
+   "summary": "Uses the pacemaker or defibrillator people already have to set different heart rates, and measures how much blood the heart pumps at each rate, without needles or surgery.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 70",
+     "src": "Age 18-70 years (inclusive)",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       70
+      ]
+     ],
+     "say": "You need to be 18 to 70."
+    },
+    {
+     "kind": "need",
+     "text": "A pacemaker or defibrillator that can pace both the upper and lower heart chambers",
+     "src": "Implanted permanent pacemaker or implanted defibrillator",
+     "test": [
+      "all",
+      [
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": true,
+         "icd": true,
+         "monitor": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have a pacemaker or defibrillator (ICD)."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction over 50%",
+     "src": "LV ejection fraction \\>50%",
+     "test": [
+      "lvef",
+      ">=",
+      50
+     ],
+     "say": "Your ejection fraction needs to be over 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to give consent",
+     "src": "Unable or unwilling to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical need for a device that paces both sides of the heart (CRT)",
+     "src": "Clinical need for a cardiac resynchronization device",
+     "test": null
+    }
+   ]
+  },
+  "NCT05337241": {
+   "groups": [
+    "rhythm",
+    "cardiomyopathy"
+   ],
+   "short": "Saline-enhanced needle ablation for hard-to-treat ventricular tachycardia",
+   "summary": "Tests a new ablation catheter that heats heart tissue through a needle using salt water, for people whose ventricular tachycardia (a dangerous fast heart rhythm) keeps coming back despite medicine and past ablation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Heart disease that has changed the heart's structure, like scarring from a heart attack",
+     "src": "Subject has structural heart disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Repeated VT with symptoms in the last 180 days, treated by your ICD, that came back despite past ablation and a rhythm medicine like amiodarone",
+     "src": "Subject has recurrent symptomatic sustained (\\> 30 seconds) monomorphic",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Subject is at least 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "An ICD with 6 months of device records showing VT",
+     "src": "Subject has an implantable cardioverter-defibrillator (ICD)",
+     "test": [
+      "all",
+      [
+       [
+        "b32_cied",
+        "map",
+        {
+         "icd": true,
+         "pacemaker": false,
+         "monitor": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have an implanted defibrillator (ICD)."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Subject is able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "VT in a heart without structural disease (idiopathic VT)",
+     "src": "Idiopathic VT (VT occurring in subjects without structural heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The VT comes from an area of the heart the study catheter can't treat",
+     "src": "Suspected area of ablation of target clinical VT includes aortic root",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An ablation in the 4 weeks before the study ablation",
+     "src": "Subject with a prior ablation within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The VT can't be treated with the study device, as found during mapping",
+     "src": "Subject's VT is not amenable to treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only extra beats (PVCs), not VT, can be triggered during mapping",
+     "src": "Only PVCs are induced during mapping",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your usual VT can't be triggered during mapping",
+     "src": "No clinical VT induced during mapping",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A plan to use a different ablation catheter",
+     "src": "Planned use of a non-study ablation catheter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction under 20% on scans just before the ablation",
+     "src": "Subject has an LVEF \\< 20% reported on pre-ablation imaging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot inside the heart, or more than a trace of fluid around the heart, on scans before the ablation",
+     "src": "Subject with evidence of any right- or left-sided",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Atrial fibrillation or flutter without a blood thinner taken without a break for at least 3 weeks before the ablation",
+     "src": "Subjects with atrial fibrillation/flutter (paroxysmal, persistent, or permanent)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart failure symptoms at rest (NYHA class IV)",
+     "src": "Subjects with NYHA Class IV heart failure",
+     "test": [
+      "nyha",
+      "<=",
+      3
+     ],
+     "say": "You can't take part if heart failure makes you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 30",
+     "src": "Renal dysfunction with eGFR \\<30",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "A known bleeding disorder, or another condition that raises bleeding risk during the procedure",
+     "src": "likely to increase risk of periprocedural bleeding",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A known clotting disorder, or another condition that raises the risk of blood clots",
+     "src": "likely to increase risk of a thrombotic event",
+     "test": [
+      "all",
+      [
+       [
+        "b26_aps",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have antiphospholipid syndrome (APS)."
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical aortic or mitral valve, or a MitraClip",
+     "src": "Subject with a mechanical aortic valve",
+     "test": [
+      "all",
+      [
+       [
+        "b25_mech_valve",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "A flail mitral valve leaflet, or severe aortic stenosis",
+     "src": "Subject with flail mitral leaflet or severe aortic stenosis",
+     "test": [
+      "all",
+      [
+       [
+        "b26_as",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have severe aortic stenosis."
+    },
+    {
+     "kind": "cant",
+     "text": "A device that closes off the left atrial appendage (LAA occlusion)",
+     "src": "Subject with LAA occlusion device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart defect from birth, except a PFO (a small flap-like opening between the upper chambers)",
+     "src": "Subject with a congenital heart defect except patent foramen ovale",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 1 year",
+     "src": "Subject with suspected life expectancy of less than 1 year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina in the last 90 days",
+     "src": "Subject with myocardial infarction (MI) or unstable angina (UA) within previous 90 days",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart surgery or a stent procedure (PCI) in the last 90 days",
+     "src": "Subject with cardiac surgery or percutaneous coronary intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known untreated major blockage in the heart arteries, a sudden unrelated illness, or an active body-wide infection",
+     "src": "Subject with known untreated significant ischemic coronary artery disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needs a heart pump (LVAD) for the procedure",
+     "src": "Subject with left ventricular assist device planned or required",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or possibly pregnant",
+     "src": "Females who are or may potentially be pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or other reason you can't have the usual ablation medicines, including heparin and contrast dye",
+     "src": "Allergy or contraindications to the medications/agents used during a standard ablation",
+     "test": [
+      "all",
+      [
+       [
+        "b26_contrast_allergy",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a serious reaction to contrast dye."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have a heart CT scan",
+     "src": "Contraindication to cardiac CT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another drug or device study that the study doctor thinks would interfere",
+     "src": "Subject concurrently enrolled in any other investigational drug or device study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition the study doctor feels makes the study too risky or would affect the results",
+     "src": "Subject with a condition (including a chronic illness) or circumstance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing or able to do all study procedures and follow-up",
+     "src": "Subject is not willing or is unable to participate in all study procedures",
+     "test": null
+    }
+   ]
+  },
+  "NCT05047198": {
+   "groups": [
+    "rhythm",
+    "cardiomyopathy"
+   ],
+   "short": "Catheter ablation or targeted radiation for ventricular tachycardia",
+   "summary": "Compares standard catheter ablation with targeted radiation from outside the body (radio-ablation), planned with a vest of skin sensors, for ventricular tachycardia in people with weak heart pumping and a defibrillator.",
+   "kind": "Compares a new treatment with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 55 or older",
+     "src": "Patient aged ≥55 years of age",
+     "test": [
+      "age",
+      ">=",
+      55
+     ],
+     "say": "You need to be 55 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Weak heart pumping (ejection fraction 35% or less) and a defibrillator (ICD) in place",
+     "src": "Cardiomyopathy (Left ventricular ejection fraction ≤ 35% and ICD in situ)",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        "<=",
+        35
+       ],
+       [
+        "b32_cied",
+        "map",
+        {
+         "icd": true,
+         "pacemaker": false,
+         "monitor": false,
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if your ejection fraction is 35% or less and you have an ICD."
+    },
+    {
+     "kind": "need",
+     "text": "VT that keeps coming back despite a past catheter ablation",
+     "src": "Recurrent VT events despite previous CA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: VT needing treatment, with a high risk score (PAINESD 15 or more)",
+     "src": "VT events requiring intervention and PAINESD score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart failure symptoms at rest (NYHA class IV), or a heart pump (LVAD)",
+     "src": "Patients with NYHA Class IV heart failure",
+     "test": [
+      "all",
+      [
+       [
+        "nyha",
+        "<=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if heart failure makes you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to live more than a year",
+     "src": "Patients not expected to live for more than one year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past radiation treatment to the chest",
+     "src": "Patients who have previously received thoracic radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another randomized trial",
+     "src": "Patients who are enrolled in another randomized clinical trial",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another randomized treatment study."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to give consent",
+     "src": "Patients who are unable or unwilling to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Age 54 or younger",
+     "src": "Patients aged ≤54 years of age",
+     "test": [
+      "age",
+      ">=",
+      55
+     ],
+     "say": "You can't take part if you're 54 or younger."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy (all women of child bearing age",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": true,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Could get pregnant and won't use highly effective birth control during the study",
+     "src": "Women of childbearing age who refuse to use a highly effective",
+     "test": null
+    }
+   ]
+  },
+  "NCT06281977": {
+   "groups": [
+    "rhythm",
+    "critical_care"
+   ],
+   "short": "Dexmedetomidine for electrical storm in intensive care",
+   "summary": "Tests whether 48 to 72 hours of the sedative dexmedetomidine, compared with a placebo, helps people in intensive care with electrical storm (repeated dangerous fast heart rhythms).",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult admitted to intensive care with electrical storm (repeated dangerous fast heart rhythms)",
+     "src": "All patients admitted to an intensive care unit with electrical storm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shock lasting over 30 minutes not caused by the heart rhythm, needing two or more blood pressure drugs",
+     "src": "Refractory shock lasting for more than 30 minutes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe cardiogenic shock (SCAI stage D or E)",
+     "src": "SCAI class D or E cardiogenic shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiac arrest with more than 10 minutes of no or poor blood flow before joining",
+     "src": "Cardiac arrest(s) with a no-flow and low-flow total time",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Rhythm problems caused by an ongoing major heart attack (STEMI)",
+     "src": "ST-segment elevation myocardial infarction (STEMI)-induced VA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A very slow heartbeat (under 40) or serious heart block without a pacemaker, or VT caused by a slow heartbeat",
+     "src": "Bradycardia with heart rate less than 40 beats per minute",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or bad reaction to dexmedetomidine",
+     "src": "Known dexmedetomidine allergy or intolerance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Consent can't be obtained from you or a substitute decision maker",
+     "src": "Inability to obtain consent from patient or substitute decision maker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dexmedetomidine or clonidine in the 24 hours before joining",
+     "src": "Patients who have received dexmedetomidine or clonidine",
+     "test": null
+    }
+   ]
+  },
+  "NCT07777744": {
+   "groups": [
+    "rhythm"
+   ],
+   "short": "Collecting records of serious problems during VT or PVC ablation",
+   "summary": "Gathers existing hospital records from many centres on serious complications during ablation for ventricular tachycardia or extra heartbeats (PVCs), to describe who has them and how they're managed.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Centres: hospitals invited into the study group",
+     "src": "Centers : Centers participating in the present collaborative study group",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patients over 18 who had any kind of VT or PVC ablation, including repeat procedures",
+     "src": "Females and males of \\>18 years undergoing any type of VT/PVC ablation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ablation done as usual at the participating centres",
+     "src": "VT/PVC ablation (first intervention or re-do) as routinely performed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Serious complications are what's studied, like heart injury, stroke or major bleeding",
+     "src": "Severe complications, defined as hemodynamic instability",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Records from routine care, registries and cohort studies, not randomized trials",
+     "src": "Observational cohort studies, registries, retrospective cohort studies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Problems during or right after the procedure",
+     "src": "Length of follow-up: Peri-procedural complications",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Data mainly from the past 20 years",
+     "src": "Not limited to a specific time-frame",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any number of patients per centre",
+     "src": "No lower limit of patients provided per dataset",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The centre declines to take part",
+     "src": "Refusal of the center to participate.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fewer than 10 procedures in the centre's records",
+     "src": "Less than 10 procedures available in the dataset",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Key details about the patient or complication are missing",
+     "src": "Missing essential baseline characteristics",
+     "test": null
+    }
+   ]
+  },
+  "NCT07650032": {
+   "groups": [
+    "rhythm",
+    "cardiomyopathy"
+   ],
+   "short": "Ultra-low temperature cryoablation for ventricular tachycardia",
+   "summary": "Tests a new catheter that freezes heart tissue at very low temperatures to treat sustained ventricular tachycardia (a dangerous fast heart rhythm) caused by scarring in the heart muscle.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "IC 1 Male or female ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Needs catheter ablation for repeated sustained VT with symptoms, caused by scarring in the heart muscle",
+     "src": "IC 2 Patients with a clinical indication for catheter ablation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One of these: heart muscle disease after a heart attack, with ejection fraction 20% to under 50%",
+     "src": "Ischemic cardiomyopapthy (ICM) patients with prior history of myocardial infarction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: heart muscle disease not caused by blocked arteries, with scarring on an MRI or heart mapping, and ejection fraction 20% to under 50%",
+     "src": "non-ischemic cardiomyopathy (NICM) patients with scar",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: arrhythmogenic right ventricular cardiomyopathy (ARVC)",
+     "src": "Arrhythmogenic right ventricular cardiomyopathy (ARVC)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An implanted defibrillator (ICD) already in place",
+     "src": "IC 4 Has received a market-released ICD prior to enrollment",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "icd": true,
+       "pacemaker": false,
+       "monitor": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have an implanted defibrillator (ICD)."
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 recorded episode of sustained VT in the last 6 months",
+     "src": "IC 5 Patient has had at least 1 documented spontaneous episode of SMVT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one rhythm medicine like amiodarone or sotalol didn't work or caused side effects",
+     "src": "IC 6 Refractory to, or intolerant of, at least one Class III AAD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to do all study visits",
+     "src": "IC 7 Willingness, ability, and commitment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "IC 8 Willingness and ability to give an informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot inside the heart on an ultrasound in the 48 hours before the procedure",
+     "src": "EC 1 Intracardiac thrombus by TTE or TEE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scarring only on the outer surface of the heart that needs ablation from outside the heart",
+     "src": "EC 2 Presence of isolated epicardial scar(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "VT from causes like idiopathic VT, bundle branch re-entry, a single focus, a salt imbalance, active thyroid disease or another reversible cause",
+     "src": "EC 3 VTs due to any of the following causes:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "If your heart disease isn't from blocked arteries: severe valve disease, recent myocarditis, sarcoidosis, HCM, or drug- or alcohol-caused disease",
+     "src": "EC 4 NICM patients only, if any of the following apply:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any VT ablation in the 4 weeks before joining",
+     "src": "EC 5 Any VT ablation within 4 weeks prior to enrollment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than one past VT ablation, or VT surgery in the past 2 years",
+     "src": "EC 6 More than one prior",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiogenic shock, unless it's caused by non-stop VT",
+     "src": "EC 7 Cardiogenic shock, unless it is due to incessant monomorphic VT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Class IV heart failure (breathless even at rest)",
+     "src": "Class IV heart failure",
+     "test": [
+      "nyha",
+      "<=",
+      3
+     ],
+     "say": "You can't take part if heart failure makes you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "An aortic aneurysm (a bulge in the body's main artery)",
+     "src": "Aortic aneurysm",
+     "test": [
+      "b26_aorta",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have an aortic aneurysm."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart surgery or a stent procedure (PCI) in the 60 days before",
+     "src": "Previous cardiac surgery or percutaneous coronary intervention within 60 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A patch, baffle or closure device between the upper heart chambers, including a PFO closure",
+     "src": "Interatrial baffle, closure device, patch, or PFO occlusion device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bypass surgery (CABG) in the 6 months before",
+     "src": "Coronary artery bypass graft (CABG) procedure within six (6) months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina in the 60 days before",
+     "src": "Acute MI or unstable angina in the previous 60 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical mitral or aortic valve",
+     "src": "Mechanical mitral or aortic valve",
+     "test": [
+      "b25_mech_valve",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart tumour called a myxoma",
+     "src": "Cardiac myxoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major heart disease present from birth",
+     "src": "Significant congenital heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sudden illness or an active body-wide infection",
+     "src": "EC 9 Acute illness or active systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had cryoglobulinemia (abnormal blood proteins that clump in the cold)",
+     "src": "EC 10 Any previous history of cryoglobulinemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of a blood clotting or bleeding disease",
+     "src": "EC 11 History of blood clotting or bleeding disease",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "b26_aps",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder or antiphospholipid syndrome (APS)."
+    },
+    {
+     "kind": "cant",
+     "text": "Artery disease in the legs that blocks the catheter's route to the heart",
+     "src": "EC 12 Peripheral vascular disease that precludes LV access",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have heparin",
+     "src": "EC 13 Contraindication to heparin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to contrast dye that can't be managed with medicine beforehand",
+     "src": "EC 14 Allergy to radiographic contrast dye that cannot be medically managed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke, mini-stroke (TIA) or clot elsewhere in the body (not a DVT after surgery) in the 6 months before",
+     "src": "EC 15 Any prior history of documented cerebral vascular accident",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or expecting to become pregnant during the study",
+     "src": "EC 16 Pregnant, or anticipated pregnancy during study follow-up",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "In another study that could interfere with this one",
+     "src": "EC 17 Current enrollment in any other study protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor feels makes you a poor fit, like a heart pump, waiting for a heart transplant, or a terminal illness",
+     "src": "EC 18 Any other condition (e.g., ARVC with extensive free wall scarring)",
+     "test": null
+    }
+   ]
+  },
+  "NCT06965998": {
+   "groups": [
+    "vascular",
+    "blood_disorder"
+   ],
+   "short": "Full or low dose rivaroxaban for a clot in a surface leg vein",
+   "summary": "A pilot study comparing the usual low dose of the blood thinner rivaroxaban for 45 days, then a placebo for 45 days, with full-dose rivaroxaban, for a blood clot in a surface vein of the leg.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult patients age ≥ 18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A clot in a surface vein of the leg with symptoms, confirmed by ultrasound in the last 14 days",
+     "src": "Objectively confirmed diagnosis within 14 days of an acute symptomatic SVT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your doctors think a blood thinner is needed for it",
+     "src": "Anticoagulation for SVT is warranted per clinicians.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to give written consent",
+     "src": "Able and willing to provide written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another reason to take a blood thinner, like atrial fibrillation or a mechanical heart valve",
+     "src": "Other indication(s) for therapeutic or prophylactic dose anticoagulation",
+     "test": [
+      "all",
+      [
+       [
+        "b25_mech_valve",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "A deep vein clot (DVT) or lung clot (PE) in the last 6 months",
+     "src": "History of PE or DVT within 6 months",
+     "test": [
+      "b29_vte",
+      "map",
+      {
+       "recent": false,
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you had a deep vein clot or a lung clot in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 5 days of any blood thinner for this clot",
+     "src": "\\>5 days of any anticoagulants for the index SVT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing aspirin over 100 mg a day, or another platelet medicine",
+     "src": "Requires use of aspirin \\>100mg daily or other antiplatelet agents",
+     "test": [
+      "b25_antiplatelet",
+      "map",
+      {
+       "p2y12": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take clopidogrel, prasugrel or ticagrelor."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking strong medicines that interact with rivaroxaban, like ketoconazole, itraconazole, posaconazole, cobicistat or ritonavir",
+     "src": "Patients receiving concomitant systemic treatment with strong inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active bleeding, or major or clinically important bleeding in the last 30 days",
+     "src": "Active bleeding or history of CRNMB or major bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe head injury, or eye, spine or brain surgery, in the last 90 days",
+     "src": "History of severe head trauma or ophthalmic, spinal, cerebral surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart valve infection (endocarditis) now",
+     "src": "Have acute endocarditis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very low platelets, active hepatitis, or cirrhosis with serious liver damage (Child-Pugh B or C)",
+     "src": "Thrombocytopenia (platelet count \\<50,000/uL)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (creatinine clearance) under 30",
+     "src": "Creatinine clearance \\<30 ml/min.",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your kidney function number is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "A known reason you can't take rivaroxaban",
+     "src": "Known contraindication to treatment with rivaroxaban.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another treatment study that the study doctor thinks would interfere",
+     "src": "Are participating in another interventional trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breast feeding.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A known severe bleeding disease, inherited or acquired",
+     "src": "Known hereditary or acquired severe hemorrhagic disease.",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a severe bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 3 months",
+     "src": "Life expectancy \\<3 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable medical or mental health condition that would get in the way, in the study doctor's view",
+     "src": "Unstable medical or psychological condition",
+     "test": null
+    }
+   ]
+  },
+  "NCT07070089": {
+   "groups": [
+    "eye_ear",
+    "vascular"
+   ],
+   "short": "A stent in a narrowed brain vein for pulsing sound in the ear",
+   "summary": "Tests a new stent placed in a narrowed vein in the brain to treat severe pulse-synchronous tinnitus (a whooshing sound in the ear in time with your heartbeat).",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 80",
+     "src": "Male or female ≥18 - 80 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       80
+      ]
+     ],
+     "say": "You need to be 18 to 80."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent to participate in the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Severe pulse-synchronous tinnitus (THI score 58 or more) that eases when the neck vein is pressed",
+     "src": "Severe or catastrophic PST",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A narrowing of more than 50% in a transverse vein of the brain, seen on a scan, of a size the stent fits",
+     "src": "Cerebral venous sinus stenosis with the following characteristics:",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tried at least one non-invasive treatment for the tinnitus",
+     "src": "Attempted PST amelioration with at least one non-invasive therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study plan and come back for all visits",
+     "src": "Willing to comply with protocol requirements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 12 months",
+     "src": "Life expectancy \\>12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vein narrowing caused by another condition, like a brain tumour, that can be treated another way",
+     "src": "Dural cerebral venous sinus stenosis secondary to an underlying condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stent already in that vein",
+     "src": "Previously implanted stent in the target vessel",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take blood thinners, platelet medicines or clot-busting drugs",
+     "src": "Contraindication to anticoagulant and/or antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vein size outside the range the stent fits",
+     "src": "Target vessel size that does not fall within the indicated range",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergy to contrast dye or nickel",
+     "src": "History of severe allergy to contrast/contrast media or nickel",
+     "test": [
+      "all",
+      [
+       [
+        "b26_contrast_allergy",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a serious reaction to contrast dye."
+    },
+    {
+     "kind": "cant",
+     "text": "Tinnitus that doesn't beat in time with your pulse",
+     "src": "Non-pulse-synchronous tinnitus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Swelling of the optic nerve at the back of the eye (papilledema) now",
+     "src": "Current diagnosis of papilledema",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An abnormal tangle or connection between brain arteries and veins (AVM or dural AV fistula)",
+     "src": "Dural arteriovenous fistula or arteriovenous malformation",
+     "test": [
+      "all",
+      [
+       [
+        "b26_brain_vessel",
+        "map",
+        {
+         "avm": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an AVM in your brain."
+    },
+    {
+     "kind": "cant",
+     "text": "Untreated atrial fibrillation, untreated or uncontrolled high blood pressure, or other stroke risk factors",
+     "src": "History of untreated atrial fibrillation",
+     "test": [
+      "all",
+      [
+       [
+        "b08_htn",
+        "map",
+        {
+         "untreated": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have high blood pressure that isn't treated."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had a deep vein clot (DVT) or a lung clot (PE)",
+     "src": "History of deep vein thrombosis or pulmonary embolism",
+     "test": [
+      "b29_vte",
+      "is",
+      "never"
+     ],
+     "say": "You can't take part if you've ever had a deep vein clot or a lung clot."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure, an enlarged weak heart (dilated cardiomyopathy), or a heart condition from birth",
+     "src": "History of heart failure, dilated cardiomyopathy",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've been diagnosed with heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "A narrowed, torn or bulging artery (stenosis, dissection or aneurysm)",
+     "src": "Arterial stenosis, dissection, or aneurysm",
+     "test": [
+      "all",
+      [
+       [
+        "b26_brain_vessel",
+        "map",
+        {
+         "aneurysm": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an aneurysm in your brain."
+    },
+    {
+     "kind": "cant",
+     "text": "Tinnitus from causes other than the vein narrowing",
+     "src": "PST due to causes not related to cerebral venous sinus stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active body-wide infection",
+     "src": "Evidence of an active systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clot in the brain vein, or vein shape that would stop the stent being placed safely",
+     "src": "Venous sinus thrombosis, jugular compression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pouch in the brain vein (diverticulum) that needs a different treatment",
+     "src": "Cerebral venous sinus diverticulum",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ear disorders that could confuse tinnitus testing, like misophonia or hyperacusis (sound sensitivity)",
+     "src": "Otologic disorders that may confound PST assessments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clotting or bleeding problem that doesn't respond to treatment",
+     "src": "Hypercoagulable state or hemorrhagic or coagulation deficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the past 6 months",
+     "src": "Suffered a stroke within the past 6 months",
+     "test": [
+      "stroke_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you had a stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count under 100,000",
+     "src": "Platelet count \\<100x109/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another research study of a treatment",
+     "src": "Participation in another investigational protocol",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "A weakened immune system",
+     "src": "Immuno-compromised",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or nursing women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions that, in the study doctor's view, make the procedure unsafe or less effective",
+     "src": "Other clinical conditions, that in the opinion of the Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to understand or give consent",
+     "src": "Incapacitated, mentally compromised",
+     "test": null
+    }
+   ]
+  },
+  "NCT05848284": {
+   "groups": [
+    "valve",
+    "hf"
+   ],
+   "short": "VDyne catheter valve replacement for a leaky tricuspid valve",
+   "summary": "Tests the VDyne valve, put in through a vein, to replace a severely leaking tricuspid heart valve in people with symptoms.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Severe leaking of the tricuspid valve, with symptoms",
+     "src": "Symptomatic severe tricuspid valve regurgitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure symptoms at least with ordinary activity (NYHA class II or higher); if class IV, you must be able to walk",
+     "src": "NYHA class ≥ II.",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You can only take part if heart failure symptoms limit you at least with ordinary activity."
+    },
+    {
+     "kind": "need",
+     "text": "On proper heart failure treatment, including a water pill (diuretic), for at least 30 days before the procedure",
+     "src": "Subject is adequately treated with medical therapy for heart failure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The heart team recommends you for the VDyne valve",
+     "src": "Heart Team determines patient is a recommended candidate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "Age \\>18 years at time of index procedure.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Study review committees confirm you're suitable for the device",
+     "src": "Clinical Screening Committee (CSC) and Imaging Core Labs confirm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart or blood vessel anatomy not suitable for the device",
+     "src": "Patient anatomy (cardiac and vascular) is not suitable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take the blood thinners or platelet medicines needed during or after the procedure",
+     "src": "Intolerance to procedural anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to nickel or titanium",
+     "src": "Hypersensitivity to nickel or titanium",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction under 30%",
+     "src": "Left Ventricular Ejection Fraction (LVEF) \\<30%.",
+     "test": [
+      "lvef",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your ejection fraction is under 30%."
+    },
+    {
+     "kind": "cant",
+     "text": "Severely weak right side of the heart",
+     "src": "Severe RV dysfunction.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major abnormalities of the tricuspid valve or its supporting structures",
+     "src": "Significant abnormalities of the tricuspid valve",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sepsis or a heart valve infection (endocarditis) in the last 6 months",
+     "src": "Sepsis including active infective endocarditis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clot, growth or mass in the right side of the heart or on the tricuspid valve",
+     "src": "Right ventricular, atrial thrombus, vegetation or mass",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe calcium build-up on the tricuspid valve",
+     "src": "Severe tricuspid annular or leaflets calcification.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very high blood pressure in the lungs (over 70)",
+     "src": "Systolic pulmonary hypertension with systolic pulmonary artery pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had rheumatic fever",
+     "src": "History or rheumatic fever",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major heart artery disease that needs treatment",
+     "src": "Significant coronary artery disease requiring treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any surgery or procedure planned in the 30 days before or after the implant, like bypass, a stent or an ablation",
+     "src": "Any planned surgery or interventional procedure within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe narrowing of a neck artery (over 70%) with symptoms that hasn't been treated",
+     "src": "Unresolved severe symptomatic carotid stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A CRT device or other pulse generator put in during the 60 days before",
+     "src": "Cardiac resynchronization therapy device or implantable pulse generator implanted within 60 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pacemaker wires that would get in the way of the new valve",
+     "src": "Permanent pacing leads that will interfere",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shock or unstable circulation needing heart-support drugs or devices at the time of the procedure",
+     "src": "Cardiogenic shock or hemodynamic instability requiring inotropes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past tricuspid valve surgery or device that would block the new valve",
+     "src": "Prior tricuspid valve surgery or catheter-based therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another heart valve problem that needs treatment",
+     "src": "Significant valvular heart disease requiring intervention other than the tricuspid valve.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known major hole between heart chambers (shunt)",
+     "src": "Known significant intracardiac shunt",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or mini-stroke (TIA) in the 6 months before the procedure",
+     "src": "Cerebrovascular accident (stroke, TIA) within 6 months",
+     "test": [
+      "stroke_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe lung disease, like severe COPD, or using home oxygen or steroid pills all the time",
+     "src": "Severe lung disease (severe COPD or continuous use of home oxygen or oral steroids).",
+     "test": [
+      "all",
+      [
+       [
+        "b15_oxygen",
+        "map",
+        {
+         "most": false
+        }
+       ],
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use oxygen most of the day or take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack in the last 30 days",
+     "src": "Acute myocardial infarction (AMI) within 30 days.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 30, or on dialysis",
+     "src": "Significant renal dysfunction (eGFR\\<30",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 30 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage liver disease",
+     "src": "End-stage liver disease (MELD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding that needed a transfusion in the last 30 days",
+     "src": "Bleeding requiring transfusion within prior 30 days.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clotting problem that can't be managed with medicine",
+     "src": "Coagulopathy or other clotting disorder that cannot be medically managed.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term medicine that weakens the immune system, or another condition that slows healing",
+     "src": "Chronic immunosuppression or other condition that could impair healing response.",
+     "test": [
+      "all",
+      [
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Low white cells, long-term anemia (hemoglobin under 9), low platelets, or a bleeding or clotting disorder",
+     "src": "Any of the following: leukopenia, chronic anemia",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling to receive blood products",
+     "src": "Unwilling to receive blood products.",
+     "test": [
+      "b07_transfusion",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you would refuse a blood transfusion."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or reaction to procedure medicines, like contrast dye, that can't be managed",
+     "src": "Known hypersensitivity or contraindication to procedural or post-procedural medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 12 months because of other illnesses",
+     "src": "Life expectancy less than 12 months due to non-cardiac comorbidities.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The treatment isn't expected to help",
+     "src": "Treatment is not expected to provide benefit (futile).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Injecting drugs now (you must be free of drug use for over 1 year)",
+     "src": "Current IV Drug user",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant, breastfeeding, or planning a pregnancy in the next 12 months",
+     "src": "Pregnant, lactating or planning pregnancy within next 12 months.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in a vulnerable group, like a minor, someone with thinking problems, a prisoner, or a student or employee of the study team",
+     "src": "Vulnerable patient groups",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another drug or device study that could interfere",
+     "src": "Currently participating in an investigational drug or device trial",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study testing a drug or device."
+    },
+    {
+     "kind": "cant",
+     "text": "You or your guardian can't or won't give written consent",
+     "src": "Patient (or legal guardian) unable or unwilling to provide written",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to do the study tests and follow-up visits",
+     "src": "Patient unable or unwilling to comply with study required testing",
+     "test": null
+    }
+   ]
+  },
+  "NCT07171060": {
+   "groups": [
+    "valve",
+    "hf"
+   ],
+   "short": "Laplace catheter valve replacement for a leaky tricuspid valve",
+   "summary": "An early study testing the Laplace valve, put in through a neck vein, to replace a severely leaking tricuspid heart valve in people aged 60 to 90 with symptoms.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 to 90",
+     "src": "60 - 90 years of age at the time of the study procedure",
+     "test": [
+      "age",
+      "between",
+      [
+       60,
+       90
+      ]
+     ],
+     "say": "You need to be 60 to 90."
+    },
+    {
+     "kind": "need",
+     "text": "Tricuspid valve leaking with symptoms despite at least 30 days of the best heart medicines",
+     "src": "Symptomatic tricuspid regurgitation despite being adequately treated",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Severe, massive or torrential tricuspid leaking on a heart ultrasound",
+     "src": "Severe, massive or torrential tricuspid regurgitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The heart team and a selection committee find you suitable",
+     "src": "Candidate felt suitable for transcatheter tricuspid valve replacement",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your anatomy fits the device, including access through the neck vein",
+     "src": "Anatomically suitable for the Laplace TTVR system",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You or your legal representative give consent and agree to all follow-up visits",
+     "src": "Subject or legally authorized representative has provided informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 12 months",
+     "src": "Estimated life expectancy of less than 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure in the lungs (over 65)",
+     "src": "Systolic pulmonary artery pressure \\> 65mmHg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High resistance in the lung blood vessels (PVR over 5 Wood units)",
+     "src": "PVR \\>5 Wood units",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden worsening with low blood pressure, or heart-support drugs or devices in the last 30 days",
+     "src": "Acutely decompensated defined as hypotension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe COPD needing home oxygen, or long-term home oxygen use",
+     "src": "Severe COPD dependent on home oxygen or chronic home oxygen use",
+     "test": [
+      "b15_oxygen",
+      "map",
+      {
+       "most": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use oxygen at home most of the day."
+    },
+    {
+     "kind": "cant",
+     "text": "Severely weak right side of the heart on ultrasound",
+     "src": "Echocardiographic evidence of severe right ventricular dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe narrowing or leaking of another heart valve that needs treatment",
+     "src": "Severe aortic, mitral and/or pulmonic valve stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A new or untreated mass, clot or growth in the right side of the heart or the large vein above it",
+     "src": "New or untreated right heart chamber",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major heart disease from birth, like a large hole between the upper chambers",
+     "src": "Presence of significant congenital heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or reason you can't take aspirin, clopidogrel, heparin, blood thinners or nitinol metal, that can't be treated",
+     "src": "Untreatable hypersensitivity or contraindication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney problems (eGFR under 25) or long-term dialysis",
+     "src": "Severe renal insufficiency defined as eGFR \\<25",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        25
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 25 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Illegal drug use in the last 5 years",
+     "src": "Current history (within last 5 years) of illicit drug use.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart procedure, heart surgery or neck artery surgery in the last 30 days, or a new CRT, ICD or leadless pacemaker in the last 90 days",
+     "src": "Any percutaneous cardiovascular intervention, cardiovascular surgery, or carotid surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery or a procedure needed in the 30 days after, or heart surgery planned in the next 12 months",
+     "src": "Need for emergent, urgent or planned surgery or intervention within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or other major brain blood vessel event in the 90 days before",
+     "src": "Stroke or other major cerebrovascular event within 90-days",
+     "test": [
+      "stroke_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you had a stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Untreated heart artery disease that needs a stent or bypass, or a heart attack or acute coronary syndrome in the last 30 days",
+     "src": "Untreated clinically significant coronary artery disease requiring revascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stomach or bowel bleeding in the last 30 days, or a reason you can't take blood thinner pills",
+     "src": "Active or recent GI bleed within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding disorders, including platelet counts that are too low or too high",
+     "src": "Bleeding disorders including thrombocytopenia",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term anemia that needs transfusions (hemoglobin under 9)",
+     "src": "Transfusion dependent chronic anemia",
+     "test": [
+      "b03_rbc_tx",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you need regular red blood cell transfusions."
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant now, or planning a pregnancy in the next 12 months",
+     "src": "Current or planned pregnancy within next 12 months",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart valve infection in the last 90 days, or sepsis or another infection needing antibiotics in the last 30 days",
+     "src": "Active or recent endocarditis within last 90 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past tricuspid repair or replacement, or another device that would get in the way of the new valve",
+     "src": "Prior tricuspid repair or tricuspid replacement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study of an unapproved device, or of a heart drug",
+     "src": "Participation in another pre-market investigational device study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other medical, social or mental health conditions that, in the study doctor's view, would limit taking part",
+     "src": "Presence of other anatomic or comorbid conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction under 30%",
+     "src": "Left ventricular ejection fraction (LVEF) \\< 30%",
+     "test": [
+      "lvef",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your ejection fraction is under 30%."
+    },
+    {
+     "kind": "cant",
+     "text": "A deep vein clot (DVT) or lung clot (PE) in the last 6 months",
+     "src": "Deep vein thrombosis or pulmonary embolism within last 6 months",
+     "test": [
+      "b29_vte",
+      "map",
+      {
+       "recent": false,
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you had a deep vein clot or a lung clot in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe cirrhosis of the liver (Child-Pugh C)",
+     "src": "Child-Pugh C cirrhosis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have a heart ultrasound through the throat (TEE)",
+     "src": "Contraindication or inability to complete TEE",
+     "test": null
+    }
+   ]
+  },
+  "NCT06611579": {
+   "groups": [
+    "valve",
+    "hf"
+   ],
+   "short": "MonarQ catheter valve replacement for a leaky tricuspid valve",
+   "summary": "Tests the inQB8 MonarQ valve, put in by catheter, to replace a severely leaking tricuspid heart valve in people with symptoms.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Your anatomy fits the device",
+     "src": "Anatomically suitable for the MonarQ TTVR System",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Severe or worse tricuspid valve leaking, with symptoms",
+     "src": "Symptomatic, tricuspid regurgitation (TR) that is severe or greater",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On proper heart failure treatment",
+     "src": "Adequately treated for heart failure based upon medical standards",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stable blood pressure and circulation",
+     "src": "Hemodynamically stable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing emergency or urgent surgery, heart surgery planned in the next 12 months, or a heart catheter procedure planned in the next 90 days",
+     "src": "Need for emergent or urgent surgery for any reason",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure that needs or needed advanced treatment, like a heart pump or transplant",
+     "src": "Refractory Heart Failure (HF) that requires or required advanced intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any condition that the study doctor thinks would stop you finishing the study",
+     "src": "Any condition, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study of an unapproved medicine, biologic or device now",
+     "src": "Currently participating in another investigational biologic, drug or device study",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study testing a treatment."
+    }
+   ]
+  },
+  "NCT05734404": {
+   "groups": [
+    "neuro_other",
+    "immune_other"
+   ],
+   "short": "Long-term study of vasculitis of the brain and spinal cord",
+   "summary": "Follows people with primary central nervous system vasculitis (inflamed blood vessels only in the brain and spinal cord) over time, to learn about the disease, its treatments and outcomes.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Meets the diagnostic criteria for vasculitis of the brain and spinal cord (all three points below)",
+     "src": "Diagnostic criteria for CNSV",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A nerve or brain problem that came on during life and has no other explanation",
+     "src": "The presence of an acquired and otherwise unexplained neurologic deficit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signs of blood vessel inflammation in the brain or spinal cord on a blood vessel scan or a biopsy",
+     "src": "The presence of either classic angiographic or histopathologic features",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No vasculitis elsewhere in the body, and no other condition that could explain the findings",
+     "src": "No evidence of systemic vasculitis",
+     "test": [
+      "all",
+      [
+       [
+        "b29_vasculitis",
+        "map",
+        {
+         "egpa": false,
+         "gpa_mpa": false,
+         "gca": false,
+         "takayasu": false,
+         "pan": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you don't have a body-wide vasculitis like GPA, MPA, EGPA, giant cell arteritis, Takayasu or PAN."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling to sign consent",
+     "src": "Unwilling to sign informed consent.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07759635": {
+   "groups": [
+    "healthy",
+    "repro_other"
+   ],
+   "short": "Effect of the morning-after pill (Plan B) on blood vessels",
+   "summary": "Tests the short-term effects of one dose of Plan B (levonorgestrel 1.5 mg) on blood clotting markers, blood pressure and artery function in healthy young women, compared with a placebo.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Provide written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Female and not yet through menopause",
+     "src": "Pre-menopausal female.",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "b01_menopause",
+        "map",
+        {
+         "pre": true,
+         "post": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're female and haven't gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 35",
+     "src": "18 - 35 years of age.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       35
+      ]
+     ],
+     "say": "You need to be 18 to 35."
+    },
+    {
+     "kind": "need",
+     "text": "No hormonal birth control for at least 3 months",
+     "src": "Naturally cycling (i.e., not using any form of hormonal contraception",
+     "test": [
+      "b35_hormonal_bc",
+      "is",
+      "no"
+     ],
+     "say": "You can only take part if you haven't used hormonal birth control in the last 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Regular periods, with cycles of 21 to 45 days",
+     "src": "Eumenorrheic (i.e., experiencing a predictable menstrual cycle",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Live near Hamilton, or able to visit McMaster University for study visits",
+     "src": "In the surrounding Hamilton area",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant",
+     "src": "Not pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to levonorgestrel or any ingredient in the pill or placebo, like lactose or potato starch",
+     "src": "Known hypersensitivity to the active substance levonorgestrel",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known or possible pregnancy",
+     "src": "Known or suspected pregnancy.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Sex in the last 72 hours that could lead to an unwanted pregnancy",
+     "src": "At risk of the development of unwanted pregnancy within the past 72 hours.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known, suspected or past heart, blood vessel, metabolic, or muscle and bone disease",
+     "src": "Known, suspected, or history of cardiovascular, metabolic, or musculoskeletal disease.",
+     "test": [
+      "all",
+      [
+       [
+        "b58_cvd",
+        "is",
+        "no"
+       ],
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart or blood vessel disease or diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Unexplained abnormal vaginal bleeding",
+     "src": "Undiagnosed abnormal vaginal bleeding.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that change how Plan B works, like HIV medicines, seizure medicines, some antibiotics, rifampin, ulipristal or St John's wort",
+     "src": "Use of anti-HIV drugs, anticonvulsant drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Migraine now or in the past",
+     "src": "Active or history of migraine.",
+     "test": [
+      "b62_migraine",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with migraine."
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition or factor that rules out Plan B",
+     "src": "A condition or factor that would prevent the use of Plan B",
+     "test": null
+    }
+   ]
+  }
+ }
+}

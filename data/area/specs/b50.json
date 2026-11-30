@@ -1,0 +1,6503 @@
+{
+ "batch": "b50",
+ "facts": {
+  "b50_ad_failed": {
+   "ask": "In your current episode of depression, how many antidepressants have you tried that didn't help enough, or that you had to stop because of side effects?",
+   "type": "range",
+   "label": "Antidepressants that didn't work",
+   "options": [
+    {
+     "label": "None",
+     "lo": 0,
+     "hi": 0
+    },
+    {
+     "label": "1",
+     "lo": 1,
+     "hi": 1
+    },
+    {
+     "label": "2",
+     "lo": 2,
+     "hi": 2
+    },
+    {
+     "label": "3",
+     "lo": 3,
+     "hi": 3
+    },
+    {
+     "label": "4 or more",
+     "lo": 4,
+     "hi": 99
+    }
+   ],
+   "help": "Count each different medicine once, not dose changes. Count a medicine added to boost an antidepressant, like aripiprazole or lithium, as one more. Your doctor or pharmacist can help you count.",
+   "phrases": {
+    "topic": "how many antidepressants haven't worked for you in this episode",
+    "v": {
+     "0": "no antidepressant has failed for you in this episode",
+     "1": "1 antidepressant hasn't worked for you in this episode",
+     "2": "2 antidepressants haven't worked for you in this episode",
+     "3": "3 antidepressants haven't worked for you in this episode",
+     "4": "4 or more antidepressants haven't worked for you in this episode"
+    }
+   }
+  }
+ },
+ "trials": {
+  "NCT06681649": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Follow-up clinic for ICU survivors and their caregivers",
+   "summary": "Tests whether follow-up visits at an ICU follow-up clinic after leaving intensive care help survivors and their family caregivers, compared with usual care.",
+   "kind": "Tests a new way of organizing follow-up care",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "ICU survivors: age 18 or older",
+     "src": "Adult patients (age greater than or equal to 18 years)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "ICU survivors: expected to live at least 6 months, as judged by the doctor",
+     "src": "Life expectancy greater than or equal to 6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "ICU survivors: an ICU stay of 4 days or more, or one with a breathing machine, a tracheostomy or delirium (sudden confusion), or no family doctor",
+     "src": "High risk for long-term functional sequelae following ICU discharge",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to get email or mail to fill in follow-up questionnaires",
+     "src": "access to email or mail to complete follow-up questionnaires",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "ICU survivors: a family member or friend who helps care for you",
+     "src": "presence of an informal caregiver",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Caregivers: a family member or friend who cares for an ICU survivor in the study",
+     "src": "Informal caregiver (e.g., spouse, offspring) for ICU survivor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Caregivers: age 18 or older",
+     "src": "Adult (age greater than or equal to 18 years)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Brain, nerve or communication problems that would stop you doing the follow-up tests or focus groups",
+     "src": "Neurological or communication difficulties which would preclude",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to speak and read English",
+     "src": "Inability to speak or read English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't speak and read English."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent, and no substitute decision maker to give it for you",
+     "src": "Failure to provide consent/failure to have consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT05713877": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Melatonin for delirium in intensive care",
+   "summary": "Tests whether melatonin helps adults in intensive care who have delirium (sudden confusion). Some people get a placebo (a liquid with no medicine).",
+   "kind": "Tests a medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and in the intensive care unit",
+     "src": "Patients aged 18 years or older admitted to the intensive care unit",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to stay in intensive care more than 48 hours",
+     "src": "Anticipated ICU stay",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Delirium found on an ICU screening score (ICDSC 4 or more) in the 48 hours before joining",
+     "src": "ICDSC score greater than or equal to 4",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to melatonin or the liquid it is mixed in",
+     "src": "Known allergy or hypersensitivity to melatonin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Melatonin in the 24 hours before joining",
+     "src": "Use of melatonin within 24 hours prior",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe brain injury (bleeding or trauma), severe dementia, advanced brain-wasting disease, or confusion caused by liver failure",
+     "src": "Presence of severe structural brain injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia, bipolar disorder, depression with psychosis, confusion caused by kidney failure, or alcohol withdrawal",
+     "src": "Diagnosis of schizophrenia, bipolar affective disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures happening now, coma, loss of language (aphasia) or severe intellectual disability",
+     "src": "Presence of active seizures, coma, aphasia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to live through the short term",
+     "src": "Limited short-term vital prognosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Delirium that started before the ICU stay",
+     "src": "Diagnosis of delirium prior to ICU admission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to take medicine by mouth or feeding tube",
+     "src": "Absolute contraindication to receive enteral medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to understand or speak English or French",
+     "src": "Inability to understand or speak English or French",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Total blindness",
+     "src": "Total blindness.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06002113": {
+   "groups": [
+    "critical_care",
+    "surgery_anesthesia"
+   ],
+   "short": "A tool to discuss goals of care with patients 80 and older in hospital",
+   "summary": "Tests whether a goals-of-care decision tool helps people aged 80 or older in hospital make informed choices about resuscitation and life support, compared with usual care.",
+   "kind": "Tests a new way of making care decisions",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 80 or older and in hospital on a ward for a sudden medical or surgical problem",
+     "src": "Hospitalized patients ≥ 80 years old",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        80
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 80."
+    },
+    {
+     "kind": "need",
+     "text": "Your current wishes (code status) include some life-sustaining treatments",
+     "src": "CODE STATUS preferences include any life sustaining therapies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In hospital for at least 24 hours",
+     "src": "Duration of admission ≥ 24 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks English, or has a translator",
+     "src": "English speaking, or translator present",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to make your own decisions, or have a substitute decision maker",
+     "src": "Competent patient or substitute decision maker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your doctor, you or your substitute decision maker says no",
+     "src": "Treating physician, patient, or substitute decision maker declines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your recorded wishes are for comfort or supportive care only",
+     "src": "Documented resuscitation preferences for comfort",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A new diagnosis of a life-limiting illness during this hospital stay, like cancer that has spread",
+     "src": "New diagnosis of life-limiting illness on this hospital admission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not stable, in intensive care, or on life support now (breathing machine, emergency dialysis, or medicines to support blood pressure)",
+     "src": "Clinically unstable, admitted to an intensive care unit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Coming back to hospital after a stay already counted in the study",
+     "src": "Readmission after index hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term breathing machine through a tracheostomy, or regular dialysis, for more than 90 days",
+     "src": "Pre-existing need for chronic mechanical ventilation",
+     "test": null
+    }
+   ]
+  },
+  "NCT07562048": {
+   "groups": [
+    "critical_care",
+    "child_health"
+   ],
+   "short": "Cuddling for pain and agitation in children in intensive care",
+   "summary": "Tests whether cuddling by a parent or caregiver eases pain and agitation in children in paediatric intensive care, compared with usual care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Expected to stay in hospital more than 48 hours",
+     "src": "expected duration of admission of",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in this study before",
+     "src": "Previously enrolled",
+     "test": null
+    }
+   ]
+  },
+  "NCT06547021": {
+   "groups": [
+    "dementia"
+   ],
+   "short": "Mild electrical brain stimulation with brain exercises for dementia",
+   "summary": "Compares different kinds of mild electrical brain stimulation (tDCS and tACS), paired with thinking exercises, in older adults with dementia. Some people get a sham (inactive) stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A memory and thinking test (MoCA) score between 5 and 24",
+     "src": "MoCA score between 5 and 24",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 50 to 95",
+     "src": "Between the age of 50 and 95 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       50,
+       95
+      ]
+     ],
+     "say": "You need to be between 50 and 95."
+    },
+    {
+     "kind": "cant",
+     "text": "Parkinson's, Huntington's, aphasia, intellectual disability, major depression or anxiety, bipolar, schizophrenia or another major mood disorder",
+     "src": "Being diagnosed with Parkinson's, Parkinsonian dementia",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "map",
+        {
+         "pd": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease, bipolar disorder, schizophrenia or major depression now."
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy or seizures in the past",
+     "src": "Having a History of epileptic seizures or epilepsy",
+     "test": [
+      "b10_seizures",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had seizures or epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate well in English",
+     "src": "Inability to adequately communicate in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't communicate well in English."
+    },
+    {
+     "kind": "cant",
+     "text": "Vision or hearing problems bad enough to affect thinking tests",
+     "src": "Impaired vision or hearing severe enough",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A current alcohol or drug use disorder",
+     "src": "Current substance abuse disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an alcohol or drug use disorder now."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another treatment study for dementia",
+     "src": "Currently participating in another therapeutic study",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another treatment study for dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A change to your medicines for Alzheimer's, dementia or depression",
+     "src": "Change to medication for Alzheimer",
+     "test": null
+    }
+   ]
+  },
+  "NCT06888713": {
+   "groups": [
+    "dementia"
+   ],
+   "short": "Home sensors to track daily activities for older adults with memory problems",
+   "summary": "Tests whether remote monitoring of daily activities with home sensors helps home care services for older adults with memory or thinking problems who live alone.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Older than 65",
+     "src": "be an older adult",
+     "test": [
+      "age",
+      ">",
+      65
+     ],
+     "say": "You need to be older than 65."
+    },
+    {
+     "kind": "need",
+     "text": "Memory or thinking problems noted in your medical record",
+     "src": "have cognitive deficits as reported in the medical record",
+     "test": [
+      "all",
+      [
+       [
+        "b45_cog_status",
+        "map",
+        {
+         "normal": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have memory or thinking problems."
+    },
+    {
+     "kind": "need",
+     "text": "Living alone at home",
+     "src": "live alone, at home",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting public home care services from one of the study's health centres (CIUSSS)",
+     "src": "be a care recipient of home care services",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks French or English",
+     "src": "speak French or English",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No exclusions are listed",
+     "src": "None",
+     "test": null
+    }
+   ]
+  },
+  "NCT06093126": {
+   "groups": [
+    "dementia",
+    "sleep"
+   ],
+   "short": "Lemborexant for insomnia in one person with early-onset dementia",
+   "summary": "A single-patient trial testing whether the sleep medicine lemborexant helps insomnia in a person with early-onset dementia chosen by their own doctor.",
+   "kind": "Tests a medicine already in use",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Early-onset dementia with a lot of insomnia, as identified by the study doctor",
+     "src": "Identified by clinician investigator to have early-onset dementia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sleep disorder that rules out this type of sleep medicine (an orexin blocker), like narcolepsy",
+     "src": "Known sleep disorders that are contraindications",
+     "test": null
+    }
+   ]
+  },
+  "NCT06933667": {
+   "groups": [
+    "dementia",
+    "healthy"
+   ],
+   "short": "Brain health programs to lower dementia risk for adults 50 and older",
+   "summary": "People 50 or older without dementia get a personal dementia risk report, then join programs for exercise, brain-healthy eating, mental activity, social connection and well-being. The study tracks changes in risk and thinking.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 or older",
+     "src": "Aged 50 years or older",
+     "test": [
+      "age",
+      ">=",
+      50
+     ],
+     "say": "You need to be at least 50."
+    },
+    {
+     "kind": "need",
+     "text": "Fluent enough in English for the tests and programs",
+     "src": "Sufficiently fluent in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be fluent enough in English."
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosis of dementia",
+     "src": "Diagnosis of dementia.",
+     "test": [
+      "b09_dementia",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with dementia."
+    }
+   ]
+  },
+  "NCT05002309": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Talk therapy (CBT) or an antidepressant as first treatment for youth depression",
+   "summary": "For people aged 12 to 25 with recent, untreated depression, compares cognitive behavioural therapy (CBT) with an antidepressant to learn who does better with which.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 12 to 25",
+     "src": "Age 12-25 years",
+     "test": [
+      "age",
+      "between",
+      [
+       12,
+       25
+      ]
+     ],
+     "say": "You need to be between 12 and 25."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression that started in the last 12 months and is your main problem",
+     "src": "Diagnosis of major depressive disorder, onset of the major",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": true,
+         "remission": false
+        }
+       ],
+       [
+        "years_dx",
+        "<=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you are depressed now and your depression started in the last 12 months."
+    },
+    {
+     "kind": "need",
+     "text": "Treatment part only: at least moderate depression on rating scales (CDRS-R 40+ or MADRS 20+); others can still join the follow-up part",
+     "src": "An additional inclusion criterion for entering Stage 1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to talk well enough to take part in talk therapy",
+     "src": "Verbal ability sufficient to participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past mania or hypomania, a psychotic disorder, autism, intellectual disability, a mental disorder from another illness, or active substance use",
+     "src": "Personal history of a manic or hypomanic episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_autism",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_intellectual",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia, autism or an intellectual disability."
+    },
+    {
+     "kind": "cant",
+     "text": "Any depression treatment for 4 weeks or more before, or taking an antipsychotic, antidepressant or mood stabilizer now",
+     "src": "Previous trial of any treatment for major depressive disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take an antidepressant now."
+    },
+    {
+     "kind": "cant",
+     "text": "A change to any mental health medicine in the past 6 weeks (including stimulants, sleep or anxiety medicines), or 4 or more CBT sessions",
+     "src": "Recent (past 6 weeks) change in any psychotropic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or breastfeeding. If participants",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT06152705": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Brain-scan-guided vs standard magnetic stimulation (iTBS) for depression",
+   "summary": "For adults with depression referred for rTMS, compares theta-burst stimulation aimed using each person's own brain scan with stimulation aimed the standard way. Everyone gets active treatment for 6 weeks.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Joining by choice and able to consent",
+     "src": "voluntary and competent to consent to study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults aged 18 years old or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Can speak and read English",
+     "src": "can speak and read English,",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to speak and read English."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression is your main problem now, without psychosis (confirmed by a study interview)",
+     "src": "primary and/or predominant diagnosis of major depressive episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": true,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have major depression and are depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 antidepressant at a proper dose hasn't helped in this episode",
+     "src": "depressive symptoms have not improved after ≥ 1 adequate dose",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 1 antidepressant in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "At least moderate depression (Hamilton score of 15 or more)",
+     "src": "moderate symptoms in the current depressive episode as indexed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Referred for rTMS by your own doctor, and you chose to have it",
+     "src": "have been referred to rTMS treatment by their treating physician",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep to the treatment schedule",
+     "src": "are able to adhere to treatment schedule",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No changes to mental health medicines (including prescribed cannabis) or talk therapy for at least 4 weeks",
+     "src": "have stable psychotropic medications (including prescribed cannabis)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If 65 or older: a memory test (MMSE) score of 24 or more",
+     "src": "have an education-adjusted score of ≥ 24",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar I or II disorder",
+     "src": "diagnosis of bipolar I or II disorder, based on the DSM-5",
+     "test": [
+      "b11_bipolar",
+      "map",
+      {
+       "bp1": false,
+       "bp2": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A moderate or severe alcohol or drug use disorder now or in the last 3 months (not caffeine or nicotine; mild cannabis or alcohol use disorder is OK)",
+     "src": "substance (excluding caffeine or nicotine) or alcohol use disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a moderate or severe alcohol or drug use disorder in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Using street drugs, or cannabis that isn't medical, now (checked with a urine test)",
+     "src": "current use of illegal substances or cannabis (unless medical use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major medical or brain illness that isn't stable, like uncontrolled diabetes or kidney problems",
+     "src": "have a concomitant major unstable medical or neurologic illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression caused by a physical problem, like a thyroid problem",
+     "src": "organic cause to the depressive symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of suicide right now, or danger from not looking after yourself",
+     "src": "acute suicidality or threat to life from self-neglect",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or thinking of getting pregnant during treatment",
+     "src": "are pregnant or breastfeeding, or thinking of becoming pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have TMS, like past epilepsy or seizures, a metal implant in the head, or a pacemaker",
+     "src": "have a specific contraindication for TMS",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures or epilepsy, or have a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to stay on your current antidepressant plan",
+     "src": "unwilling to maintain current antidepressant regimen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 1 mg of lorazepam (Ativan) a day, or the same amount of a similar medicine",
+     "src": "are taking more than 1 mg of lorazepam per day",
+     "test": [
+      "b47_benzo",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take more than 1 mg a day of lorazepam or a similar medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study team thinks would make it hard to finish the study",
+     "src": "any other condition that, in the opinion of the investigators",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any reason you can't have an MRI",
+     "src": "any contraindications for MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "ECT that didn't help in this episode of depression (ECT that failed in an earlier episode is OK)",
+     "src": "have failed a course of ECT within the current depressive episode",
+     "test": [
+      "b11_ect_fail",
+      "map",
+      {
+       "current": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if ECT didn't help during your current depression."
+    }
+   ]
+  },
+  "NCT06528938": {
+   "groups": [
+    "depression",
+    "child_health"
+   ],
+   "short": "Three-times-a-day vs daily magnetic stimulation (TBS) for teen depression",
+   "summary": "For people aged 16 to 19 with depression that hasn't improved with an antidepressant, compares brain-scan-guided theta-burst stimulation given 3 times a day with the standard once a day.",
+   "kind": "Compares two schedules of a treatment already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Joining by choice and able to consent",
+     "src": "Voluntary and competent to consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 16 to 19",
+     "src": "Ages 16-19 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       16,
+       19
+      ]
+     ],
+     "say": "You need to be between 16 and 19."
+    },
+    {
+     "kind": "need",
+     "text": "Can speak and read English",
+     "src": "Can speak and read English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to speak and read English."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression is your main problem now, without psychosis (confirmed by a study interview)",
+     "src": "Primary and/or predominant diagnosis of major depressive episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": true,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have major depression and are depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 antidepressant at a proper dose hasn't helped in this episode",
+     "src": "Depressive symptoms have not improved after ≥ 1 adequate dose",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 1 antidepressant in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "At least moderate depression (CDRS-R score of 40 or more)",
+     "src": "Moderate symptoms in the current depressive episode, indexed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep to the treatment schedule",
+     "src": "Are able to adhere to the treatment schedule.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No changes to mental health medicines or talk therapy for at least 4 weeks",
+     "src": "Have stable psychotropic medications and/or psychotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar I or II disorder",
+     "src": "Diagnosis of bipolar I or II disorder, based on the Diagnostic",
+     "test": [
+      "b11_bipolar",
+      "map",
+      {
+       "bp1": false,
+       "bp2": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe alcohol or drug misuse now or in the last 3 months (not caffeine or nicotine; mild cannabis or alcohol use is OK)",
+     "src": "(excluding caffeine or nicotine) or alcohol abuse/dependence",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a moderate or severe alcohol or drug use problem in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Using street drugs or cannabis now (checked with a urine test)",
+     "src": "Current use of illegal substances or cannabis confirmed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major medical or brain illness that isn't stable, like uncontrolled diabetes or kidney problems",
+     "src": "Concomitant unstable major medical or neurological disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression caused by a physical problem, like a thyroid problem",
+     "src": "Organic cause of depressive symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of suicide right now, or danger from not looking after yourself",
+     "src": "Acute suicidality or life-threatening due to self-neglect",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or planning to get pregnant during treatment",
+     "src": "Are pregnant or breastfeeding, or plan to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have TMS or an MRI, like past epilepsy or seizures, a metal implant in the head, or a pacemaker",
+     "src": "Have a specific contraindication to TMS and/or MRI",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": false
+        }
+       ],
+       [
+        "mri_ok",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures or epilepsy, have a pacemaker, or can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to stay on your current antidepressant plan",
+     "src": "Unwilling to maintain the current antidepressant regimen.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 1 mg of lorazepam (Ativan) a day, or the same amount of a similar medicine",
+     "src": "Taking more than 1 mg/day of lorazepam or equivalent.",
+     "test": [
+      "b47_benzo",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take more than 1 mg a day of lorazepam or a similar medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study team thinks would make it hard to finish the study",
+     "src": "Any other condition that, in the opinion of the investigators, would impair",
+     "test": null
+    }
+   ]
+  },
+  "NCT07250893": {
+   "groups": [
+    "depression"
+   ],
+   "short": "New talk therapy for depression linked to hard childhood experiences",
+   "summary": "Tests a new talk therapy for women with moderate to severe depression who had hard or traumatic experiences as children, and studies related changes in the body.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults 18 years old or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Moderate to severe depression (Hamilton score of 18 or more)",
+     "src": "At or above 18 on HAM-D",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hard experiences in childhood (before age 18), measured by questionnaires",
+     "src": "Any childhood (before 18 years old) adversity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "PTSD from a trauma in adulthood, with no hard experiences in childhood",
+     "src": "Individuals who meet for PTSD diagnosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Mania or psychosis right now",
+     "src": "Individuals experiencing active mania or psychosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active alcohol or drug use disorder",
+     "src": "Individuals with an active substance use disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an alcohol or drug use disorder now."
+    },
+    {
+     "kind": "cant",
+     "text": "Active suicide risk (a plan, intent or means) that needs a higher level of care",
+     "src": "Individuals presenting with active suicide risk",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regular talk therapy in the last 3 months",
+     "src": "Individuals in current psychotherapeutic treatment",
+     "test": [
+      "all",
+      [
+       [
+        "b11_therapy_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in talk therapy now."
+    }
+   ]
+  },
+  "NCT07749521": {
+   "groups": [
+    "depression",
+    "child_health"
+   ],
+   "short": "Parenting program for parents with depression whose kids have behaviour problems",
+   "summary": "For parents with mild to moderate depression whose child aged 6 to 11 has emotional or behaviour problems, compares a new online group program (ADAPT) with a standard parenting program.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age or above",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Your child aged 6 to 11 has high scores for emotional or behaviour problems on a questionnaire (SDQ)",
+     "src": "has a child aged 6-11 years with clinically elevated",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mild to moderate depression on a questionnaire (PHQ-8 score 5 to 14)",
+     "src": "parent shows clinical elevations for mild-moderate depression",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to take part in an online group, as judged in an interview",
+     "src": "capacity to tolerate a virtual group context",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active suicidal thoughts, a substance use disorder or psychosis",
+     "src": "Parent shows active suicidal ideation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate in English",
+     "src": "they cannot communicate in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't communicate in English."
+    },
+    {
+     "kind": "cant",
+     "text": "Your child has been diagnosed with autism or an intellectual disability",
+     "src": "child previously diagnosed with autism",
+     "test": null
+    }
+   ]
+  },
+  "NCT06072898": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Psilocybin and brain scans in depression",
+   "summary": "Tests how psilocybin (the active part of magic mushrooms), given with supportive therapy, changes brain activity on MRI scans in adults with depression. Some people get a placebo pill.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Willing and able to give written consent",
+     "src": "Able and voluntarily willing to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 64",
+     "src": "Over 18 and under 65 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       64
+      ]
+     ],
+     "say": "You need to be between 18 and 64."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do all study questionnaires without help, and come to all visits",
+     "src": "Able to complete all protocol required assessment tools",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Someone who can watch you at home for 24 hours after each treatment visit",
+     "src": "Must have a responsible individual/caregiver",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A psychiatrist or family doctor who can give you mental health follow-up",
+     "src": "Must have a psychiatrist and/or general practitioner",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Major depression (one or more episodes) without psychosis, with the current episode lasting at least 3 months",
+     "src": "confirmed diagnosis of MDD, recurrent or single episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": true,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have major depression and are depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "At least moderate depression (Hamilton score over 17)",
+     "src": "Depression of at least moderate severity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, schizophrenia, schizoaffective disorder, or another psychotic or delusional disorder, now or in the past",
+     "src": "Current or past history of bipolar I/II disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Antisocial or paranoid personality disorder",
+     "src": "A clinical diagnosis of antisocial personality disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Borderline personality disorder that is active now",
+     "src": "An active clinical diagnosis of borderline personality disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression caused by another medical condition or by bipolar disorder",
+     "src": "Depression secondary to other medical conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A parent, brother, sister or child with schizophrenia, another primary psychotic disorder or bipolar disorder",
+     "src": "Family history of a first degree relative",
+     "test": [
+      "b84_family_psych",
+      "map",
+      {
+       "scz": false,
+       "bipolar": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if a parent, brother, sister or child has schizophrenia or bipolar disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Any symptoms of psychosis",
+     "src": "Any symptoms consistent with psychosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any symptoms of hypomania or mania",
+     "src": "Any symptoms consistent with hypomania",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A suicide attempt in the past year that needed a hospital stay",
+     "src": "Personal history of ≥ 1 suicide attempt",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other circumstances or behaviour that would make psilocybin unsafe, in the team's judgement",
+     "src": "Other personal circumstances or behavior judged",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, nursing or planning a pregnancy",
+     "src": "Women who are pregnant (self-report or via urine test)",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A hallucinogen use disorder, ever",
+     "src": "Lifetime history of substance use disorder with a hallucinogen",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had a hallucinogen use disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis caused by drugs or alcohol, ever",
+     "src": "Lifetime history of substance-induced psychosis",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've ever had psychosis caused by drugs or alcohol."
+    },
+    {
+     "kind": "cant",
+     "text": "A positive urine test for street drugs (the team reviews any positive test)",
+     "src": "Positive urine drug screen for illicit drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal results that matter on a physical exam, vital signs, heart tracing (ECG) or lab tests",
+     "src": "Abnormal and clinically significant results on a physical examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval on a heart tracing (ECG)",
+     "src": "QTc prolongation on ECG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that isn't controlled, or that needs insulin",
+     "src": "Uncontrolled or insulin-dependent diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "recent": true,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "diabetes",
+          "is",
+          "no"
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use insulin or have diabetes that isn't controlled."
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder (seizures during ECT or from fever in childhood don't count)",
+     "src": "History of seizure disorder except for seizures",
+     "test": [
+      "any",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a seizure disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Mild or major neurocognitive disorder (memory and thinking problems, including dementia)",
+     "src": "Diagnosis of any mild or major neurocognitive disorder",
+     "test": [
+      "b45_cog_status",
+      "map",
+      {
+       "normal": true,
+       "mci": false,
+       "mild": false,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have mild cognitive impairment or dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A past stroke, a heart attack in the last year, uncontrolled high blood pressure (over 140/90), or a serious heart rhythm problem in the last year",
+     "src": "History of stroke, recent myocardial infarction",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack in the last year."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other major illness that could be a health risk or affect the results, in the team's opinion",
+     "src": "Any other clinically significant cardiovascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psilocybin or another psychedelic in the past 12 months or during this episode of depression",
+     "src": "Exposure to psilocybin or any other psychedelic",
+     "test": [
+      "b44_psychedelic",
+      "map",
+      {
+       "year": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've taken a psychedelic in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A moderate or severe alcohol or drug use disorder in the past 12 months",
+     "src": "History of substance use and/or alcohol use disorder, of moderate",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a moderate or severe alcohol or drug use disorder in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "In another depression treatment study now or in the last 30 days",
+     "src": "Current enrolment in an interventional study for depression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood test problems at screening (the doctor reviews them and may repeat them)",
+     "src": "Serial blood counts to achieve a value",
+     "test": null
+    }
+   ]
+  },
+  "NCT07775300": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Brenipatide to keep major depression from coming back",
+   "summary": "Tests whether brenipatide, a self-injected study medicine, added to usual depression treatment helps delay the return of depression symptoms. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Major depression (major depressive disorder)",
+     "src": "Meet the diagnostic criteria for major depressive disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have been diagnosed with major depression."
+    },
+    {
+     "kind": "need",
+     "text": "On steady standard medicine for depression",
+     "src": "Are on stable standard of care medication",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be taking medicine for depression."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to come to all study visits and follow the study steps",
+     "src": "Are reliable and willing to make themselves available",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to inject the study medicine yourself",
+     "src": "self-inject study intervention",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to store and use the study medicine as told",
+     "src": "store and use the provided blinded study intervention",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep study diaries and fill in questionnaires",
+     "src": "maintain electronic and paper study diaries",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia or another psychotic disorder, now or in the past",
+     "src": "schizophrenia spectrum or other psychotic disorder",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "scz": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, now or in the past",
+     "src": "* bipolar disorder",
+     "test": [
+      "b11_bipolar",
+      "map",
+      {
+       "bp1": false,
+       "bp2": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Borderline personality disorder, now or in the past",
+     "src": "borderline personality disorder, or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any eating disorder, now or in the past",
+     "src": "any eating disorder",
+     "test": [
+      "b11_eating_disorder",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had an eating disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Have type 1 diabetes mellitus",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had diabetic ketoacidosis (DKA)",
+     "src": "ketoacidosis, or",
+     "test": [
+      "b56_dka_months",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had diabetic ketoacidosis (DKA)."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had a hyperosmolar state (a crisis of very high blood sugar) or a diabetic coma",
+     "src": "hyperosmolar state or coma.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A moderate or severe alcohol or drug use disorder in the last 6 months",
+     "src": "Evidence of moderate or severe substance or alcohol use disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a moderate or severe alcohol or drug use disorder in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being actively suicidal or at significant risk of suicide",
+     "src": "Are actively suicidal or deemed a significant risk",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active treatment in another clinical study in the last 90 days (or longer for some medicines)",
+     "src": "Have participated in a clinical study and received active treatment",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT05097586": {
+   "groups": [
+    "depression",
+    "pregnancy"
+   ],
+   "short": "At-home mild electrical brain stimulation (tDCS) for depression in pregnancy",
+   "summary": "Tests whether tDCS, a mild electrical current to the head given at home, eases moderate to severe depression during pregnancy in people who chose not to take an antidepressant. Some people get a sham (inactive) stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult, ≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant with one baby, between 12 and the end of 32 weeks when you start",
+     "src": "Singleton pregnancy, 12 to end of 32 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "is",
+        "pregnant"
+       ],
+       [
+        "b23_babies",
+        "is",
+        "one"
+       ],
+       [
+        "b23_weeks_pregnant",
+        "between",
+        [
+         12,
+         32.99
+        ]
+       ]
+      ]
+     ],
+     "say": "You can only take part if you are pregnant with one baby, between 12 and 32 weeks."
+    },
+    {
+     "kind": "need",
+     "text": "In a major depressive episode, at least moderate (PHQ-9 of 10 or more), without psychosis, confirmed by a study interview",
+     "src": "In a major depressive episode (MDE) with at least moderate",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Seen by a study psychiatrist during this pregnancy, offered an antidepressant, and chose not to take it",
+     "src": "Assessed by a psychiatrist at one of the study recruitment sites",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're not taking an antidepressant."
+    },
+    {
+     "kind": "need",
+     "text": "No new depression treatment (talk therapy or other) and no depression medicine in the 4 weeks before starting",
+     "src": "No new treatments for depression",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "is",
+        "no"
+       ],
+       [
+        "b11_therapy_months",
+        ">=",
+        0.93
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you haven't started an antidepressant or new talk therapy in the last 4 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "An active alcohol or drug use disorder in the past 12 months",
+     "src": "Active alcohol or substance use disorder in previous 12 months",
+     "test": [
+      "b11_sud_months",
+      ">",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being at active risk of suicide",
+     "src": "Active suicidality as assessed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder",
+     "src": "Bipolar disorder as assessed by MINI",
+     "test": [
+      "b11_bipolar",
+      "map",
+      {
+       "bp1": false,
+       "bp2": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia or another psychotic disorder",
+     "src": "Schizophrenia or other psychotic disorder as assessed",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "scz": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A major unstable or life-threatening illness, pre-eclampsia in this pregnancy, a brain or nerve illness, or any past seizures",
+     "src": "Major unstable or life-threatening medical illness",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "Major birth differences in the baby, or major pregnancy complications",
+     "src": "Major congenital anomalies or major obstetrical complications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Metal implants in the skull, or any electrical implant",
+     "src": "Metal implants in cranium or any electrical implants",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted device with a battery, like a pacemaker or nerve stimulator."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a benzodiazepine (lorazepam now and then, up to 2 mg a day, is OK) or a seizure medicine",
+     "src": "Benzodiazepine (except intermittent low-dose lorazepam",
+     "test": [
+      "all",
+      [
+       [
+        "b47_benzo",
+        "map",
+        {
+         "daily": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a benzodiazepine every day or most days."
+    },
+    {
+     "kind": "cant",
+     "text": "Broken skin or a rash on the scalp where the pads go",
+     "src": "Visibly non-intact skin/rash on scalp",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to consent or do the study forms in English, or the workbook in English or French",
+     "src": "Unable to consent or complete study measures in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't do the study forms in English."
+    }
+   ]
+  },
+  "NCT05142683": {
+   "groups": [
+    "depression",
+    "child_health"
+   ],
+   "short": "Step-by-step care plan for teen depression at community mental health agencies",
+   "summary": "For youth aged 13 to 18 seeking help for depression at community mental health agencies, compares a structured care plan (CARIBOU-2) with usual treatment.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 13 to 18",
+     "src": "Youth is aged 13 to 18 years, inclusive.",
+     "test": [
+      "age",
+      "between",
+      [
+       13,
+       18
+      ]
+     ],
+     "say": "You need to be between 13 and 18."
+    },
+    {
+     "kind": "need",
+     "text": "You or your caregiver say depression is a concern",
+     "src": "Youth and/or their caregiver is expressing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The clinician agrees depression symptoms need treatment",
+     "src": "Clinician agrees that depressive symptoms are a treatment target",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A depression questionnaire (MFQ) score of 22 or more at two visits",
+     "src": "Mood and Feelings Questionnaire score is ≥22",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "New to the agency in the past 3 months, or no treatment for the past 3 months",
+     "src": "Youth must be new to the site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis symptoms that keep going and affect daily life",
+     "src": "Known or highly suspected presentations of psychotic symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe substance use disorder, bipolar disorder, autism, intellectual disability, a severe eating disorder, or suicide risk that needs a hospital stay",
+     "src": "Severe substance use disorder, bipolar disorder, autism spectrum",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_autism",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_intellectual",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have bipolar disorder, autism or an intellectual disability."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give informed consent",
+     "src": "Inability to provide informed consent to the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In a day treatment program now",
+     "src": "Youth currently in Day Treatment",
+     "test": null
+    }
+   ]
+  },
+  "NCT06963021": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Osavampator added to antidepressants for major depression",
+   "summary": "Tests whether osavampator, a new pill added to a person's current antidepressant, improves depression that hasn't responded well enough. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Moderate or severe major depression (one or more episodes) or persistent depressive disorder as your main diagnosis",
+     "src": "Participant has a primary diagnosis of moderate or severe",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Antidepressant pills haven't helped enough in this episode",
+     "src": "Participant has had an inadequate response to oral antidepressant",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 1 antidepressant in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "Taking antidepressant pills for at least 4 weeks, and willing to keep the same dose during the study",
+     "src": "Participant must have been taking oral antidepressants for at least 4 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be taking an antidepressant."
+    },
+    {
+     "kind": "need",
+     "text": "Depression score (Hamilton) of 22 or more at screening and 20 or more at the start",
+     "src": "Total Hamilton Depression Rating Scale-17 Item",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow all study steps and limits",
+     "src": "Willing and able to comply with all study procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another mental health condition, not depression, that was the main focus of treatment in the last year",
+     "src": "A current or prior psychiatric disorder diagnosis in the last 1 year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "At immediate risk of suicide or of hurting yourself or others",
+     "src": "Are considered by the investigator to be at imminent risk",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ECT that didn't help in this episode of depression",
+     "src": "Participants depressive symptoms have previously demonstrated nonresponse",
+     "test": [
+      "b11_ect_fail",
+      "map",
+      {
+       "current": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if ECT didn't help during your current depression."
+    }
+   ]
+  },
+  "NCT07033780": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Two schedules of magnetic stimulation (iTBS) for depression, ages 18 to 50",
+   "summary": "For adults aged 18 to 50 with depression, compares theta-burst stimulation given in spaced sessions with sessions given close together, and measures changes in brain flexibility (plasticity).",
+   "kind": "Compares two schedules of a treatment already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 50",
+     "src": "Aged 18-50 years old;",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       50
+      ]
+     ],
+     "say": "You need to be between 18 and 50."
+    },
+    {
+     "kind": "need",
+     "text": "In a major depressive episode now (confirmed by a study interview)",
+     "src": "Must meet criteria for a current Major Depressive Episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Depression score (Hamilton) over 7",
+     "src": "Hamilton Rating Scale for Depression (HRSD-17) score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take an antidepressant, the same plan for at least 4 weeks",
+     "src": "Must be on a stable antidepressant regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Right-handed, or uses both hands equally",
+     "src": "Right handed or ambidextrous",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Enough English to do the study assessments",
+     "src": "Sufficiently proficient in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to know enough English to do the study assessments."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give informed consent",
+     "src": "Willingness and capacity to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow all study steps",
+     "src": "Willingness to comply with all study procedures.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Age 17 or younger, or older than 51",
+     "src": "Age 17 years or less, or greater than 51",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       51
+      ]
+     ],
+     "say": "You can't take part if you're younger than 18 or older than 51."
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, intellectual disability or a psychotic disorder ever, or another mental health diagnosis linked to frontal brain problems",
+     "src": "Presence of any DSM-5 diagnosis (other than MDD)",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_intellectual",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia or an intellectual disability."
+    },
+    {
+     "kind": "cant",
+     "text": "Acute suicidal intent",
+     "src": "Presence of acute suicidal intent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI or TMS, like a pacemaker, a hearing implant, past seizures, or pregnancy",
+     "src": "Contradictions to MRI or TMS",
+     "test": [
+      "all",
+      [
+       [
+        "mri_ok",
+        "is",
+        "yes"
+       ],
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": false
+        }
+       ],
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": true,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't have an MRI, have had seizures, have a pacemaker or are pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being left-handed",
+     "src": "Left handed, assessed using the EHI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an antipsychotic, seizure medicine or benzodiazepine now (gabapentin or pregabalin only for chronic pain, at a steady dose for 4 weeks, is OK)",
+     "src": "Current antipsychotic, antiepileptic, or benzodiazepine use",
+     "test": [
+      "all",
+      [
+       [
+        "b47_benzo",
+        "map",
+        {
+         "daily": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a benzodiazepine every day or most days."
+    }
+   ]
+  },
+  "NCT06809166": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "How Contrave changes appetite and energy use during weight loss",
+   "summary": "Tests how Contrave (naltrexone and bupropion), a weight-loss medicine, together with a diet program changes appetite, food cravings and energy use in adults with obesity. Some people get a placebo instead.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Participants who are able to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Referred (by your doctor or yourself) to the LEAF weight clinic in Ottawa, and accepted for its weight-loss treatment",
+     "src": "Have been referred to the LEAF clinic by their physician",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 64",
+     "src": "Adults: aged 18-64 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       64
+      ]
+     ],
+     "say": "You need to be between 18 and 64."
+    },
+    {
+     "kind": "need",
+     "text": "BMI over 30",
+     "src": "Have a BMI>30",
+     "test": [
+      "bmi",
+      ">",
+      30
+     ],
+     "say": "You need a BMI over 30."
+    },
+    {
+     "kind": "need",
+     "text": "Normal vision, or vision corrected with glasses or contacts",
+     "src": "Have normal or corrected vision",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Understand and speak English",
+     "src": "Understand and speak English (as instructions",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to understand and speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to get to the labs and move around well enough to do the study",
+     "src": "Able to participate in the study protocol as described",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Secure internet for online clinic visits",
+     "src": "Access to a secure internet connection",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a smartphone or computer with internet."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe depression, serious suicidal thoughts, or past bipolar disorder or psychosis",
+     "src": "Reporting severe depression or reporting significant suicidal ideation",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "other": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder or psychosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an antidepressant, thyroid medicine, or any medicine that can affect appetite or the risk of seizures",
+     "src": "Current use of antidepressants, thyroid medication",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take an antidepressant."
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't controlled",
+     "src": "Uncontrolled hypertension.",
+     "test": [
+      "any",
+      [
+       [
+        "b08_htn",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your high blood pressure isn't controlled."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart defects, or symptoms that suggest a heart problem (coronary artery disease doesn't count)",
+     "src": "History of cardiac defects or symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes",
+     "src": "Presence of diabetes.",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Any addiction or substance use disorder, now or in the past, or suddenly stopping alcohol, benzodiazepines, barbiturates or seizure medicines",
+     "src": "Current or past history of addictions",
+     "test": [
+      "all",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had an alcohol or drug use disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "An eating disorder, ever (like binge eating, bulimia or anorexia)",
+     "src": "History of eating disorder (including Binge",
+     "test": [
+      "b11_eating_disorder",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had an eating disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Glaucoma, ever",
+     "src": "History of glaucoma.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder in you or your family",
+     "src": "Personal or family history of seizure disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain medicines, like MAO inhibitors (last 14 days), warfarin, seizure medicines, other bupropion products (Wellbutrin, Zyban) or clopidogrel",
+     "src": "Currently taking MAO inhibitors (within 14 days)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thyroid disease, long-term liver disease or kidney disease, ever",
+     "src": "History of thyroid disease, chronic liver, or renal disease.",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis or are on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term use of opioids, methadone or buprenorphine",
+     "src": "Chronic use of opioid, opiate agonist",
+     "test": [
+      "all",
+      [
+       [
+        "b11_oat",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on methadone, buprenorphine or another opioid agonist treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, planning a pregnancy during the study, or nursing",
+     "src": "Currently pregnant or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in Contrave (like lactose)",
+     "src": "No known allergy to any of the ingredients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inherited galactose intolerance, lactase deficiency or glucose-galactose malabsorption",
+     "src": "Hereditary problems of galactose intolerance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a weight-loss medicine now, like liraglutide, semaglutide or orlistat",
+     "src": "Current use of obesity medications",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false
+      }
+     ],
+     "say": "You can't take part if you take a GLP-1 medicine like semaglutide now."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an ADHD medicine (like Vyvanse or Concerta)",
+     "src": "Current use of medication indicated in patient living with ADHD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: severe claustrophobia (fear of tight spaces)",
+     "src": "Severe claustrophobia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: can't lie still in the scanner for about 30 minutes",
+     "src": "Inability to lie still in the scanner",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: metal in the body that can't be removed and could be unsafe",
+     "src": "Metal in the body that cannot be removed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: a past concussion that knocked you out for more than 5 minutes",
+     "src": "History of concussion (loss of consciousness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: a major brain or nerve illness, like epilepsy, stroke or a tumour",
+     "src": "Major neurological illness, such as, epilepsy, stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: body size too large to fit in the scanner",
+     "src": "Obesity to the extent that the participant cannot fit into the scanner",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: a positive test for street drugs or cannabis (cannabis users can join if they stop for about 2 weeks before sessions)",
+     "src": "Testing positive for illicit drugs and cannabis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRI and EEG part only: not able to avoid nicotine, tobacco and caffeine for 3 hours before testing",
+     "src": "Ability to abstain from nicotine/tobacco and caffeine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to handle the test dose of Contrave",
+     "src": "Unable to tolerate the test dose of CONTRAVE",
+     "test": null
+    }
+   ]
+  },
+  "NCT04159662": {
+   "groups": [
+    "psychosis",
+    "depression"
+   ],
+   "short": "Brain scans of memory and emotion in schizophrenia and depression",
+   "summary": "Uses MRI brain scans to study memory and emotion control in adults with schizophrenia, schizoaffective disorder or major depression. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 60",
+     "src": "age 18-60 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       60
+      ]
+     ],
+     "say": "You need to be between 18 and 60."
+    },
+    {
+     "kind": "need",
+     "text": "IQ over 70 on a study test",
+     "src": "current Intelligence Quotient (IQ)",
+     "test": [
+      "all",
+      [
+       [
+        "b47_intellectual",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you don't have an intellectual disability."
+    },
+    {
+     "kind": "need",
+     "text": "Read and speak English fluently",
+     "src": "the ability to read and speak fluent English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and speak English fluently."
+    },
+    {
+     "kind": "need",
+     "text": "Schizophrenia, schizoaffective disorder or major depression",
+     "src": "a diagnosis of schizophrenia, schizoaffective or major depression",
+     "test": [
+      "any",
+      [
+       [
+        "b11_psychosis",
+        "is",
+        "scz"
+       ],
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": true,
+         "remission": true,
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have schizophrenia, schizoaffective disorder or major depression."
+    },
+    {
+     "kind": "need",
+     "text": "On the same medicines for more than a month",
+     "src": "stable medication for more than one month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant brain or other medical condition that can affect thinking",
+     "src": "significant neurological or other medical disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse or dependence in the past 3 months",
+     "src": "a recent history of substance abuse or dependence",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the past 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI, like a metal implant in the head, past seizures or a pacemaker",
+     "src": "any magnetic resonance imaging (MRI) contraindications",
+     "test": [
+      "all",
+      [
+       [
+        "mri_ok",
+        "is",
+        "yes"
+       ],
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't have an MRI or have had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a guardian to make decisions for you",
+     "src": "decisional incapacity requiring a guardian",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking strongly anticholinergic medicines, or benzodiazepines every day",
+     "src": "taking medications that are rated as Anticholinergic Burden",
+     "test": [
+      "all",
+      [
+       [
+        "b47_benzo",
+        "map",
+        {
+         "daily": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a benzodiazepine every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Very severe symptoms right now (MADRS over 34 for depression, or PANSS over 95 for schizophrenia)",
+     "src": "participants could not be severely symptomatic",
+     "test": null
+    }
+   ]
+  },
+  "NCT06232304": {
+   "groups": [
+    "lupus",
+    "child_health"
+   ],
+   "short": "Coping skills program for youth with childhood lupus",
+   "summary": "Tests whether TEACH, a coping skills program based on cognitive behavioural therapy and built into lupus care, helps youth aged 12 to 22 with childhood lupus manage tiredness, pain and low mood.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Lupus (SLE) diagnosed by age 18",
+     "src": "be diagnosed with cSLE",
+     "test": [
+      "all",
+      [
+       [
+        "b37_sle",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have systemic lupus (SLE)."
+    },
+    {
+     "kind": "need",
+     "text": "Age 12 to 22",
+     "src": "be between the ages of 12 and 22 years",
+     "test": [
+      "age",
+      "between",
+      [
+       12,
+       22
+      ]
+     ],
+     "say": "You need to be between 12 and 22."
+    },
+    {
+     "kind": "need",
+     "text": "Higher levels of tiredness, depression symptoms or pain on questionnaires",
+     "src": "in recognition of the heterogeneity of cSLE symptoms",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Good English (a parent or caregiver can use English or Spanish)",
+     "src": "have English language proficiency",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English well."
+    },
+    {
+     "kind": "need",
+     "text": "Under 16: a parent or caregiver who gives consent",
+     "src": "those under age 18 years (US), or 16 years (Canada)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other long-term medical conditions, like juvenile arthritis",
+     "src": "other chronic medical conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A documented developmental delay, severe thinking problems or a thought disorder",
+     "src": "a documented developmental delay",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An untreated major mental illness, like bipolar disorder, psychosis, severe depression or active suicidal thoughts",
+     "src": "an untreated major psychiatric illness",
+     "test": null
+    }
+   ]
+  },
+  "NCT03537794": {
+   "groups": [
+    "depression",
+    "healthy"
+   ],
+   "short": "Brain connections (synaptic density) in hard-to-treat depression",
+   "summary": "Uses PET and MRI brain scans to compare connections between brain cells in people whose depression has or hasn't improved with antidepressants, and in healthy volunteers. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Depression group: in a major depressive episode now (confirmed by a study interview)",
+     "src": "DSM-5 criteria for a Major Depressive Episode (MDE) within a MDD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 25 to 65",
+     "src": "Age between 25 and 65 years",
+     "test": [
+      "age",
+      "between",
+      [
+       25,
+       65
+      ]
+     ],
+     "say": "You need to be between 25 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: moderate to severe depression (Hamilton score over 14)",
+     "src": "Hamilton Depression Rating Scale - 17 item",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: off mental health medicines (except SSRI or SNRI antidepressants) for a set time before the PET scan",
+     "src": "Free of psychotropic medications (with the exception of SSRIs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to have an MRI (no metal, pacemaker, etc.)",
+     "src": "Ability to undergo MRI scanning (absence of metal",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to have an MRI."
+    },
+    {
+     "kind": "need",
+     "text": "Treatment-responsive group only: an antidepressant has helped you before",
+     "src": "For non-resistant patients: Previous history of response",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: age 25 to 65",
+     "src": "Ages between 25 and 65 years",
+     "test": [
+      "age",
+      "between",
+      [
+       25,
+       65
+      ]
+     ],
+     "say": "You need to be between 25 and 65."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy/lactation",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical condition that needs urgent tests or treatment",
+     "src": "Medical condition requiring immediate investigation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression group: drug misuse or dependence now or in the last 6 months",
+     "src": "current history of drug abuse/dependence",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a drug use disorder in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis, ever (for the depression group, other mental health conditions are OK)",
+     "src": "Lifetime history of psychosis, other Axis I",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "scz": false,
+       "other": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've ever had schizophrenia or psychosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Depression group: mental health medicines within a set time before the PET scan, except SSRI or SNRI antidepressants",
+     "src": "Use of any psychotropic use within 5 half-lives",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treatment-responsive group only: more than 2 antidepressants at a proper dose that didn't help in this episode",
+     "src": "Failure of > 2 antidepressant treatments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: any mental health condition, ever",
+     "src": "Lifetime history of any psychiatric disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: ever having taken an antidepressant",
+     "src": "Lifetime history of receiving an antidepressant",
+     "test": null
+    }
+   ]
+  },
+  "NCT06781697": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Virtual reality during IV ketamine for hard-to-treat depression",
+   "summary": "For people already getting IV ketamine for depression that hasn't improved with other treatments, tests whether watching immersive virtual reality during the infusions helps more than ketamine alone.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and able to give consent",
+     "src": "Age ≥ 18, able to provide informed consent",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with treatment-resistant depression",
+     "src": "Patient diagnosed with treatment-resistant depression",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An outpatient whose psychiatrist recommended and approved ketamine treatment",
+     "src": "Outpatient recommended and approved by psychiatrist",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting IV ketamine, with at least 4 treatments per course",
+     "src": "Patients who are on IV ketamine and requiring at least 4",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Alert and able to watch virtual reality content and answer questions",
+     "src": "Cognitively alert, oriented",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A negative pregnancy test before treatment, if you could get pregnant and don't use reliable birth control",
+     "src": "Negative human chorionic gonadotropin test",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis, psychotic depression, a dissociative condition, other mental health conditions, or a significant personality disorder",
+     "src": "History of psychosis/comorbid psychiatric disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "other": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had schizophrenia or psychosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Cannabis or other non-prescribed drugs, or alcohol, in the 48 hours before a treatment",
+     "src": "Using non-prescribed substance (e.g., cannabis)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A moderate or severe substance use disorder now or in the past 12 months (nicotine and caffeine don't count)",
+     "src": "Current or recent (within past twelve months)",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a moderate or severe alcohol or drug use disorder in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier ketamine use",
+     "src": "Previous ketamine use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden confusion (delirium) or dementia",
+     "src": "Acute dementia/delirium",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An immediate risk of suicide",
+     "src": "Acute risk of suicide at baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy/breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A past bad reaction to ketamine or similar medicines",
+     "src": "Previous sensitivity to ketamine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable medical condition that may need an anaesthesia review",
+     "src": "Unstable medical condition which may require anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Raised pressure inside the skull, or a stroke, ever",
+     "src": "History of elevated intracranial pressure or cerebrovascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or other major heart event in the last 6 weeks",
+     "src": "Recent (within 6 weeks) major cardiovascular event",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bad motion sickness, including from virtual reality",
+     "src": "Significant motion sickness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate with the study team",
+     "src": "Inability to communicate with the study team",
+     "test": null
+    }
+   ]
+  },
+  "NCT07447830": {
+   "groups": [
+    "skin_other",
+    "chronic_pain",
+    "dementia"
+   ],
+   "short": "Virtual reality to ease pain during wound care in long-term care",
+   "summary": "Tests whether calm virtual reality scenes shown in a headset ease pain and distress during dressing changes for pressure sores, in residents of one long-term care home.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Living in the long-term care home for at least 2 weeks",
+     "src": "Resident of LTC for ≥2 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting regular wound care for pressure sores",
+     "src": "Receiving regular wound care for pressure ulcers",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to wear a virtual reality headset",
+     "src": "Able to tolerate iVR headset use",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If able to, understands English or French",
+     "src": "(If cognitively apt) able to understand English or French",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blindness, severe cataracts or glaucoma",
+     "src": "Blindness, severe cataracts, or glaucoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to plastics or headset materials",
+     "src": "Allergies to synthetic plastics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Wounds on the head or ears that stop the headset from fitting",
+     "src": "Head or ear wounds preventing headset",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve damage in the hands or feet (peripheral neuropathy)",
+     "src": "Peripheral neuropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dangerous or aggressive behaviour in the past 30 days",
+     "src": "Dangerous or aggressive behaviors in the past 30 days",
+     "test": null
+    }
+   ]
+  },
+  "NCT06996067": {
+   "groups": [
+    "pregnancy",
+    "mental_other",
+    "healthy"
+   ],
+   "short": "Text message coaching for first-time parents after birth",
+   "summary": "Tests whether a 6-week text message program for first-time parents, both birthing and non-birthing, improves parenting confidence, stress, anxiety and mood after a baby's birth.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A parent of your first baby, within 7 days of the birth (birthing or non-birthing parent)",
+     "src": "early postpartum (<7 days) with their first child",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Understand English",
+     "src": "understand English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to understand English."
+    },
+    {
+     "kind": "need",
+     "text": "A cell phone with texting and data",
+     "src": "have a cell phone with text and data",
+     "test": [
+      "all",
+      [
+       [
+        "smartphone",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a cell phone with texting and data."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "be 18 years of age or old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Live in Nova Scotia",
+     "src": "live in Nova Scotia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your newborn has died or is expected to die before leaving hospital",
+     "src": "newborn die or are expected to die",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No access to a mobile phone, your own or a shared one",
+     "src": "they have no access to mobile phone",
+     "test": [
+      "all",
+      [
+       [
+        "smartphone",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have no mobile phone."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to get text messages",
+     "src": "unwilling to receive SMS messages",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Choosing not to take part, or leaving the study",
+     "src": "decline or withdraw to participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in an earlier version of this project",
+     "src": "participated in a previous iteration",
+     "test": null
+    }
+   ]
+  },
+  "NCT06719427": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Quick brain wave test (qEEG) during magnetic stimulation for depression",
+   "summary": "Tests a quick, gel-free brain wave test (qEEG) in people getting rTMS magnetic stimulation for depression, to see how brain activity changes as they recover.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Depression diagnosed by a doctor",
+     "src": "A diagnosis of Depression based on Diagnostic",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting rTMS treatment for depression at the Sunnybrook clinic (HCN)",
+     "src": "Receiving a neuromodulation (rTMS) treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Physically healthy",
+     "src": "Physically healthy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 80",
+     "src": "Age 18-80, inclusive.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       80
+      ]
+     ],
+     "say": "You need to be between 18 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent and follow the study plan",
+     "src": "Able to provide informed consent and comply",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "People who don't speak English can still join",
+     "src": "Patients will not be excluded solely based on communication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A moderate or severe substance use disorder",
+     "src": "Moderate substance use disorder or greater severity",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a moderate or severe alcohol or drug use disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Other medical conditions, mild or major, like brain diseases, uncontrolled high blood pressure or diabetes, or cancer",
+     "src": "Mild and major comorbid medical conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another major mental illness, like schizophrenia or bipolar disorder, or psychosis now",
+     "src": "A major comorbid psychiatric disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have schizophrenia, schizoaffective disorder or bipolar disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder, ever",
+     "src": "History of seizure disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a seizure disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT07140575": {
+   "groups": [
+    "depression",
+    "bipolar",
+    "child_health"
+   ],
+   "short": "Magnetic brain stimulation (rTMS) for youth in hospital with depression",
+   "summary": "Tests whether a course of rTMS magnetic brain stimulation given during a hospital stay is practical and helpful for youth aged 14 to 19 with depression that has been hard to treat.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 14 to 19",
+     "src": "age 14-19 years",
+     "test": [
+      "age",
+      "between",
+      [
+       14,
+       19
+      ]
+     ],
+     "say": "You need to be between 14 and 19."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression, or bipolar I or II disorder in a depressed phase now, without psychosis or mixed features",
+     "src": "primary diagnosis of major depressive disorder or of bipolar I or II",
+     "test": [
+      "all",
+      [
+       [
+        "any",
+        [
+         [
+          "b11_mdd",
+          "map",
+          {
+           "current": true,
+           "remission": false
+          }
+         ],
+         [
+          "b11_bipolar",
+          "map",
+          {
+           "bp1": true,
+           "bp2": true,
+           "other": false,
+           "no": false
+          }
+         ]
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "This episode of depression has lasted at least 4 weeks",
+     "src": "current episode of depression lasting at least 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 proven talk therapy or antidepressant that didn't help",
+     "src": "failed ≥1 evidence-based psychotherapy or antidepressant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Moderate to severe depression (Hamilton score of 16 or more)",
+     "src": "have a GRID-HAMD-17",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In hospital now, or suitable for a planned hospital stay",
+     "src": "currently an inpatient or suitable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A psychotic disorder, anorexia or bulimia, ever, or a substance use disorder in the past year (caffeine and tobacco don't count)",
+     "src": "lifetime diagnosis of a psychotic disorder, anorexia nervosa",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_sud_months",
+        ">",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had schizophrenia, or an alcohol or drug use disorder in the past year."
+    },
+    {
+     "kind": "cant",
+     "text": "OCD or a personality disorder that is the main cause of distress",
+     "src": "obsessive compulsive disorder or personality disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis or mania right now",
+     "src": "active psychosis and/or mania",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy or any brain condition with seizures, ever",
+     "src": "history of epilepsy or any other neurologic condition",
+     "test": [
+      "any",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had epilepsy or seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that make seizures more likely",
+     "src": "use of medications that lower the seizure threshold",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or nursing",
+     "src": "pregnancy or nursing",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe headaches in the past year",
+     "src": "history of severe headaches within the previous year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression improving by 25% or more between screening and the start",
+     "src": "improvement in depressive symptom severity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to follow the study plan",
+     "src": "inability to adhere to the protocol",
+     "test": null
+    }
+   ]
+  },
+  "NCT02752542": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Matching people with depression to CBT or antidepressants",
+   "summary": "Tests whether certain personal traits can predict whether adults with depression do better with cognitive behavioural therapy (CBT) or with antidepressant medicine. Each person gets one of the two.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Major depression or persistent depressive disorder as your main problem (confirmed by a study interview)",
+     "src": "a diagnosis of MDD or PDD established",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Depression score (Hamilton) of 14 or more now",
+     "src": "a minimum current severity of 14",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Depression for at least 2 months in total, and age 18 or older",
+     "src": "a cumulative duration of depression of at least two months",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "years_dx",
+        ">=",
+        0.17
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older and have had depression for at least 2 months."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "capacity to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, schizophrenia, schizophreniform or schizoaffective disorder ever, or an alcohol or drug use disorder now",
+     "src": "lifetime diagnosis of bipolar disorder, schizophrenia, schizophreniform",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b11_sud_months",
+          ">=",
+          3
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia or schizoaffective disorder, or have an alcohol or drug use disorder now."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "10 or more talk therapy sessions in the past 12 months",
+     "src": "recent receipt of adequate trial of psychological treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A new antidepressant in the past 12 weeks, or a higher dose in the past 6 weeks",
+     "src": "recently introduced antidepressant medication",
+     "test": [
+      "b11_antidep",
+      "map",
+      {
+       "short": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you started an antidepressant in the last 12 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "Two or more of the study medicines didn't help you before",
+     "src": "previous non-response to two or more of study medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An immediate risk of suicide",
+     "src": "acute suicide risk (MADRS suicide item",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychotic symptoms now",
+     "src": "current psychotic symptoms.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05295888": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Temporal interference, a new mild electrical brain stimulation, for depression",
+   "summary": "Tests temporal interference (TI), a new way of stimulating deep parts of the brain with mild electrical currents through the scalp, in adults with major depression. Some people get a sham (inactive) stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "provide written informed consent before initiation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not staying in hospital (outpatient)",
+     "src": "are outpatients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Major depression with a current episode, without psychosis (confirmed by a study interview)",
+     "src": "meet the DSM-5 criteria for major depressive disorder (MDD) with a current",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "are male or female, 18 to 65 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Moderate to severe depression (MADRS score of 20 or more)",
+     "src": "total score of ≥ 20 (moderate to severe depression)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No new or higher-dose mental health medicine in the 4 weeks before screening",
+     "src": "have had no increase or initiation of any psychotropic medication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep to the treatment schedule",
+     "src": "able to adhere to the treatment schedule",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pass the safety questionnaire for this stimulation",
+     "src": "pass the TI adult safety screening questionnaire",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and follow the study requirements",
+     "src": "are able to understand and comply with the requirements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active alcohol or drug use disorder, withdrawal that needs detox, or detox treatment in the 3 months before screening",
+     "src": "have an acute alcohol or substance use disorder, withdrawal",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A major unstable illness, active hepatitis B or C, HIV, active COVID-19, a heart pacemaker or an implanted medicine pump",
+     "src": "have a concomitant major unstable medical illness, active hepatitis B",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV, hepatitis B or C now, or a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Active suicidal intent",
+     "src": "have active suicidal intent, confirmed by",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A current diagnosis of autism, dementia or intellectual disability",
+     "src": "have a current clinical diagnosis of autism, dementia",
+     "test": [
+      "all",
+      [
+       [
+        "b47_autism",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_intellectual",
+        "is",
+        "no"
+       ],
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have autism, dementia or an intellectual disability."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines the study doesn't allow (a doctor reviews them)",
+     "src": "take medications prohibited by the protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "are pregnant or lactating",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar I or II, depression with psychosis, schizophrenia, schizoaffective, schizophreniform or delusional disorder ever, or psychosis symptoms now",
+     "src": "have any prior or current diagnosis of bipolar I or II disorder, MDD with psychotic",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "OCD, or PTSD now or in the last year, that is the main problem and worse than the depression",
+     "src": "have any prior or current diagnosis of obsessive-compulsive disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A personality disorder that is the main problem and worse than the depression",
+     "src": "have a diagnosis of any personality disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had this kind of stimulation (TI) before",
+     "src": "have received TI for any previous indication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious brain or nerve condition, like seizures (not from ECT or infant fever), brain aneurysm, Parkinson's, MS, bad head injury or bad migraines",
+     "src": "have any significant neurological disorder or insult including",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "map",
+        {
+         "pd": false
+        }
+       ],
+       [
+        "b26_brain_vessel",
+        "map",
+        {
+         "aneurysm": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or a brain aneurysm."
+    },
+    {
+     "kind": "cant",
+     "text": "An implant in the head (like aneurysm clips, a shunt or a cochlear implant) or other metal in or near the head that can't be removed (not the mouth)",
+     "src": "have an intracranial implant (e.g., aneurysm clips",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Talk therapy that started less than 3 months ago, or that will change during the study",
+     "src": "if participating in psychotherapy, have NOT been in stable treatment",
+     "test": [
+      "all",
+      [
+       [
+        "b11_therapy_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you started talk therapy in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A significant lab test problem, in the doctors' opinion",
+     "src": "have a clinically significant laboratory abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that may make the stimulation work less well",
+     "src": "currently take medications that potentially limit the TI efficacy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hearing or other sense problems that can't be corrected and stop you doing interviews",
+     "src": "have a non-correctable clinically significant sensory impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable condition, like diabetes, high blood pressure or unstable angina, that the study could affect",
+     "src": "have a clinical finding that is unstable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thyroid problems that aren't treated, or a thyroid medicine dose that hasn't been steady for 30 days",
+     "src": "have uncorrected hypothyroidism or hyperthyroidism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that would make it hard to finish the study, in the team's opinion",
+     "src": "have any other condition that, in the opinion of the investigator(s), would adversely",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hairstyle or head covering that stops the pads from touching the scalp",
+     "src": "wear a hairstyle or headdress",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have this stimulation or an MRI (like metal in the body, or hips more than 180 cm around)",
+     "src": "have any contraindications for receiving TI or undergoing MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    }
+   ]
+  },
+  "NCT05583747": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Personalized vs standard magnetic stimulation for hard-to-treat depression",
+   "summary": "For adults whose depression hasn't improved with antidepressants, compares theta-burst stimulation aimed and dosed using each person's MRI and brain modelling with the standard approach. Everyone gets active treatment.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Not staying in hospital (outpatient)",
+     "src": "are outpatients;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Joining by choice and able to consent",
+     "src": "are voluntary and competent to consent to treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In a major depressive episode now (confirmed by a study interview)",
+     "src": "5th edition major depressive episode based on the Mini",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "are 18yo to 65yo;",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Depression score (Hamilton) of 18 or more",
+     "src": "have a score of ≥18 on the Hamilton",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In this episode, an antidepressant at a full dose and length didn't help, or you couldn't handle at least 2 antidepressants",
+     "src": "have not had a clinical response to an adequate dose",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 1 antidepressant in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep your current medicines the same during the study",
+     "src": "are agreeable to keeping their current medication constant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep to the study and treatment schedules",
+     "src": "are able to adhere to the study and treatment schedules",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pass the TMS and MRI safety checks",
+     "src": "meet TMS and MRI safety criteria",
+     "test": [
+      "all",
+      [
+       [
+        "mri_ok",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be able to have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical illness that isn't stable",
+     "src": "have a concomitant unstable medical illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or planning a pregnancy during the study",
+     "src": "are pregnant or intend to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, a psychotic disorder, OCD, a substance use disorder (not nicotine) now, or PTSD now or in the last year",
+     "src": "have a current MINI diagnosis of bipolar disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_ptsd",
+        "map",
+        {
+         "long": false,
+         "new": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have bipolar disorder, schizophrenia, or PTSD now."
+    },
+    {
+     "kind": "cant",
+     "text": "ECT that didn't help in this episode of depression",
+     "src": "have failed a course of electroconvulsive therapy within the current",
+     "test": [
+      "b11_ect_fail",
+      "map",
+      {
+       "current": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if ECT didn't help during your current depression."
+    },
+    {
+     "kind": "cant",
+     "text": "A significant brain or nerve condition (like a brain lesion, stroke, brain aneurysm, seizure disorder, Parkinson's or MS), or dementia",
+     "src": "have any significant neurological disorder (e.g., space occupying",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "map",
+        {
+         "pd": false
+        }
+       ],
+       [
+        "b26_brain_vessel",
+        "map",
+        {
+         "aneurysm": false,
+         "both": false
+        }
+       ],
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease, a brain aneurysm or dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical condition, medicine or lab problem that could cause depression",
+     "src": "present with a medical condition, medication, or laboratory abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An implant or metal in or near the head that can't be safely removed (the mouth doesn't count)",
+     "src": "have an intracranial implant or any other metal object",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a benzodiazepine dose equal to 2 mg of lorazepam a day or more, or any seizure medicine",
+     "src": "require benzodiazepine equivalent to lorazepam 2 mg/day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fluent enough in English for the assessments",
+     "src": "have inadequate English fluency",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you're not fluent enough in English."
+    },
+    {
+     "kind": "cant",
+     "text": "A new course of talk therapy that started in the last 3 months, or that will end before the treatments finish",
+     "src": "are participating in a new course psychotherapy",
+     "test": [
+      "all",
+      [
+       [
+        "b11_therapy_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you started talk therapy in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Hearing or other sense problems that can't be corrected and stop you doing interviews",
+     "src": "cannot hear well enough to cooperate with interview",
+     "test": null
+    }
+   ]
+  },
+  "NCT05813093": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Scan-guided fast magnetic stimulation for extremely hard-to-treat depression",
+   "summary": "Studies brain scans in people with depression that has resisted many treatments (including some being considered for brain surgery) and in people with milder hard-to-treat depression, then gives one week of scan-guided accelerated rTMS.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 20 to 65",
+     "src": "Age 20-65",
+     "test": [
+      "age",
+      "between",
+      [
+       20,
+       65
+      ]
+     ],
+     "say": "You need to be between 20 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression or persistent depressive disorder, with a moderate to severe episode now (Hamilton score of 18 or more)",
+     "src": "Have a diagnosis of MDD or persistent depressive disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Very hard-to-treat group: depression for 5+ years, with many medicines, talk therapy, and ketamine, ECT or rTMS that haven't helped",
+     "src": "UTRD subjects will also have a duration",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Milder group: at least 1 antidepressant at a proper dose didn't help, and never had brain stimulation treatment",
+     "src": "Milder TRD participants will have failed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any reason you can't have an MRI",
+     "src": "Contraindications to MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Other medical or mental health conditions that prevent taking part, or depression not being the main concern",
+     "src": "Medical/psychiatric co-morbidities that prevent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis ever, pregnancy, or drug or alcohol dependence in the last 6 months",
+     "src": "History of psychosis, pregnancy, substance dependence",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "other": false,
+         "no": true
+        }
+       ],
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": true,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b11_sud_months",
+          ">=",
+          6
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had psychosis, are pregnant, or have had an alcohol or drug use disorder in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "An active brain or nerve disorder",
+     "src": "Active neurological disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder, ever",
+     "src": "History of seizure disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a seizure disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Problems with memory and thinking (cognitive impairment)",
+     "src": "Cognitive impairment",
+     "test": [
+      "b45_cog_status",
+      "map",
+      {
+       "normal": true,
+       "mci": false,
+       "mild": false,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have mild cognitive impairment or dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent yourself",
+     "src": "Unable to provide informed consent on their own",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT06163625": {
+   "groups": [
+    "depression",
+    "healthy"
+   ],
+   "short": "Memory and reward brain markers in rTMS for hard-to-treat depression",
+   "summary": "Studies whether memory and reward measures on brain scans predict how well rTMS works for adults whose depression hasn't improved with antidepressants. Healthy volunteers do the scans and tests for comparison.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Between the ages of 18 and 65 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give voluntary, informed consent",
+     "src": "Capable of giving voluntary and informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fluent in English",
+     "src": "Fluent in English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be fluent in English."
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: major depression with a current episode (confirmed by a study interview)",
+     "src": "Meet Diagnostic and Statistical Manual criteria for single or recurrent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: moderate to severe depression (Hamilton score of 18 or more)",
+     "src": "Moderate to severe depression severity, defined",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: in this episode, an antidepressant at a full dose didn't help, or you couldn't handle at least 2 antidepressants",
+     "src": "Have failed to achieve a clinical response to an adequate dose",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: no new or changed mental health medicines in the 4 weeks before screening",
+     "src": "Have had no initiation or dose change",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Depression group: if in talk therapy, the same therapy for at least 3 months, with no planned changes",
+     "src": "If participating in psychotherapy, must have been",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep to the study schedule",
+     "src": "Can adhere to the study schedule.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no mental health diagnosis, now or in the past",
+     "src": "No current or previous history of psychiatric diagnoses",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no or very mild depression symptoms (Hamilton score under 8)",
+     "src": "Absent/non-clinical depression severity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: never taken an antidepressant",
+     "src": "No history of antidepressant use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Are pregnant/lactating.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Acute suicidal thoughts",
+     "src": "Acute suicidality, defined as a score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, or another condition (like OCD or PTSD) that is worse than the depression",
+     "src": "A MINI-confirmed diagnosis of bipolar disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Another major illness needing urgent tests or treatment, a heart pacemaker or an implanted medicine pump",
+     "src": "Other major medical comorbidities requiring immediate",
+     "test": [
+      "all",
+      [
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis ever (including schizophrenia, schizoaffective or delusional disorder), or psychosis symptoms now",
+     "src": "Lifetime history of psychosis, including schizophrenia",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "scz": false,
+       "other": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've ever had schizophrenia or psychosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Drug misuse or dependence in the last 6 months (not caffeine or nicotine)",
+     "src": "Drug abuse or dependence within the last 6 months",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a drug use disorder in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have rTMS, like past seizures, a cochlear implant, over 2 mg a day of lorazepam or similar, a pacemaker, or a bad head injury",
+     "src": "Contraindication to receiving the rTMS",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures or have an implanted device with a battery, like a pacemaker or nerve stimulator."
+    },
+    {
+     "kind": "cant",
+     "text": "ECT during this episode of depression",
+     "src": "Electroconvulsive therapy (ECT) within the current depressive episode",
+     "test": [
+      "b11_ect_fail",
+      "map",
+      {
+       "current": false
+      }
+     ],
+     "say": "You can't take part if you've had ECT during your current depression."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI, like metal implants",
+     "src": "Presence of contraindications for MRI, including metallic",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "A significant brain or nerve condition, like a brain lesion, seizures (not from ECT), brain aneurysm, Parkinson's, MS, dementia or a bad head injury",
+     "src": "including, but not limited to: any condition likely",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "map",
+        {
+         "pd": false
+        }
+       ],
+       [
+        "b26_brain_vessel",
+        "map",
+        {
+         "aneurysm": false,
+         "both": false
+        }
+       ],
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease, a brain aneurysm or dementia."
+    }
+   ]
+  },
+  "NCT06732089": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Smartwatch and app monitoring during treatment for hard-to-treat depression",
+   "summary": "Tests whether wearable devices (like a smartwatch or smart ring) and an online platform can be used to track people getting rTMS, IV ketamine or ECT for depression that has not improved with antidepressants. No extra treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and able to give consent",
+     "src": "Adults (aged 18+) who are capable",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression without psychosis",
+     "src": "Patients meeting diagnostic criteria for major depressive disorder (MDD) without",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In a major depressive episode now",
+     "src": "Currently experiencing a major depressive episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "Depression score (MADRS) over 20",
+     "src": "Montgomery-Asperg Depression Rating Scale",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 antidepressants at a proper dose and length haven't helped in this episode",
+     "src": "Patients meeting criteria for treatment-resistant depression",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        2
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 2 antidepressants in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "Getting rTMS, IV ketamine or ECT at St. Michael's Hospital's Interventional Psychiatry Program",
+     "src": "Enrollment in one of the treatment modalities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A smartphone (if using a wearable device)",
+     "src": "Ownership of a smartphone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No internet access",
+     "src": "Individuals without Internet access",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't have internet access."
+    },
+    {
+     "kind": "cant",
+     "text": "Medicine changes (other than the study treatment) in the 28 days before screening or during treatment",
+     "src": "Medication changes, aside from the treatment received",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fluent enough in English to understand the study and answer questions",
+     "src": "Participants who do not speak English fluently",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you're not fluent in English."
+    }
+   ]
+  },
+  "NCT06773949": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Exercise before magnetic stimulation (iTBS) for hard-to-treat depression",
+   "summary": "For physically inactive adults whose depression hasn't improved with an antidepressant, compares a structured exercise program plus theta-burst stimulation with theta-burst stimulation alone.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "Are between 18-75 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be between 18 and 75."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give voluntary, informed consent",
+     "src": "Able to provide voluntary informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Major depression or persistent depressive disorder, without psychosis (confirmed by a study interview)",
+     "src": "Diagnosis of MDD or Persistent Depressive Disorder, without psychotic",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 antidepressant at a proper dose hasn't helped in this episode",
+     "src": "Depressive symptoms have not improved after ≥ 1 adequate antidepressant trial",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 1 antidepressant in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "Depression score (Hamilton) of 15 or more",
+     "src": "Baseline score of ≥15 on the HRSD-17.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No change in mental health medicines or talk therapy for at least 4 weeks",
+     "src": "No change in psychotropic medications or psychotherapy regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Physically inactive (on an activity questionnaire)",
+     "src": "Physically inactive as per the International",
+     "test": [
+      "all",
+      [
+       [
+        "b58_exercise_times",
+        "map",
+        {
+         "5plus": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you don't exercise hard 5 or more times a week."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do structured exercise (on a readiness questionnaire)",
+     "src": "Able to engage in structured exercise",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to keep to the treatment schedule",
+     "src": "Able to adhere to the proposed treatment schedule.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar I or II disorder",
+     "src": "Diagnosis of bipolar I or II disorder, based on DSM-5 criteria.",
+     "test": [
+      "b11_bipolar",
+      "map",
+      {
+       "bp1": false,
+       "bp2": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have bipolar I or bipolar II disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse or dependence now or in the last 3 months (not caffeine or nicotine)",
+     "src": "substance (excluding caffeine or nicotine) or alcohol abuse/dependence",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Using street drugs now",
+     "src": "Current use of illegal substances.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis now",
+     "src": "Current use of cannabis.",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis."
+    },
+    {
+     "kind": "cant",
+     "text": "A major medical or brain illness that isn't stable, like uncontrolled diabetes or kidney problems",
+     "src": "Concomitant major unstable medical or neurologic illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression caused by a physical problem, like a thyroid problem",
+     "src": "Organic cause of the depressive symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of suicide right now, or danger from not looking after yourself",
+     "src": "Acute suicidality or threat to life from self-neglect.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or thinking of getting pregnant during treatment",
+     "src": "Pregnant or breastfeeding, or thinking of becoming pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have TMS or an MRI, like past epilepsy or seizures, a metal implant in the head, or a pacemaker",
+     "src": "Contraindication for TMS and MRI",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "b32_cied",
+        "map",
+        {
+         "pacemaker": false
+        }
+       ],
+       [
+        "mri_ok",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures, have a pacemaker, or can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to keep your mental health medicines and talk therapy the same from 4 weeks before and during the study",
+     "src": "Unwilling to maintain current psychotropic medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 1 mg of lorazepam (Ativan) a day, or the same amount of a similar medicine",
+     "src": "Taking more than 1 mg/day of lorazepam or equivalent.",
+     "test": [
+      "b47_benzo",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take more than 1 mg a day of lorazepam or a similar medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that would make it hard to finish the study, in the team's opinion",
+     "src": "Any other condition that, in the opinion of the investigators which",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being physically active (at least \"minimally active\" on the activity questionnaire)",
+     "src": "Physically active: performing exercise",
+     "test": [
+      "b58_exercise_times",
+      "map",
+      {
+       "5plus": false
+      }
+     ],
+     "say": "You can't take part if you exercise hard 5 or more times a week."
+    }
+   ]
+  },
+  "NCT07212465": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Five-day deep magnetic stimulation (dTMS) for depression in adults 60 to 85",
+   "summary": "Tests whether deep TMS given several times a day over 5 days eases major depression in adults aged 60 to 85 who haven't been helped by, or couldn't handle, an antidepressant. Some people get a sham (inactive) stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 to 85",
+     "src": "are between 60- 85 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       60,
+       85
+      ]
+     ],
+     "say": "You need to be between 60 and 85."
+    },
+    {
+     "kind": "need",
+     "text": "Major depression, with the current episode lasting more than 4 weeks but less than 5 years",
+     "src": "have been diagnosed with DSM5 Major Depressive Disorder, with the current",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "At least 1 antidepressant taken for 8 weeks or more didn't help enough, or you couldn't handle it",
+     "src": "did not respond to/did not tolerate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give informed consent",
+     "src": "are willing to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow the treatment schedule",
+     "src": "are able to follow the treatment schedule",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take medicines, no changes for 2 months and none expected during the study",
+     "src": "are stable on medications for 2 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pass the TMS safety questionnaire",
+     "src": "have a satisfactory safety screening questionnaire for TMS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Metal in your head (like an ear implant, brain stimulator or aneurysm clips); non-magnetic dental work is OK",
+     "src": "have a metal plate in your head",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Raised pressure in the brain, now or in the past",
+     "src": "have known increased pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart pacemaker",
+     "src": "have a cardiac pacemaker",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted medicine pump",
+     "src": "have an implanted medication pump",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A central venous line (a long-term IV line in a large vein)",
+     "src": "have a central venous line",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A psychotic disorder, bipolar disorder, eating disorder, OCD, PTSD or dementia, ever",
+     "src": "have a history of any psychotic disorder, bipolar disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_eating_disorder",
+        "is",
+        "no"
+       ],
+       [
+        "b11_ptsd",
+        "is",
+        "no"
+       ],
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia, an eating disorder, PTSD or dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the last 6 months",
+     "src": "have a history of substance abuse in the last 6 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or another brain lesion, ever",
+     "src": "have a history of stroke or other brain lesions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy, ever",
+     "src": "have a personal history of epilepsy",
+     "test": [
+      "any",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy in your family",
+     "src": "have a family history of epilepsy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "are a pregnant or breast-feeding woman",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "An abnormal brain MRI in the past",
+     "src": "have a history of abnormal MRI of the brain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An under- or overactive thyroid that isn't treated",
+     "src": "have untreated hypo- or hyper-thyroidism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medical conditions that aren't stable",
+     "src": "have unstable medical condition(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other known reason you can't have TMS",
+     "src": "have any other known contraindications to TMS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Changing doses of mental health medicines, like antidepressants, antipsychotics, mood stabilizers or memory medicines",
+     "src": "are on unstable doses of any psychotropic medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a benzodiazepine or sleeping pill every day in the 2 weeks before starting",
+     "src": "require daily doses of benzodiazepines or hypnotics",
+     "test": [
+      "all",
+      [
+       [
+        "b47_benzo",
+        "map",
+        {
+         "daily": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a benzodiazepine every day or most days."
+    }
+   ]
+  },
+  "NCT07376018": {
+   "groups": [
+    "depression"
+   ],
+   "short": "Ketogenic diet with fast magnetic stimulation for hard-to-treat depression",
+   "summary": "For adults whose depression hasn't improved with at least 2 antidepressants, compares a ketogenic (very low-carb) diet with a Canada's Food Guide diet, both alongside accelerated theta-burst stimulation.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Age 18-65 of any sex",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "In a major depressive episode now, confirmed by a study doctor",
+     "src": "Currently experiencing a major depressive episode as defined by DSM-5-TR",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're depressed now."
+    },
+    {
+     "kind": "need",
+     "text": "At least moderate symptoms (PHQ score of 10 or more)",
+     "src": "Presenting with at least moderate symptom severity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 antidepressants at a proper dose didn't help, or you couldn't handle at least 2, in this episode",
+     "src": "Meeting criteria for treatment-resistant depression (TRD)",
+     "test": [
+      "all",
+      [
+       [
+        "b50_ad_failed",
+        ">=",
+        2
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have tried at least 2 antidepressants in this episode that didn't help."
+    },
+    {
+     "kind": "need",
+     "text": "No rTMS in this episode (rTMS in an earlier episode is OK), and no ECT that failed in this episode",
+     "src": "No rTMS treatment received in the current depressive episode",
+     "test": [
+      "all",
+      [
+       [
+        "b11_ect_fail",
+        "map",
+        {
+         "current": false,
+         "past": true,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if ECT hasn't failed during your current depression."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "* Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Available for the 12-week program and willing to follow either diet",
+     "src": "Available for the 12-week intervention",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No new or higher-dose antidepressant or antipsychotic in the 4 weeks before screening",
+     "src": "No increase or initiation of any antidepressant or antipsychotic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major medical illness that isn't stable",
+     "src": "Concomitant major unstable medical illness as determined",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar I or II disorder, or a primary psychotic disorder, ever",
+     "src": "Lifetime diagnosis of bipolar I or bipolar II disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had bipolar disorder, schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis symptoms now",
+     "src": "Current psychotic symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "OCD, PTSD, an anxiety disorder or long-lasting low mood (dysthymia) that is the main problem and worse than the depression",
+     "src": "Diagnosis of obsessive-compulsive disorder, post-traumatic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A personality disorder that is the main problem or worse than the depression",
+     "src": "Diagnosis of any personality disorder assessed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy, stroke or a major brain condition, or a seizure disorder or a seizure from a brain lesion, ever",
+     "src": "History of epilepsy, stroke, or major neurological conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A physical or thinking disability that would get in the way of taking part",
+     "src": "Physical or cognitive disability interfering",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or nursing, or planning a pregnancy during the study",
+     "src": "Pregnancy, nursing, or intent to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 20",
+     "src": "BMI < 20 kg/m²",
+     "test": [
+      "bmi",
+      ">=",
+      20
+     ],
+     "say": "You can't take part if your BMI is under 20."
+    },
+    {
+     "kind": "cant",
+     "text": "A suicide attempt in the past 12 months",
+     "src": "Suicide attempts in the past 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active suicidal intent",
+     "src": "Active suicidal intent as confirmed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active eating disorder in the past 12 months",
+     "src": "Active eating disorder in the past 12 months",
+     "test": [
+      "b11_eating_disorder",
+      "map",
+      {
+       "current": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an eating disorder now."
+    },
+    {
+     "kind": "cant",
+     "text": "Following a ketogenic diet now",
+     "src": "Currently following a Ketogenic diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A regular low-carb diet in the past 6 months",
+     "src": "Habitual low-carb diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gut disorders or food allergies that don't fit the diets",
+     "src": "GI disorders or food allergies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drinking more than 3 alcoholic drinks a day or more than 14 a week",
+     "src": "Alcohol use >3 drinks/day",
+     "test": [
+      "all",
+      [
+       [
+        "b91_alcohol_week",
+        "<=",
+        14
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have more than 14 drinks a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking seizure medicines (benzodiazepines under 2 mg of lorazepam a day are OK), GABA medicines, or medicines that make TMS work less well",
+     "src": "Use of anticonvulsants (benzodiazepines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any reason you can't have an MRI",
+     "src": "Contraindications to MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to do a daily finger-prick blood test",
+     "src": "Unwillingness to perform daily finger-stick",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to get or prepare ketogenic foods if assigned that diet",
+     "src": "Inability to access or prepare KD-compliant foods",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent yourself",
+     "src": "Unable to provide informed consent on their own",
+     "test": null
+    }
+   ]
+  },
+  "NCT06891300": {
+   "groups": [
+    "depression"
+   ],
+   "short": "IV ketamine for suicidal thoughts in major depression",
+   "summary": "Tests whether four IV ketamine infusions over two weeks reduce suicidal thoughts in adults with major depression, and studies brain changes on MRI scans. Everyone gets ketamine.",
+   "kind": "Tests a medicine already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Speaks English",
+     "src": "English speaking",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Ages 18-65 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Active suicidal thoughts (a score of 3 or more on a suicide rating scale)",
+     "src": "Suicidal ideation severity score ≥3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Major depression (major depressive disorder)",
+     "src": "Diagnosis of Major Depressive Disorder (MDD) according to",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep the same doses of your other medicines during the study",
+     "src": "Willing to maintain stable doses",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Under the care of a family doctor or psychiatrist who will follow you after the study",
+     "src": "Be under the care of a designated health care provider",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes ketamine unsafe, like uncontrolled high blood pressure, kidney or liver problems, serious heart disease, diabetes or seizures",
+     "src": "Participants not medically cleared to receive ketamine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known or suspected allergy or intolerance to ketamine",
+     "src": "Known or suspected hypersensitivity or intolerance to ketamine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI of 35 or more",
+     "src": "Body mass index (BMI) ≥35",
+     "test": [
+      "bmi",
+      "<",
+      35
+     ],
+     "say": "You can't take part if your BMI is 35 or more."
+    },
+    {
+     "kind": "cant",
+     "text": "A primary psychotic disorder ever (like schizophrenia), or an episode of psychosis now or in the past 2 years",
+     "src": "History of a primary psychotic disorder",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "scz": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A substance use disorder now or in the past 12 months (caffeine and nicotine don't count), or problem drinking now",
+     "src": "Current and/or recent history",
+     "test": [
+      "b11_sud_months",
+      ">",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or able to get pregnant and not willing to use birth control",
+     "src": "Pregnant, breastfeeding or of childbearing potential",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious head injury that knocked you out for more than 5 minutes",
+     "src": "History of significant head injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any reason you can't have an MRI",
+     "src": "Any MRI contraindications",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Using ketamine in any form now",
+     "src": "Concurrent use of ketamine in any form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting ECT or rTMS now",
+     "src": "Concurrent active ECT or repetitive transcranial",
+     "test": null
+    }
+   ]
+  }
+ }
+}

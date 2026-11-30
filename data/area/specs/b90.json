@@ -1,0 +1,4532 @@
+{
+ "batch": "b90",
+ "facts": {
+  "b90_crs": {
+   "ask": "Has a doctor told you that you have chronic sinusitis (long-term swelling of the sinuses, also called chronic rhinosinusitis)?",
+   "type": "choice",
+   "label": "Chronic sinusitis",
+   "options": [
+    {
+     "label": "Yes, with nasal polyps",
+     "value": "polyps"
+    },
+    {
+     "label": "Yes, without nasal polyps",
+     "value": "no_polyps"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Chronic means symptoms like a blocked nose, thick mucus or a weaker sense of smell for 12 weeks or more. Nasal polyps are soft growths inside the nose. Your ear, nose and throat (ENT) doctor can tell you.",
+   "phrases": {
+    "topic": "whether you have chronic sinusitis",
+    "polyps": "you have chronic sinusitis with nasal polyps",
+    "no_polyps": "you have chronic sinusitis without nasal polyps",
+    "no": "you don't have chronic sinusitis"
+   }
+  },
+  "b90_sinus_surgery": {
+   "ask": "Have you had sinus surgery? If so, when was the last one?",
+   "type": "choice",
+   "label": "Sinus surgery",
+   "options": [
+    {
+     "label": "In the last month",
+     "value": "m1"
+    },
+    {
+     "label": "1 to 3 months ago",
+     "value": "m3"
+    },
+    {
+     "label": "More than 3 months ago",
+     "value": "older"
+    },
+    {
+     "label": "Never",
+     "value": "never"
+    }
+   ],
+   "help": "This means an operation on your sinuses, like endoscopic sinus surgery (FESS) or a sinus balloon procedure. Don't count surgery only on the wall between your nostrils (septoplasty).",
+   "phrases": {
+    "topic": "whether and when you had sinus surgery",
+    "m1": "you had sinus surgery in the last month",
+    "m3": "you had sinus surgery 1 to 3 months ago",
+    "older": "your last sinus surgery was more than 3 months ago",
+    "never": "you've never had sinus surgery"
+   }
+  }
+ },
+ "trials": {
+  "NCT07323875": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Two ways to reattach the Achilles tendon at the heel",
+   "summary": "Compares two common ways to reattach the Achilles tendon to the heel bone during surgery (single-row or double-row repair) in adults with long-term pain where the tendon meets the heel.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to understand the study and give consent yourself",
+     "src": "Must be deemed to have capacity to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Sign the consent form",
+     "src": "Must sign and date the informed consent form",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow all study steps",
+     "src": "Stated willingness to comply with all study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 75, with pain where the Achilles tendon meets the heel (insertional tendinopathy) for at least 3 months",
+     "src": "Adult patients between the ages of 18 and 75 years with symptomatic chronic Achilles insertional tendinopathy",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         75
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be between 18 and 75."
+    },
+    {
+     "kind": "need",
+     "text": "Treatment without surgery (physio, stretching, heel lifts, anti-inflammatory pills, less activity) hasn't worked for at least 3 months",
+     "src": "Failure of non-operative management",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "X-ray and MRI of the area already done",
+     "src": "Preoperative imaging (x-ray and Medical Resonance Imaging (MRI)) is available and completed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the rehab plan after surgery",
+     "src": "Willingness of patients to follow the postoperative rehabilitation protocol",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Available for follow-up visits for up to 2 years",
+     "src": "Willingness of patients to be available for follow up appointments for up to 2 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An Achilles tendon problem higher up the tendon, not where it meets the heel",
+     "src": "Non-insertional Achilles tendinopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A torn (ruptured) Achilles tendon",
+     "src": "Achilles tendon rupture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery on the Achilles tendon",
+     "src": "Previous Achilles tendon surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid pills or a steroid shot in the 3 months before surgery",
+     "src": "Oral steroid use or steroid injection within 3 months of surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue or collagen disorder, like Marfan syndrome",
+     "src": "History of connective tissue or collagen disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term inflammatory disease",
+     "src": "History of chronic inflammatory disorders",
+     "test": [
+      "all",
+      [
+       [
+        "autoimmune",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a long-term inflammatory or autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A neurological disease, like a past stroke or cerebral palsy",
+     "src": "History of neurological disease (stroke, cerebral palsy)",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke or another neurological disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever taking more than 30 mg of oxycodone a day (or the same amount of another opioid)",
+     "src": "History of using more than 30mg of oxycodone or equivalent per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking cigarettes now (if you quit, it must be at least a year ago)",
+     "src": "Current cigarette smoker",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke cigarettes now or quit less than a year ago."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes",
+     "src": "Diabetes type I or II",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have type 1 or type 2 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to metal or to the plastics used in the implants (PLA or PEEK)",
+     "src": "Hypersensitivity to metal, Polylactic Acid (PLA), or Polyetheretherketone (PEEK) materials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection",
+     "src": "Active infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A workers' compensation claim (like WSIB)",
+     "src": "Worker's compensation claim (e.g. WSIB)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A memory, thinking or mental health condition that would make it hard to do the study",
+     "src": "History of cognitive or mental health conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English",
+     "src": "Non-English speaking",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part unless you speak English."
+    }
+   ]
+  },
+  "NCT07202117": {
+   "groups": [
+    "skin_other",
+    "healthy"
+   ],
+   "short": "Two collagen-boosting fillers for the cheeks and upper chest",
+   "summary": "Compares two injectable fillers that help the skin make collagen, Sculptra (PLLA) and Radiesse (CaHA), for loose or uneven skin on the cheeks and upper chest, in women who haven't gone through menopause.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to understand the study information and give written consent",
+     "src": "Ability to adequately understand the verbal explanations",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mild to severe loose or uneven skin on both cheeks and the upper chest, checked by the study doctors",
+     "src": "Participant with mild to severe skin irregularities in the bilateral cheeks and the décolletage region",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A woman 21 or older who hasn't gone through menopause and has a healthy immune system",
+     "src": "Immune-competent adult pre-menopausal women 21 years of age and older",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        21
+       ],
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "b01_menopause",
+        "map",
+        {
+         "pre": true,
+         "peri": null,
+         "post": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be a woman 21 or older who hasn't gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "Want treatment to improve the look of the cheeks and upper chest",
+     "src": "Has intent to undergo treatment to improve appearance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The study doctor thinks injections could help you",
+     "src": "Could benefit from injectable treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: use effective birth control and take pregnancy tests",
+     "src": "she agrees to use an acceptable form of effective birth control",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A negative pregnancy test at the first visit, if you could get pregnant",
+     "src": "Negative UPT for women of childbearing potential at the Baseline visit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Keep using the same skin products (cleanser, moisturizer, sunscreen) for 30 days before and during the study",
+     "src": "Participant agrees to use the same topical cosmetic products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in Sculptra",
+     "src": "Known/previous allergy or hypersensitivity to any of the Sculptra constituents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to Radiesse or similar fillers",
+     "src": "Hypersensitivity to RADIESSE, or CaHA-R-based fillers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to lidocaine or other numbing medicines",
+     "src": "Known/previous allergy or hypersensitivity to lidocaine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe or many allergies, like anaphylaxis or angioedema, in you or your family",
+     "src": "Previous or present severe or multiple allergies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery in or near the treated areas, including liposuction",
+     "src": "Previous surgery in or near the treatment area",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A permanent implant or lifting threads in the area, at any time",
+     "src": "Previous permanent implant, lifting threads in the treatment area",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A semi-permanent filler (CaHA or PLLA) in the area in the last 18 months",
+     "src": "Previous semi-permanent implants exemplified by CaHA-R, PLLA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hyaluronic acid or collagen filler in the area in the last 12 months",
+     "src": "Previous hyaluronic acid (HA) filler or collagen filler",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Laser, light, radiofrequency or other energy-based skin treatment in the area in the last 6 months",
+     "src": "Previous energy-based aesthetic procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dermabrasion, needling or a chemical peel in the area in the last 6 months",
+     "src": "Previous mechanical (e.g. dermabrasion, needling) or chemical aesthetic procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fat-freezing, fat-dissolving, ultrasound or similar treatments in the area in the last 6 months",
+     "src": "Previous treatment with cryolipolysis, lipolytic treatments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Collagenase injections in the last 6 months, or planning any of these treatments during the study",
+     "src": "Previous collagenase clostridium histolyticumaaes treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer or radiation treatment on or near the treated areas, ever",
+     "src": "History of cancer or previous radiation near or on the area to be treated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking more than 12 cigarettes a day",
+     "src": "Heavy smokers, classified as smoking more than 12 cigarettes per day",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke more than 12 cigarettes a day."
+    },
+    {
+     "kind": "cant",
+     "text": "Skin problems on or near the treated areas",
+     "src": "Presence of any active disease or lesions near or on the area to be treated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammation or infection in or near the area",
+     "src": "Inflammation, active or chronic infection in or near the treatment area",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psoriasis, eczema, shingles or acanthosis in the area",
+     "src": "Psoriasis, eczema, herpes zoster and acanthosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer or a precancer (like actinic keratosis) in the area",
+     "src": "Cancer or precancerous condition (e.g. actinic keratosis)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very loose or sagging skin in the area",
+     "src": "Severe skin laxity, flaccidity, or sagging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Badly sun-damaged, very thin or fragile skin in the area",
+     "src": "Advanced photoaged/ photodamaged skin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scarring problems: slow healing in the past year, or a tendency to keloids or raised scars",
+     "src": "Evidence of scar-related disease or delayed healing activity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tattoo, skin colouring or bleaching in the area that would get in the way",
+     "src": "Skin coloring/bleaching/tattoo in the treatment area",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to start a weight-loss program during the study (like a strict diet or a GLP-1 medicine)",
+     "src": "Intends to initiate a weight loss program during the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes the study unsafe, like a bleeding disorder, active hepatitis or an active autoimmune disease (lupus, scleroderma, MS)",
+     "src": "An underlying known disease, a surgical or medical condition that would expose the participant to undue risk",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "autoimmune",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder, active hepatitis or an active autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood thinners, aspirin, anti-inflammatory pills like ibuprofen, or omega-3 or vitamin E pills in the 14 days before injection (COX-2 pills are OK)",
+     "src": "Use of concomitant medication that have the potential to prolong bleeding times",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy, immune-weakening medicine, or steroid pills or shots in the 3 months before treatment (inhaled or eye steroids are OK)",
+     "src": "Treatment with chemotherapy, immunosuppressive agents, systemic corticosteroids within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hormone replacement therapy, unless on the same dose for 3 months with no planned changes",
+     "src": "Use of hormonal replacement therapy (HRT) unless",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid or prescription retinoid creams on the area in the last month, or retinoid pills in the last 6 months",
+     "src": "Use of topical corticosteroids, topical prescription retinoids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "breast feeding or intends to become pregnant over the duration of the study",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Anything that would make it hard to finish the study, like other cosmetic treatments, missing visits, or an infection with fever",
+     "src": "Presence of any condition or situation, which in the opinion of the Treating Investigator makes the Participant unable to complete the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another treatment study in the last 30 days",
+     "src": "Participation in any interventional clinical study within 30 days of screening",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT05506904": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "A computer tool to help decide when ICU patients can come off a ventilator",
+   "summary": "Tests whether a decision-support tool that analyzes breathing patterns helps ICU teams decide when to remove the breathing tube from adults on a ventilator. Others get usual care without the tool.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult (18 or older) who is critically ill",
+     "src": "Critically ill adults (age≥18)",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "On a breathing machine through a tube for more than 48 hours",
+     "src": "Invasive ventilation for \\>48 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to have a first breathing test on low machine support in the next 48 hours, to see if the tube can come out",
+     "src": "Who are expected to undergo an initial SBT within the next 48 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe muscle or nerve weakness or paralysis, a brain injury (like after cardiac arrest, a large stroke or bleed), or very low alertness (GCS under 6)",
+     "src": "Suffer from known or suspected peripheral severe myopathy or neuropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not wanting a breathing tube put back in if needed",
+     "src": "Do not wish to be re-intubated as part of their treatment goals",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already had the breathing tube removed once during this ICU stay",
+     "src": "Were previously extubated during the same ICU admission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already had one or more breathing tests (SBTs) in the 24 hours before joining",
+     "src": "Have undergone 1 or more SBTs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already have a tracheostomy (breathing tube in the neck)",
+     "src": "Already have a tracheostomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to die soon",
+     "src": "Are moribund or expected to die",
+     "test": null
+    }
+   ]
+  },
+  "NCT06346158": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Why people need different amounts of the anesthetic propofol",
+   "summary": "Looks at why people need different amounts of the anesthetic propofol to reach deep anesthesia, using brain-wave recordings (EEG) and memory and thinking tests before surgery. Everyone gets usual general anesthesia.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Booked for any surgery under general anesthesia",
+     "src": "Scheduled for any kind of surgery under general anesthesia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An adult",
+     "src": "Adults",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate in French or English",
+     "src": "Inability to communicate in French or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part unless you can communicate in French or English."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or condition that rules out the study's anesthesia plan",
+     "src": "Known allergy or intolerance or other medical condition that precludes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a fast (rapid-sequence) start of anesthesia, for example because of a full stomach",
+     "src": "Patients requiring rapid sequence induction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known or expected trouble putting in a breathing tube",
+     "src": "Anticipated or known difficult intubation patient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known or expected trouble giving breaths with a mask during anesthesia",
+     "src": "Anticipated or known difficult ventilation patient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI 35 or higher",
+     "src": "Body mass index ≥ 35",
+     "test": [
+      "bmi",
+      "<",
+      35
+     ],
+     "say": "You can't take part if your BMI is 35 or higher."
+    }
+   ]
+  },
+  "NCT05244278": {
+   "groups": [
+    "gut_other",
+    "cancer_general"
+   ],
+   "short": "Artificial intelligence to help find polyps during colonoscopy",
+   "summary": "Compares colonoscopies done in a room with a computer system (GI Genius) that flags possible polyps on screen with colonoscopies in a regular room, to see if more precancerous polyps are found.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a colonoscopy for screening, follow-up or symptoms",
+     "src": "indication of undergoing a screening, surveillance, or diagnostic colonoscopy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 45 to 89",
+     "src": "Age 45-89 years",
+     "test": [
+      "age",
+      "between",
+      [
+       45,
+       89
+      ]
+     ],
+     "say": "You need to be between 45 and 89."
+    },
+    {
+     "kind": "cant",
+     "text": "An emergency colonoscopy",
+     "src": "Patients undergoing emergency colonoscopy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An inherited polyp syndrome (familial polyposis) or inflammatory bowel disease (Crohn's or colitis)",
+     "src": "Patients with a known familial polyposis syndrome or a known inflammatory bowel disease",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Crohn's disease, ulcerative colitis or another inflammatory bowel disease."
+    }
+   ]
+  },
+  "NCT06680284": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Audit of anesthesia waste at Toronto Western Hospital (staff only)",
+   "summary": "Measures how much waste anesthesia care makes in each operation at Toronto Western Hospital, and whether teaching staff helps reduce and sort it. Only anesthesia staff take part; patients aren't enrolled.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Anesthesia staff, resident or anesthesia assistant at Toronto Western Hospital",
+     "src": "Must be an anesthesia staff, resident or an anesthesia assistant at Toronto Western Hospital",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Inability to give informed consent to participate in the study",
+     "test": null
+    }
+   ]
+  },
+  "NCT05825937": {
+   "groups": [
+    "heart_surgery",
+    "surgery_anesthesia"
+   ],
+   "short": "A finger-cuff blood pressure monitor during heart or brain-vessel procedures",
+   "summary": "Compares a finger-cuff monitor (ClearSight) with the usual artery line for measuring blood pressure non-stop during planned heart surgery or brain blood vessel procedures. Everyone still gets the usual artery line.",
+   "kind": "Tests a new test or scan",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Give written consent",
+     "src": "written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having planned heart surgery or a planned brain blood vessel procedure, with a standard artery line in the wrist",
+     "src": "undergoing elective cardiac surgery OR elective neurointerventional surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Emergency heart surgery or an emergency brain blood vessel procedure",
+     "src": "undergoing emergent cardiac surgery OR emergent neurointerventional surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT07374952": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Finding the smallest dose for a nerve block below the collarbone",
+   "summary": "Finds the smallest amount of numbing medicine (lidocaine) that works in 9 out of 10 people for a two-injection nerve block below the collarbone, used for arm surgery. The dose goes up or down depending on how the last person did.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 70",
+     "src": "Age between 18 and 70 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       70
+      ]
+     ],
+     "say": "You need to be between 18 and 70."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy enough for surgery (ASA class 1 to 3: healthy, or an illness that isn't a constant threat to life)",
+     "src": "American Society of Anesthesiologists classification 1-3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 20 to 30",
+     "src": "Body mass index between 20 and 30",
+     "test": [
+      "bmi",
+      "between",
+      [
+       20,
+       30
+      ]
+     ],
+     "say": "You need a BMI between 20 and 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent yourself",
+     "src": "Adults who are unable to give their own consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve damage already (neuropathy)",
+     "src": "Pre-existing neuropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clotting problem",
+     "src": "Coagulopathy (assessed by history",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure",
+     "src": "Renal failure (assessed by history",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver failure",
+     "src": "Hepatic failure (assessed by history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to numbing medicine (local anesthetic)",
+     "src": "Allergy to LA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery below the collarbone",
+     "src": "Prior surgery in the infraclavicular region",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A chronic pain condition that needs opioid medicine at home",
+     "src": "Chronic pain syndromes requiring opioid intake at home",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have chronic pain that needs opioid medicine at home."
+    }
+   ]
+  },
+  "NCT06104566": {
+   "groups": [
+    "leukemia",
+    "lymphoma"
+   ],
+   "short": "Lisaftoclax added to a BTK inhibitor for CLL or SLL",
+   "summary": "Compares adding lisaftoclax (APG-2575), a new BCL-2 blocker, to a BTK inhibitor with staying on the BTK inhibitor alone, in people with CLL or SLL who have taken a BTK inhibitor pill for at least a year.",
+   "kind": "Compares a new medicine added to standard treatment with standard treatment alone",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "CLL or SLL that needs treatment, while taking a BTK inhibitor alone (like ibrutinib or zanubrutinib) for at least 12 months",
+     "src": "Patients that have documented CLL/SLL who meet iwCLL 2018 criteria",
+     "test": [
+      "all",
+      [
+       [
+        "any",
+        [
+         [
+          "b03_leukemia_type",
+          "is",
+          "cll"
+         ],
+         [
+          "b03_lymphoma_type",
+          "is",
+          "sll"
+         ]
+        ]
+       ],
+       [
+        "b03_prior_btki",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have CLL or SLL and be taking a BTK inhibitor pill."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "ECOG Performance Status grade 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "Blood counts within the study's limits without growth factor shots or transfusions (checked at screening)",
+     "src": "Adequate bone marrow function independent of growth factor or transfusion support",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Neutrophils (infection-fighting white cells) at least 1.0",
+     "src": "Absolute neutrophil count ≥ 1.0",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Platelets at least 75",
+     "src": "Platelet counts ≥ 75",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hemoglobin at least 9 g/dL",
+     "src": "Total hemoglobin ≥ 9 g/dL",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidneys working well enough (creatinine clearance over 50)",
+     "src": "Creatinine clearance must be \\> 50 ml/min",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Liver and clotting blood tests within the study's limits",
+     "src": "Total bilirubin ≤ 1.5 x ULN",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Liver enzymes (AST and ALT) no more than 2.5 times normal",
+     "src": "Aspartate aminotransferase (AST) ≤ 2.5 x the institutional ULN value",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent and keep to the visit schedule",
+     "src": "Ability and willingness to provide written informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07368361": {
+   "groups": [
+    "eye_ear",
+    "immune_other"
+   ],
+   "short": "Two kinds of sinus surgery for nasal polyps that keep coming back",
+   "summary": "Compares a 'reboot' sinus operation, which removes all the inflamed sinus lining, with the usual full endoscopic sinus surgery, in adults whose nasal polyps came back after surgery or a biologic medicine.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age over 18",
+     "src": "Patients above the age of 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Chronic sinusitis with nasal polyps that keeps coming back after at least one biologic medicine or past sinus surgery",
+     "src": "presenting with recurrent refractory CRSwNP (failed ≥1 biologic/prior FESS)",
+     "test": [
+      "all",
+      [
+       [
+        "b90_crs",
+        "map",
+        {
+         "polyps": true,
+         "no_polyps": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have chronic sinusitis with nasal polyps."
+    },
+    {
+     "kind": "need",
+     "text": "Tests showing type 2 inflammation (high eosinophils in blood or tissue, or IgE 100 or more)",
+     "src": "Type-2 endotype confirmation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A sinus CT scan score (Lund-Mackay) of 10 or more",
+     "src": "Lund-Mackay CT score ≥10",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "EGPA (a blood vessel inflammation disease), or a severe illness elsewhere in the body (controlled asthma or aspirin-sensitive asthma is OK)",
+     "src": "eosinophilic granulomatosis with polyangiitis (EGPA) or severe systemic diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour, or overuse of decongestant nose sprays (like oxymetazoline)",
+     "src": "neoplasms, vasoconstrictor abuse (e.g., oxymetazoline dependence)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sinus swelling on one side only, or on both sides without polyps",
+     "src": "unilateral nasal inflammatory disease, bilateral inflammatory disease without polyps",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A biologic (antibody) medicine, like dupilumab (Dupixent), in the past 12 months",
+     "src": "treatment with monoclonal antibodies in the past 12 months",
+     "test": [
+      "b41_asthma_bio",
+      "map",
+      {
+       "now": false,
+       "under6m": false,
+       "over6m": null,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've had a biologic medicine like Dupixent in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Patients younger than 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Not fit for general anesthesia",
+     "src": "patients are unfit for general anesthesia",
+     "test": null
+    }
+   ]
+  },
+  "NCT07063589": {
+   "groups": [
+    "substance_use",
+    "healthy"
+   ],
+   "short": "Cannabis use patterns in young adults who use it weekly",
+   "summary": "Follows young adults who use cannabis at least weekly for two years through a phone app, to learn how their use changes and how it relates to their health and social life. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 24",
+     "src": "18 to 24 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       24
+      ]
+     ],
+     "say": "You need to be between 18 and 24."
+    },
+    {
+     "kind": "need",
+     "text": "Using cannabis at least 1 day a week for the past 3 months",
+     "src": "Cannabis use frequency of at least 1 day/week in the past three months",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": true,
+       "sometimes": null,
+       "no": false
+      }
+     ],
+     "say": "You need to have used cannabis at least once a week for the past 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak and read French or English",
+     "src": "Ability to speak and read French or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to speak and read French or English."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow all study steps",
+     "src": "willingness to comply with all study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Have a mobile phone",
+     "src": "access to a mobile phone",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to have a mobile phone."
+    },
+    {
+     "kind": "cant",
+     "text": "A long time away during the study (like a court case, surgery, jail or a live-in program)",
+     "src": "Planned extended absence during study period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting, or planning to get, treatment for cannabis use disorder",
+     "src": "Current or anticipated treatment for cannabis use disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical document that allows you to use cannabis for medical reasons",
+     "src": "Medical document authorizing the use of cannabis for medical purposes",
+     "test": [
+      "b89_cannabis_auth",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a medical document for medical cannabis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in other studies that give cannabis or cannabinoids",
+     "src": "Participation in clinical studies or undergoing other investigational procedures involving cannabis",
+     "test": null
+    }
+   ]
+  },
+  "NCT05433129": {
+   "groups": [
+    "healthy",
+    "neuro_other"
+   ],
+   "short": "A wearable light-based scanner to map how the brain controls its blood flow",
+   "summary": "Tests a new wearable system that uses near-infrared light and a finger blood pressure cuff to map how the brain keeps its blood flow steady, in healthy volunteers. It also looks at differences by age and sex.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A healthy volunteer",
+     "src": "Healthy volunteers (male and female)",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You need to be healthy."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\> 17",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Any neurological illness, now or in the past",
+     "src": "History of neurological illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Disease of the blood vessels in the body",
+     "src": "History of systemic vascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Disease of the blood vessels in the brain, like a stroke or mini-stroke",
+     "src": "History of cerebrovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke or mini-stroke (TIA)."
+    }
+   ]
+  },
+  "NCT07109830": {
+   "groups": [
+    "child_health",
+    "neuro_other",
+    "healthy"
+   ],
+   "short": "A brain-wave game to test thinking skills in children with movement problems",
+   "summary": "Checks whether a game controlled by brain waves (EEG), with no need to move, can measure thinking skills in children with and without movement problems, compared with standard tests.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child with or without movement problems (motor impairment)",
+     "src": "Children with and without motor impairments.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 7 to 16",
+     "src": "Ages 7-16.",
+     "test": [
+      "age",
+      "between",
+      [
+       7,
+       16
+      ]
+     ],
+     "say": "Your child needs to be between 7 and 16."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand simple instructions",
+     "src": "Understand simple commands",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vision problems",
+     "src": "Vision impairment",
+     "test": null
+    }
+   ]
+  },
+  "NCT06443190": {
+   "groups": [
+    "child_health",
+    "mental_other"
+   ],
+   "short": "Indigenous patient navigator for young people from Maskwacis",
+   "summary": "Tests a program where an Indigenous patient navigator helps Indigenous young people from Maskwacis, Alberta, who have long-term health conditions, as they move from children's to adult health care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 16 to 25",
+     "src": "age 16-25 years",
+     "test": [
+      "age",
+      "between",
+      [
+       16,
+       25
+      ]
+     ],
+     "say": "You need to be between 16 and 25."
+    },
+    {
+     "kind": "need",
+     "text": "A long-term health condition for at least 3 months that needs adult specialist care (physical, mental health, or developmental like autism or FASD)",
+     "src": "having chronic health condition of at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in Maskwacis, or from the Maskwacis communities and living elsewhere",
+     "src": "residing in Maskwacis or from the communities of Maskwacis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Identify as Indigenous",
+     "src": "self-identified as an Indigenous person",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Reading at a grade 6 level or higher (people with a lower reading level can join with a caregiver)",
+     "src": "reading level ≥ grade 6",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not identifying as Indigenous",
+     "src": "not identifying as Indigenous",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not living in Maskwacis",
+     "src": "not residing in Maskwacis",
+     "test": null
+    }
+   ]
+  },
+  "NCT07700056": {
+   "groups": [
+    "skin_other"
+   ],
+   "short": "Remibrutinib pills for severe long-term itch with no known cause",
+   "summary": "Tests whether remibrutinib, a pill that blocks a protein called BTK, eases severe long-term itching that has no known cause. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participant must be ≥ 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Long-term itching for at least 4 months",
+     "src": "Participants with chronic pruritus for at least 4 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No known cause for the itch, as judged by the study doctor (not from skin disease, other illness, nerves, mental health, medicines or allergies)",
+     "src": "Chronic pruritus considered of unknown origin",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Itch on at least 2 of: trunk, arms or legs (not just one side or one strip of skin)",
+     "src": "Chronic pruritus must affect at least 2 of the following body areas",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Severe itch that continues despite moisturizers, and you're a candidate for pills or shots for it",
+     "src": "Participants with ongoing, severe chronic pruritus despite the use of emollients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Worst itch score of 7 or more out of 10 at screening",
+     "src": "Participants must have severe itch defined by a WI-NRS ≥7 at screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Average worst itch score of 7 or more over the 7 days before starting",
+     "src": "Participants must have an average WI-NRS ≥7 over the 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Record your itch score every day for the 7 days before starting",
+     "src": "The average WI-NRS score over the preceding 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Itch rated as severe at the screening and first treatment visits",
+     "src": "Participants must have PGIS of pruritus scored as 3",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active skin disease, like eczema or psoriasis, that would get in the way",
+     "src": "Any active skin conditions (e.g., atopic dermatitis, psoriasis, etc.)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another illness or a medicine known to be the main cause of the itch",
+     "src": "Known systemic condition(s) or medication(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active, long-term or repeated infection, like TB, or known or suspected HIV",
+     "src": "Known or suspected infectious disease that is active, chronic or recurrent",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer in the past 5 years, except basal cell skin cancer or early cervical cancer (in situ)",
+     "src": "History of malignancy of any organ system",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding or clotting disorder, past serious gut bleeding, or needing antiplatelet medicine (low-dose aspirin or clopidogrel alone is OK)",
+     "src": "Significant bleeding risk or coagulation disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease now or in the past, like hepatitis, cirrhosis or liver failure, or liver or clotting tests above the study's limits",
+     "src": "History or current hepatic disease",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hepatitis B or C or cirrhosis."
+    }
+   ]
+  },
+  "NCT07811869": {
+   "groups": [
+    "skin_other"
+   ],
+   "short": "Remibrutinib pills for severe long-term itch with no known cause (2nd study)",
+   "summary": "Tests whether remibrutinib, a pill that blocks a protein called BTK, eases severe long-term itching that has no known cause. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participant must be ≥ 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Long-term itching for at least 4 months",
+     "src": "Participants with chronic pruritus for at least 4 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No known cause for the itch, as judged by the study doctor (not from skin disease, other illness, nerves, mental health, medicines or allergies)",
+     "src": "Chronic pruritus considered of unknown origin",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Itch on at least 2 of: trunk, arms or legs (not just one side or one strip of skin)",
+     "src": "Chronic pruritus must affect at least 2 of the following body areas",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Severe itch that continues despite moisturizers, and you're a candidate for pills or shots for it",
+     "src": "Participants with ongoing, severe chronic pruritus despite the use of emollients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Worst itch score of 7 or more out of 10 at screening",
+     "src": "Participants must have severe itch defined by a WI-NRS ≥7 at screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Average worst itch score of 7 or more over the 7 days before starting",
+     "src": "Participants must have an average WI-NRS ≥7 over the 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Record your itch score every day for the 7 days before starting",
+     "src": "The average WI-NRS score over the preceding 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Itch rated as severe at the screening and first treatment visits",
+     "src": "Participants must have PGIS of pruritus scored as 3",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active skin disease, like eczema or psoriasis, that would get in the way",
+     "src": "Any active skin conditions (e.g., atopic dermatitis, psoriasis, etc.)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another illness or a medicine known to be the main cause of the itch",
+     "src": "Known systemic condition(s) or medication(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active, long-term or repeated infection, like TB, or known or suspected HIV",
+     "src": "Known or suspected infectious disease that is active, chronic or recurrent",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer in the past 5 years, except basal cell skin cancer or early cervical cancer (in situ)",
+     "src": "History of malignancy of any organ system",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding or clotting disorder, past serious gut bleeding, or needing antiplatelet medicine (low-dose aspirin or clopidogrel alone is OK)",
+     "src": "Significant bleeding risk or coagulation disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease now or in the past, like hepatitis, cirrhosis or liver failure, or liver or clotting tests above the study's limits",
+     "src": "History or current hepatic disease",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hepatitis B or C or cirrhosis."
+    }
+   ]
+  },
+  "NCT06970977": {
+   "groups": [
+    "eye_ear",
+    "immune_other"
+   ],
+   "short": "Testing new questionnaires for chronic sinusitis",
+   "summary": "Checks that two new questionnaires measure how severe and how well controlled chronic sinusitis (with or without nasal polyps) is. People fill in the questionnaires; no treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Patient capable of giving informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Chronic sinusitis, with or without nasal polyps, diagnosed by a doctor",
+     "src": "Diagnosis of chronic rhinosinusitis with or without nasal polyposis",
+     "test": [
+      "b90_crs",
+      "map",
+      {
+       "polyps": true,
+       "no_polyps": true,
+       "no": false
+      }
+     ],
+     "say": "You need to have chronic sinusitis."
+    },
+    {
+     "kind": "need",
+     "text": "No sinus surgery in the last 3 months",
+     "src": "No recent sinus surgery (within the last three months)",
+     "test": [
+      "b90_sinus_surgery",
+      "map",
+      {
+       "m1": false,
+       "m3": false,
+       "older": true,
+       "never": true
+      }
+     ],
+     "say": "You need to have had no sinus surgery in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Not capable of giving informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not having chronic sinusitis",
+     "src": "No CRS",
+     "test": [
+      "b90_crs",
+      "map",
+      {
+       "polyps": true,
+       "no_polyps": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you don't have chronic sinusitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Sinus surgery in the last 3 months",
+     "src": "Recent sinus surgery (within the last three months)",
+     "test": [
+      "b90_sinus_surgery",
+      "map",
+      {
+       "m1": false,
+       "m3": false,
+       "older": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you had sinus surgery in the last 3 months."
+    }
+   ]
+  },
+  "NCT07388043": {
+   "groups": [
+    "healthy",
+    "rehab",
+    "neuro_other"
+   ],
+   "short": "AP-Brain supplement for memory worries in healthy adults 40 to 79",
+   "summary": "Tests whether a supplement called AP-Brain, at three different doses, improves memory and thinking in healthy adults aged 40 to 79 who feel their memory has slipped. Some people get a placebo (a dummy product).",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 79",
+     "src": "Males and females 40-79 years of age, inclusive",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       79
+      ]
+     ],
+     "say": "You need to be between 40 and 79."
+    },
+    {
+     "kind": "need",
+     "text": "Women: not able to get pregnant (sterilized, or past menopause for at least a year), or",
+     "src": "Females not of child-bearing potential, defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test and approved birth control (hormonal methods used for at least 3 months)",
+     "src": "Individuals of child-bearing potential must have a negative baseline urine pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Memory problems you notice yourself (a score of 6 or more on the study's memory questions)",
+     "src": "Individuals with self-reported memory problems",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No dementia or major memory or thinking problems (memory test score MMSE-2 of 24 or more)",
+     "src": "Absence of dementia or other significant cognitive impairment",
+     "test": [
+      "all",
+      [
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you haven't been told you have dementia."
+    },
+    {
+     "kind": "need",
+     "text": "No caffeine-heavy drinks, anti-inflammatory pills (NSAIDs) or alcohol for 24 hours before visits",
+     "src": "Agrees to avoid high sources of caffeine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No older-type allergy pills (like Benadryl) for 48 hours before visits",
+     "src": "Agrees to avoid first generation anti-allergy medication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No moderate or hard exercise for 12 hours before visits",
+     "src": "Agrees to avoid moderate-vigorous exercise",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No travel across 2 or more time zones in the 2 weeks before any visit",
+     "src": "Agrees to avoid travel across two or more time zones",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Keep your diet, activity, medicines, supplements and sleep the same during the study",
+     "src": "Agrees to maintain current lifestyle habits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to fill in questionnaires and diaries and come to all visits",
+     "src": "Willing and able to complete questionnaires, records, and diaries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Give written consent",
+     "src": "Provided voluntary, written, informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, based on your history, blood tests and vital signs",
+     "src": "Healthy as determined by medical history, laboratory results, and vital signs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Individuals who are pregnant, breast feeding, or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or sensitivity to anything in the product or placebo",
+     "src": "Allergy, sensitivity, or intolerance to the investigational product",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant mental health, brain or thinking condition, like ADHD, bipolar disorder, PTSD, depression, brain injury, insomnia or seizures",
+     "src": "Self-reported confirmation of any significant neuropsychological condition and/or cognitive impairment (e.g., attention-deficit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Colour blindness or weak colour vision",
+     "src": "Self-reported color blindness/weakness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drinking a lot of caffeine every day, or being addicted to caffeine",
+     "src": "Individuals who consume high caffeine daily",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A job with overnight shifts",
+     "src": "Current employment that calls for overnight shiftwork",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable metabolic or long-term disease",
+     "src": "Unstable metabolic disease or chronic diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant stomach or bowel disease now or in the past, or a condition that stops you absorbing food well",
+     "src": "Current or history of significant diseases of the gastrointestinal tract",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't stable (on the same medicine for 3 months may be OK)",
+     "src": "Unstable hypertension.",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your high blood pressure isn't stable."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type I diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes treated with insulin (type 2 on steady pills with an A1C under 8% may be OK)",
+     "src": "Type II diabetes if on insulin treatment",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "no": true,
+         "type1": true,
+         "type2": false
+        }
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "recent": null,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 2 diabetes and use insulin."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, stroke or other serious heart or blood vessel event in the past 6 months",
+     "src": "Significant cardiovascular event in the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney, gallbladder or liver disease now or in the past (kidney stones with no symptoms for 6 months are OK; others case by case)",
+     "src": "History of or current diagnosis with kidney, gallbladder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid condition now or in the past (on a steady dose for 3 months may be OK)",
+     "src": "Self-reported confirmation of current or pre-existing thyroid condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the past 3 months, or surgery planned during the study",
+     "src": "Major surgery in the past 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer (a fully removed basal cell skin cancer, or cancer in full remission for more than 5 years after diagnosis, is OK)",
+     "src": "Cancer, except skin basal cell carcinoma completely excised",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease or a weak immune system",
+     "src": "Individuals with an autoimmune disease or are immune compromised",
+     "test": [
+      "all",
+      [
+       [
+        "autoimmune",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B or hepatitis C",
+     "src": "Self-reported confirmation of a HIV-, Hepatitis B- and/or C-positive diagnosis",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood or bleeding disorder",
+     "src": "Self-reported confirmation of blood/bleeding disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Using medical cannabis products",
+     "src": "Use of medical cannabinoid products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis more than twice a week (occasional users must stop for the study)",
+     "src": "Chronic use of cannabinoid products",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "sometimes": null,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than twice a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Regular tobacco or nicotine use in the past 6 months (occasional users must stop for the study)",
+     "src": "Regular use of tobacco or nicotine products in the past six months",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've regularly used tobacco or nicotine in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day on average",
+     "src": "Alcohol intake average of \\>2 standard drinks per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the past 12 months",
+     "src": "Alcohol or drug abuse within the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines, supplements, foods or drinks that could affect the product",
+     "src": "Current use of prescribed and/or OTC medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Now or ever using brain-training programs or therapies",
+     "src": "Current or previous use of cognitive training programs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal blood test results at screening",
+     "src": "Clinically significant abnormal laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Giving blood in the 30 days before, during, or within 30 days after the study",
+     "src": "Blood donation 30 days prior to baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another research study in the past 30 days",
+     "src": "Participation in other clinical research studies 30 days prior to baseline",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another research study."
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems, or not able to give consent",
+     "src": "Individuals who are cognitively impaired and/or unable to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or habit that the study doctor thinks makes the study unsafe or hard to finish",
+     "src": "Any other condition or lifestyle factor",
+     "test": null
+    }
+   ]
+  },
+  "NCT07388576": {
+   "groups": [
+    "healthy",
+    "neuro_other"
+   ],
+   "short": "AP-Brain supplement for focus problems in healthy adults 18 to 39",
+   "summary": "Tests whether a supplement called AP-Brain, at three different doses, improves attention and thinking in healthy adults aged 18 to 39 who feel they have trouble focusing. Some people get a placebo (a dummy product).",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 39",
+     "src": "Males and females 18-39 years of age, inclusive",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       39
+      ]
+     ],
+     "say": "You need to be between 18 and 39."
+    },
+    {
+     "kind": "need",
+     "text": "Women: not able to get pregnant (sterilized, or past menopause for at least a year), or",
+     "src": "Females not of child-bearing potential, defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test and approved birth control (hormonal methods used for at least 3 months)",
+     "src": "Individuals of child-bearing potential must have a negative baseline urine pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Focus or attention problems you notice yourself, checked with an adult ADHD self-report questionnaire",
+     "src": "Individuals with self-reported focus or attention problems",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No caffeine-heavy drinks, anti-inflammatory pills (NSAIDs) or alcohol for 24 hours before visits",
+     "src": "Agrees to avoid high sources of caffeine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No older-type allergy pills (like Benadryl) for 48 hours before visits",
+     "src": "Agrees to avoid first generation anti-allergy medication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No moderate or hard exercise for 12 hours before visits",
+     "src": "Agrees to avoid moderate-vigorous exercise",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No travel across 2 or more time zones in the 2 weeks before any visit",
+     "src": "Agrees to avoid travel across two or more time zones",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Keep your diet, activity, medicines, supplements and sleep the same during the study",
+     "src": "Agrees to maintain current lifestyle habits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to fill in questionnaires and diaries and come to all visits",
+     "src": "Willing and able to complete questionnaires, records, and diaries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Give written consent",
+     "src": "Provided voluntary, written, informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, based on your history, blood tests and vital signs",
+     "src": "Healthy as determined by medical history, laboratory results, and vital signs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Individuals who are pregnant, breast feeding, or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or sensitivity to anything in the product or placebo",
+     "src": "Allergy, sensitivity, or intolerance to the investigational product",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with ADHD, or prescribed ADHD treatment",
+     "src": "Clinical diagnosis and/or prescribed treatment for ADHD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant mental health, brain or thinking condition, like autism, bipolar disorder, PTSD, depression, brain injury, insomnia or seizures",
+     "src": "Self-reported confirmation of any significant neuropsychological condition and/or cognitive impairment (e.g., autism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Colour blindness or weak colour vision",
+     "src": "Self-reported color blindness/weakness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drinking a lot of caffeine every day, or being addicted to caffeine",
+     "src": "Individuals who consume high caffeine daily",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A job with overnight shifts",
+     "src": "Current employment that calls for overnight shiftwork",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable metabolic or long-term disease",
+     "src": "Unstable metabolic disease or chronic diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant stomach or bowel disease now or in the past, or a condition that stops you absorbing food well",
+     "src": "Current or history of significant diseases of the gastrointestinal tract",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't stable (on the same medicine for 3 months may be OK)",
+     "src": "Unstable hypertension.",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your high blood pressure isn't stable."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type I diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes treated with insulin (type 2 on steady pills with an A1C under 8% may be OK)",
+     "src": "Type II diabetes if on insulin treatment",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "no": true,
+         "type1": true,
+         "type2": false
+        }
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "recent": null,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 2 diabetes and use insulin."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, stroke or other serious heart or blood vessel event in the past 6 months",
+     "src": "Significant cardiovascular event in the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney, gallbladder or liver disease now or in the past (kidney stones with no symptoms for 6 months are OK; others case by case)",
+     "src": "History of or current diagnosis with kidney, gallbladder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid condition now or in the past (on a steady dose for 3 months may be OK)",
+     "src": "Self-reported confirmation of current or pre-existing thyroid condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the past 3 months, or surgery planned during the study",
+     "src": "Major surgery in the past 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer (a fully removed basal cell skin cancer, or cancer in full remission for more than 5 years after diagnosis, is OK)",
+     "src": "Cancer, except skin basal cell carcinoma completely excised",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease or a weak immune system",
+     "src": "Individuals with an autoimmune disease or are immune compromised",
+     "test": [
+      "all",
+      [
+       [
+        "autoimmune",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B or hepatitis C",
+     "src": "Self-reported confirmation of a HIV-, Hepatitis B- and/or C-positive diagnosis",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood or bleeding disorder",
+     "src": "Self-reported confirmation of blood/bleeding disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Using medical cannabis products",
+     "src": "Use of medical cannabinoid products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis more than twice a week (occasional users must stop for the study)",
+     "src": "Chronic use of cannabinoid products",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "sometimes": null,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than twice a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Regular tobacco or nicotine use in the past 6 months (occasional users must stop for the study)",
+     "src": "Regular use of tobacco or nicotine products in the past six months",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've regularly used tobacco or nicotine in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day on average",
+     "src": "Alcohol intake average of \\>2 standard drinks per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the past 12 months",
+     "src": "Alcohol or drug abuse within the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines, supplements, foods or drinks that could affect the product",
+     "src": "Current use of prescribed and/or OTC medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Now or ever using brain-training programs or therapies",
+     "src": "Current or previous use of cognitive training programs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal blood test results at screening",
+     "src": "Clinically significant abnormal laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Giving blood in the 30 days before, during, or within 30 days after the study",
+     "src": "Blood donation 30 days prior to baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another research study in the past 30 days",
+     "src": "Participation in other clinical research studies 30 days prior to baseline",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another research study."
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems, or not able to give consent",
+     "src": "Individuals who are cognitively impaired and/or unable to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or habit that the study doctor thinks makes the study unsafe or hard to finish",
+     "src": "Any other condition or lifestyle factor",
+     "test": null
+    }
+   ]
+  },
+  "NCT04236128": {
+   "groups": [
+    "surgery_anesthesia",
+    "gut_other"
+   ],
+   "short": "A phone app to support people at home after bowel surgery",
+   "summary": "Tests whether a mobile app that tracks recovery and links patients with their care team after they leave hospital lowers emergency visits and readmissions after planned colorectal (bowel) surgery. Others get usual discharge care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Going home after planned colorectal (bowel) surgery",
+     "src": "any patient who is being discharged to home after undergoing elective colorectal surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak and understand English or French",
+     "src": "able to speak and understand English or French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to speak and understand English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Give consent",
+     "src": "provides informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay after surgery of less than 3 days",
+     "src": "post-operative admission less than 3 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing to go to a rehab centre before going home",
+     "src": "requiring discharge to rehabilitation centre",
+     "test": null
+    }
+   ]
+  },
+  "NCT03041883": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Strengthening the cornea graft used with an artificial cornea (Boston KPro)",
+   "summary": "Tests whether treating the donor cornea with riboflavin and UV light (crosslinking) makes it less likely to melt when it is used to hold a Boston type I artificial cornea. Others get an untreated graft.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A candidate for a Boston type I artificial cornea (KPro)",
+     "src": "Candidate for KPro type I",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Capacity to give written consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to come for follow-up for the whole study",
+     "src": "Ability to be followed for the duration of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another treatment study",
+     "src": "Participation in another interventional study",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to wear a protective contact lens because of eyelid problems",
+     "src": "Failure to wear a therapeutic contact lens",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give written consent",
+     "src": "Inability to give written consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe dryness with a hardened (keratinized) eye surface",
+     "src": "Severe dryness with keratinization of the ocular surface",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour inside the eye",
+     "src": "Intraocular tumor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage glaucoma",
+     "src": "Terminal glaucoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A detached retina that can't be repaired",
+     "src": "Inoperable retinal detachment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A shrunken eye that no longer works (phthisis bulbi)",
+     "src": "Phthisis bulbi",
+     "test": null
+    }
+   ]
+  },
+  "NCT06684197": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Dexmedetomidine to lower opioid use during keyhole belly surgery",
+   "summary": "Tests whether a drip of dexmedetomidine, a calming medicine, during planned keyhole (laparoscopic) belly surgery lowers the amount of the opioid remifentanil needed, compared with a placebo drip.",
+   "kind": "Tests a medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy enough for surgery (ASA class 1 to 3)",
+     "src": "ASA 1-3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having keyhole (laparoscopic) surgery in the belly, like general, gynecologic or urologic surgery (a small cut under 5 cm is OK)",
+     "src": "Laparascopic surgery (including general surgery, gynecology, urology)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Saying no to taking part",
+     "src": "Patient refusal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking opioid medicine long term",
+     "src": "Chronic use of opioids",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "daily_long": false,
+       "daily_short": null,
+       "sometimes": null,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take opioid medicine long term."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to a medicine used in the study",
+     "src": "Allergy to medication used in the trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have dexmedetomidine: a slow heartbeat, a heart rhythm problem or pacemaker, or a severely weak heart",
+     "src": "Contraindications to dexmedetomidine",
+     "test": null
+    }
+   ]
+  },
+  "NCT05883163": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Nerve stimulation to keep the breathing muscle strong on a ventilator",
+   "summary": "Tests whether the STIMIT Activator, which stimulates the nerves to the diaphragm from the outside of the neck, helps keep the main breathing muscle strong in ICU patients on a breathing machine. Others get usual care only.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 21 or older",
+     "src": "Are 21 years or older",
+     "test": [
+      "age",
+      ">=",
+      21
+     ],
+     "say": "You need to be 21 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Recently put on a breathing machine through a tube, for no more than 7 days so far",
+     "src": "Have recently been placed on invasive MV",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to stay on the breathing machine for at least 48 more hours",
+     "src": "Are predicted to remain on mechanical ventilation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting a continuous drip of muscle-relaxing (paralyzing) medicine beyond the enrolment period",
+     "src": "Patients that are actively treated with continuous infusion of neuromuscular blocking agents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition known to affect the nerve or muscles used for breathing",
+     "src": "Medical condition known to affect the phrenic nerve or respiratory muscles",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain pressure monitor (ICP probe)",
+     "src": "Any patients with ICP probe",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Metal implants in the upper body near the coils, or devices in the neck (like ECMO tubes or a neck collar) that would get in the way",
+     "src": "Patients with metallic device implants or body penetrating metallic devices",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An electronic implant that can't be removed, like a pacemaker, defibrillator, medicine pump, nerve or brain stimulator, or cochlear implant",
+     "src": "Any non-removable electrical / electronic device",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "no"
+       ],
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker, defibrillator or other implanted electronic device."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "BMI \\>40.",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Shock (from the heart or an infection) with blood pressure that can't be stabilized",
+     "src": "Cardiogenic or septic shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The doctor thinks the breathing sensor won't be tolerated",
+     "src": "Physician thinks that the patient will not tolerate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Plans to stop life support or move to comfort care",
+     "src": "Anticipating withdrawal of life support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Known to be pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another trial of a treatment that could affect the main result",
+     "src": "Participating in another clinical trial studying an experimental Intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diaphragm ultrasound would be too hard (like air under the skin or large dressings)",
+     "src": "Patients whose ultrasonographic assessment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A neck problem that stops the coils being placed (like open wounds)",
+     "src": "Patients with neck condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Strong breathing efforts of your own, so not at risk of breathing muscle weakness",
+     "src": "Patients with significant spontaneous efforts",
+     "test": null
+    }
+   ]
+  },
+  "NCT06845969": {
+   "groups": [
+    "rehab",
+    "healthy"
+   ],
+   "short": "Anatomy review to make dry needling by physiotherapists more accurate",
+   "summary": "Tests whether reviewing anatomy on donated bodies helps physiotherapists place dry needles more accurately and safely. Volunteers are needled in three muscles under ultrasound so accuracy can be measured.",
+   "kind": "Tests a training program for physiotherapists",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Physiotherapists: in good standing with their College and licensed to do dry needling",
+     "src": "Physiotherapy volunteers: Physiotherapists who are in good standing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Volunteers to be needled: able to give consent",
+     "src": "Needling volunteers (those who will be needled) must be able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Physiotherapists: not in good standing, not licensed for dry needling, or took a cadaver anatomy course after graduating",
+     "src": "Physiotherapy volunteers: Physiotherapists who are not in good standing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Volunteers to be needled: any reason dry needling isn't safe for you, or a BMI outside the normal range",
+     "src": "Anyone who posses any contraindications to dry needling",
+     "test": null
+    }
+   ]
+  },
+  "NCT05211206": {
+   "groups": [
+    "gut_other",
+    "liver"
+   ],
+   "short": "IV fluids around an ERCP and the chance of pancreatitis",
+   "summary": "Looks at whether the amount of IV fluid given around an ERCP (a scope procedure for the bile and pancreas ducts) is linked to the chance of getting pancreatitis afterward. No extra treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Referred for an ERCP for any reason",
+     "src": "Subject referred for ERCP, regardless of indication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Subject age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Subject able to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A standard reason you can't have an ERCP",
+     "src": "Subject has a standard contraindication to ERCP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "You or your substitute decision-maker can't or won't give consent",
+     "src": "Subject or surrogate unable or unwilling to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Subject age \\< 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    }
+   ]
+  },
+  "NCT07350278": {
+   "groups": [
+    "mental_other",
+    "healthy"
+   ],
+   "short": "Virtual reality training in ECT for medical students",
+   "summary": "Compares virtual reality training with mannequin training for teaching University of Toronto medical students how to give electroconvulsive therapy (ECT). No patients are treated.",
+   "kind": "Tests a training program for medical students",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A medical student at the University of Toronto",
+     "src": "Is a medical student at the University of Toronto",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No formal ECT training before",
+     "src": "Has not received formal ECT training before",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vision or hearing problems that stop you using virtual reality",
+     "src": "Visual or hearing impairment that does not allow the participant to use VR",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bad motion sickness in the past",
+     "src": "History of significant motion sickness",
+     "test": null
+    }
+   ]
+  },
+  "NCT07046572": {
+   "groups": [
+    "repro_other"
+   ],
+   "short": "An inhaled pain reliever (Penthrox) for IUD insertion or uterine biopsy",
+   "summary": "Tests whether breathing in methoxyflurane (Penthrox) from a small inhaler eases pain during an IUD insertion or a biopsy of the lining of the uterus, compared with a placebo inhaler.",
+   "kind": "Tests a medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65, coming in for an IUD insertion or a biopsy of the uterus lining",
+     "src": "Any participant ≥18 years and ≤ 65 years presenting for an IUD insertion",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         65
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "For an IUD insertion: never having given birth",
+     "src": "For IUD insertion, only nulliparous patients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speak English",
+     "src": "English speaking participants only",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "A ride home from the appointment",
+     "src": "Availability of a ride home from the appointment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pain medicine other than an anti-inflammatory or acetaminophen (like opioids or benzodiazepines) in the past 24 hours",
+     "src": "Use of pain medication that is not an NSAID or acetaminophen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Misoprostol in the past 24 hours",
+     "src": "Misoprostol administration within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed chronic pain condition, like fibromyalgia or vaginismus",
+     "src": "Any diagnosed chronic pain syndromes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to methoxyflurane",
+     "src": "Allergy to methoxyflurane",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney or liver disease",
+     "src": "Renal or liver disease",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis or have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Malignant hyperthermia (a dangerous reaction to anesthesia) in you or your family, or a gene for it",
+     "src": "Known or genetically susceptible to malignant hyperthermia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure or slow pulse at the visit (top number under 100, bottom under 60, or pulse under 60)",
+     "src": "Baseline vital signs of systolic blood pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A failed IUD insertion or biopsy by the same doctor before (a failed try by a different doctor is OK)",
+     "src": "Previous unsuccessful office attempt of IUD insertion or endometrial biopsy by the same practitioner",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Obvious breathing problems",
+     "src": "Clinically evident respiratory impairment",
+     "test": null
+    }
+   ]
+  },
+  "NCT07620587": {
+   "groups": [
+    "healthy",
+    "rehab"
+   ],
+   "short": "Estradiol and progesterone pills and appetite in young men",
+   "summary": "Tests how 13 days of estradiol, progesterone, both, or a placebo pill affect appetite and energy balance in healthy young men, at rest and after hard interval exercise. This study is about how the body works, not a treatment.",
+   "kind": "Tests a medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 30",
+     "src": "ages 18-30 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       30
+      ]
+     ],
+     "say": "You need to be between 18 and 30."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, based on an exercise readiness questionnaire (CSEP Get Active)",
+     "src": "deemed healthy using Canadian Society for Exercise Physiology Get Active Questionnaire",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not smoking",
+     "src": "non-smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You need to be a non-smoker."
+    },
+    {
+     "kind": "cant",
+     "text": "Not meeting the requirements above",
+     "src": "failure to meet inclusion criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason not to exercise, based on the questionnaire",
+     "src": "contraindications to exercise as indicated by the (CSEP-GAQ)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to estradiol, progesterone, cellulose or capsule ingredients",
+     "src": "hypersensitivity or allergy to estradiol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes or another metabolic disease, or a BMI over 30",
+     "src": "having been diagnosed with any metabolic disease",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "bmi",
+        "<=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes or a BMI over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or blood clots in you or your family, or a clotting disorder",
+     "src": "personal of family history of stroke or thrombotic",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking blood thinners, diabetes medicine, cyclosporine, blood pressure medicine, or medicines like rifampin, ketoconazole or St. John's wort",
+     "src": "currently taking anticoagulants, antidiabetic medications",
+     "test": [
+      "all",
+      [
+       [
+        "anticoag",
+        "is",
+        "no"
+       ],
+       [
+        "b08_htn",
+        "map",
+        {
+         "treated": false,
+         "untreated": true,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner or blood pressure medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease or liver problems",
+     "src": "known liver dysfunction or liver disease",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis or another liver disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood vessel disease in the eye",
+     "src": "history of ophthalmic vascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer now or in the past, including hormone-sensitive cancers",
+     "src": "hormone-dependent malignancies or previous diagnosis of cancer",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in about the last 6 months",
+     "src": "recent major surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cast or being unable to move enough to exercise, or an inflammatory disease like rheumatoid arthritis, celiac disease or IBD",
+     "src": "prolonged use of a cast or presence of immobility",
+     "test": [
+      "all",
+      [
+       [
+        "autoimmune",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an inflammatory disease like rheumatoid arthritis or IBD."
+    },
+    {
+     "kind": "cant",
+     "text": "Bad nausea or vomiting with medicines, or any stomach or bowel disorder",
+     "src": "history of sensitivity to or extreme nausea/vomiting",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health or mood disorder",
+     "src": "diagnosis of mental health or mood disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have depression or another mood disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Unusual eating habits, checked with questionnaires",
+     "src": "presence of abnormal eating behaviours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Porphyria or classic migraines",
+     "src": "diagnosed or presence of porphyria or classical migraines",
+     "test": null
+    }
+   ]
+  },
+  "NCT06997796": {
+   "groups": [
+    "critical_care",
+    "eye_ear"
+   ],
+   "short": "Tranexamic acid powder for nosebleeds in the emergency department",
+   "summary": "Tests whether puffing tranexamic acid powder, a medicine that helps blood clot, into the nose stops nosebleeds in the emergency department without the need for nasal packing. Everyone gets the powder.",
+   "kind": "Tests a new form of a medicine already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Capable of giving informed consent form",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study steps and available for the whole study",
+     "src": "Stated willingness to comply with all study procedures and availability",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Men and women can join",
+     "src": "Male or female",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At the emergency department with an active nosebleed that started on its own",
+     "src": "Presenting to the ED with active, spontaneous epistaxis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nose or sinus surgery in the past month",
+     "src": "Prior sinonasal surgery within the preceding 1 month",
+     "test": [
+      "all",
+      [
+       [
+        "b90_sinus_surgery",
+        "map",
+        {
+         "m1": false,
+         "m3": true,
+         "older": true,
+         "never": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had sinus surgery in the last month."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing treatment for a nosebleed in the past 30 days",
+     "src": "Patients who required medical treatment for epistaxis in the preceding 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hole in the wall between the nostrils (septal perforation)",
+     "src": "Septum perforation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known bleeding disorder, like low platelets, hemophilia, HHT or von Willebrand disease",
+     "src": "Known history of bleeding disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A past blood clot or stroke, including a mini-stroke (TIA) or bleeding around the brain",
+     "src": "History of known thromboembolic disease",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke or mini-stroke (TIA)."
+    },
+    {
+     "kind": "cant",
+     "text": "A brain or nervous system disease, including seizures",
+     "src": "Known history of disease of the central nervous system",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious injury to the base of the skull, like a fracture or a spinal fluid leak",
+     "src": "Known or suspected history of significant skull base trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A change in colour vision that came on later in life",
+     "src": "Known history of acquired disturbances of colour vision",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood in the urine or bleeding from the kidneys",
+     "src": "Known hematuria or any bleeding related to the kidney",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant and/or lactating women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the study medicine",
+     "src": "History of known allergy or sensitivity to the study medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another emergency at the same time, like a heart attack, stroke, major injury or shock",
+     "src": "Presence of signs or symptoms of concomitant emergent conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions, including memory or thinking problems, or impairment from substance use",
+     "src": "Patients with other medical conditions including cognitive limitations",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor thinks makes the study unsafe or would affect the results",
+     "src": "Patients with any other condition that, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another treatment trial now",
+     "src": "Current participation in another interventional clinical trial",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT05719207": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Balloon widening of the ear tube (Eustachian tube) for blocked ears",
+   "summary": "Tests whether widening the Eustachian tube (between the middle ear and the back of the nose) with a small balloon eases ear pressure and blockage, compared with a sham (pretend) procedure. Includes long-term blocked ears and ear trouble from pressure changes like flying.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Long-term type: ear symptoms (pain, pressure, muffled hearing, ringing, popping, clogged feeling) for more than 3 months and still there",
+     "src": "\\>3 months of symptoms of ETDD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Long-term type: symptoms still there after more than 4 weeks of steroid nose spray, or a course of steroid pills, in the last 6 months",
+     "src": "Persistence of symptoms despite \\>4 weeks INCS",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Long-term type: an ear pressure test (tympanogram) showing type B or C in the last 6 months",
+     "src": "Documented Type B or C tympanogram",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Long-term type: a score of 2.1 or more on the ear tube symptom questionnaire (ETDQ-7)",
+     "src": "ETDQ7 ≥ 2.1 at enrollment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pressure-change type: symptoms from pressure changes (like flying or diving) for over 12 months, at least every 4 months in the past year",
+     "src": "\\>12 months of baro-challenge induced symptoms",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pressure-change type: symptoms (ear pain or pressure, muffled hearing, ringing, popping, dizziness or face weakness) that clear within 3 days",
+     "src": "Symptoms include otalgia, ear pressure, muffled hearing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pressure-change type: decongestants, an ear-inflation device or pressure-relief earplugs didn't work (at least one tried)",
+     "src": "Failure of at least one of: topical/oral decongestant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of an ear tube that stays open (hearing your own voice loudly, eardrum moving with breathing)",
+     "src": "Signs/symptoms of patulous eustachian tube dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing another surgery at the same time (like septoplasty or ear tubes)",
+     "src": "Adjunctive surgical procedure needed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hole in the eardrum, or an ear tube in place",
+     "src": "Presence of a tympanic membrane (TM) perforation or tympanostomy tube",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Changing inner-ear hearing loss, an acute ear infection, a badly pulled-in eardrum, or scarring over more than half the eardrum",
+     "src": "Fluctuating SNHL, AOM, grade IV TM retraction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled sinus or nose disease, reflux, jaw joint (TMJ) problems, immune deficiency or allergies",
+     "src": "Uncontrolled sino-nasal disease, reflux, TMJ disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known gap in the bone between the ear tube and the main neck artery",
+     "src": "Known ICA dehiscence of the bony ET",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Head or neck surgery in the past 3 months, or planned during the study",
+     "src": "Recent head and neck surgery within the past 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "b90_sinus_surgery",
+        "map",
+        {
+         "m1": false,
+         "m3": false,
+         "older": true,
+         "never": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had sinus surgery in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation treatment to the head or neck, ever",
+     "src": "History of radiation to the head and neck",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A difference in the shape of the face or skull since birth (craniofacial abnormality)",
+     "src": "History of craniofacial abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past procedure on the ear tube",
+     "src": "Prior ET intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health or memory condition that stops you giving consent",
+     "src": "Psychiatric condition or cognitive impairment which precludes capacity to consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07084974": {
+   "groups": [
+    "healthy",
+    "spine_back"
+   ],
+   "short": "Three back-support exoskeletons for lifting, in healthy men",
+   "summary": "Compares three designs of wearable trunk exoskeleton, and no exoskeleton, to see if they lower the load on the lower back and back muscle tiredness during repeated lifting, in healthy men.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to communicate in French",
+     "src": "Being able to communicate in french",
+     "test": [
+      "b60_french",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to communicate in French."
+    },
+    {
+     "kind": "cant",
+     "text": "Back pain in the past year",
+     "src": "Back pain in the last year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Back pain lasting more than a week in earlier years",
+     "src": "Back pain for more than a week in the years prior",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A muscle, bone or joint injury in the past year",
+     "src": "Musculoskeletal injury in the last year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery on the muscles or bones of the trunk in the past year",
+     "src": "Trunk musculoskeletal system surgery in the last year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis",
+     "src": "Scoliosis diagnostic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A body-wide, degenerative or genetic condition affecting the muscles, bones or nerves of the trunk",
+     "src": "Systemic illness, degenerative disease or syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 35",
+     "src": "Body mass index over 35",
+     "test": [
+      "bmi",
+      "<=",
+      35
+     ],
+     "say": "You can't take part if your BMI is over 35."
+    },
+    {
+     "kind": "cant",
+     "text": "Past nerve or brain damage",
+     "src": "History of neurological damage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any reason you shouldn't do physical activity",
+     "src": "Any contraindication to the practice of physical activity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to do the lifting task at the required pace",
+     "src": "Incapacity to perform the lifting task",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicine that affects your balance",
+     "src": "Medication with a negative impact on balance",
+     "test": null
+    }
+   ]
+  },
+  "NCT06318715": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Removing the breathing tube before or after waking from keyhole surgery",
+   "summary": "Compares removing the breathing tube while still lightly asleep (modified deep extubation) with the usual removal after waking, after keyhole (laparoscopic) surgery, to see if patients are ready to leave the operating room sooner.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy enough for surgery (ASA class 1 to 3)",
+     "src": "ASA I-III",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having keyhole (laparoscopic) surgery under general anesthesia",
+     "src": "laparoscopic surgery under general anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known hard-to-place breathing tube (difficult airway)",
+     "src": "Documented difficult airway during intubation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A full stomach at the time of surgery",
+     "src": "Full stomach",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Emergency surgery",
+     "src": "Emergency surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 30",
+     "src": "BMI\\>30",
+     "test": [
+      "bmi",
+      "<=",
+      30
+     ],
+     "say": "You can't take part if your BMI is over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding during surgery that needs a transfusion",
+     "src": "Intraoperative bleeding leading to transfusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Remifentanil used while the tube is removed",
+     "src": "Use of remifentanil during extubation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery done lying face down (like spine surgery)",
+     "src": "Requirement for prone position",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clear medical reason for awake or deep tube removal",
+     "src": "Absolute indication for awake or deep extubation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking opioids for chronic pain",
+     "src": "Use of opioids in chronic pain patients",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take opioids for chronic pain."
+    }
+   ]
+  },
+  "NCT06442930": {
+   "groups": [
+    "surgery_anesthesia",
+    "critical_care"
+   ],
+   "short": "Problems after a breathing tube is removed (international study)",
+   "summary": "Tracks how often problems happen when a breathing tube is removed after general anesthesia or critical illness, in operating rooms and ICUs, and what raises the risk. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult patients (≥18 years old)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Having a breathing tube removed after general anesthesia, in or out of the operating room, or in the ICU",
+     "src": "Undergoing extubation of an endotracheal tube",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tube removed during the study's enrolment window",
+     "src": "Undergoing extubation during the specified enrollment window",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Tube removed as part of stopping life support",
+     "src": "extubation is performed in the context of withdrawal of life support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Tube removed when taking out a tracheostomy",
+     "src": "extubation is performed for tracheostomy decannulation",
+     "test": null
+    }
+   ]
+  },
+  "NCT04635891": {
+   "groups": [
+    "neuromuscular"
+   ],
+   "short": "Tracking strength and movement over time in FSHD",
+   "summary": "Follows people with facioscapulohumeral muscular dystrophy (FSHD) for at least 3 years, measuring strength, movement and daily function to help design future drug trials. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "FSHD (type 1 or 2) confirmed by a gene test, or diagnosed by exam with an affected parent or child",
+     "src": "Genetically confirmed FSHD (types 1 or 2)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to give consent",
+     "src": "Unwilling or unable to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another medical condition the study doctor thinks would get in the way",
+     "src": "Any other medical condition which in the opinion of the investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT05659485": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Measuring family involvement in ICU care (for family members)",
+   "summary": "Tests a new questionnaire that measures how involved family members are in the care of a loved one in intensive care, and what affects it. Family members fill in surveys; no treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A family member of someone in the intensive care unit",
+     "src": "Family member of patient admitted to the intensive care units",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to take part in English or French",
+     "src": "Able to participate in English or French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to take part in English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years old or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "The patient's ICU stay was less than 24 hours",
+     "src": "ICU stays less than 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another family member already took part",
+     "src": "Another family member has already participated in the study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06588101": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Ways to help ICU family members join and stay in studies",
+   "summary": "Tests two ways to invite and two ways to keep family members of ICU patients in research studies, such as payment for taking part, inside three existing studies.",
+   "kind": "Tests different ways of inviting people to studies",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A family member in the intensive care unit",
+     "src": "Has family member admitted to an intensive care unit.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The patient is expected to stay in hospital more than 48 hours",
+     "src": "Expected hospital stay \\> 48 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to take part in English or French",
+     "src": "Able to participate in English or French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to take part in English or French."
+    },
+    {
+     "kind": "cant",
+     "text": "Another family member is already in the trial",
+     "src": "Has another family member participating in the trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Repeat admissions during the study period",
+     "src": "Repeat admissions within the study period",
+     "test": null
+    }
+   ]
+  },
+  "NCT06197763": {
+   "groups": [
+    "heart_surgery",
+    "healthy"
+   ],
+   "short": "Colesevelam to lower bile acids in adults with a Fontan circulation",
+   "summary": "Tests whether colesevelam, a medicine that binds bile acids in the gut, lowers bile acid levels in adults with a Fontan circulation, compared with a sham group. Healthy adults also take part for comparison.",
+   "kind": "Tests a medicine already in use for a new purpose",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older (both groups)",
+     "src": "Of full age of consent (at least ≥ 18 years of age) at screening",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Signed written consent (both groups)",
+     "src": "Signed and dated written informed consent in accordance with ICF-GCP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men and women can join (both groups)",
+     "src": "Male or female participants",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fontan group: if you could get pregnant, use highly effective birth control",
+     "src": "Women of childbearing potential (WOCBP) must be ready and able to use highly effective methods",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fontan group: a Fontan circulation recorded in your medical chart",
+     "src": "Diagnosis of Fontan circulation documented in the participant's medical record",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fontan group: a past heart or heart-liver transplant",
+     "src": "Has previously received a heart or heart-liver transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fontan group: a reason you can't take colesevelam, including allergy",
+     "src": "Contraindication for using colesevelam, including allergy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any physical or mental condition that would make it hard to take part (both groups)",
+     "src": "Any physical or mental condition significantly affecting",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fontan group: being pregnant, breastfeeding or planning a pregnancy during the trial",
+     "src": "Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group: any known medical condition",
+     "src": "Any known medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group: being pregnant or breastfeeding at the study visit",
+     "src": "Women who are pregnant or nursing at time of study visit",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  }
+ }
+}

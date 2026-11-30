@@ -1,0 +1,4152 @@
+{
+ "batch": "b60",
+ "facts": {
+  "b60_opioid": {
+   "ask": "Do you take opioid pain medicine, like oxycodone (Percocet), morphine, hydromorphone (Dilaudid), codeine (Tylenol 3), tramadol or methadone?",
+   "type": "choice",
+   "label": "Opioid pain medicine",
+   "options": [
+    {
+     "label": "Yes, every day for more than 3 months",
+     "value": "daily_long"
+    },
+    {
+     "label": "Yes, every day, for 3 months or less",
+     "value": "daily_short"
+    },
+    {
+     "label": "Yes, now and then",
+     "value": "sometimes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Count pills, patches or liquids, and methadone or buprenorphine (Suboxone) for any reason. Don't count a dose you got only during a hospital stay.",
+   "phrases": {
+    "topic": "whether you take opioid pain medicine",
+    "daily_long": "you've taken opioid medicine every day for more than 3 months",
+    "daily_short": "you take opioid medicine every day, for 3 months or less so far",
+    "sometimes": "you take opioid medicine now and then",
+    "no": "you don't take opioid medicine"
+   }
+  },
+  "b60_osteoporosis": {
+   "ask": "Have you been told you have osteoporosis (thin, weak bones)?",
+   "type": "choice",
+   "label": "Osteoporosis",
+   "options": [
+    {
+     "label": "Yes, and I take or have taken medicine for it",
+     "value": "meds"
+    },
+    {
+     "label": "Yes, but I've never taken medicine for it",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Bone medicines include alendronate (Fosamax), risedronate (Actonel), zoledronic acid (Aclasta), denosumab (Prolia), romosozumab (Evenity) and teriparatide (Forteo). Calcium and vitamin D alone don't count. Mild bone thinning (osteopenia) counts as No.",
+   "phrases": {
+    "topic": "whether you have osteoporosis",
+    "meds": "you have osteoporosis and take or have taken medicine for it",
+    "yes": "you have osteoporosis but have never taken medicine for it",
+    "no": "you don't have osteoporosis"
+   }
+  },
+  "b60_french": {
+   "ask": "Can you read and speak French well enough to fill in forms?",
+   "type": "choice",
+   "label": "French",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "your French",
+    "yes": "you can read and speak French well enough to fill in forms",
+    "no": "you can't read and speak French well enough to fill in forms"
+   }
+  },
+  "b60_sleep_hours": {
+   "ask": "On most nights in the past month, about how many hours did you sleep?",
+   "type": "range",
+   "label": "Hours of sleep",
+   "options": [
+    {
+     "label": "Less than 6 hours",
+     "lo": 0,
+     "hi": 5.99
+    },
+    {
+     "label": "6 to just under 7 hours",
+     "lo": 6,
+     "hi": 6.99
+    },
+    {
+     "label": "7 to 8 hours",
+     "lo": 7,
+     "hi": 8
+    },
+    {
+     "label": "More than 8 hours",
+     "lo": 8.01,
+     "hi": 24
+    }
+   ],
+   "help": "Count the time you were actually asleep, not just the time in bed.",
+   "phrases": {
+    "topic": "how many hours you usually sleep",
+    "v": {
+     "0": "you usually sleep less than 6 hours a night",
+     "6": "you usually sleep 6 to 7 hours a night",
+     "7": "you usually sleep 7 to 8 hours a night",
+     "8.01": "you usually sleep more than 8 hours a night"
+    }
+   }
+  },
+  "b60_sleep_disorder": {
+   "ask": "Has a doctor told you that you have a sleep disorder, like insomnia, sleep apnea or restless legs?",
+   "type": "choice",
+   "label": "Sleep disorder",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Count it even if it's treated now, for example with a CPAP machine.",
+   "phrases": {
+    "topic": "whether you have a diagnosed sleep disorder",
+    "yes": "you have a diagnosed sleep disorder",
+    "no": "you don't have a diagnosed sleep disorder"
+   }
+  },
+  "b60_growth_meds": {
+   "ask": "Has your child ever had a medicine meant to help them grow, like vosoritide (Voxzogo), growth hormone, or a study medicine for achondroplasia?",
+   "type": "choice",
+   "label": "Growth medicines",
+   "options": [
+    {
+     "label": "Yes, vosoritide or another achondroplasia medicine (with or without growth hormone)",
+     "value": "ach"
+    },
+    {
+     "label": "Only growth hormone",
+     "value": "gh"
+    },
+    {
+     "label": "No, never",
+     "value": "no"
+    }
+   ],
+   "help": "Count any dose, even a short course that was stopped, and medicines given in another study.",
+   "phrases": {
+    "topic": "whether your child has had a medicine to help them grow",
+    "ach": "your child has had vosoritide or another achondroplasia medicine",
+    "gh": "your child has had growth hormone, but no achondroplasia medicine",
+    "no": "your child has never had a medicine to help them grow"
+   }
+  }
+ },
+ "trials": {
+  "NCT06657989": {
+   "groups": [
+    "rehab",
+    "healthy"
+   ],
+   "short": "Harder or easier balance training to prevent falls in older adults",
+   "summary": "Compares reactive balance training, where you're safely made to lose your balance many times to practise quick recovery steps, at a high or a lower intensity. A comparison group does a walking program instead.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 to 80 and living in the community (not in a care home)",
+     "src": "Community-dwelling older adults (65-80 years old)",
+     "test": [
+      "age",
+      "between",
+      [
+       65,
+       80
+      ]
+     ],
+     "say": "You need to be between 65 and 80."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't stand for 30 seconds without holding on, or can't walk 10 metres without a cane or walker",
+     "src": "Unable to stand independently without upper-limb support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed brain or nerve condition that can affect balance, like stroke or Parkinson's",
+     "src": "Diagnosed neurological condition that could affect balance control",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "map",
+        {
+         "pd": false,
+         "atypical": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's or another condition that affects your balance."
+    },
+    {
+     "kind": "cant",
+     "text": "A memory and thinking test score (MoCA) below normal",
+     "src": "Score below normative values on the Montreal Cognitive Assessment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Senses and muscle function below normal for your age on a falls screening test (FallScreen)",
+     "src": "Score below age-matched normative values for sensory and motor function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not understanding English well enough to follow instructions",
+     "src": "Have insufficient English language comprehension",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't understand English well enough to follow instructions."
+    },
+    {
+     "kind": "cant",
+     "text": "A health reason balance training isn't safe for you, like severe osteoporosis (thin, weak bones)",
+     "src": "Have contraindications to reactive balance training such as severe osteoporosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Going to physiotherapy or a supervised exercise program now",
+     "src": "Are currently attending physiotherapy or supervised exercise",
+     "test": null
+    }
+   ]
+  },
+  "NCT03713853": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Fixing a broken hip socket with or without a hip replacement, age 60+",
+   "summary": "Follows people 60 or older with a broken hip socket (acetabulum) who have surgery to fix it with plates and screws, with or without a total hip replacement at the same time, to compare their recovery. No study treatment is given.",
+   "kind": "Observational: compares surgeries chosen as usual care",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 or older",
+     "src": "60 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      60
+     ],
+     "say": "You need to be at least 60."
+    },
+    {
+     "kind": "need",
+     "text": "A broken hip socket (acetabulum) on one side, with the pieces shifted at least 2 mm on an X-ray or scan",
+     "src": "Isolated and Displaced (more or equal to 2mm on any radiographic view)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Needs surgery: plates and screws (ORIF), with or without a total hip replacement",
+     "src": "Patient requires surgical treatment, either THA+ORIF or ORIF surgeries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The fracture happened in the last 3 weeks",
+     "src": "Fracture is acute (within 3 weeks of injury)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Could walk before the injury (with or without a cane or walker)",
+     "src": "Patient was ambulatory (with or without walking aids)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Patient is able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and understand English",
+     "src": "Patient is able to read and understand English",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to be able to read and understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection around the fracture, in the skin or bone (new or long-term)",
+     "src": "Presence of an active or chronic infection around the fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An open fracture (the bone broke through the skin)",
+     "src": "Open/compound fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Broken hip sockets on both sides",
+     "src": "Bilateral acetabular fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture caused by a disease that weakens bone, like cancer (osteoporosis is OK)",
+     "src": "Pathological fracture excluding osteoporosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture around an existing hip replacement or hip socket hardware (hardware in the thigh bone is OK)",
+     "src": "Periprosthetic fracture (previous arthroplasty or hardware or ORIF in-situ)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have surgery",
+     "src": "Medical or surgical contraindication to surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dementia",
+     "src": "Dementia",
+     "test": [
+      "b09_dementia",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with dementia."
+    }
+   ]
+  },
+  "NCT06886815": {
+   "groups": [
+    "surgery_anesthesia",
+    "fracture_ortho"
+   ],
+   "short": "Nerve block for pain after Achilles tendon repair surgery",
+   "summary": "Tests whether adding a nerve block behind the knee (popliteal block) to usual pain medicine eases pain and cuts opioid use after day surgery to repair a torn Achilles tendon. Some people get a sham (pretend) block instead.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Age 18 - 65",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Overall health rated ASA class 1 to 3 by the anesthesia team (healthy, or a long-term illness that isn't a constant threat to life)",
+     "src": "ASA classification: I - III",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI under 35",
+     "src": "BMI \\< 35 kg/m2",
+     "test": [
+      "bmi",
+      "<",
+      35
+     ],
+     "say": "Your BMI needs to be under 35."
+    },
+    {
+     "kind": "need",
+     "text": "Having day surgery to repair a freshly torn Achilles tendon",
+     "src": "Undergoing acute Achilles tendon rupture repair surgery as a day surgery procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Numbness, weakness or nerve damage already in the lower leg or foot (tibial or peroneal nerve areas)",
+     "src": "Pre-existing neurological deficits or peripheral neuropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection where the needle or surgery would go",
+     "src": "Local infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have a nerve block, like a bleeding or clotting disorder",
+     "src": "Contraindication to regional anesthesia",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 30 mg of oxycodone a day (or the same amount of another opioid)",
+     "src": "History of use of over 30 mg oxycodone or equivalent per day",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take more than 30 mg of oxycodone, or the same amount of another opioid, a day."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take one of the usual pain medicines given after surgery",
+     "src": "Contraindication to any component of a standard multi-modal analgesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to local anesthetics (numbing medicines like lidocaine)",
+     "src": "Allergy to local anesthetics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious mental health condition that could affect how your pain is assessed",
+     "src": "History of significant psychiatric conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give informed consent",
+     "src": "Inability to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not wanting the nerve block",
+     "src": "Patient refusal of popliteal nerve blockade",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past Achilles tendon surgery on the same leg",
+     "src": "Prior Achilles tendon surgeries on the operative leg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to speak or read English",
+     "src": "Unable to speak or read English",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you can't speak or read English."
+    }
+   ]
+  },
+  "NCT05579678": {
+   "groups": [
+    "leukemia",
+    "cancer_general",
+    "rehab"
+   ],
+   "short": "Personalized rehab app for people having a donor stem cell transplant",
+   "summary": "Follows adults having a stem cell (bone marrow) transplant from a donor while they use a phone app that gives personalized nursing, nutrition and exercise support, to see if it helps their strength and recovery.",
+   "kind": "Observational: follows people using a support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Approved to have a stem cell transplant from a donor (allogeneic transplant)",
+     "src": "eligible for allogeneic transplantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No exclusions are listed",
+     "src": "none",
+     "test": null
+    }
+   ]
+  },
+  "NCT05898581": {
+   "groups": [
+    "surgery_anesthesia",
+    "fracture_ortho"
+   ],
+   "short": "PENG nerve block or numbing medicine in the wound for hip replacement",
+   "summary": "Compares a nerve block at the front of the hip (PENG block) with the usual numbing medicine put into the wound during a hip replacement, to see which controls pain better afterwards. Some people get a sham (pretend) block.",
+   "kind": "Compares a new procedure with usual care",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult over 18",
+     "src": "Adult patient (\\>18 years old)",
+     "test": [
+      "age",
+      ">",
+      18
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "Having a hip replacement done through the side of the hip (direct lateral approach)",
+     "src": "Undergoing THA with a direct lateral surgical approach",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give spoken or written consent",
+     "src": "Ability to provide verbal/written consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have a spinal anesthetic",
+     "src": "Patient with any contraindication for spinal anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have a nerve block",
+     "src": "Patient with any contraindication for regional analgesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hip replacement done from the front (direct anterior approach)",
+     "src": "Patient undergoing THA with a direct anterior surgical approach",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A redo (revision) hip replacement",
+     "src": "Patients undergoing THA for hip revision",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Going home within a day of surgery (One Day Stay)",
+     "src": "Patients undergoing THA under One Day Stay (ODS) admission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting opioid medicine in the spinal injection",
+     "src": "Patients that received opioids intrathecally",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Leg still weak from the spinal anesthetic 6 hours after surgery",
+     "src": "Patients having residual motor block six hours after the completion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking opioid pain medicine regularly for more than 3 months",
+     "src": "Patients with a history of regular opioid intake for more than three months",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "daily_long": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken opioid pain medicine regularly for more than 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to straighten the knee on the side of the surgery",
+     "src": "Patients incapable of performing knee extension of the same operative side",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant patients",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT07767097": {
+   "groups": [
+    "fracture_ortho",
+    "osteoarthritis"
+   ],
+   "short": "Low-dose radiation after a redo knee replacement for a stiff knee",
+   "summary": "For people having a redo knee replacement with a hinged implant because scar tissue made their knee stiff, tests whether a small dose of radiation to the knee helps stop the stiffness coming back. The other group has the surgery alone.",
+   "kind": "Tests adding a treatment to standard surgery",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and having a redo knee replacement with a hinged implant because a first knee replacement became stiff",
+     "src": "Adults (≥18 years) undergoing revision TKA with a hinged prosthesis for AIS",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Knee bends through less than 70 degrees, or can't straighten by more than 20 degrees, with no other cause found",
+     "src": "Patient with a ROM arc \\<70 degrees",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Redo surgery for another reason, like a badly placed part, infection or a fracture",
+     "src": "Revision for causes other than AIS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past infection in the same knee",
+     "src": "Prior ipsilateral knee infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Redo surgery with an implant that isn't hinged",
+     "src": "Revision to non-hinged prosthesis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have surgery",
+     "src": "Medical contraindications to surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have radiation",
+     "src": "Medical contraindications to irradiation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant now, or planning a pregnancy during the study",
+     "src": "Currently pregnant or planning to become pregnant during the study period",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "planning": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy during the study."
+    }
+   ]
+  },
+  "NCT01747291": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Study of unusual thigh bone breaks (atypical femur fractures)",
+   "summary": "Follows people who have an atypical femur fracture, an unusual break of the thigh bone with little or no injury that has been linked to long-term use of some osteoporosis medicines, to learn what causes it. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age over 20",
+     "src": "Patients over the age of 20",
+     "test": [
+      "age",
+      ">",
+      20
+     ],
+     "say": "You need to be over 20."
+    },
+    {
+     "kind": "need",
+     "text": "An incomplete atypical thigh bone fracture, or a similar break with little or no injury somewhere else, that meets expert criteria",
+     "src": "Patients who have experienced an incomplete AFF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture around a joint replacement",
+     "src": "Peri-prosthetic fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture from a major injury, like a car crash or a fall from a height",
+     "src": "High trauma fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture caused by cancer spread or by a bone disease other than osteoporosis",
+     "src": "Pathological fractures secondary to metastases or metabolic bone diseases",
+     "test": null
+    }
+   ]
+  },
+  "NCT07902401": {
+   "groups": [
+    "fracture_ortho",
+    "rehab"
+   ],
+   "short": "Recovery and return to sport after a bone stress injury in athletes",
+   "summary": "Follows young runners and endurance athletes with a bone stress injury (stress fracture) in the leg or foot, with check-ups and tests over time, to learn how the bone heals and when it's safe to return to sport. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A bone stress injury of the shin bone, 2nd to 4th foot bone, or thigh bone, grade 2 or higher on MRI",
+     "src": "Diagnosed BSI of the tibia, metatarsal two, three, or four",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 16 to 35",
+     "src": "Age 16-35 years",
+     "test": [
+      "age",
+      "between",
+      [
+       16,
+       35
+      ]
+     ],
+     "say": "You need to be between 16 and 35."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 17.5 to 30",
+     "src": "Body Mass Index 17.5-30 kg/m2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       17.5,
+       30
+      ]
+     ],
+     "say": "Your BMI needs to be between 17.5 and 30."
+    },
+    {
+     "kind": "need",
+     "text": "Before the injury: at least 3 hours a week of endurance exercise, including running at least 15 miles (24 km) a week, for 3 months",
+     "src": "Self-reported minimum of three hours per week of endurance exercise",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 3 weeks of the MRI",
+     "src": "Study enrollment within three weeks of MRI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hormone condition that affects bone, like diabetes, an overactive thyroid or overactive parathyroid glands",
+     "src": "Self-reported history of endocrine disorder that impacts bone health",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A bone disease, like brittle bone disease, soft bones (osteomalacia or rickets), Paget's disease or multiple myeloma",
+     "src": "Self-reported history of bone disease or other bone disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking high doses of thyroid hormone to keep thyroid cancer from coming back",
+     "src": "Use of thyroid hormone replacement at suppressive doses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy or radiation for cancer in the past 5 years",
+     "src": "History of chemotherapy or radiation treatment for cancer in the past 5 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had chemotherapy or radiation for cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking steroid pills, like prednisone, for more than 3 months (now or in the past)",
+     "src": "Currently taking or have taken oral glucocorticoids for greater than three months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking now, or ever having taken, an osteoporosis medicine like a bisphosphonate or teriparatide",
+     "src": "Current or prior use of osteoporosis medications",
+     "test": [
+      "b60_osteoporosis",
+      "map",
+      {
+       "meds": false,
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you take or have taken medicine for osteoporosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking seizure medicine now, like phenytoin (Dilantin), carbamazepine (Tegretol) or phenobarbital",
+     "src": "Current use of anti-seizure medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "Currently pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding now",
+     "src": "Currently lactating",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "pregnant": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI scan",
+     "src": "Contraindications to MRI",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery is planned for the injury",
+     "src": "BSI is planned to be managed operatively",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stress injury on the front of the shin bone",
+     "src": "Tibial BSI on the anterior aspect of the bone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English",
+     "src": "Participants that are non-English speaking",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't speak English."
+    }
+   ]
+  },
+  "NCT07312786": {
+   "groups": [
+    "cancer_general",
+    "breast_cancer",
+    "gi_cancer"
+   ],
+   "short": "Phone app for follow-up care after breast or bowel cancer treatment",
+   "summary": "Tests whether a phone app with information and local resources for follow-up care is practical and useful for people who finished treatment for breast or colorectal (bowel) cancer. Everyone gets the app.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult over 18 who can give informed consent",
+     "src": "Adults older than 18 years, capable of providing informed consent",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "Stage 1 to 3 breast or colorectal cancer, with main treatment (surgery, chemotherapy or radiation) finished 6 months to 5 years ago",
+     "src": "Diagnosed with stage I-III breast or colorectal cancer",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer didn't spread to distant parts of the body (stage 1 to 3)."
+    }
+   ]
+  },
+  "NCT07524985": {
+   "groups": [
+    "substance_use",
+    "healthy"
+   ],
+   "short": "Joint Effort phone app for safer cannabis use, in French",
+   "summary": "Tests Joint Effort, a French-language phone app that helps adults who use cannabis do so more safely. The comparison group gets brief feedback on how their use compares with others' plus standard information.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Aged 18 years old or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Used cannabis for non-medical reasons in the past month",
+     "src": "Be an active non-medical cannabis user",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you used cannabis for non-medical reasons in the past month."
+    },
+    {
+     "kind": "need",
+     "text": "Understand, read and write French",
+     "src": "Understand, read and write French",
+     "test": [
+      "b60_french",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to understand, read and write French."
+    },
+    {
+     "kind": "need",
+     "text": "Have your own iPhone",
+     "src": "Own a smartphone (iPhone)",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to have your own iPhone."
+    },
+    {
+     "kind": "cant",
+     "text": "No exclusions are listed",
+     "src": "None",
+     "test": null
+    }
+   ]
+  },
+  "NCT06347991": {
+   "groups": [
+    "spine_back",
+    "chronic_pain"
+   ],
+   "short": "SelfBack app for low back pain, through Alberta chiropractors",
+   "summary": "Tests whether chiropractors in Alberta can offer SelfBack, an app that gives a personalized exercise and education plan, to patients with long-lasting or repeated low back pain. Everyone in the study gets the app.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Chiropractors only: practising in Alberta",
+     "src": "Practicing chiropractor in Alberta.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Chiropractors only: use ATLAS, ChiroSUITE or Jane software",
+     "src": "Will have access to ATLAS, ChiroSUITE, or Jane software packages",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Chiropractors only: filed a Privacy Impact Assessment with the Government of Alberta",
+     "src": "Must have completed and filed a Privacy Impact Assessment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Chiropractors only: connected to Alberta Netcare",
+     "src": "Connected to Alberta's electronic health record, Netcare",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A patient of a chiropractor in the study, with low back pain that has affected daily life for more than 1 month (long-lasting or keeps coming back)",
+     "src": "Patients of enrolled chiropractors having persistent and/or recurrent LBP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Alberta resident, age 18 or older",
+     "src": "Alberta resident 18 years of age or older",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Your own smartphone with internet",
+     "src": "Must have a personal smartphone with internet access.",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need your own smartphone with internet."
+    },
+    {
+     "kind": "need",
+     "text": "A working email address",
+     "src": "Must have a working e-mail address.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speak, read and write English, or have someone who can regularly help you with it",
+     "src": "Must speak, read, and write English or have regular access to persons",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Complex back pain that needs a doctor's direct care",
+     "src": "Patients who have complex back pain that requires direct clinical oversight.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory, thinking or learning problems that would make taking part hard",
+     "src": "Patients with cognitive impairments or learning disabilities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious mental illness",
+     "src": "Patients with serious mental illness.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another illness that makes the program, like exercise, unsafe for you",
+     "src": "Patients who have non-LBP illnesses or conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A terminal illness",
+     "src": "Patients who have terminal illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to exercise or be physically active",
+     "src": "Patients who are unable to take part in exercise/physical activity.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05820776": {
+   "groups": [
+    "copd_asthma",
+    "lung_other",
+    "rehab"
+   ],
+   "short": "Online supervised pulmonary rehab for long-term lung disease",
+   "summary": "Follows people with long-term lung disease taking West Park's remote, supervised pulmonary rehabilitation program (exercise and education by computer or tablet), to see how well it works. No extra treatment is given.",
+   "kind": "Observational: follows people in a usual-care program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A long-term lung disease that is stable",
+     "src": "stable chronic respiratory disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Accepted as a good fit for pulmonary rehab",
+     "src": "qualified candidates for pulmonary rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Don't smoke now",
+     "src": "current non-smoker",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can only take part if you don't smoke now."
+    },
+    {
+     "kind": "need",
+     "text": "Lung disease is your main diagnosis and breathlessness limits you (you walk slower than others or stop for breath on flat ground, mMRC 2 or more)",
+     "src": "primary diagnosis chronic respiratory disease limited by dyspnea",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No lung flare-up when you start the program",
+     "src": "free of exacerbation at the time of admission",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Other health conditions are stable",
+     "src": "stable co-existing conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Finished pulmonary rehab in the past 12 months",
+     "src": "completed PR within the previous 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to communicate with the care team",
+     "src": "being unable to communicate with the treating team",
+     "test": null
+    }
+   ]
+  },
+  "NCT05231343": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Two small plates or one standard plate for a broken collarbone",
+   "summary": "Compares fixing a broken collarbone with two small plates or with one pre-shaped plate, to see if two small plates cause less irritation and fewer later surgeries to remove the plate.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Between 18 and 65 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "A break in the middle of the collarbone with the ends completely out of line",
+     "src": "A completely displaced midshaft fracture of the clavicle",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The break can be fixed with a plate and at least 3 screws on each side",
+     "src": "Fracture amenable to plate fixation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An open fracture (the bone broke through the skin)",
+     "src": "Open fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break caused by a disease that weakens the bone, like cancer",
+     "src": "Pathological fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The break was first seen more than 28 days after the injury",
+     "src": "Fracture seen \\> 28 days after injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve or blood vessel damage with the break",
+     "src": "Associated neurovascular injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious head injury at the same time (Glasgow Coma Scale under 12)",
+     "src": "Associated head injury (Glasgow Coma Scale \\< 12)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another break in the same arm",
+     "src": "Concomitant ipsilateral upper extremity fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very serious medical conditions (ASA class 4 or 5)",
+     "src": "Significant medical comorbidities (i.e., ASA grade IV and V)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to come to follow-up visits",
+     "src": "Inability to comply with follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not giving consent",
+     "src": "Lack of consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT06279650": {
+   "groups": [
+    "chronic_pain"
+   ],
+   "short": "Self-hypnosis training in online groups for chronic pain, in French",
+   "summary": "Compares a self-hypnosis training program in online groups with an education and cognitive behavioural therapy (CBT) program for adults with long-lasting pain, to see which eases pain more over 3 to 6 months.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Took part in the self-hypnosis training program in the past year and agree to research interviews",
+     "src": "Inclusion criteria were to have participated in the past year in the self-hypnosis training program",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "be 18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A pain condition on the study's list, confirmed by your records or doctor",
+     "src": "have received one of the above diagnoses",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pain for at least 3 months",
+     "src": "report pain that has been present for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pain of at least 4 out of 10 over the last 24 hours",
+     "src": "have a pain intensity over the last 24 hours (24h pain) of at least 4",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Read, speak and understand French",
+     "src": "be able to read, speak and understand French",
+     "test": [
+      "b60_french",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to read, speak and understand French."
+    },
+    {
+     "kind": "need",
+     "text": "Internet access, and able to join online group sessions and fill in online questionnaires",
+     "src": "have Internet access and be able to participate in a telepractice intervention group",
+     "test": [
+      "all",
+      [
+       [
+        "smartphone",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a phone or computer with internet."
+    },
+    {
+     "kind": "cant",
+     "text": "Deafness or severe memory or thinking problems that make communication hard",
+     "src": "have deafness and/or severe cognitive impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Current or recent mental health instability (for example active psychosis), as judged by a psychologist",
+     "src": "have current or recent psychiatric instability",
+     "test": null
+    }
+   ]
+  },
+  "NCT07308587": {
+   "groups": [
+    "fracture_ortho",
+    "chronic_pain",
+    "critical_care"
+   ],
+   "short": "Nerve pain after a chest tube for broken ribs",
+   "summary": "Follows adults who needed a chest tube after breaking ribs in an injury, to learn how often nerve pain along the ribs (intercostal neuralgia) develops afterwards. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult (18 or older) with ribs broken in an injury that needed a chest tube",
+     "src": "Adults (≥18 years) with traumatic rib fractures requiring chest tube insertion",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "The chest tube or small drain (pigtail) was put in during your first hospital stay for the injury",
+     "src": "Chest tube or pigtail insertion performed during their initial hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A spinal cord injury",
+     "src": "Patients with spinal cord injury",
+     "test": [
+      "sci_level",
+      "map",
+      {
+       "none": true,
+       "c1_4": false,
+       "c5_6": false,
+       "c7_8": false,
+       "t1_6": false,
+       "t7_10": false,
+       "t11_12": false,
+       "lumbar": false
+      }
+     ],
+     "say": "You can't take part if you have a spinal cord injury."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to do follow-up check-ins, for example because of language or no telephone",
+     "src": "Inability to complete follow-up assessments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain injury from the accident (traumatic brain injury)",
+     "src": "Patients with traumatic brain injury",
+     "test": null
+    }
+   ]
+  },
+  "NCT07035015": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "VR or mannequin training for a hip fracture nerve block (staff only)",
+   "summary": "Compares self-guided virtual reality with mannequin practice for teaching doctors and trainees at The Ottawa Hospital to do an ultrasound-guided nerve block used for hip fractures. Patients aren't enrolled.",
+   "kind": "Tests a training program for health care staff",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Staff or trainees in anesthesiology, emergency medicine or orthopedic surgery at The Ottawa Hospital",
+     "src": "Staff and trainees from anesthesiology, emergency medicine, and orthopedic surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT07366827": {
+   "groups": [
+    "spine_back",
+    "chronic_pain"
+   ],
+   "short": "Motorized back brace or standard back brace for low back pain",
+   "summary": "Compares a motorized back brace that gently stretches the lower back with a standard semi-rigid back brace, for people with low back pain that has no specific cause.",
+   "kind": "Compares a new device with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65 with low back pain that has no specific cause",
+     "src": "Adults between 18 and 65 years old with non-specific low back pain.",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         65
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "Average pain of 3 or more out of 10 over the past week",
+     "src": "Average pain level of ≥3 out of 10 during the previous week.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Back pain limits your daily life at least a little (10% or more on the Oswestry questionnaire)",
+     "src": "Pain-related disability ≥10% at ODI.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pain clearly eases when the back is gently pulled by hand (traction) during a test",
+     "src": "Pain relief must be present during manual traction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Back pain from a specific cause, like a fracture, cancer, spinal stenosis or a badly slipped vertebra",
+     "src": "Specific cause of low back pain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve-type pain in the leg or back (4 or more on the DN4 test)",
+     "src": "Presence of neuropathic pain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 32",
+     "src": "Body mass index \\> 32.",
+     "test": [
+      "bmi",
+      "<=",
+      32
+     ],
+     "say": "You can't take part if your BMI is over 32."
+    },
+    {
+     "kind": "cant",
+     "text": "Waist size between 74 and 115 cm, as the trial lists it (the study team will confirm; this may be the brace's fitting range)",
+     "src": "Waist size between 74 and 115 cm.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung, heart or blood circulation conditions",
+     "src": "Respiratory and circulatory conditions.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Osteoporosis (thin, weak bones)",
+     "src": "Osteoporosis.",
+     "test": [
+      "b60_osteoporosis",
+      "map",
+      {
+       "meds": false,
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have osteoporosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Paralysis of both legs or of one side of the body (paraplegia or hemiplegia)",
+     "src": "Paraplegia and hemiplegia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Wounds on the belly where the brace would sit",
+     "src": "Abdominal wounds at the site of the orthosis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Broken ribs or pelvis in the last 3 months",
+     "src": "Rib or pelvic fractures less than 3 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An electronic medical device, like a pacemaker or a pump",
+     "src": "Presence of electronic medical device.",
+     "test": [
+      "all",
+      [
+       [
+        "b10_implant",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "device",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an electronic medical device, like a pacemaker or an implanted pump."
+    }
+   ]
+  },
+  "NCT05759039": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Kneecap ligament surgery with or without moving the shin bone bump",
+   "summary": "For young people whose kneecap keeps slipping out of place, compares rebuilding the ligament that holds the kneecap (MPFL reconstruction) alone with also moving the bony bump below the knee (tibial tubercle osteotomy). This small first study checks if a larger one is possible.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 13 to 30",
+     "src": "Age 13-30 years",
+     "test": [
+      "age",
+      "between",
+      [
+       13,
+       30
+      ]
+     ],
+     "say": "You need to be between 13 and 30."
+    },
+    {
+     "kind": "need",
+     "text": "Kneecap keeps slipping out to the side and causes problems",
+     "src": "Symptomatic recurrent lateral patellofemoral instability",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A shin bump offset (TT-TG distance) of 15 mm or more on MRI, or 18 mm or more on CT",
+     "src": "TT-TG ≥15mm measured on MRI or ≥18mm on CT scan",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Growth plates closed (done growing), seen on knee X-rays",
+     "src": "Closed physes (confirmed on knee x-rays)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kneecap sits very high (Caton-Deschamps ratio 1.4 or more)",
+     "src": "Caton-Deschamps ratio ≥ 1.4",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thigh bone twisted inward 25 degrees or more on scans",
+     "src": "Femoral anteversion ≥ 25 degrees",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shin bone twisted outward 45 degrees or more on scans",
+     "src": "Tibial external rotation ≥ 45 degrees",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A badly shaped kneecap groove that needs surgery to reshape it (trochleoplasty)",
+     "src": "High-grade trochlear dysplasia requiring trochleoplasty",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant arthritis behind the kneecap on X-ray (Kellgren-Lawrence grade 2 or more)",
+     "src": "Significant osteoarthritis on skyline plain imaging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cartilage damage behind the kneecap that is getting a cartilage repair procedure",
+     "src": "A chondral lesion of the patellofemoral joint",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to fill in questionnaires on a computer",
+     "src": "Unable to complete computer-based outcome questionnaires",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant at the time of surgery",
+     "src": "Pregnant (at time of surgery)",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant at the time of surgery."
+    }
+   ]
+  },
+  "NCT07890532": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "AI-simplified hospital discharge summaries to help patients understand",
+   "summary": "Compares the usual discharge information with a discharge summary rewritten in plain language using an AI tool (ContextCare), to see which helps adults leaving Scarborough Health Network understand their care.",
+   "kind": "Tests a new way of giving health information",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Medically ready to leave hospital",
+     "src": "Medically stable for discharge.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your discharge summary is written and ready",
+     "src": "Completed discharge summary available.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent on your own",
+     "src": "Independently able to participate in consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand the consent form in English",
+     "src": "Able to understand the consent form in English.",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to be able to understand the consent form in English."
+    },
+    {
+     "kind": "cant",
+     "text": "Younger than 18",
+     "src": "Age younger than 18 years.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're younger than 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Not well enough to leave hospital",
+     "src": "Medical instability or acute illness preventing discharge.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having a legal representative or substitute decision-maker (for example because of vision, hearing or speech problems)",
+     "src": "Has a legally authorized representative or substitute decision maker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No discharge summary ready when you leave",
+     "src": "Discharge summary unavailable at the time of discharge.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06525610": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Standing CT scans to check healing of a break above a knee replacement",
+   "summary": "Uses a CT scanner you stand in (weight-bearing CT) to check how the thigh bone heals after surgery with a plate to fix a break just above a knee replacement. People get extra scans; their treatment doesn't change.",
+   "kind": "Tests a new test or scan",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had surgery in the past week to fix a break in the lower thigh bone next to a knee replacement, using a plate",
+     "src": "Recently underwent revision surgery for repair of a distal femur fracture",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 50 to 90",
+     "src": "Age 50-90 years",
+     "test": [
+      "age",
+      "between",
+      [
+       50,
+       90
+      ]
+     ],
+     "say": "You need to be between 50 and 90."
+    },
+    {
+     "kind": "need",
+     "text": "BMI of 40 or less",
+     "src": "Body mass index up to 40kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "Your BMI needs to be 40 or less."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to do the study tests and follow instructions",
+     "src": "Able and willing to do study assessments and follow instructions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An earlier redo surgery on the same knee",
+     "src": "Prior revision surgery on the targeted knee",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not understanding English",
+     "src": "Does not understand English",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "Redo knee surgery now or in the past for any other reason",
+     "src": "Undergoing and/or have undergone revision surgery for any other indication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The break was fixed with a rod inside the bone or by replacing the lower thigh bone (not a plate)",
+     "src": "Received intramedullary nail or distal femur replacement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't stand on one leg on your own in the scanner",
+     "src": "Cannot independently stand on one leg in the weight-bearing CT",
+     "test": null
+    }
+   ]
+  },
+  "NCT06081101": {
+   "groups": [
+    "spine_back",
+    "chronic_pain"
+   ],
+   "short": "Ketorolac or steroid injection for sacroiliac joint pain",
+   "summary": "Compares an injection of ketorolac (an anti-inflammatory medicine) with the usual steroid injection (methylprednisolone) into the sacroiliac joint, where the spine meets the pelvis, for long-lasting low back or buttock pain.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Sacroiliac (SI) joint pain for at least 3 months",
+     "src": "SI joint pain for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age over 18",
+     "src": "Age greater than 18",
+     "test": [
+      "age",
+      ">",
+      18
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 physical exam tests show the pain comes from the SI joint",
+     "src": "Must have at least 3 special tests positive for SI joint pain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past back surgery",
+     "src": "Previous back surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pain shooting down the leg from a pinched nerve (radicular pain)",
+     "src": "Radicular leg pain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pain coming from a spinal disc",
+     "src": "Discogenic pain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Myofascial pain syndrome (painful muscle knots or trigger points)",
+     "src": "Myofascial pain syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression",
+     "src": "Depression",
+     "test": [
+      "b11_mdd",
+      "map",
+      {
+       "current": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're depressed now."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the body, or at the spot where the needle would go",
+     "src": "Systemic infection or localized infection at anticipated needle entry sites",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems that would stop you giving consent or answering questions",
+     "src": "Cognitive impairment preventing informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the study medicines",
+     "src": "Patient allergic to medication used",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have anti-inflammatory medicine (NSAIDs): bleeding in the stomach or bowel",
+     "src": "Gastrointestinal bleeds",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have NSAIDs: kidney failure",
+     "src": "Renal failure",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have NSAIDs: heart failure that causes symptoms",
+     "src": "Symptomatic congestive heart failure",
+     "test": [
+      "any",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "nyha",
+        "<=",
+        1
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure that causes symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have NSAIDs: cirrhosis (scarring of the liver)",
+     "src": "Cirrhosis",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    }
+   ]
+  },
+  "NCT04914507": {
+   "groups": [
+    "spine_back",
+    "child_health"
+   ],
+   "short": "Long-term results of spine tethering surgery for scoliosis in children",
+   "summary": "Follows children and teens with scoliosis who have vertebral body tethering, a surgery that uses a flexible cord to guide the spine as it grows, to track their curve, spine growth and other results over time.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Idiopathic scoliosis (a sideways curve of the spine with no known cause)",
+     "src": "Diagnosis of idiopathic scoliosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Planned to have vertebral body tethering (AVBT) surgery",
+     "src": "Planned recipient of AVBT surgical treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Still growing (bones not yet mature)",
+     "src": "Skeletally immature",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Main curve of 30 to 65 degrees (Cobb angle)",
+     "src": "Major Cobb angle ≥30° and ≤65°",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spine bones big enough to hold the screws, seen on X-rays",
+     "src": "Osseous structure dimensionally adequate to accommodate screw fixation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bracing didn't work or couldn't be tolerated",
+     "src": "Failed or intolerant to bracing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the body, or an infection or skin problem where the surgery would be",
+     "src": "Presence of any systemic infection, local infection, or skin compromise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past spine surgery at the levels to be treated",
+     "src": "Prior spinal surgery at the level(s) to be treated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known poor bone quality",
+     "src": "Evidence of documented poor bone quality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that makes surgery unsafe or unhelpful, like a clotting disorder, an implant allergy, or not being able to follow care instructions",
+     "src": "Any other medical or surgical condition which would preclude the potential benefit",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding or clotting disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to come back for follow-up visits, for example because of custody arrangements or housing",
+     "src": "Unwillingness, inability, or living situation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to sign the consent form and take part in study procedures",
+     "src": "Unwillingness to sign Informed Consent Form",
+     "test": null
+    }
+   ]
+  },
+  "NCT07932249": {
+   "groups": [
+    "sleep",
+    "healthy"
+   ],
+   "short": "How sleep hormones affect tendon cells, in healthy young adults",
+   "summary": "Takes blood samples overnight from healthy, active young adults and tests them on tendon cells in the lab, to learn how hormones that rise and fall during sleep affect collagen, the main building block of tendons. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy, checked with a medical screening questionnaire",
+     "src": "healthy (determined using a medical screening questionnaire)",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You need to be healthy."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 35",
+     "src": "between the ages of 18 and 35",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       35
+      ]
+     ],
+     "say": "You need to be between 18 and 35."
+    },
+    {
+     "kind": "need",
+     "text": "Don't smoke",
+     "src": "participants must be a non-smoker",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You need to be a non-smoker."
+    },
+    {
+     "kind": "need",
+     "text": "Moderately active: more than 150 minutes of moderate to hard exercise a week",
+     "src": "self-reported moderately active",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Steady weight: up or down less than 2 kg in the past 6 months",
+     "src": "self-reported weight stable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Sleep 7 or more hours a night",
+     "src": "sleep ≥ 7 hours per night",
+     "test": [
+      "b60_sleep_hours",
+      ">=",
+      7
+     ],
+     "say": "You need to sleep at least 7 hours a night."
+    },
+    {
+     "kind": "need",
+     "text": "Women: regular periods (every 21 to 35 days) for more than 3 months",
+     "src": "female participants must have a stable menstrual cycle",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 18.5 or over 29.9",
+     "src": "have a BMI \\<18.5 or \\>29.9 kg/m2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       29.9
+      ]
+     ],
+     "say": "You can't take part if your BMI is under 18.5 or over 29.9."
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed insomnia or another sleep disorder, like sleep apnea",
+     "src": "have a history of clinically diagnosed insomnia",
+     "test": [
+      "b60_sleep_disorder",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with insomnia or another sleep disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Using hormonal birth control (the pill or a hormonal IUD)",
+     "src": "use a hormonal contraceptive (oral or IUD)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "7 or more alcoholic drinks a week",
+     "src": "consume 7+ standard drinks per week",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis more than once a week",
+     "src": "use cannabis \\>1 time per week",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than once a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Another medical, bone and joint, or mental health condition the team thinks would get in the way",
+     "src": "have any concurrent medical, orthopedic, or psychiatric condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regular pain or anti-inflammatory medicine, or medicines that affect collagen, like steroids, acne pills, ACE inhibitors, acid reducers or GLP-1 drugs",
+     "src": "regularly use anti-inflammatory and/or analgesic medication",
+     "test": [
+      "all",
+      [
+       [
+        "glp1",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "steroids",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b60_opioid",
+        "map",
+        {
+         "daily_long": false,
+         "daily_short": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you regularly take pain medicine, steroid pills or a GLP-1 medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in a study using a phenylalanine tracer in the past year",
+     "src": "participated in a study involving a phenylalanine stable-isotope tracer",
+     "test": null
+    }
+   ]
+  },
+  "NCT05968807": {
+   "groups": [
+    "transplant",
+    "child_health",
+    "healthy"
+   ],
+   "short": "Online peer mentoring for parents of children with an organ transplant",
+   "summary": "Tests iParent2Parent, which pairs parents of children who had an organ transplant at SickKids with trained parent mentors for support over WhatsApp. Some parents are randomly picked to go without the program for comparison.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Mentees: parent of a child under 18 who had an organ transplant at least 2 months ago",
+     "src": "Parent of a patient under 18 years of age who received a solid organ transplant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A phone, tablet or computer that can use WhatsApp (mentees and mentors)",
+     "src": "Access to a device (e.g., smart phone, tablet, computer) capable of using free WhatsApp software",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a phone, tablet or computer with internet that can use WhatsApp."
+    },
+    {
+     "kind": "need",
+     "text": "English-speaking (mentees and mentors)",
+     "src": "English-speaking.",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Mentors: parent of a child under 21 who had an organ transplant at least 1 year ago",
+     "src": "Parent of a patient under 21 years of age who received a solid organ transplant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mentors: nominated by your child's care team as a good mentor",
+     "src": "Nominated by their child's healthcare team as a good candidate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English",
+     "src": "Non-English speaking.",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't speak English."
+    }
+   ]
+  },
+  "NCT06843174": {
+   "groups": [
+    "surgery_anesthesia",
+    "spine_back"
+   ],
+   "short": "Methadone given rectally during spine fusion surgery, for pain afterwards",
+   "summary": "Tests whether a dose of methadone given rectally (into the bottom) during spinal fusion surgery eases pain after surgery, compared with a placebo of salt water.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years old or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Planned spine fusion surgery at one or more levels (neck, upper back, lower back or bottom of the spine)",
+     "src": "Elective spinal surgery with fusion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Capacity to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant, using birth control",
+     "src": "For participants of childbearing potential, use of contraception.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Overall health rated worse than ASA class 4 (not expected to survive without the operation)",
+     "src": "American Society of Anesthesiologists Physical Status \\> IV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to methadone, other opioids, or anything in the medicine",
+     "src": "Hypersensitivity to the active substance (methadone hydrochloride)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant or breastfeeding",
+     "src": "Pregnant or nursing participants",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A known or suspected blockage in the bowel",
+     "src": "Known or suspected mechanical gastrointestinal obstruction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious breathing problems: slowed breathing, high carbon dioxide in the blood, heart strain from lung disease, or needing oxygen at home",
+     "src": "Acute respiratory depression, elevated carbon dioxide levels in the blood",
+     "test": [
+      "all",
+      [
+       [
+        "b15_oxygen",
+        "map",
+        {
+         "some": false,
+         "most": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use oxygen at home."
+    },
+    {
+     "kind": "cant",
+     "text": "Drunk now, alcohol withdrawal with DTs, or seizures from alcohol",
+     "src": "Acute alcohol intoxication, delirium tremens",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious brain problems, like severely slowed brain function, high pressure in the skull, or a head injury",
+     "src": "Severe central nervous system depression, increased intracranial pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an MAO inhibitor (like phenelzine, selegiline or tranylcypromine) in the 14 days before joining",
+     "src": "Use of monoamine oxidase (MAO) inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diarrhea from bowel inflammation caused by antibiotics (pseudomembranous colitis)",
+     "src": "Diarrhea associated with pseudomembranous colitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney problems or kidney failure before surgery",
+     "src": "Preoperative renal insufficiency or failure",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious liver disease (cirrhosis or liver failure)",
+     "src": "Significant liver disease (cirrhosis or hepatic failure)",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Opioid use disorder (addiction) in the last 3 months",
+     "src": "History of opioid use disorder within the last 3 months",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an opioid use disorder in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 90 mg of morphine a day (or the same amount of another opioid)",
+     "src": "Patients taking more than 90 mg of morphine equivalents daily",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "sometimes": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take more than 90 mg of morphine, or the same amount of another opioid, a day."
+    },
+    {
+     "kind": "cant",
+     "text": "Poor understanding of English",
+     "src": "Poor comprehension of the English language",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't understand English well."
+    },
+    {
+     "kind": "cant",
+     "text": "Likely to stay on a breathing tube after surgery",
+     "src": "Patients who are likely to remain intubated postoperatively",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval (over 500 ms) on the heart tracing (ECG) before surgery",
+     "src": "QT interval \\> 500ms on preoperative ECG",
+     "test": null
+    }
+   ]
+  },
+  "NCT07478289": {
+   "groups": [
+    "advanced_solid",
+    "spine_back"
+   ],
+   "short": "Extra radiation boost for painful cancer spread to the spine",
+   "summary": "Tests whether adding an extra boost dose of focused radiation (SBRT) to the part of a spine tumour that has grown into nearby tissue gives better long-term control of painful cancer spread to the spine. Everyone gets the boost.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A solid tumour cancer confirmed by a lab test of tissue, or strongly suspected from exams and scans",
+     "src": "Histopathologically confirmed solid tumor malignancy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer spread to the spine that has grown into nearby tissue, seen on MRI, with SBRT recommended",
+     "src": "Spinal metastases with paraspinal disease extension documented with MRI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "SBRT after spine surgery is allowed if that part of the spine never had radiation",
+     "src": "Post-operative SBRT is permitted",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "ECOG performance status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "Able to handle the radiation treatment, like lying still",
+     "src": "Able to tolerate protocol SBRT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to keep a diary of pain and pain medicine",
+     "src": "Patient is able and willing to complete the Patient Diary",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Sign a consent form before joining",
+     "src": "Consent must be appropriately obtained",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to come for treatment and follow-up",
+     "src": "Patients must be accessible for treatment and follow-up",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Treatment starts within 14 days of the planning scan",
+     "src": "Treatment to begin within 14 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cancer type very sensitive to radiation (seminoma, small cell lung cancer, or a blood cancer)",
+     "src": "Extremely radiosensitive histology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past radiation to the part of the spine being treated",
+     "src": "Prior radiotherapy in the spine target of interest",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable spine (SINS score over 12)",
+     "src": "Spinal instability as assessed by the Spinal Instability Neoplastic Score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pressure on the spinal cord or nerves causing weakness or bowel or bladder problems",
+     "src": "Symptomatic cord compression or cauda equine syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker that rules out an MRI or safe treatment",
+     "src": "Pacemaker, such that MRI cannot be performed",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker that rules out an MRI or safe treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy in the week before radiation",
+     "src": "Cytotoxic chemotherapy within 1 week prior to radiotherapy delivery",
+     "test": null
+    }
+   ]
+  },
+  "NCT05421416": {
+   "groups": [
+    "myeloma",
+    "lymphoma"
+   ],
+   "short": "Loratadine to prevent bone pain from G-CSF during stem cell transplant",
+   "summary": "Tests whether loratadine (Claritin), an allergy pill, prevents bone pain from G-CSF shots, which boost blood cells, in people with lymphoma or myeloma having a transplant of their own stem cells. Some people get a placebo.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Lymphoma or multiple myeloma confirmed by a lab test of tissue or cells",
+     "src": "A histologically or cytologically documented lymphoma or multiple myeloma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your next treatment is a transplant of your own stem cells (autologous transplant)",
+     "src": "Next line of therapy is autologous stem cell transplant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult ≥ 18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) Performance Status 0-2.",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 12 weeks",
+     "src": "Life expectancy of at least 12 weeks.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No other poorly controlled serious illness, like heart failure, diabetes, cirrhosis or kidney failure",
+     "src": "The absence of any additional poorly controlled systemic disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow the study plan and visit schedule",
+     "src": "Able to adhere to study protocols and visit schedules",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or intolerance to antihistamines (allergy pills)",
+     "src": "Hypersensitivity or intolerance to antihistamines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an antihistamine in the 2 days before the study (single doses with chemotherapy or a transfusion are OK)",
+     "src": "Use of antihistamines within two days prior to the study period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "G-CSF (filgrastim) or pegfilgrastim shots in the last 12 weeks",
+     "src": "Recent use of G-CSF or pegfilgrastim",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Starting regular pain medicine in the 4 days before the first G-CSF shot",
+     "src": "New and continued regular use of analgesics",
+     "test": null
+    }
+   ]
+  },
+  "NCT06762639": {
+   "groups": [
+    "sleep",
+    "surgery_anesthesia"
+   ],
+   "short": "Personalized sleep coaching during prehab before planned surgery",
+   "summary": "For people in a prehabilitation program (exercise, nutrition and support before planned surgery) who sleep poorly, compares adding personalized sleep coaching with standard prehab alone, to see if sleep improves before surgery.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Surgery is planned 4 to 12 weeks from when you join",
+     "src": "surgery date (or expected date) is ≥ 4 weeks and ≤ 12 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Sleeping less than 7 hours on most nights in the past month",
+     "src": "currently sleep \\< 7 hours of sleep on most nights in the past month",
+     "test": [
+      "b60_sleep_hours",
+      "<",
+      7
+     ],
+     "say": "You can only take part if you've slept less than 7 hours on most nights in the past month."
+    },
+    {
+     "kind": "need",
+     "text": "Usually taking more than 30 minutes to fall asleep",
+     "src": "consistently have a sleep latency",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Usually waking up during the night",
+     "src": "consistently wake up throughout the night",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Usually waking up earlier than you meant to",
+     "src": "consistently wake up earlier than intended",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Feeling sleepy during the day",
+     "src": "experience daytime sleepiness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed sleep disorder that is poorly managed or needs a sleep specialist",
+     "src": "have an existing diagnosed sleep disorder that is poorly managed",
+     "test": [
+      "b60_sleep_disorder",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a sleep disorder that is poorly managed or needs a sleep specialist."
+    },
+    {
+     "kind": "cant",
+     "text": "Doing shift work now (work hours outside 7 am to 6 pm)",
+     "src": "are currently a shift worker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Plans to travel 3 or more time zones away",
+     "src": "have plans to travel 3 or more hours outside of their usual time zone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English well",
+     "src": "do not have English proficiency",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't speak English well."
+    },
+    {
+     "kind": "cant",
+     "text": "A cognitive disability that makes answering questions or following the program hard",
+     "src": "have a cognitive disability that significantly limits ability",
+     "test": null
+    }
+   ]
+  },
+  "NCT05312827": {
+   "groups": [
+    "rehab",
+    "child_health"
+   ],
+   "short": "Training therapists to offer family-centred telehealth in children's rehab",
+   "summary": "Tests a training and support program that helps physiotherapists, occupational therapists and speech therapists in Quebec offer family-centred rehab by video for young children. Managers, therapists and parents take part.",
+   "kind": "Tests a training program for health care staff",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Managers: in charge of rehab services at a study site, or their delegate",
+     "src": "Person responsible for rehabilitation services at the site",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Therapists: a physio, occupational or speech therapist giving outpatient rehab to children 0 to 12 at a study site",
+     "src": "PTs, OTs, SLPs providing outpatient pediatric rehabilitation services",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parents: a parent or caregiver whose child got services from a study therapist in the past 3 months",
+     "src": "Parents or caregivers who received services",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Therapist champions: chosen for their telehealth experience and respect from peers",
+     "src": "Therapist selected based on their telehealth experience",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parent or patient partners: recruited from family or patient advisory committees",
+     "src": "Recruited from family, parent or patient advisory committees",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Everyone: speak French or English",
+     "src": "Can speak French or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "map",
+        {
+         "yes": true
+        }
+       ],
+       [
+        "b60_french",
+        "map",
+        {
+         "yes": true
+        }
+       ]
+      ]
+     ],
+     "say": "You need to speak French or English."
+    }
+   ]
+  },
+  "NCT06079398": {
+   "groups": [
+    "rare_metabolic",
+    "child_health"
+   ],
+   "short": "Weekly navepegritide (TransCon CNP) shots for babies with achondroplasia",
+   "summary": "Tests whether weekly shots under the skin of navepegritide (TransCon CNP) are safe and help growth in babies and toddlers under 2 with achondroplasia. One in 3 children gets a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Written consent from the child's parent(s) or caregiver(s)",
+     "src": "Written, signed informed consent by the parent(s)/caregiver(s)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Younger than 2 years old when starting",
+     "src": "Male or female younger than 2 years of age",
+     "test": [
+      "age",
+      "<",
+      2
+     ],
+     "say": "Your child needs to be younger than 2."
+    },
+    {
+     "kind": "need",
+     "text": "Achondroplasia confirmed by a genetic test (one copy of the gene change)",
+     "src": "Clinical diagnosis of achondroplasia (ACH) with genetic confirmation of heterozygous genotype",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A parent or caregiver willing to follow the study, including giving weekly shots under the skin",
+     "src": "Parent(s)/caregiver(s) willing to follow the protocol",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Daily vitamin D for babies 14 days to 1 year old; older children with low vitamin D start it before the study",
+     "src": "Compliance to daily Vitamin D supplementation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Health history, exam, heart tracing, scans and blood tests at screening are OK",
+     "src": "Considered eligible based on the medical history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known or suspected allergy to the study medicine or its ingredients (like PEG)",
+     "src": "Known or suspected hypersensitivity to the investigational product",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Two copies of the achondroplasia gene change (homozygous)",
+     "src": "Genetic confirmation of ACH homozygous genotype.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born before 32 weeks of pregnancy",
+     "src": "Premature birth with gestational age \\< 32 weeks.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born at 32 to 37 weeks, unless more than 6 months old at screening and growing well",
+     "src": "Premature birth with gestational age 32 to 37 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to need surgery during the study, like surgery for pressure where the skull meets the spine (ear tubes or tonsil surgery are OK)",
+     "src": "Anticipated, as assessed by Investigator and confirmed with Medical Monitor, to undergo surgical intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another growth disorder or condition causing short stature or unusual growth",
+     "src": "Have a growth disorder or medical condition, other than ACH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had a medicine meant to affect height or growth, like growth hormone or vosoritide",
+     "src": "Have received any dose of prescription medications and/or investigational medicinal product",
+     "test": [
+      "b60_growth_meds",
+      "map",
+      {
+       "ach": false,
+       "gh": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your child has ever had a medicine to help them grow, like vosoritide or growth hormone."
+    },
+    {
+     "kind": "cant",
+     "text": "Needs, or is expected to need, long or repeated courses of steroid pills, or high-dose steroid inhalers",
+     "src": "Requires or anticipated to require chronic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An injury or disease of the growth plates other than achondroplasia, or recent bone surgery",
+     "src": "History or presence of injury or disease of the growth plate(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart problem, like a narrowed aorta (coarctation), a moderate or complex heart defect from birth, or a long QT on the ECG",
+     "src": "Have a clinically significant finding indicating abnormal cardiac function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes blood pressure unstable, like trouble with the body's automatic nerves or fainting when standing",
+     "src": "History or presence of a condition impacting hemodynamic stability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term anemia (low red blood cells)",
+     "src": "Chronic anemia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term kidney problems",
+     "src": "Chronic renal insufficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term or repeated illness that affects hydration, like poor feeding or losing fluids",
+     "src": "Chronic or recurrent illness that can affect hydration or volume status",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer now or in the past",
+     "src": "History or presence of malignant disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition, family situation or medicine that the study doctor thinks makes the study unsafe or hard to finish",
+     "src": "Any disease or condition that, in the opinion of the Investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT06842355": {
+   "groups": [
+    "rare_metabolic",
+    "child_health"
+   ],
+   "short": "TYRA-300 pills for children 3 to 10 with achondroplasia",
+   "summary": "Tests the safety of TYRA-300, a medicine taken by mouth, and looks for the best dose for children 3 to 10 with achondroplasia whose bones are still growing. Everyone gets the medicine; there is no placebo.",
+   "kind": "Tests a new medicine (everyone gets it)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 3 to 10",
+     "src": "Aged 3 to 10 years old (inclusive) at the time of consent.",
+     "test": [
+      "age",
+      "between",
+      [
+       3,
+       10
+      ]
+     ],
+     "say": "Your child needs to be between 3 and 10."
+    },
+    {
+     "kind": "need",
+     "text": "Consent from a parent or guardian, and the child's agreement where needed",
+     "src": "Informed consent provided by parent(s) or legal guardian(s)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Achondroplasia confirmed by a genetic test (FGFR3 G380R)",
+     "src": "Molecular diagnosis of achondroplasia (FGFR3 G380R).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Growth plates still open on a hand X-ray (bone age)",
+     "src": "Radiographically confirmed open growth plates",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to stand and walk without help",
+     "src": "Able to stand and ambulate independently.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to take medicine by mouth",
+     "src": "Able to take oral medication.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "First safety group only: age 5 to 10",
+     "src": "Sentinel Safety Cohort only: aged 5 to 10 years old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 1 only: never had a medicine to boost growth",
+     "src": "Cohort 1 only: aged 3 to 10 years old (inclusive) and are naive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2 only: had a medicine to boost growth before",
+     "src": "Cohort 2 only: aged 3 to 10 years old (inclusive) and have received",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that would interfere with the study or safety checks, or an untreated condition that could affect growth",
+     "src": "Presence or history of any concurrent disease or condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hormone condition that changes calcium or phosphate levels",
+     "src": "Diagnosis of endocrine condition that alters calcium/phosphate homeostasis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Limb lengthening surgery in the past, or expected during the study",
+     "src": "Prior limb lengthening surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that strongly block or boost the liver enzyme CYP3A4",
+     "src": "Taking medications that are strong inhibitors or inducers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A disease of the cornea or retina (parts of the eye), now or in the past",
+     "src": "History or current evidence of corneal or retinal disorder/keratopathy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Guided growth plates (8-plates) in place, or bone and joint surgery planned",
+     "src": "Presence of guided growth hardware/8 plates.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07441876": {
+   "groups": [
+    "rare_metabolic",
+    "child_health"
+   ],
+   "short": "BMN 333 or vosoritide for children with achondroplasia",
+   "summary": "Compares BMN 333, a new long-acting medicine, with vosoritide (Voxzogo), an approved daily shot, for growth in children 2 to 17 with achondroplasia who haven't had treatment for it yet.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 2 to 10 (phase 2) or 2 to 17 (phase 3) when consent is signed",
+     "src": "Participants must be aged ≥ 2 to \\< 11 years (Phase 2)",
+     "test": [
+      "age",
+      "between",
+      [
+       2,
+       17
+      ]
+     ],
+     "say": "Your child needs to be between 2 and 17."
+    },
+    {
+     "kind": "need",
+     "text": "Achondroplasia confirmed by a genetic test, with growth plates still open",
+     "src": "Participants must have ACH (confirmed by documented genetic testing)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Phase 2: hasn't started puberty (Tanner stage 1); phase 3: any stage",
+     "src": "Are Tanner Stage I (Phase 2)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk and stand without help",
+     "src": "Are ambulatory and able to stand without assistance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another short-stature condition, like hypochondroplasia, Down syndrome or growth hormone deficiency",
+     "src": "Have any short stature condition other than ACH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Untreated thyroid disease, poorly controlled diabetes, autoimmune disease, Crohn's or colitis, anemia, low vitamin D or a serious hip problem",
+     "src": "Have any of the following disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your child has Crohn's disease or colitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney problems, or heart or blood vessel disease that adds risk if blood pressure drops",
+     "src": "Have history of any renal insufficiency or cardiac/ cardiovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken long bone or spine bone in the past 6 months",
+     "src": "Have had bone fractures of the long bones or spine within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever used vosoritide or another approved or study treatment for achondroplasia or short stature (growth hormone is covered below)",
+     "src": "Have used vosoritide, any other approved product",
+     "test": [
+      "b60_growth_meds",
+      "map",
+      {
+       "ach": false,
+       "gh": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your child has had vosoritide or another achondroplasia medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Growth hormone, IGF-1 or anabolic steroids in the 6 months before starting",
+     "src": "Have been treated with GH, insulin-like growth factor 1",
+     "test": [
+      "b60_growth_meds",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your child had growth hormone or a similar medicine in the 6 months before starting."
+    }
+   ]
+  },
+  "NCT05131321": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Ankle fusion or usual repair for bad ankle breaks in frail older adults",
+   "summary": "For people 60 and older who are frail or have health problems and a complex break of the ankle or lower shin (pilon), compares fusing the ankle right away with the usual repair using plates, screws or a rod.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 or older",
+     "src": "(i) Age ≥ 60 years",
+     "test": [
+      "age",
+      ">=",
+      60
+     ],
+     "say": "You need to be at least 60."
+    },
+    {
+     "kind": "need",
+     "text": "Plus at least one of these: severe damage to the skin and soft tissue around the break",
+     "src": "Severe soft tissue compromise",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: serious health problems, like vascular disease with skin changes, diabetes with nerve damage, long-term kidney failure, or BMI over 40",
+     "src": "Significant co-morbidities (vascular disease + chronic trophic changes",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: frailty (score of 4 or more on the Clinical Frailty Scale)",
+     "src": "Frailty as defined by a Dalhousie Clinical Frailty Scale score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 1: one severe break of the lower shin at the ankle (pilon) or a severe ankle break, in the last 4 weeks",
+     "src": "an AO/OTA type 43C2 or C3 tibial pilon fracture",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2: one ankle break of certain types (AO/OTA 44B2, B3, C1 or C2), in the last 4 weeks",
+     "src": "an AO/OTA type 44B2, B3, C1 or C2 ankle fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood vessel injury, or a break caused by a disease that weakens the bone",
+     "src": "Presence of vascular injury or pathologic fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past pilon break, or metal hardware still in the injured leg",
+     "src": "Previous tibia pilon fracture or retained hardware in affected limb",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not wanting to take part",
+     "src": "Refusal to participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't give consent because of a language barrier",
+     "src": "Inability to obtain informed consent due to language barrier",
+     "test": null
+    }
+   ]
+  },
+  "NCT03896464": {
+   "groups": [
+    "fracture_ortho",
+    "child_health"
+   ],
+   "short": "Quadriceps or hamstring tendon graft for ACL surgery in growing children",
+   "summary": "Compares two tendon grafts, from the quadriceps (front of the thigh) or the hamstrings (back of the thigh), for rebuilding a torn ACL in children and teens who are still growing.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 10 to 18",
+     "src": "Patients aged 10-18 years.",
+     "test": [
+      "age",
+      "between",
+      [
+       10,
+       18
+      ]
+     ],
+     "say": "You need to be between 10 and 18."
+    },
+    {
+     "kind": "need",
+     "text": "A torn or failed ACL confirmed by exam and MRI or arthroscopy",
+     "src": "History, physical exam, and magnetic resonance imaging (MRI)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Suitable for a standard single-bundle ACL reconstruction by arthroscopy",
+     "src": "Suitable for anatomic, single-bundle arthroscopic-assisted ACL reconstruction.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Still growing: open growth plates on X-ray or MRI",
+     "src": "X-ray or MRI evidence of skeletal immaturity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Played sport (competitive or for fun) before the injury",
+     "src": "Patient involved in sport",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The patient and parent speak, read and understand the language used at the study site",
+     "src": "Patient and parent/guardian speak, read, and understand the language",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The patient and parent give consent or assent",
+     "src": "Patient and parent/guardian provide informed consent and/or assent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cartilage damage (ICRS grade 2 or more) causing symptoms and needing more than a clean-up or microfracture",
+     "src": "Evidence (i.e. radiographic and/or arthroscopic) of International Cartilage Repair Society",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break of the tibial spine (where the ACL attaches) that was treated with surgery",
+     "src": "Tibial eminence/spine fractures treated surgically.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other ligament or cartilage damage needing reconstruction or advanced repair",
+     "src": "Concomitant collateral, posterior cruciate, and/or cartilage pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A previous ACL reconstruction in either knee",
+     "src": "Previous ACL reconstruction in the affected knee or contralateral knee.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past growth plate injury around the knee in either leg",
+     "src": "Previous distal femur and/or proximal tibial/fibular physeal injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ACL surgery using donor tissue or a synthetic reinforcement",
+     "src": "Allograft or allograft-augmentation, or synthetic augmentation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ACL surgery with a biological boost, like platelet-rich plasma",
+     "src": "Biological-augmentation of the ACL reconstruction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ACL surgery using a synthetic graft",
+     "src": "ACL reconstruction utilizing synthetic grafts.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ACL repair (stitching the torn ligament) instead of reconstruction",
+     "src": "Primary ACL repair.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory arthritis (like juvenile idiopathic arthritis)",
+     "src": "Patient diagnosed with inflammatory arthropathy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious health conditions that need daily help with everyday activities",
+     "src": "Significant medical co-morbidities (requiring daily assistance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected trouble coming to follow-up visits",
+     "src": "Patient, parent/guardian, and/or clinical investigator believe",
+     "test": null
+    }
+   ]
+  },
+  "NCT05922462": {
+   "groups": [
+    "rehab",
+    "healthy",
+    "child_health"
+   ],
+   "short": "Greek yogurt or whey protein for bone health in young athletes",
+   "summary": "Compares eating more Greek yogurt with taking whey protein, to see the effects on bone growth and inflammation in competitive youth and varsity athletes aged 15 to 22.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A competitive youth or varsity athlete",
+     "src": "Competitive youth or varsity athletes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An injury now",
+     "src": "Presence of injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take part in practices",
+     "src": "Inability to participate in practices",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to dairy foods or milk protein",
+     "src": "Allergy to dairy foods/dairy protein",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lactose intolerance",
+     "src": "Diagnosis with lactose intolerance",
+     "test": null
+    }
+   ]
+  },
+  "NCT07858734": {
+   "groups": [
+    "surgery_anesthesia",
+    "fracture_ortho"
+   ],
+   "short": "Long-acting numbing medicine (AMT-143) for pain after bunion surgery",
+   "summary": "Tests the safety and pain relief of two doses of AMT-143, a long-acting numbing medicine given during surgery, for pain after bunion surgery on one foot. Some people get a placebo of salt water.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able and willing to give written consent, keep the visit schedule and do all study tests",
+     "src": "Ability and willingness to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "Adults 18 to 75 years at screening.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be between 18 and 75."
+    },
+    {
+     "kind": "need",
+     "text": "Planned bunion surgery that cuts and realigns the bone near the big toe (like an Austin or chevron osteotomy) under general anesthesia",
+     "src": "Planned distal metaphyseal osteotomy procedure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Overall health rated ASA class 1 to 3 (healthy, or a long-term illness that isn't a constant threat to life)",
+     "src": "Health surgery rating according to American Society of Anesthesiologists",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 18 to 39",
+     "src": "Body mass index (BMI) ≥18 and ≤39",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18,
+       39
+      ]
+     ],
+     "say": "Your BMI needs to be between 18 and 39."
+    },
+    {
+     "kind": "cant",
+     "text": "Minimally invasive bunion surgery",
+     "src": "Surgery is for minimally invasive bunionectomy procedure.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bunion surgery on the other foot in the 3 months before the study dose",
+     "src": "Contralateral bunionectomy within 3 months of study dosing.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another procedure planned at the same time as the bunion surgery",
+     "src": "Planned surgical intervention concurrent with unilateral bunionectomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in AMT-143 (hyaluronan or methylcellulose)",
+     "src": "Hypersensitivity/allergy to any ingredient in AMT-143 formulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "G6PD deficiency (an inherited red blood cell enzyme problem)",
+     "src": "History or presence of glucose-6-phosphate dehydrogenase deficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Methemoglobinemia (a blood condition that lowers oxygen delivery) from birth or with no known cause",
+     "src": "History or presence of congenital or idiopathic methemoglobinemia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to amide numbing medicines, like lidocaine, bupivacaine or ropivacaine",
+     "src": "Hypersensitivity/allergy to amide type local anaesthetics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Loss of feeling or significant nerve damage on the side of the surgery",
+     "src": "Loss of sensation or significant peripheral neuropathy on the side of bunionectomy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another pain condition, like arthritis, fibromyalgia or cancer, that would need extra pain medicine during the study",
+     "src": "Concurrent pain syndromes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart rhythm problem that can lead to long QT, like ventricular tachycardia, atrial fibrillation or heart block",
+     "src": "Arrhythmias predisposing to long QT syndrome",
+     "test": [
+      "all",
+      [
+       [
+        "has_af",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have atrial fibrillation or another heart rhythm problem like it."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that the study doctor thinks would be risky or get in the way, including those below",
+     "src": "Disease or condition that in the opinion of the Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack in the last 6 months, or heart bypass surgery in the last 12 months",
+     "src": "Myocardial infarction within 6 months of study dosing",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure that limits light activity or causes symptoms at rest (NYHA class 3 or 4)",
+     "src": "Congestive heart failure (New York Heart Association Class III-IV).",
+     "test": [
+      "any",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "nyha",
+        "<=",
+        2
+       ]
+      ]
+     ],
+     "say": "You can't take part if heart failure leaves you breathless with light activity or at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that isn't controlled (A1C 7% or higher)",
+     "src": "Uncontrolled diabetes with A1C hemoglobin ≥ 7%.",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "hba1c",
+        "<",
+        7
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes with an A1C of 7% or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe narrowing of the arteries in the legs (peripheral vascular disease)",
+     "src": "Severe peripheral vascular disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung problems",
+     "src": "Pulmonary dysfunction.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe liver or kidney problems",
+     "src": "Severe hepatic or renal dysfunction.",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding or clotting disorder",
+     "src": "Coagulation or bleeding disorders.",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled anxiety, schizophrenia or another mental health condition",
+     "src": "Uncontrolled anxiety, schizophrenia, or other psychiatric disorders.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, or hepatitis B or C now or in the past, or a positive test at screening",
+     "src": "Have history of human immunodeficiency virus (HIV)",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Addiction to or misuse of drugs, prescription medicines or alcohol in the past 2 years",
+     "src": "Suspected or known addiction or abuse of illicit drugs",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      24
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the past 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug in the last 30 days (or 5 half-lives), or plans for another study drug or procedure during this study",
+     "src": "Administration of an investigational drug within 30 days",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study testing a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that interact with ropivacaine, like other numbing medicines, flecainide, mexiletine or fluvoxamine",
+     "src": "Administration of medications with a potential for drug interactions with ropivacaine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking nerve pain medicine now, like gabapentin, pregabalin (Lyrica) or duloxetine (Cymbalta)",
+     "src": "Current use of neuromodulating agents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid pills or shots in the 30 days before the study dose",
+     "src": "Use of systemic glucocorticoids within 30 days of study dosing.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dexmedetomidine (Precedex) or clonidine in the 3 days before the study dose",
+     "src": "Use of dexmedetomidine HCl (Precedex®) or clonidine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regular opioid use (on average 30 mg of morphine a day or more, or the same of another opioid) in the 30 days before the study dose",
+     "src": "Chronic opioid use",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "sometimes": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken 30 mg of morphine a day or more, or the same amount of another opioid, in the 30 days before surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Any opioid medicine in the 3 days before the study dose",
+     "src": "Use of opioid medications within 3 days of study dosing.",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take opioid medicine in the 3 days before surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Cannabis (THC or CBD) in the 30 days before the study dose, or plans to use it during the study",
+     "src": "Use of marijuana, tetrahydrocannabinol (THC), and cannabidiol (CBD)",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis or CBD in the 30 days before surgery or during the study."
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant, breastfeeding, or planning a pregnancy during the study",
+     "src": "Current pregnancy, nursing, or planning to become pregnant during the study.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to use effective birth control during the study (if you or your partner could become pregnant)",
+     "src": "Unwillingness to use effective methods of contraception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent or possible exposure to COVID-19",
+     "src": "Recent or potential exposure to COVID-19.",
+     "test": null
+    }
+   ]
+  }
+ }
+}

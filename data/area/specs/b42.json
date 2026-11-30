@@ -1,0 +1,5947 @@
+{
+ "batch": "b42",
+ "facts": {
+  "b42_long_covid": {
+   "ask": "Have you had symptoms that started with or after COVID-19 and have lasted at least 2 months (long COVID)?",
+   "type": "choice",
+   "label": "Long COVID",
+   "options": [
+    {
+     "label": "Yes, and a health professional diagnosed long COVID",
+     "value": "dx"
+    },
+    {
+     "label": "Yes, but it hasn't been diagnosed as long COVID",
+     "value": "symptoms"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Long COVID symptoms include tiredness, trouble breathing, brain fog, or muscle or joint pain that didn't go away after COVID-19, or that started after it. Don't count symptoms you already had before COVID-19.",
+   "phrases": {
+    "topic": "whether you have long COVID",
+    "dx": "a health professional has diagnosed you with long COVID",
+    "symptoms": "you have lasting symptoms after COVID-19 that haven't been diagnosed as long COVID",
+    "no": "you don't have lasting symptoms after COVID-19"
+   }
+  },
+  "b42_covid_months": {
+   "ask": "How long ago did you have the COVID-19 infection that started your long COVID symptoms?",
+   "type": "range",
+   "label": "Time since COVID-19",
+   "options": [
+    {
+     "label": "Less than 3 months ago",
+     "lo": 0,
+     "hi": 2.99
+    },
+    {
+     "label": "3 to 12 months ago",
+     "lo": 3,
+     "hi": 12
+    },
+    {
+     "label": "1 to 4 years ago",
+     "lo": 12.01,
+     "hi": 48
+    },
+    {
+     "label": "More than 4 years ago",
+     "lo": 48.01,
+     "hi": 998
+    }
+   ],
+   "help": "If you've had COVID-19 more than once, count the infection your symptoms started with.",
+   "phrases": {
+    "topic": "how long ago you had the COVID-19 infection that started your symptoms",
+    "v": {
+     "0": "your COVID-19 infection was less than 3 months ago",
+     "3": "your COVID-19 infection was 3 to 12 months ago",
+     "12.01": "your COVID-19 infection was 1 to 4 years ago",
+     "48.01": "your COVID-19 infection was more than 4 years ago"
+    }
+   }
+  }
+ },
+ "trials": {
+  "NCT07085975": {
+   "groups": [
+    "lung_other",
+    "copd_asthma",
+    "healthy"
+   ],
+   "short": "Inhaled ATP cough test in healthy people, chronic cough or mild asthma",
+   "summary": "Tests how safe and repeatable a breathing test is in which people inhale a substance called ATP that brings on coughing. It includes healthy adults, people with a long-lasting cough that won't settle or has no known cause, and people with mild asthma who don't use steroid inhalers.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "adults (≥18 years old) with",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: a normal breathing test (spirometry)",
+     "src": "Normal spirometry; and",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no chronic cough or other lung disease, now or in the past",
+     "src": "No current or past medical history of chronic cough or other respiratory diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: smoked more than 5 pack-years and still smoke or quit 6 months ago or less",
+     "src": "Are a current or former smoker with a \\>5 pack-year history and abstinence ≤6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cough group: a cough for over 1 year that treatment hasn't fixed or that has no known cause, with a normal chest X-ray and airflow",
+     "src": "RCC/UCC for \\>1 year, demonstrated by a normal chest radiograph",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Asthma group: mild, well-controlled asthma with a positive methacholine breathing test, and no steroid inhalers or pills in the past month",
+     "src": "Mild steroid-naïve asthma who demonstrate evidence of a positive screening methacholine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cough and asthma groups: smoked 20 or more pack-years and still smoke or quit 6 months ago or less",
+     "src": "Current smoker or ex-smoker with ≥20 pack-year history and abstinence ≤6 months",
+     "test": [
+      "any",
+      [
+       [
+        "b41_pack_years",
+        "<",
+        20
+       ],
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've smoked 20 or more pack-years and still smoke or quit in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma group: an asthma flare-up or uncontrolled symptoms in the month before the first visit",
+     "src": "History or exacerbation or uncontrolled symptoms within the last month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma group: used steroid inhalers or steroid pills in the month before the first visit",
+     "src": "Use of inhaled or oral corticosteroids within the last month prior to the first study visit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the breathing test (spirometry) properly",
+     "src": "Unable to perform acceptable and reproducible spirometry",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cold or other upper airway infection symptoms that haven't cleared in the 6 weeks before the first visit",
+     "src": "unresolved symptoms of upper respiratory tract infection within 6 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A chest infection or pneumonia in the 6 weeks before the first visit",
+     "src": "lower respiratory tract infection or pneumonia within 6 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another main lung disease, like a lung clot, lung high blood pressure, lung cancer, cystic fibrosis, emphysema, or severe bronchiectasis or scarring",
+     "src": "Presence of other primary pulmonary disorders, including pulmonary embolism",
+     "test": [
+      "all",
+      [
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cystic fibrosis or another main lung disease like these."
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition, or drug or alcohol misuse, that could get in the way of the study",
+     "src": "psychiatric illness, drug, or alcohol abuse that could interfere with participation in the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart or blood vessel disease, like heart disease or an aortic aneurysm, or a stroke in the last 3 months",
+     "src": "History of clinically-significant cardiovascular disease, including coronary artery disease, aortic aneurysm, or stroke in the last 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke or heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical condition, or medicines for a condition that aren't steady yet",
+     "src": "Those with serious medical conditions or those who are not on stable medication(s) for their condition(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An immune system disorder, a severe allergy, or allergy shots or drops (immunotherapy)",
+     "src": "Those with immune system disorders, severe allergy, or on allergy-specific immunotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor thinks makes the study unsafe or hard to finish",
+     "src": "Any other condition, that, in the opinion of the qualified investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding;",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Able to become pregnant and not agreeing to use birth control during the study",
+     "src": "Do not agree to use a medically approved method of birth control for the duration of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Able to become pregnant and using hormonal birth control for less than 3 months before screening",
+     "src": "Have not been using hormonal birth control for a minimum of 3 months prior to screening",
+     "test": null
+    }
+   ]
+  },
+  "NCT06705764": {
+   "groups": [
+    "copd_asthma"
+   ],
+   "short": "Tezepelumab started in the emergency room for severe asthma",
+   "summary": "Tests whether starting tezepelumab, a monthly asthma injection, during an emergency room visit for asthma helps prevent more flare-ups and repeat visits. Some people get a placebo (a shot with no medicine).",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Provision of informed consent prior to any study specific procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 55",
+     "src": "Female and/or male aged 18 to 55 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       55
+      ]
+     ],
+     "say": "You need to be between 18 and 55."
+    },
+    {
+     "kind": "need",
+     "text": "Asthma diagnosed by a doctor",
+     "src": "History of physician-diagnosed asthma",
+     "test": [
+      "b16_asthma",
+      "map",
+      {
+       "now": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if a doctor has diagnosed you with asthma."
+    },
+    {
+     "kind": "need",
+     "text": "Prescribed a high-dose steroid inhaler plus at least one other daily asthma controller (like a LABA, LAMA or montelukast) for at least 3 months",
+     "src": "All subjects will have been prescribed high dose inhaled corticosteroid",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one moderate or severe asthma flare-up in the past 12 months",
+     "src": "Documented history of at least one moderate or severe asthma exacerbation in the past 12 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A negative pregnancy test (if you could become pregnant)",
+     "src": "Negative pregnancy test (urine or serum)",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: using approved birth control during the study and for 3 months after",
+     "src": "Female subjects must be 1 year post-menopausal, surgically sterile, or using an acceptable method of contraception",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not giving blood during the study and for 3 months after the last dose",
+     "src": "Subjects who are blood donors should not donate blood during the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow the study steps",
+     "src": "Subject willing and able to comply with study procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Helping to plan or run this study (study staff)",
+     "src": "Involvement in the planning and/or conduct of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having already been in this study",
+     "src": "Previous enrolment in the present study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study of an experimental medicine in the last 6 months",
+     "src": "Participation in another clinical study with an investigational product during the last 6 months",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to tezepelumab or anything in it",
+     "src": "Patients with a known hypersensitivity to Tezepelumab",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being admitted to hospital at screening",
+     "src": "Patients who are admitted to hospital at screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive test for hepatitis B or hepatitis C at screening",
+     "src": "Positive hepatitis C antibody hepatitis B virus surface antigen",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV",
+     "src": "Known to have tested positive for human immunodeficiency virus",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Having smoked more than 10 pack-years (now or in the past), or using e-cigarettes",
+     "src": "Current smokers with a smoking history of \\> 10 pack-years",
+     "test": [
+      "any",
+      [
+       [
+        "smoking",
+        "is",
+        "never"
+       ],
+       [
+        "all",
+        [
+         [
+          "b41_pack_years",
+          "<=",
+          10
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've smoked more than 10 pack-years or you vape."
+    },
+    {
+     "kind": "cant",
+     "text": "Drug or alcohol misuse in the year before screening",
+     "src": "Known history of drug or alcohol abuse within 1 year of screening",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last year."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine that can cause a dangerous heart rhythm, or one that makes the liver clear drugs much faster (a strong CYP3A4 inducer)",
+     "src": "Any concomitant medications that are known to be associated with Torsades de Pointes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT heart rhythm problem from another medicine that had to be stopped",
+     "src": "History of QT prolongation associated with other medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long QT syndrome you were born with",
+     "src": "Congenital long QT syndrome.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low kidney function (creatinine clearance under 50)",
+     "src": "Creatinine clearance \\<50 ml/min",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your kidney function is low."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "currently pregnant (confirmed with positive pregnancy test) or breast feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart rhythm problem that causes symptoms or needs treatment, or AF that isn't controlled (AF controlled by medicine is OK)",
+     "src": "History of arrhythmia (multifocal premature ventricular contractions",
+     "test": null
+    }
+   ]
+  },
+  "NCT06572384": {
+   "groups": [
+    "lung_fibrosis",
+    "lupus",
+    "arthritis"
+   ],
+   "short": "Belimumab for lung scarring caused by an autoimmune disease",
+   "summary": "Tests whether belimumab, added to usual treatment, helps lung scarring (interstitial lung disease) caused by rheumatoid arthritis, lupus, myositis, Sjögren's or mixed connective tissue disease. Some people get a placebo instead of belimumab.",
+   "kind": "Tests a medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Lung disease that is still active or getting worse, or usual treatment didn't help or you couldn't take it",
+     "src": "Participants with persistent/worsening active inflammatory disease who have failed to achieve their treatment goal",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with rheumatoid arthritis, lupus, myositis, Sjögren's or mixed connective tissue disease",
+     "src": "Documented diagnosis of rheumatoid arthritis (RA), systemic lupus erythematosus (SLE)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring or inflammation (interstitial lung disease) on a detailed CT scan, covering at least 10% of the lungs",
+     "src": "Diagnosis of inflammatory and/or fibrotic ILD on High Resolution Computed Tomography",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have interstitial lung disease (lung scarring)."
+    },
+    {
+     "kind": "need",
+     "text": "Lung disease that is still active or getting worse",
+     "src": "Evidence of persistent active/worsening ILD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On steady usual treatment for the lung disease or autoimmune disease, or usual treatment failed or you couldn't take it",
+     "src": "Must be currently receiving stable standard therapy to manage ILD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give yourself the study shots, or have a caregiver who can",
+     "src": "Participant is capable and willing to self-administer the study medication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant or breastfeeding, and using highly effective birth control if you could become pregnant",
+     "src": "A female participant is eligible to participate if she is not pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed informed consent",
+     "src": "Capable of giving signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring that isn't caused by a connective tissue (autoimmune) disease",
+     "src": "Diagnosis of ILD other than CTD-ILD.",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ctd": true,
+       "ipf": false,
+       "hp": false,
+       "nsip": false
+      }
+     ],
+     "say": "You can't take part if your lung scarring has a cause other than an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Scleroderma (systemic sclerosis) as your main diagnosis",
+     "src": "Primary diagnosis of Systemic Sclerosis (SSc).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung disease getting worse quickly (a big drop in breathing test results, or a recent hospital stay for your lungs)",
+     "src": "Participants with rapidly progressive disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "FVC breathing test 45% of expected or lower, or DLCO (gas transfer test) 40% or lower",
+     "src": "FVC ≤ 45% of predicted, or a Diffusing Capacity",
+     "test": [
+      "all",
+      [
+       [
+        "b15_fvc",
+        ">",
+        45
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your FVC is 45% of expected or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding into the lungs (diffuse alveolar hemorrhage) now or before, or another lung disease that would confuse the results",
+     "src": "History or presence of diffuse alveolar hemorrhage (DAH)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure in the lungs (pulmonary arterial hypertension) that needs treatment",
+     "src": "Pulmonary arterial hypertension requiring therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing extra oxygen all the time",
+     "src": "Dependence on continuous oxygen supplementation",
+     "test": [
+      "b15_oxygen",
+      "map",
+      {
+       "no": true,
+       "most": false
+      }
+     ],
+     "say": "You can't take part if you need extra oxygen all or most of the time."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart, lung, liver, kidney, gut, hormone, blood or nerve disorder that changes how drugs work in the body or makes the study unsafe",
+     "src": "History or presence of cardiovascular, respiratory, hepatic, renal, gastrointestinal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blocked airways on a breathing test (FEV1/FVC under 0.7)",
+     "src": "Obstructive pulmonary disease (pre-bronchodilator Forced Expiratory Volume",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lot of emphysema on a CT scan (more than the lung scarring)",
+     "src": "Significant emphysema on screening or historical HRCT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "PML (a rare brain infection), or new or worsening nerve symptoms with no known cause",
+     "src": "Confirmed Progressive multifocal leukoencephalopathy (PML)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious depression or a serious risk of suicide, as judged by the study team",
+     "src": "Participants with patient health questionnaire (PHQ-9) score ≥10",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer in the past 5 years, including lymphoma or leukemia (some removed skin cancers are OK)",
+     "src": "Lymphoma, leukemia, or any malignancy within the past 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Breast cancer in the past 10 years",
+     "src": "Breast cancer within the past 10 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had breast cancer in the past 10 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery (including joint surgery) in the 3 months before screening, or planned during the study",
+     "src": "Major surgery (including joint surgery) within 3 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection, or a history of infections",
+     "src": "An active infection, or a history of infections",
+     "test": null
+    }
+   ]
+  },
+  "NCT06144996": {
+   "groups": [
+    "bronchiectasis_cf",
+    "infection_other"
+   ],
+   "short": "Canadian registry for bronchiectasis and NTM lung infection",
+   "summary": "Builds a Canadian database of people with bronchiectasis not caused by cystic fibrosis, or with a lung infection from nontuberculous mycobacteria (NTM), to learn more about these conditions.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Over the age of 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Bronchiectasis (widened, damaged airways) not caused by cystic fibrosis, or an NTM infection (below)",
+     "src": "Non-CF Bronchiectasis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A lung infection with nontuberculous mycobacteria (NTM), or bronchiectasis (above)",
+     "src": "Nontuberculosis Mycobacteria (NTM)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 18",
+     "src": "Under the age of 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Bronchiectasis caused by cystic fibrosis",
+     "src": "CF bronchiectasis",
+     "test": [
+      "b18_cf",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cystic fibrosis."
+    }
+   ]
+  },
+  "NCT06279676": {
+   "groups": [
+    "leukemia",
+    "other_blood_cancer",
+    "repro_other"
+   ],
+   "short": "Vaginal and vulvar health in women after a donor stem cell transplant",
+   "summary": "Follows women having their first donor stem cell (bone marrow) transplant to learn how often graft-versus-host disease affects the vulva and vagina, what raises the risk, and how it affects sexual health.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A woman age 18 or older about to have a first donor stem cell transplant at Maisonneuve-Rosemont Hospital (Montréal)",
+     "src": "All women aged 18 and over who will receive a first allogeneic HSCT",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be a woman age 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Getting a second donor stem cell transplant",
+     "src": "Those who receive a second HSCT allograft.",
+     "test": [
+      "b03_sct",
+      "map",
+      {
+       "allo_old": false,
+       "none": true,
+       "auto": true
+      }
+     ],
+     "say": "You can't take part if you've already had a stem cell transplant from a donor."
+    },
+    {
+     "kind": "cant",
+     "text": "Getting a transplant of your own stem cells (autologous)",
+     "src": "Those who receive an autologous transplant.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give informed consent",
+     "src": "Inability to give informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate in French or English",
+     "src": "Unable to communicate in French or English.",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't communicate in French or English."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other reason the study team thinks makes it better not to take part",
+     "src": "Any other reason which, according to the investigators",
+     "test": null
+    }
+   ]
+  },
+  "NCT07684820": {
+   "groups": [
+    "copd_asthma"
+   ],
+   "short": "EXPD-101 daily medicine for COPD with chronic bronchitis",
+   "summary": "Tests two doses of a new daily medicine, EXPD-101, for a year in people with COPD and chronic bronchitis who have frequent flare-ups. Some people get a placebo (a dummy medicine).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written informed consent",
+     "src": "Provided written informed consent for the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI from 18.5 to under 35, and weighing at least 50 kg (men) or 45 kg (women)",
+     "src": "Body mass index (BMI) ≥ 18.5 kg/m2",
+     "test": [
+      "all",
+      [
+       [
+        "bmi",
+        "between",
+        [
+         18.5,
+         34.99
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a BMI of at least 18.5 and under 35."
+    },
+    {
+     "kind": "need",
+     "text": "COPD diagnosed at least 1 year ago",
+     "src": "Diagnosis of COPD for at least 1 year",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Chronic bronchitis confirmed by a doctor (a cough with phlegm for at least 3 months in the past year)",
+     "src": "COPD with physician-confirmed diagnosis of chronic bronchitis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 moderate COPD flare-ups, or severe ones, in the 12 months before screening",
+     "src": "At least 2 moderate or \\> 1 severe exacerbation within 12 months",
+     "test": [
+      "b14_copd_flareups",
+      "map",
+      {
+       "none": false,
+       "one": false,
+       "two": true
+      }
+     ],
+     "say": "You need to have had at least 2 COPD flare-ups that needed treatment in the past year."
+    },
+    {
+     "kind": "need",
+     "text": "Smoke now or used to, with at least 10 pack-years",
+     "src": "Current or ex-tobacco smokers with history of ≥ 10 pack-years",
+     "test": [
+      "b41_pack_years",
+      ">=",
+      10
+     ],
+     "say": "You need to have smoked at least 10 pack-years."
+    },
+    {
+     "kind": "need",
+     "text": "On the same 2 or 3 long-acting COPD inhaler medicines for at least 3 months",
+     "src": "Stable maintenance therapy with either dual or triple inhaled therapy",
+     "test": [
+      "b14_copd_triple",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to have used the same COPD inhalers every day for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Breathing test showing COPD (FEV1/FVC under 0.7) with FEV1 at least 40% of expected",
+     "src": "Post-BD FEV1/FVC \\< 0.7 and post-BD FEV1(% predicted) ≥ 40%",
+     "test": [
+      "all",
+      [
+       [
+        "b15_fev1",
+        ">=",
+        40
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need an FEV1 of at least 40% of expected."
+    },
+    {
+     "kind": "need",
+     "text": "COPD symptoms score (CAT) of 10 or more at screening",
+     "src": "COPD Assessment Test (CAT) score ≥ 10",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: using highly effective birth control and not donating eggs during the study and for 14 days after",
+     "src": "If participant is of childbearing potential, must commit to practicing highly effective methods of birth control",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men: using condoms or abstaining (or had a vasectomy), and not donating sperm, during the study and for 14 days after",
+     "src": "Male participants commit to the following during the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A COPD flare-up in the 4 weeks before joining",
+     "src": "COPD exacerbation within the 4 weeks prior to randomization.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another important lung disease, like asthma, a lung infection, bronchiectasis, lung scarring, cystic fibrosis, lung cancer, alpha-1 deficiency or TB",
+     "src": "Clinically important pulmonary disease other than COPD",
+     "test": [
+      "all",
+      [
+       [
+        "b16_asthma",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have asthma, cystic fibrosis or another important lung disease besides COPD."
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system, hepatitis B or C, or HIV",
+     "src": "Significant immunodeficiency and/or positive serological tests for hepatitis B",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV, hepatitis B or C, or a weak immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonia that needed antibiotics or antivirals in the 28 days before the first visit",
+     "src": "Pneumonia requiring antibiotics or antiviral medication within 28 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious infection, or a chest or upper airway infection, that needed antibiotics or antivirals in the 14 days before the first visit",
+     "src": "History of clinically significant infection (excluding pneumonia)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active liver disease",
+     "src": "Evidence of active liver disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval on the heart tracing (ECG) at screening",
+     "src": "Participants with a QT interval, from the ECG conducted at Screening Visit 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drug or alcohol misuse now or in the past year",
+     "src": "Current or history, within the past year of Visit 1, of substance and/or alcohol abuse.",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the past year."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer, unless treatment finished at least 5 years ago (or 12 months ago for some skin cancers or early cervix cancer)",
+     "src": "History of cancer except:",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal exam, vital signs or lab tests at screening that the study doctor thinks make the study unsafe",
+     "src": "Any clinically significant abnormal findings in physical examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or reaction to anything in the study medicine",
+     "src": "Known history of allergy or reaction to any component of the investigational product",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A biologic medicine for COPD now (like dupilumab or mepolizumab), or any biologic in the last 4 months or longer",
+     "src": "Current treatment with biologic drugs for COPD",
+     "test": [
+      "b41_asthma_bio",
+      "map",
+      {
+       "now": false,
+       "over6m": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you get a biologic shot like Dupixent or Nucala now."
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term oxygen for more than 12 hours a day",
+     "src": "Current long-term treatment with oxygen therapy \\> 12 hours per day",
+     "test": [
+      "b15_oxygen",
+      "map",
+      {
+       "no": true,
+       "most": false
+      }
+     ],
+     "say": "You can't take part if you use extra oxygen more than 12 hours a day."
+    },
+    {
+     "kind": "cant",
+     "text": "Immunoglobulin or blood products in the 30 days before screening",
+     "src": "Use of immunoglobulin or blood products in 30 days prior to Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine (like the nasal flu vaccine or MMR) in the 30 days before screening",
+     "src": "Received a live attenuated vaccine within 30 days prior to Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Started a lung rehab program less than 4 weeks before screening (the maintenance phase is OK)",
+     "src": "Participants who are participating in the acute phase of a pulmonary rehabilitation program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thick skin on the palms or soles (palmoplantar keratosis) that isn't inherited, or a condition linked to it",
+     "src": "History or active conditions associated with the onset of non-hereditary palmoplantar keratosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tooth that could cause pain or infection, unless it's fixed before the study",
+     "src": "Have any tooth that can potentially cause pain or infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active gum disease that a dentist is treating, or that needs procedures during the study",
+     "src": "Has active periodontal disease and are either:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tooth pulled during the study (already scheduled)",
+     "src": "Are scheduled to have tooth extraction that will occur during the study period",
+     "test": null
+    }
+   ]
+  },
+  "NCT07759245": {
+   "groups": [
+    "copd_asthma"
+   ],
+   "short": "Brenipatide for moderate to severe COPD with flare-ups",
+   "summary": "Tests different doses of a new medicine, brenipatide, over about a year in people with moderate to severe COPD who have had flare-ups. Some people get a placebo (a dummy medicine) along with their usual treatment.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "COPD diagnosed by a doctor at least 12 months before screening",
+     "src": "Have a physician diagnosis of Chronic Obstructive Pulmonary Disease (COPD), at least 12 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Smoke now or used to, with at least 10 pack-years",
+     "src": "Current or former smokers with a smoking history of greater than or equal to (≥) 10 pack-years",
+     "test": [
+      "b41_pack_years",
+      ">=",
+      10
+     ],
+     "say": "You need to have smoked at least 10 pack-years."
+    },
+    {
+     "kind": "need",
+     "text": "Moderate to severe COPD on a breathing test (FEV1/FVC under 70% after a puffer)",
+     "src": "Moderate-to-severe COPD (post-Bronchodilator (BD) Forced Expiratory Volume",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Short of breath when walking on flat ground or hurrying (breathlessness scale mMRC 2 or more)",
+     "src": "Modified Medical Research Council Dyspnea Scale (mMRC-DS) grade ≥2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In the past year, at least 2 moderate COPD flare-ups or 1 severe one",
+     "src": "Exacerbation history of ≥2 moderate or ≥1 severe exacerbations within the year prior to inclusion.",
+     "test": [
+      "b14_copd_flareups",
+      "map",
+      {
+       "none": false,
+       "one": false,
+       "two": true,
+       "hosp": true
+      }
+     ],
+     "say": "You need to have had at least 2 COPD flare-ups that needed treatment, or 1 that needed hospital or emergency care, in the past year."
+    },
+    {
+     "kind": "need",
+     "text": "On 2 or 3 long-acting COPD inhaler medicines for 3 months, with no dose change in the last month",
+     "src": "Background double therapy",
+     "test": [
+      "b14_copd_triple",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to have used long-acting COPD inhalers every day for at least 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Another important lung condition besides COPD",
+     "src": "Have a known pre-existing, clinically important lung condition other than COPD.",
+     "test": [
+      "all",
+      [
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cystic fibrosis or another important lung condition besides COPD."
+    },
+    {
+     "kind": "cant",
+     "text": "A current or recent infection before joining",
+     "src": "Have a current or recent acute, active infection before screening",
+     "test": null
+    }
+   ]
+  },
+  "NCT06065215": {
+   "groups": [
+    "newborn"
+   ],
+   "short": "MRI lung scans in babies born very early, to predict later lung problems",
+   "summary": "Uses MRI, heart ultrasound and lung ultrasound scans in babies born before 29 weeks to see if early scans can predict who will have long-term lung problems (bronchopulmonary dysplasia).",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Baby born before 29 weeks of pregnancy",
+     "src": "Infants born at \\<29 weeks gestation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Baby is still under 36 weeks (counting from the start of pregnancy)",
+     "src": "currently \\<36 weeks PMA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known lung, airway, immune, cystic fibrosis, muscle or nerve disease, or a heart defect (small holes or an open duct are OK)",
+     "src": "Known interstitial lung disease, congenital lung anomaly, ciliary dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A genetic syndrome or a condition present from birth",
+     "src": "genetic syndrome or congenital anomaly",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason the baby can't have an MRI or be moved for one",
+     "src": "contraindications for MRI or transport",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breathing support that can't safely be taken off for the MRI",
+     "src": "invasive or non-invasive ventilation that cannot be safely removed for MRI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A chest or breathing infection right now",
+     "src": "current respiratory infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The family can't speak English or French",
+     "src": "family cannot speak English/French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your family can't speak English or French."
+    },
+    {
+     "kind": "cant",
+     "text": "Moved to another hospital before the first study visit",
+     "src": "transferred to another hospital prior to baseline study visit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not getting follow-up care at one of the study hospitals",
+     "src": "not receiving follow-up at one of the study centres",
+     "test": null
+    }
+   ]
+  },
+  "NCT03963622": {
+   "groups": [
+    "critical_care",
+    "viral_resp"
+   ],
+   "short": "Setting the breathing machine by lung measurements in severe lung injury (ARDS)",
+   "summary": "Compares usual breathing machine settings with settings tailored to each person's lung measurements in intensive care patients with acute respiratory distress syndrome (ARDS), from COVID-19 or other causes.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 y",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Moderate or severe ARDS (very low blood oxygen), within 48 hours of being diagnosed",
+     "src": "Moderate or severe ARDS (PaO2/FiO2 ≤ 200 mmHg)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On a breathing machine continuously for more than 7 days",
+     "src": "Received continuous mechanical ventilation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High pressure inside the skull that needs tight control of carbon dioxide levels",
+     "src": "Known or clinically suspected elevated intracranial pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Known pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "An abnormal opening between an airway and the space around the lung (bronchopleural fistula)",
+     "src": "Broncho-pleural fistula",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe liver disease (Child-Pugh score 10 or more)",
+     "src": "Severe liver disease (Child-Pugh Score ≥ 10)",
+     "test": [
+      "b75_child_pugh",
+      "<",
+      10
+     ],
+     "say": "You can't take part if your Child-Pugh score is 10 or more."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "BMI \\>40kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Life support expected to be stopped, or care shifting to comfort care only",
+     "src": "Anticipating withdrawal of life support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On ECMO (a heart-lung machine) when joining",
+     "src": "Patient is receiving ECMO at time of randomization",
+     "test": null
+    }
+   ]
+  },
+  "NCT05268523": {
+   "groups": [
+    "viral_resp",
+    "mental_other"
+   ],
+   "short": "Online group programs to self-manage long COVID",
+   "summary": "Compares two online group programs, one teaching education and coping strategies and one teaching mindfulness skills, to help people manage long COVID symptoms. Some people get neither program at first.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Long COVID diagnosed by a doctor, after a positive COVID-19 PCR test (with or without a hospital stay)",
+     "src": "Clinically diagnosed Long-COVID plus PCR positivity",
+     "test": [
+      "b42_long_covid",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you have long COVID."
+    },
+    {
+     "kind": "need",
+     "text": "COVID-19 diagnosed 3 to 12 months ago",
+     "src": "3-12 months post-diagnosis of COVID-19",
+     "test": [
+      "b42_covid_months",
+      "between",
+      [
+       3,
+       12
+      ]
+     ],
+     "say": "You can only take part if you had COVID-19 3 to 12 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "More than 2 lasting symptoms affecting mood, thinking or the body",
+     "src": "self-reported persisting symptoms in",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak English",
+     "src": "English speaking",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Your own private access to a computer and the internet",
+     "src": "Private access to computer/internet",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need private access to a computer and the internet."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a breathing machine for a sudden illness",
+     "src": "Acute ventilator support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dementia",
+     "src": "Diagnosed dementia",
+     "test": [
+      "b09_dementia",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis or mania now or in the past, or chronic fatigue syndrome, fibromyalgia, chronic Lyme disease or a brain injury from trauma",
+     "src": "Past/present history of psychotic illness or mania",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had schizophrenia, mania or one of these other conditions."
+    },
+    {
+     "kind": "cant",
+     "text": "Long COVID symptoms so severe they would make it hard to attend or keep up with the program",
+     "src": "Long-COVID symptom severity",
+     "test": null
+    }
+   ]
+  },
+  "NCT04736732": {
+   "groups": [
+    "viral_resp",
+    "healthy"
+   ],
+   "short": "Montréal research clinic following recovery after COVID-19",
+   "summary": "Follows Quebec adults who have had COVID-19 or another viral infection, plus people who never had COVID-19, to learn about long-term effects on the body and to build a sample bank for research.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Any gender, ≥ 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Living in Quebec now",
+     "src": "Current resident of Quebec",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak English or French",
+     "src": "Speaks English or French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to speak English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Your own email address for reminders and questionnaires",
+     "src": "Have a personal email",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 1 of 4 (you need to fit one): a positive COVID-19 test in the last 5 years, or COVID-like symptoms while living with someone who tested positive",
+     "src": "Individuals with at least one COVID-19 positive PCR test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2: tested negative and never had symptoms, after living with or working closely with someone who had COVID-19",
+     "src": "Individuals who tested negative for COVID-19 while living with a household member",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 3: no COVID-19 symptoms, never tested positive, and had at least one negative COVID-19 test",
+     "src": "have never had tested positive, and have had at least one negative PCR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 4: a viral infection with no diagnosis in the last 5 years, with or without lasting symptoms",
+     "src": "Individuals with an undiagnosed viral infection in the last 60 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not suitable for the study in the lead researcher's opinion",
+     "src": "Any participant not deemed appropriate for enrollment according to the PI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Known pregnancy (female will not be automatically screened",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT07314905": {
+   "groups": [
+    "viral_resp"
+   ],
+   "short": "Treatments for flu and other chest infections at home (TreatResp)",
+   "summary": "Tests medicines for flu and other breathing infections in people who aren't in hospital, starting with the flu antiviral baloxavir. People get either usual care (rest and symptom relief) or a study medicine, and some get a placebo.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A positive PCR or rapid test for flu A or B (or another infection the study adds later)",
+     "src": "A positive test (PCR or RAT) for one of the pathogens",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 5 days of your first symptoms (within 3 days for baloxavir)",
+     "src": "Enrolled within 5 days of symptoms onset",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 symptoms of a chest or airway infection, like cough, sore throat, stuffy or runny nose, shortness of breath, tiredness or fever",
+     "src": "At least two symptoms commonly associated with respiratory infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Admitted to hospital, or in an emergency department for more than 24 hours",
+     "src": "Admitted to hospital or in an ED for more than 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already joined TreatResp in the past 12 months",
+     "src": "Previously randomized to TreatResp within the past 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study of a medicine for a breathing infection that doesn't fit with this study's medicines",
+     "src": "Currently participating in a clinical trial of a therapeutic agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already taking a study medicine, or a reason you can't take one",
+     "src": "Already taking a study therapeutic or contraindication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "You or a caregiver can't give informed consent",
+     "src": "Inability for participant or caregiver to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't safely take the specific study medicine you're given (see the baloxavir rules below)",
+     "src": "Additional eligibility criteria will be applied based on the intervention assigned",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: being pregnant or maybe pregnant",
+     "src": "Has a known or suspected pregnancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: breastfeeding",
+     "src": "Is breastfeeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: able to become pregnant and not willing to use highly effective birth control",
+     "src": "Is of childbearing potential and is not willing to use a highly effective contraceptive",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: kidney disease stage 3 or worse (eGFR under 60)",
+     "src": "Has advanced chronic kidney disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: severe liver problems, or needing a live virus vaccine in the next 7 days",
+     "src": "Has severe hepatic impairment, or requires a live viral vaccine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: a much weaker immune system (for example from long-term steroid pills, chemotherapy or an immune disorder)",
+     "src": "Has a significant impaired immunity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: needing antiviral treatment or a hospital stay right away, in the doctor's view",
+     "src": "Requires immediate antiviral treatment or hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: an allergy to the study medicines",
+     "src": "Is allergic to trial medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: planned surgery or a procedure with general anesthesia in the next 2 weeks",
+     "src": "Is scheduled for elective surgery or procedures requiring general anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: infected with more than one of the study's viruses at once",
+     "src": "Is co-infected with viruses of interest",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For baloxavir: a live virus vaccine in the last 14 days",
+     "src": "Received a live viral vaccine within the last 14 days",
+     "test": null
+    }
+   ]
+  },
+  "NCT06928272": {
+   "groups": [
+    "viral_resp"
+   ],
+   "short": "Pirfenidone or upadacitinib for long COVID (LC-REVITALIZE)",
+   "summary": "Tests whether two existing medicines, pirfenidone or upadacitinib, taken for 3 months improve long COVID symptoms like tiredness, breathing trouble, brain fog, and muscle or joint pain. Some people get a placebo (a pill with no medicine).",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Adults ≥ 18 years of age and ≤ 65 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be between 18 and 65."
+    },
+    {
+     "kind": "need",
+     "text": "COVID-19 in the past 4 years (confirmed by a test, a positive rapid test, or likely from symptoms after contact with a case)",
+     "src": "Previous Covid-19 (SARS-CoV-2 infection) within the past four years",
+     "test": [
+      "any",
+      [
+       [
+        "b42_covid_months",
+        "<=",
+        48
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had COVID-19 in the past 4 years."
+    },
+    {
+     "kind": "need",
+     "text": "Long COVID: new or ongoing symptoms starting within 3 months of COVID-19, lasting at least 2 months, on most days, with no other cause",
+     "src": "Persistent or new symptoms diagnosed as \"Long Covid\"",
+     "test": [
+      "b42_long_covid",
+      "map",
+      {
+       "dx": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you have long COVID."
+    },
+    {
+     "kind": "need",
+     "text": "Right now, problems with tiredness, breathing, circulation, memory or thinking, or muscles or joints",
+     "src": "At the time of screening, participants should be experiencing at least one of the following",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study steps",
+     "src": "Participant has the ability and is willing to follow study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Participant can provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give informed consent",
+     "src": "Participants who are unable to provide their informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Participants who are pregnant, lactating, or plan to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Able to become pregnant and not willing to use birth control or avoid sex until 30 days after treatment",
+     "src": "Persons of childbearing potential who are unwilling or unable to abstain from sex",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Men: not willing to use condoms with a partner who could become pregnant",
+     "src": "Male participants must take precautions to avoid impregnating a female",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low kidney function (eGFR under 30)",
+     "src": "eGFR \\<30 mL/min/1.73m2",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver blood tests well above normal (bilirubin, AST or ALT)",
+     "src": "Moderate to severe liver dysfunction, defined as Bilirubin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low hemoglobin (under 8.0 g/dL)",
+     "src": "Hemoglobin (Hbg) \\< 8.0 g/dL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low neutrophil count (under 1,000)",
+     "src": "Absolute neutrophil count (ANC) below 1,000",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low lymphocyte count (under 500)",
+     "src": "Absolute lymphocyte count (ALC) below 500",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High alkaline phosphatase (3 times normal or more)",
+     "src": "Alkaline phosphatase (ALP) levels equal to or greater than three times",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High CPK, a muscle enzyme (3 times normal or more)",
+     "src": "Creatine phosphokinase (CPK) levels equal to or greater than three times the ULN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count under 100,000",
+     "src": "Platelet count below 100,000",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count over 500,000",
+     "src": "Platelet count above 500,000",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fasting total cholesterol of 280 mg/dL (7.2 mmol/L) or higher",
+     "src": "Total fasting cholesterol levels of 280 mg/dL or higher",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fasting LDL cholesterol of 180 mg/dL (4.7 mmol/L) or higher",
+     "src": "Fasting low-density lipoprotein (LDL) levels of 180 mg/dL or higher",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long QT syndrome in you or your family, or a long QT on the screening heart tracing (ECG)",
+     "src": "A personal or family history of long QT syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV",
+     "src": "Participants with HIV diagnosis",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B or C (treated or cleared hepatitis C is OK)",
+     "src": "Participants with active hepatitis B or C diagnosis",
+     "test": [
+      "hepatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Shingles with a rash in the 3 months before screening, or ever a spread-out or complicated shingles or herpes infection",
+     "src": "Active herpes zoster infection (visible skin lesions)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active or latent (sleeping) tuberculosis",
+     "src": "Participants with active or latent tuberculosis",
+     "test": [
+      "all",
+      [
+       [
+        "b16_tb_treated",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're being treated for TB or TB infection now."
+    },
+    {
+     "kind": "cant",
+     "text": "A weakened immune system that makes the study too risky, in the study doctor's view",
+     "src": "Immunocompromised status, as determined by the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer or a lymph disorder that hasn't been in remission for at least 5 years (treated small skin cancers other than melanoma are OK)",
+     "src": "Active malignancy or lymphoproliferative disorder",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A positive COVID-19 test in the last 30 days, or a COVID-like illness now",
+     "src": "Positive SARS-CoV-2 test in the last 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever being in intensive care (ICU) for COVID-19",
+     "src": "Previous admission to an intensive care unit (ICU)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a blood clot in the leg or lung, unstable angina, atrial fibrillation, ventricular fibrillation, a heart attack or a stroke",
+     "src": "Any history of deep venous thrombosis, pulmonary embolism",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "has_af",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had a heart attack or atrial fibrillation."
+    },
+    {
+     "kind": "cant",
+     "text": "Sepsis or another significant infection in the 30 days before joining",
+     "src": "History of sepsis or a significant viral, bacterial, fungal, or parasitic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking pirfenidone or upadacitinib for any reason in the 30 days before joining",
+     "src": "Use of one or more of the study drugs within 30 days",
+     "test": [
+      "all",
+      [
+       [
+        "b17_antifibrotic",
+        "map",
+        {
+         "pirfenidone": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take pirfenidone now."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to anything in the study medicines",
+     "src": "Known allergic reactions to the components of the study drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever taking a JAK inhibitor pill, like Xeljanz, Olumiant or Rinvoq",
+     "src": "Any prior exposure to JAK inhibitors",
+     "test": [
+      "all",
+      [
+       [
+        "b36_advanced_med",
+        "map",
+        {
+         "jak": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever taken a JAK inhibitor."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine on the study's not-allowed list",
+     "src": "Taking any of the listed medications on the prohibited medications list",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking or planning to take certain supplements, like taurine, curcumin, CoQ10, creatine, resveratrol, quercetin, NAD+, carnitine or N-acetylcysteine",
+     "src": "Intake or planned consumption of any of the following: Taurine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A COVID-19 vaccine in the 30 days before joining",
+     "src": "Covid vaccinations are prohibited within 30 days prior to enrollment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the 30 days before joining, or planned during the study",
+     "src": "Live vaccine within the 30 days before enrollment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other vaccine, including the flu shot, in the 14 days before joining",
+     "src": "Other vaccines, including influenza vaccine, are prohibited within 14 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the 30 days before joining, or planned during the study",
+     "src": "Major surgery within 30 days prior to enrollment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition or medicine that could affect your safety or the results, in the study team's view",
+     "src": "Any other co-existing medical condition or concomitant medication/therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in any other research study in the 30 days before joining",
+     "src": "Participation in any clinical study within the last 30 days",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another research study."
+    },
+    {
+     "kind": "cant",
+     "text": "Having been in Phase One of this study",
+     "src": "Participants who participated in Phase One of this study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in hospital now",
+     "src": "Currently hospitalized and/or incarcerated",
+     "test": null
+    }
+   ]
+  },
+  "NCT06156176": {
+   "groups": [
+    "viral_resp",
+    "rehab"
+   ],
+   "short": "Online exercise and rehab program for tiredness from long COVID",
+   "summary": "Tests an 8-week online rehabilitation program (COVIDEx), with two 50-minute sessions a week, for tiredness after COVID-19. It is compared with usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults of at least 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak and understand English",
+     "src": "Can speak and understand English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak and understand English."
+    },
+    {
+     "kind": "need",
+     "text": "COVID-19 confirmed by a positive PCR or rapid test, or diagnosed by a doctor",
+     "src": "Documented history of SARS-CoV-2 infection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tiredness that started within 3 months of COVID-19 and has lasted at least 2 months (it may come and go)",
+     "src": "Fatigue symptoms within 3 months of COVID-19 infection, lasting at least 2 months",
+     "test": [
+      "b42_long_covid",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you've had lasting tiredness after COVID-19."
+    },
+    {
+     "kind": "need",
+     "text": "Tiredness that no other diagnosis explains",
+     "src": "Fatigue symptoms cannot be explained by an alternative diagnosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk for 10 to 15 minutes and recover within 30 to 60 minutes, without a big crash afterward",
+     "src": "Minimal functional capability",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A computer, laptop or tablet that can run Microsoft Teams and Webex",
+     "src": "Has applicable technology to access Microsoft Teams and Webex",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a computer, laptop or tablet with internet."
+    },
+    {
+     "kind": "cant",
+     "text": "A COVID-19 infection right now",
+     "src": "Active SARS-CoV-2 infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A health condition that makes exercise unsafe or causes symptoms like long COVID, such as dementia, schizophrenia or chronic fatigue syndrome",
+     "src": "Pre-existing physical, cognitive, and/or mental health conditions",
+     "test": [
+      "all",
+      [
+       [
+        "b09_dementia",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have dementia, schizophrenia or another condition like these."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to follow the study steps",
+     "src": "Inability to follow study procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant and/or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Getting an experimental medicine in another study in the 30 days before screening",
+     "src": "Received investigational agents as part of a separate study",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Any metal implant in the head or heart, like pins, plates or a pacemaker",
+     "src": "Has any type of metal bodily implant in head or heart",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker or other metal implant in your head or heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part now, or in the last 30 days, in another study about COVID-19, exercise or tiredness",
+     "src": "Current participation in other studies related to COVID-19, exercise",
+     "test": null
+    }
+   ]
+  },
+  "NCT02735707": {
+   "groups": [
+    "critical_care",
+    "serious_infection",
+    "viral_resp"
+   ],
+   "short": "Testing many treatments for severe pneumonia in hospital (REMAP-CAP)",
+   "summary": "A large ongoing study that compares different treatments, like antibiotics, steroids and antivirals, for people in hospital with pneumonia or another serious chest infection, including flu and COVID-19.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Meeting the extra rules for the treatment area (domain) you'd be placed in",
+     "src": "Domain-specific eligibility criteria are met",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to get at least 2 of the treatments being compared in that area",
+     "src": "The patient is eligible for at least two interventions within a domain",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Being in hospital",
+     "src": "Hospitalised patient",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A sudden chest or airway infection",
+     "src": "Acute respiratory tract infection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 28 days or older",
+     "src": "Aged 28 days or older",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Death expected within 24 hours, and the patient, family or doctor not committed to full treatment",
+     "src": "Death is deemed to be imminent and inevitable during the next 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to leave hospital within 24 hours",
+     "src": "Patient is expected to be discharged from hospital within the next 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in this study in the last 90 days",
+     "src": "Previous participation in this REMAP within the last 90 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not meeting the extra rules for each treatment area (listed on the study website)",
+     "src": "Each domain may have additional eligibility criteria.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05624450": {
+   "groups": [
+    "viral_resp",
+    "critical_care"
+   ],
+   "short": "Tozorakimab for people in hospital needing oxygen for a viral lung infection",
+   "summary": "Tests whether tozorakimab, added to usual care, helps prevent death or the need for a breathing machine in people in hospital with a viral lung infection who need extra oxygen. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult participants ≥ 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "In hospital with a viral lung infection",
+     "src": "Patients hospitalised with viral lung infection.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low blood oxygen that needs extra oxygen",
+     "src": "Hypoxaemia requiring treatment with supplemental O2.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low oxygen means 90% or under, or 92% or under with lung changes on an X-ray or CT scan, or working hard or fast to breathe",
+     "src": "SpO2 ≤ 90% OR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung changes on an X-ray or CT scan that fit a viral infection (one way to qualify with oxygen at 92% or under)",
+     "src": "Radiographic infiltrates by CXR/CT compatible with viral lung infection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Using extra muscles to breathe, or breathing more than 22 times a minute (another way to qualify)",
+     "src": "Use of accessory muscles of respiration",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Still needing extra oxygen when joining",
+     "src": "Patient remains hypoxaemic at randomisation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fungal or parasite lung infection, pneumonia from breathing in food or fluid, a lung abscess, or septic shock (some bacterial infections are OK)",
+     "src": "Known fungal or parasitic lung infection, aspiration lung infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low oxygen caused mainly by something outside the lungs, or by lung injury that isn't from infection",
+     "src": "Hypoxaemia caused primarily by extrapulmonary insult",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already on a breathing machine (ventilator) or ECMO when joining",
+     "src": "Ongoing IMV/ECMO at randomisation.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06600646": {
+   "groups": [
+    "lung_other",
+    "healthy"
+   ],
+   "short": "Airway samples to study ATP in long-lasting cough",
+   "summary": "Compares airway lining samples, taken during a bronchoscopy (a thin camera tube into the lungs), from people with a long-lasting cough that won't settle or has no known cause and from healthy people, to see whether the airways release more ATP, a chemical that may trigger coughing.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Cough group: a long-lasting cough that treatment hasn't fixed or that has no known cause",
+     "src": "Patients with a history of RCC/UCC.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cough group: a normal chest X-ray in the last 5 years",
+     "src": "Normal Chest X-ray in the last 5 years.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No blocked airflow on a breathing test (both groups)",
+     "src": "No evidence of airflow obstruction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cough group: a cough severity score of 40 mm or more at screening",
+     "src": "Cough Severity VAS ≥ 40 mm at screening.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no chronic cough, asthma, COPD, bronchiectasis or lung scarring",
+     "src": "No history of chronic cough, asthma, COPD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: not smoking now, and no more than 10 pack-years in the past",
+     "src": "No current smokers or those with",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and give written informed consent",
+     "src": "Able to understand and give written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already on treatment that keeps the cough well controlled",
+     "src": "Participants who are currently established on treatment and their chronic cough is well controlled.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the breathing test (spirometry) properly",
+     "src": "Unable to perform acceptable and reproducible spirometry.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive COVID-19 test in the 2 weeks before screening",
+     "src": "Participants with a positive covid-19 test within 2 weeks of screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoked 20 or more pack-years and still smoke or quit 6 months ago or less",
+     "src": "Current smoker or ex-smoker with ≥20 pack year smoking history",
+     "test": [
+      "any",
+      [
+       [
+        "b41_pack_years",
+        "<",
+        20
+       ],
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've smoked 20 or more pack-years and still smoke or quit in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Cold or upper airway infection symptoms in the last month that haven't cleared",
+     "src": "Symptoms of upper respiratory tract infection in the last 1 month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A chest infection or pneumonia in the last month",
+     "src": "Lower respiratory tract infection or pneumonia in the last 1 month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An asthma flare-up in the last month that needed a new or higher dose of a steroid inhaler or steroid pills",
+     "src": "Asthma exacerbation in the previous month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another important lung disease, like a lung clot, lung high blood pressure, lung cancer, cystic fibrosis, emphysema, lung scarring or bronchiectasis",
+     "src": "Significant other primary pulmonary disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cystic fibrosis or another important lung disease like these."
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition, or drug or alcohol misuse, that could get in the way of the study",
+     "src": "History of psychiatric illness, drug or alcohol abuse which may interfere",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or bad reaction to sedation medicines like fentanyl or midazolam, or problems with sedation before",
+     "src": "Allergy or intolerance to sedation medication including fentanyl and midazolam",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious bleeding or clotting problem, or a blood thinner, that would make an airway biopsy too risky (decided by the study doctor)",
+     "src": "Severe coagulopathy, bleeding disorder, or medical need for anti- coagulation",
+     "test": null
+    }
+   ]
+  },
+  "NCT04767074": {
+   "groups": [
+    "lung_fibrosis",
+    "rehab"
+   ],
+   "short": "Drug-free cough control therapy for lung scarring with chronic cough",
+   "summary": "Tests a cough control therapy without medicines, added to lung rehab (pulmonary rehabilitation), for people with interstitial lung disease (lung scarring) and a cough lasting more than 8 weeks.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Interstitial lung disease (lung scarring) confirmed by a doctor, and a cough lasting more than 8 weeks",
+     "src": "Individuals will be included if having confirmed diagnosis of any ILD by a physician",
+     "test": [
+      "all",
+      [
+       [
+        "b17_ild_type",
+        "map",
+        {
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have interstitial lung disease (lung scarring)."
+    },
+    {
+     "kind": "cant",
+     "text": "Coughing up a moderate or large amount of phlegm",
+     "src": "self-reports of moderate or large sputum production",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A flare-up of your lung condition, or a suspected one, in the past month",
+     "src": "effective or suspected exacerbation of the respiratory condition in the past month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cold or other upper airway infection in the past month",
+     "src": "upper respiratory tract infection in the past month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an ACE inhibitor blood pressure medicine (names usually end in \"-pril\", like ramipril or lisinopril)",
+     "src": "use of angiotensin-converting enzyme inhibitor medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A change in your prescribed medicines in the past month",
+     "src": "changes in the prescribed medication in the previous month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Widened airways pulled open by scarring (traction bronchiectasis) on a detailed CT scan",
+     "src": "evidence of traction bronchiectasis in the HRCT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another medical condition that stops you from doing an exercise program",
+     "src": "evidence of other medical conditions that prevent performance of an exercise training program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to read or speak English, or not able to give informed consent",
+     "src": "unable to read or speak in English / unable to provide informed consent.",
+     "test": [
+      "all",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't read or speak English."
+    }
+   ]
+  },
+  "NCT05086432": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Phlegm-test-guided treatment for chronic cough with lung scarring",
+   "summary": "Compares usual care with choosing cough treatment based on a phlegm (sputum) test that measures lung inflammation, in people with interstitial lung disease (lung scarring) and a daily cough.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written informed consent",
+     "src": "Written informed consent consistent with ICH-GCP and local laws",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Lung scarring diagnosed as IPF, chronic hypersensitivity pneumonitis, autoimmune disease ILD, or from breathing in dust (pneumoconiosis)",
+     "src": "A clinical diagnosis of ILD with accepted specific diagnoses including:",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ipf": true,
+       "hp": true,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have one of these kinds of lung scarring."
+    },
+    {
+     "kind": "need",
+     "text": "A daily cough for at least 8 weeks",
+     "src": "Daily Cough for at least 8 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to cough up enough phlegm for the test after breathing in a salt-water mist",
+     "src": "Able to produce an adequate sample with sputum induction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring from scleroderma (systemic sclerosis), or sarcoidosis",
+     "src": "Patients with a diagnosis of systemic sclerosis associated ILD (SSc-ILD) or sarcoidosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cough with a known cause, like an ACE inhibitor blood pressure medicine, uncontrolled acid reflux, postnasal drip or a recent virus",
+     "src": "Cause of cough attributed to a known etiology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using a steroid inhaler now",
+     "src": "Current use of inhaled corticosteroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking steroid pills now at more than 20 mg of prednisone a day (or the same strength of another steroid)",
+     "src": "Current use of systemic corticosteroids (prednisone equivalent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking antibiotics long-term now",
+     "src": "Current use of chronic antibiotics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blocked airflow on a breathing test (FEV1/FVC under 0.7)",
+     "src": "Airflow obstruction (ie. pre-bronchodilator FEV1/FVC ratio",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma diagnosed by a doctor, now or in the past",
+     "src": "History of physician-diagnosed asthma",
+     "test": [
+      "b16_asthma",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever been diagnosed with asthma."
+    },
+    {
+     "kind": "cant",
+     "text": "Emphysema, now or in the past",
+     "src": "History of emphysema",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Jaundice or liver problems from azithromycin in the past",
+     "src": "A history of cholestatic jaundice or hepatic dysfunction associated with prior use of azithromycin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate to severe liver problems (Child-Pugh score over 10)",
+     "src": "Moderate to severe hepatic dysfunction with a Child Pugh score",
+     "test": [
+      "b75_child_pugh",
+      "<=",
+      10
+     ],
+     "say": "You can't take part if your Child-Pugh score is over 10."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to steroid inhalers or to macrolide antibiotics (like azithromycin)",
+     "src": "Known allergy or hypersensitivity to inhaled corticosteroids or macrolide antibiotics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval (over 450 ms) on the screening heart tracing (ECG)",
+     "src": "Corrected QT-interval (QTc) on screening electrocardiogram",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An untreated lung infection with atypical (nontuberculous) mycobacteria",
+     "src": "An established history of untreated atypical mycobacterial infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hearing loss, ringing in the ears (tinnitus) or vertigo, now or in the past",
+     "src": "A history of hearing impairment, tinnitus, or vertigo",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine likely to calm cough, like morphine, gabapentin or amitriptyline",
+     "src": "Medication use likely to suppress cough",
+     "test": [
+      "all",
+      [
+       [
+        "b60_opioid",
+        "map",
+        {
+         "daily_long": false,
+         "daily_short": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take opioid medicine like morphine every day."
+    }
+   ]
+  },
+  "NCT07671924": {
+   "groups": [
+    "lung_other"
+   ],
+   "short": "Nalbuphine extended-release tablets for chronic cough that won't settle",
+   "summary": "Tests whether nalbuphine extended-release tablets reduce coughing in people with a chronic cough that hasn't got better with treatment or has no known cause. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Refractory chronic cough: a cough that hasn't got better after treating its likely causes, or has no cause found after proper testing",
+     "src": "Meets society guideline-based criteria for a diagnosis of RCC defined as:",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A cough every day for at least 1 year before screening",
+     "src": "Persistent and chronic cough for at least one year prior to Screening.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A chest CT or X-ray in the last 24 months (after the cough started) that doesn't show a problem causing the cough",
+     "src": "Chest computed tomography (CT) or chest radiograph of the thorax performed within the last 24 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 10 coughs an hour, measured over 24 hours with a cough monitor during screening",
+     "src": "24-hour objective cough frequency ≥10 coughs/hour",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breathing test FEV1/FVC ratio of 60% or more",
+     "src": "Forced expiratory volume in 1 second (FEV1) /forced vital capacity (FVC) ratio ≥ 60%",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sleep apnea diagnosed by a doctor, or using a CPAP machine",
+     "src": "Clinical diagnosis of sleep apnea and/or use of continuous positive airway pressure (CPAP).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A chest or airway infection, or a change in your lungs, in the 4 weeks before screening or during screening",
+     "src": "Upper or lower respiratory tract infection or change in pulmonary status",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bronchiectasis, COPD, idiopathic pulmonary fibrosis (IPF) or another important lung disease that could affect cough",
+     "src": "History of bronchiectasis, chronic obstructive pulmonary disease (COPD) or idiopathic pulmonary fibrosis (IPF)",
+     "test": [
+      "all",
+      [
+       [
+        "b17_ild_type",
+        "map",
+        {
+         "ipf": false
+        }
+       ],
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have IPF, cystic fibrosis or another lung disease like these."
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled asthma: an asthma flare-up needing steroid pills or shots in the last 6 months, or 2 in the past 12 months",
+     "src": "History of uncontrolled asthma defined as one of the following:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking or vaping now, including tobacco, nicotine or cannabis smoke",
+     "src": "Current smoker or vaper or current use of tobacco smoke",
+     "test": [
+      "all",
+      [
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "now": false,
+         "under6m": true,
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ],
+       [
+        "b11_cannabis",
+        "map",
+        {
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you smoke or vape now."
+    },
+    {
+     "kind": "cant",
+     "text": "Quit smoking or vaping in the last 6 months, or smoked more than 20 pack-years",
+     "src": "Individuals who have stopped smoking or vaping within the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "under6m": false,
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ],
+       [
+        "b41_pack_years",
+        "<=",
+        20
+       ]
+      ]
+     ],
+     "say": "You can't take part if you quit smoking or vaping in the last 6 months or smoked more than 20 pack-years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active TB or an NTM lung infection now, or TB infection (latent TB) that wasn't treated or fully treated",
+     "src": "Current active tuberculosis or nontuberculous mycobacterial infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Starting speech therapy or physiotherapy for the cough within 4 weeks of the first visit or during the study (ongoing therapy started earlier is OK)",
+     "src": "Speech therapy/physiotherapy for RCC starting within 4 weeks of Baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or bad reaction to opioid medicines, or to nalbuphine",
+     "src": "Known intolerance \\[gastrointestinal, central nervous system (CNS) symptoms\\]",
+     "test": null
+    }
+   ]
+  },
+  "NCT07099976": {
+   "groups": [
+    "child_health",
+    "infection_other"
+   ],
+   "short": "New care pathway for children with pneumonia seen in the emergency room",
+   "summary": "Compares usual care with a new care pathway for children with mild pneumonia who are well enough to go home from the emergency department, to help choose the right treatment, such as whether antibiotics are needed.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child 6 months to 18 years old diagnosed with pneumonia in the emergency department, well enough to go home, with a fever",
+     "src": "Children aged 6 month to 18 years presenting to the Emergency Department",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one of: fast breathing, a cough, working hard to breathe, or pneumonia sounds when the doctor listens to the lungs",
+     "src": "Cough on exam or by history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cystic fibrosis",
+     "src": "Cystic Fibrosis",
+     "test": [
+      "b18_cf",
+      "is",
+      "no"
+     ],
+     "say": "Your child can't take part if they have cystic fibrosis."
+    },
+    {
+     "kind": "cant",
+     "text": "A lung that formed differently (anatomic lung disease)",
+     "src": "Anatomic Lung Disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bronchiectasis (widened, damaged airways)",
+     "src": "Bronchiectasis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term lung disease that needs oxygen or a breathing machine at home",
+     "src": "Chronic Lung Disease requiring home oxygen or home ventilation",
+     "test": [
+      "all",
+      [
+       [
+        "b15_oxygen",
+        "map",
+        {
+         "no": true,
+         "some": false,
+         "most": false
+        }
+       ],
+       [
+        "b10_ventilator",
+        "map",
+        {
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "Your child can't take part if they use oxygen at home for a lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart condition from birth that needs treatment or limits exercise",
+     "src": "Congenital heart Disease (requiring specific medical treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Repeatedly breathing food or fluid into the lungs, or a problem closing off the nose from the throat when swallowing",
+     "src": "History of repeated aspiration/velopharyngeal incompetence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer",
+     "src": "Malignancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system (from birth, from an illness like HIV, or from medicines)",
+     "src": "Immunodeficiency (primary, acquired or iatrogenic)",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child can't take part if they have HIV or take medicine that weakens the immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonia diagnosed in the past month that seemed to have cleared",
+     "src": "Pneumonia previously (clinically) diagnosed within the past month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lung abscess in the past 6 months",
+     "src": "Lung abscess within the past 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Still having a fever after 4 days of certain antibiotics (like amoxicillin, cefprozil, cefuroxime or doxycycline)",
+     "src": "Children who present with ongoing fever after 4 days of amoxicillin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having taken part in this study before",
+     "src": "Children will not be eligible to participate more than once",
+     "test": null
+    }
+   ]
+  },
+  "NCT03031210": {
+   "groups": [
+    "child_health",
+    "infection_other"
+   ],
+   "short": "Amoxicillin twice a day versus three times a day for children's pneumonia",
+   "summary": "Compares giving the antibiotic amoxicillin twice a day with three times a day for children with mild pneumonia seen in the emergency department at CHU Sainte-Justine.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child 3 months to 18 years old seen in the children's emergency department and diagnosed with mild (non-severe) pneumonia",
+     "src": "All patients 3 months to 18 years of age attending the pediatric ED",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breathing symptoms (cough or shortness of breath), signs of pneumonia, a fever, and pneumonia seen on a chest X-ray",
+     "src": "Presence of respiratory symptoms (cough and/or dyspnea)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Danger signs of severe pneumonia, like severe chest pulling in, shock, severe dehydration, or fluid or pus around the lung",
+     "src": "Any danger signs associated with pneumonia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergic reaction to penicillin or amoxicillin before",
+     "src": "History of anaphylactic or allergic reaction to penicillin or amoxicillin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious skin reaction (like Stevens-Johnson syndrome) from amoxicillin before",
+     "src": "History of a serious nonimmunoglobulin E-mediated reactions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No caregiver present who can give consent (for example because of a language barrier)",
+     "src": "Caregiver unable to provide consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term illness that isn't stable, like cystic fibrosis, a weak immune system, active TB, bronchiectasis or lung cancer",
+     "src": "Underlying unstable chronic illness",
+     "test": [
+      "all",
+      [
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child can't take part if they have cystic fibrosis or another unstable long-term illness like these."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonia lasting over 2 weeks, caught in hospital (stay in the last 2 weeks), from breathing in food or fluid, or that keeps coming back",
+     "src": "Persistent/chronic pneumonia syndromes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking amoxicillin in the past month",
+     "src": "Any history of receiving amoxicillin within the past month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a hospital stay for another reason, like constant vomiting or a severe infection that needs IV antibiotics",
+     "src": "Need hospitalisation for any other reasons",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having taken part in this study before",
+     "src": "Previous participation in study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06114888": {
+   "groups": [
+    "child_health",
+    "serious_infection"
+   ],
+   "short": "Blood test to guide antibiotics for children in hospital with pneumonia",
+   "summary": "Tests whether a blood test (MeMed BV) that helps tell viral from bacterial infections can reduce unneeded antibiotics in children in hospital with pneumonia, compared with usual care alone.",
+   "kind": "Tests a new test or scan",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child with a fever who is in hospital with pneumonia and has abnormal chest imaging (X-ray or ultrasound)",
+     "src": "children with a history of fever who are hospitalized with CAP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One of these 4 signs (you need at least one): fast breathing for the child's age",
+     "src": "documented tachypnoea",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One of the 4 signs: a cough (seen by the doctor or reported)",
+     "src": "cough on exam or by history;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One of the 4 signs: working hard to breathe",
+     "src": "increased work of breathing on exam; or",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One of the 4 signs: pneumonia sounds when the doctor listens to the lungs",
+     "src": "auscultatory findings (eg. focal crackles, bronchial breathing) consistent with CAP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 48 hours of IV antibiotics already (for example after a transfer from another hospital)",
+     "src": "Children will be excluded from if they have received",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonia filling most of one lung lobe, or fluid around the lung filling more than a quarter of the lung area",
+     "src": "lobar consolidation that occupies the majority of a lobe on imaging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bacteria found in a blood culture",
+     "src": "a positive blood culture for a bacterial pathogen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term lung disease, a heart condition from birth that needs treatment, cancer, or a weak immune system",
+     "src": "Children will also be excluded if they have any of the following: chronic lung disease",
+     "test": [
+      "all",
+      [
+       [
+        "b18_cf",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child can't take part if they have a long-term lung disease, HIV or another condition like these."
+    },
+    {
+     "kind": "cant",
+     "text": "A separate pneumonia in the past 2 weeks, or a lung abscess in the past 6 months",
+     "src": "a separate episode of pneumonia previously diagnosed within the past 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having taken part in this study before",
+     "src": "Children will not be eligible to participate more than once.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07801625": {
+   "groups": [
+    "immune_other",
+    "eye_ear",
+    "healthy"
+   ],
+   "short": "Grass pollen eye drop challenge to study eye and nose allergies",
+   "summary": "Develops a test in which grass pollen extract is dropped into the eyes to bring on allergy symptoms, to study how eye and nose allergies are linked. It includes people with grass allergy and people with no allergies.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 70",
+     "src": "A volunteer between the ages of 18 to 70 years of age.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       70
+      ]
+     ],
+     "say": "You need to be between 18 and 70."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and give written informed consent",
+     "src": "Able to understand and willing to provide written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study steps",
+     "src": "Able and willing to comply with study requirements.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: using birth control or abstaining, with negative pregnancy tests at the visits",
+     "src": "If the participant is a person of childbearing potential, they must practice abstinence",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Allergy group: grass allergy symptoms in the eyes and nose for at least 2 years",
+     "src": "Have a minimum 2-year history of grass-specific allergic rhinoconjunctivitis symptoms",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Allergy group: a positive skin prick test to Timothy grass done by the study team (at the first visit or in the past year)",
+     "src": "Have a positive skin prick test response to Timothy grass allergen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Allergy group: itchy, red eyes after the eye drop challenge at the first visit, confirmed by an eye doctor",
+     "src": "Have a reported ocular itch ≥2, self-reported ocular redness ≥2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No-allergy group: a negative skin prick test to common airborne allergens (at the first visit or in the past year)",
+     "src": "Produce a negative skin prick test response to a panel of relevant aeroallergens",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No-allergy group: no itch and little or no redness after the eye drop challenge at the first visit",
+     "src": "Produce a negative CAC, defined by an ocular itch = 0",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any disease that the lead researcher thinks would affect your safety or the results",
+     "src": "Participant has a history of any disease or disorder that, in the judgement of the Principal Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant history of alcohol or drug misuse, in the lead researcher's view",
+     "src": "Participant has a significant history of alcohol or drug abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or trying to become pregnant",
+     "src": "Participant is pregnant, lactating, or actively trying to become pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or trying to become pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to stop certain medicines, contact lenses and smoking for the required time before visits",
+     "src": "Participant is unable to comply with the washout periods for restricted medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active seasonal allergy symptoms, or an allergy to a pollen in the air at the time of the visits (visits may be moved outside allergy season)",
+     "src": "Participant has signs/symptoms of active seasonal AR",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A structural problem in the nose, nasal polyps, or frequent nosebleeds, found on a nose exam",
+     "src": "Participant has any structural nasal abnormalities, nasal polyps on examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eye problems that could affect the results, like blocked eyelid glands, moderate to severe dry eye, scarring of the eye lining or glaucoma",
+     "src": "Participant has a history or clinically significant findings during the ocular examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Important abnormal findings on the physical exam",
+     "src": "Participant has abnormalities detected on physical examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nose surgery in the 3 months before the first visit",
+     "src": "Participant has undergone nasal surgery within the 3 months before Visit 1.",
+     "test": [
+      "all",
+      [
+       [
+        "b90_sinus_surgery",
+        "map",
+        {
+         "m1": false,
+         "m3": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had nose or sinus surgery in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Eye surgery in the 3 months before the first visit",
+     "src": "Participant has undergone ocular surgery within the 3 months before Visit 1.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of a cold or other upper airway infection in the 14 days before any visit (the visit can be moved)",
+     "src": "Participant has experienced or exhibits any signs or symptoms of an upper respiratory tract infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Strong nose symptoms (TNSS score of 4 or more) before the challenge (the visit may be moved)",
+     "src": "Participant reports a TNSS ≥4 prior to the titration challenge",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Itchy or red eyes before the allergen challenge at any visit",
+     "src": "Participant reports ocular itch \\> 0 and ocular redness \\> 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nose symptoms that get worse after the dummy (control) drops at the first visit",
+     "src": "Participant reports a TNSS change \\> 2 from baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Itchy or red eyes after the dummy (control) drops",
+     "src": "Participant reports ocular itching \\> 0 or ocular redness \\> 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma brought on by grass pollen, unless it's well controlled on a low-dose steroid inhaler or an as-needed inhaler",
+     "src": "Participant has a history of allergen induced asthma upon exposure to grass allergen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma needing a rescue inhaler more than twice a week, or severe asthma needing high-dose steroids or a biologic medicine",
+     "src": "Participants with asthma requiring the use of a short-acting beta agonist greater than twice a week",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting grass allergy shots or tablets (immunotherapy) now, or finishing a course in the last 3 years",
+     "src": "Participant is currently receiving allergen specific immunotherapy to Timothy grass",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past positive test for HIV, TB (not from a vaccine), hepatitis B (not from a vaccine) or hepatitis C",
+     "src": "Participant has a history of positive test results for to human immunodeficiency viruses",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "An experimental medicine in the last 30 days",
+     "src": "Participant has received an investigational product within the previous 30 days.",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to understand or follow the study plan",
+     "src": "Participant is unable and/or unlikely to comprehend and/or follow the protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to come to study visits or follow the study plan",
+     "src": "Participant is unwilling to attend study visits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to anything in the study extract",
+     "src": "Participant has a known hypersensitivity to any excipient in the study formulation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe whole-body allergic reaction (like anaphylaxis needing emergency care) to grass or grass allergy treatment",
+     "src": "Participant has a history of a severe systemic allergic reaction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Acne treatment (like isotretinoin) now, or finished less than 1 month before the first visit",
+     "src": "Participant is currently receiving treatment for acne",
+     "test": null
+    }
+   ]
+  },
+  "NCT04439916": {
+   "groups": [
+    "transplant",
+    "infection_other"
+   ],
+   "short": "CMV virus after preventive treatment in lung transplant patients",
+   "summary": "Follows lung transplant patients at high risk of CMV (a common virus) to see how often CMV breaks through or comes back during and after preventive antiviral treatment with valganciclovir.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A lung transplant where you had never had CMV but the donor had (CMV mismatch)",
+     "src": "CMV seronegative recipients of CMV seropositive donor lung transplantation.",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you've had a lung transplant."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Given valganciclovir to prevent CMV for 6 or 12 months after the transplant",
+     "src": "Receipt of antiviral prophylaxis with valganciclovir",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood tests for CMV for at least 12 weeks after the preventive treatment ends",
+     "src": "Monitoring of CMV DNAemia post-prophylaxis for at least 12 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signed informed consent",
+     "src": "Signed informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to ganciclovir or valganciclovir",
+     "src": "Known allergy to ganciclovir or valganciclovir.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A low neutrophil (white blood cell) count before the transplant",
+     "src": "Neutropenia (\\< 1.0) pre-transplantation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lung transplant from a living donor",
+     "src": "Living-donor lung transplantation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A second lung transplant",
+     "src": "Lung re-transplantation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system before the transplant",
+     "src": "Pre-transplant immunodeficiency",
+     "test": null
+    }
+   ]
+  },
+  "NCT06658535": {
+   "groups": [
+    "critical_care",
+    "lung_other"
+   ],
+   "short": "NanO2 oxygen-carrying medicine for people in hospital needing some oxygen",
+   "summary": "Tests increasing doses of NanO2, a medicine meant to help carry oxygen in the blood, in people in hospital with mild breathing distress who need extra oxygen and may be at risk of needing a breathing machine. Everyone gets the medicine.",
+   "kind": "Tests a new medicine",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Needing extra oxygen, but no more than 6 litres a minute through nose prongs, to keep oxygen levels up",
+     "src": "Requiring supplemental oxygen but ≤ 6L oxygen by nasal cannula",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Admitted to hospital with symptoms of mild breathing distress",
+     "src": "Admitted to a hospital with symptoms of mild RD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signed informed consent from you or your legal representative",
+     "src": "Signed informed consent obtained from the subject",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agreeing not to join another treatment study for breathing distress until day 28",
+     "src": "Agrees to not participate in another clinical trial for the treatment of mild RD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On ECMO (a heart-lung machine)",
+     "src": "Presence of extracorporeal membrane oxygenation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure that isn't stable",
+     "src": "Unstable hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low kidney function (eGFR 30 or under), or cirrhosis with serious complications like jaundice, belly fluid, confusion or bleeding veins",
+     "src": "History of significantly impaired renal function defined as an eGFR ≤ 30mL/min/1.73m2",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is 30 or under."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot in the lung when joining",
+     "src": "Presence of pulmonary embolism at baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of failure of the right side of the heart",
+     "src": "Evidence of right ventricular heart failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable blood pressure needing a high dose of a medicine to raise it (norepinephrine)",
+     "src": "Unstable hemodynamically as defined by receiving 0.5μg/kg/min or greater norepinephrine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to follow the study steps",
+     "src": "Inability to comply with the study procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Currently pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to leave hospital, or move to a non-study hospital, within 48 hours",
+     "src": "Anticipated discharge from the hospital or transfer to another hospital",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other important condition that the study doctor thinks makes the study unsafe or gets in the way",
+     "src": "History or evidence of any other clinically significant condition",
+     "test": null
+    }
+   ]
+  },
+  "NCT04200079": {
+   "groups": [
+    "copd_asthma"
+   ],
+   "short": "Kingston long-term follow-up study of people with COPD",
+   "summary": "Follows people with COPD in Kingston over many years with breathing tests, walking tests and chest CT scans, to learn how the disease and related health problems change over time.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 85",
+     "src": "Patients ages between 40-85 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       85
+      ]
+     ],
+     "say": "You need to be between 40 and 85."
+    },
+    {
+     "kind": "need",
+     "text": "Smoked at least 10 pack-years",
+     "src": "Smoking history of at least 10 pack year history",
+     "test": [
+      "b41_pack_years",
+      ">=",
+      10
+     ],
+     "say": "You need to have smoked at least 10 pack-years."
+    },
+    {
+     "kind": "need",
+     "text": "Smoke now or used to smoke",
+     "src": "Active of former smokers",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": true,
+       "former": true,
+       "never": false
+      }
+     ],
+     "say": "You can only take part if you smoke now or used to."
+    },
+    {
+     "kind": "need",
+     "text": "COPD confirmed on a breathing test (FEV1/FVC 0.70 or less after a puffer); also having asthma, bronchiectasis, stable lung cancer or ILD is OK",
+     "src": "Diagnosis of COPD according to the GOLD definition",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do breathing tests, a 6-minute walk test and a chest CT scan, and to sign consent",
+     "src": "Ability to perform all study procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to sign the consent form",
+     "src": "Patients not willing to sign the consent form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 3 years",
+     "src": "Patients with a life expectancy of less than 3 yrs.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Receiving palliative (comfort) care",
+     "src": "Patients in palliative care.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blocked airflow from another cause, without a smoking history of at least 10 pack-years",
+     "src": "Patients with chronic airway obstruction ie: FEV1/FVC≤0.70 of other etiology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the breathing test, the 6-minute walk test or the chest CT",
+     "src": "Patients unable ort not able to perform the pulmonary function test",
+     "test": null
+    }
+   ]
+  },
+  "NCT07679893": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Inhaled nintedanib powder (MNKD-201) for idiopathic pulmonary fibrosis",
+   "summary": "Tests the safety of an inhaled powder form of nintedanib (MNKD-201) for 12 weeks in adults with idiopathic pulmonary fibrosis (IPF), and how well it works. Some people get a placebo at first; afterwards everyone can get the medicine for 24 weeks.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 80",
+     "src": "40-80 years old when signing consent",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       80
+      ]
+     ],
+     "say": "You need to be between 40 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "Idiopathic pulmonary fibrosis (IPF) diagnosed by current guidelines",
+     "src": "Diagnosed with IPF based on current ATS/ERS/JRS/ALAT guidelines.",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ipf": true,
+       "hp": false,
+       "ctd": false,
+       "nsip": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have idiopathic pulmonary fibrosis (IPF)."
+    },
+    {
+     "kind": "need",
+     "text": "Not on IPF treatment yet, or on a steady dose of pirfenidone and/or nerandomilast for at least 3 months",
+     "src": "Either new to treatment or on a stable dose of pirfenidone and/or nerandomilast",
+     "test": [
+      "b17_antifibrotic",
+      "map",
+      {
+       "nintedanib": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you take nintedanib (Ofev) pills now."
+    },
+    {
+     "kind": "need",
+     "text": "Weighing more than 40 kg (88 lb)",
+     "src": "Weighs more than 40 kg (88 lb) at screening.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: a negative pregnancy test at screening",
+     "src": "Must have a negative pregnancy test at screening.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: using approved birth control until at least 1 month after the last dose",
+     "src": "Must use an approved birth control method from screening until at least 1 month",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men with a partner who could become pregnant: using approved birth control during treatment and for 3 months after",
+     "src": "Must use an approved birth control method during treatment and for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men: not donating sperm during treatment and for 3 months after",
+     "src": "Must not donate sperm during treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow all study rules and limits",
+     "src": "Willing to follow all study rules and restrictions.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to come to study visits and do the study tests",
+     "src": "Willing and able to attend study visits and complete study procedures.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do breathing tests (spirometry)",
+     "src": "Able to perform spirometry (lung function testing)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring caused by something other than IPF",
+     "src": "Has a lung disease caused by something other than IPF.",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "hp": false,
+       "ctd": false,
+       "nsip": false
+      }
+     ],
+     "say": "You can't take part if your lung scarring has a cause other than IPF."
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue or autoimmune disease, like lupus, scleroderma or rheumatoid arthritis",
+     "src": "Has a connective tissue or autoimmune disease",
+     "test": [
+      "all",
+      [
+       [
+        "autoimmune",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that greatly affects your breathing",
+     "src": "Has another condition that significantly affects breathing.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart or blood vessel disease",
+     "src": "Has serious heart or blood vessel disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now or recently",
+     "src": "Has a recent or current infection.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A recent hospital stay for COVID-19, an IPF flare-up or a lung infection",
+     "src": "Was recently hospitalized for COVID-19",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma, now or in the past (childhood asthma that went away is OK)",
+     "src": "Has a history of asthma (except childhood asthma that has resolved).",
+     "test": [
+      "b16_asthma",
+      "map",
+      {
+       "now": false,
+       "child": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have asthma."
+    },
+    {
+     "kind": "cant",
+     "text": "Another medical condition or abnormal test result that could affect your safety or taking part",
+     "src": "Has another medical condition or abnormal test result",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do good-quality breathing tests",
+     "src": "Cannot perform high-quality spirometry testing.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lung disease that blocks airflow (obstructive lung disease, like COPD)",
+     "src": "Has obstructive lung disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal liver blood tests",
+     "src": "Has abnormal liver function tests.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate to severe liver disease",
+     "src": "Has moderate to severe liver disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease",
+     "src": "Has severe kidney disease.",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have severe kidney disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Recently taking high-dose steroids or other medicines that weaken the immune system",
+     "src": "Has recently used high-dose steroids or other immune-suppressing medications.",
+     "test": [
+      "all",
+      [
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer or recent cancer treatment",
+     "src": "Has active cancer or recent cancer treatment.",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have active cancer or had recent cancer treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "On a lung transplant list, or expected to be added",
+     "src": "Is on, or expected to be added to, a transplant list.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent major surgery, or planned procedures that could get in the way of the study",
+     "src": "Had major surgery recently or has planned procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe reaction to nintedanib before, or a reason you can't take it safely",
+     "src": "Has had a severe reaction to nintedanib or cannot take nintedanib safely.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recently taking certain medicines that may interact with the study medicine",
+     "src": "Has recently used certain medications that may interact with the study drug.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using, or planning to use, medicines the study doesn't allow",
+     "src": "Is currently using, or plans to use, prohibited medications during the study.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recently taking part in another clinical trial",
+     "src": "Has recently participated in another clinical trial.",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Current alcohol or drug misuse",
+     "src": "Has current alcohol or drug abuse issues.",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you have an alcohol or drug use problem now."
+    },
+    {
+     "kind": "cant",
+     "text": "Recently giving a lot of blood",
+     "src": "Donated a significant amount of blood recently.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine recently",
+     "src": "Received a live vaccine recently.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking now, or quitting less than 1 year ago",
+     "src": "Currently smokes, recently smoked, or quit smoking less than 1 year ago.",
+     "test": [
+      "b41_smoke_last",
+      "map",
+      {
+       "over12m": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke or quit smoking less than a year ago."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing more than 6 litres a minute of oxygen at rest",
+     "src": "Requires more than 6 L/min of oxygen while at rest.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06102499": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Comparing finger oxygen monitors with blood tests in intensive care",
+   "summary": "Compares the oxygen readings from four brands of finger pulse oximeters with oxygen measured in an artery blood test, in adults and children in intensive care, to see how accurate each one is.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Any age: there is an adult group (18 or older) and a child group (under 18)",
+     "src": "≥ 18 years old (adult population)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Admitted to the intensive care unit (ICU)",
+     "src": "Patients admitted to the Intensive Care Unit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An artery line (catheter) already in place",
+     "src": "Artery catheter already installed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No signal or a poor signal on the usual finger oxygen monitor",
+     "src": "No or poor signal with the usual pulse oximeter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High doses of medicines to support blood pressure or the heart, or shock",
+     "src": "High dose of vasopressors or inotropes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Darkly pigmented nails or nail polish",
+     "src": "Pigmented nails or nail polish",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Methemoglobinemia (a blood condition that affects oxygen readings), now or in the past",
+     "src": "Methemoglobinemia history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hemoglobin under 80 g/L",
+     "src": "Hemoglobin below 80 g/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being kept in isolation (for example for resistant bacteria, C. diff or COVID-19)",
+     "src": "Patient in isolation (multi-resistant bacteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lying face down (prone), or on ECMO (a heart-lung machine)",
+     "src": "Prone position, Extra Corporel Membrane Oxygenator",
+     "test": null
+    }
+   ]
+  },
+  "NCT07230288": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "ABBV-142 for idiopathic pulmonary fibrosis",
+   "summary": "Tests the safety of a new medicine, ABBV-142, in adults with idiopathic pulmonary fibrosis (IPF), and how well it works. It is part of a larger study that can add new treatments over time. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Idiopathic pulmonary fibrosis (IPF) diagnosed in the 7 years before screening, with a typical pattern on a detailed CT scan from the last 12 months",
+     "src": "Diagnosis of Idiopathic Pulmonary Fibrosis (IPF) within 7 years prior to screening",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "hp": false,
+       "ctd": false,
+       "nsip": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have idiopathic pulmonary fibrosis (IPF)."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the 6 months before screening",
+     "src": "History of stroke within 6 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other important lung problems, in the study doctor's view",
+     "src": "In the opinion of the investigator, other clinically significant pulmonary abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer in the 5 years before screening (treated skin cancer other than melanoma, or early cervix cancer, is OK)",
+     "src": "History of any malignancy up to 5 years prior screening visit",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    }
+   ]
+  },
+  "NCT07284602": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "Deupirfenidone (LYT-100) compared with pirfenidone for IPF",
+   "summary": "Compares a new medicine, deupirfenidone, with pirfenidone, a medicine already used, for idiopathic pulmonary fibrosis (IPF). Neither you nor the study team will know which one you get.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 or older",
+     "src": "Is ≥40 years of age at the time of informed consent.",
+     "test": [
+      "age",
+      ">=",
+      40
+     ],
+     "say": "You need to be at least 40."
+    },
+    {
+     "kind": "need",
+     "text": "Idiopathic pulmonary fibrosis (IPF) diagnosed by the 2022 guidelines",
+     "src": "Meets the diagnostic criteria of IPF",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ipf": true,
+       "hp": false,
+       "ctd": false,
+       "nsip": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have idiopathic pulmonary fibrosis (IPF)."
+    },
+    {
+     "kind": "need",
+     "text": "IPF first diagnosed no more than 7 years ago",
+     "src": "Has a maximum time from initial IPF diagnosis of 7 years.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Never having taken pirfenidone (Esbriet) or LYT-100",
+     "src": "Has no prior exposure to pirfenidone or LYT-100.",
+     "test": [
+      "b17_antifibrotic",
+      "map",
+      {
+       "pirfenidone": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've ever taken pirfenidone (Esbriet)."
+    },
+    {
+     "kind": "need",
+     "text": "A typical or likely IPF pattern (UIP) on a detailed CT scan from the last 12 months",
+     "src": "Has definite or probable unusual interstitial pneumonia (UIP) on HRCT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "FVC breathing test result 45% of expected or higher",
+     "src": "Has an FVC ≥45% of predicted normal at Visit 1.",
+     "test": [
+      "b15_fvc",
+      ">=",
+      45
+     ],
+     "say": "You need an FVC of at least 45% of expected."
+    },
+    {
+     "kind": "cant",
+     "text": "IPF getting much worse between the first two visits",
+     "src": "Has, in the opinion of the Investigator, significant clinical worsening of IPF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay for an IPF flare-up or another serious lung problem in the 3 months before the first visit",
+     "src": "Has been hospitalized within 3 months prior to Visit 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blocked airflow on a breathing test (FEV1/FVC under 0.7)",
+     "src": "Has prebronchodilator forced expiratory volume in 1 second (FEV1)/FVC",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More emphysema than scarring on the latest detailed CT scan",
+     "src": "Has a greater extent of emphysema vs fibrosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that could explain the lung scarring",
+     "src": "Has a diagnosis of any condition that could be an explanation for interstitial lung disease",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "hp": false,
+       "ctd": false,
+       "nsip": false
+      }
+     ],
+     "say": "You can't take part if your lung scarring has another known cause."
+    },
+    {
+     "kind": "cant",
+     "text": "A major condition outside the lungs that could affect breathing tests",
+     "src": "Has a major extrapulmonary condition that could affect spirometry.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another important breathing disorder now",
+     "src": "Has a current diagnosis of other relevant respiratory disorders.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant high blood pressure in the lungs (pulmonary hypertension)",
+     "src": "Has significant pulmonary hypertension (PH).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having had a lung transplant",
+     "src": "Has had a lung transplant.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart or blood vessel disease",
+     "src": "Has cardiovascular disease.",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or have other heart or blood vessel disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term liver disease or liver damage",
+     "src": "Has underlying chronic liver disease/impairment.",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis or another long-term liver disease."
+    },
+    {
+     "kind": "cant",
+     "text": "An important long-term or new infection, like active viral hepatitis or HIV that isn't well controlled",
+     "src": "Has relevant chronic or acute infections",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the 6 weeks before the first visit, or planned during the study",
+     "src": "Has had any major surgical procedures performed within 6 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer now or suspected, or cancer in the 5 years before the first visit",
+     "src": "Has any documented active or suspected malignancy",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood tests outside the study's limits at the first visit (liver tests, bilirubin, or kidney function with creatinine clearance under 30)",
+     "src": "Has any of the following laboratory abnormalities at Visit 1:",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your kidney function is very low."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 10 mg of prednisone a day (or the same strength of another steroid); a steady lower dose is OK",
+     "src": "Is currently taking prednisone at a steady dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using any tobacco or smoked cannabis in the 3 months before the first visit, or not able to stop during the study",
+     "src": "Use of any tobacco or combustible cannabis products within 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ],
+       [
+        "b11_cannabis",
+        "map",
+        {
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've used tobacco or smoked cannabis in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble swallowing, including capsules or tablets, or having had your whole stomach removed",
+     "src": "Has known symptoms of dysphagia",
+     "test": [
+      "all",
+      [
+       [
+        "b89_swallow",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't swallow pills whole."
+    },
+    {
+     "kind": "cant",
+     "text": "In another treatment study now, or an experimental drug or device in the 90 days before the first visit (observational or registry studies are OK)",
+     "src": "Is currently enrolled in another clinical study",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having stem cell therapy for lung scarring",
+     "src": "Has ever received stem cell therapy for the treatment of pulmonary fibrosis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Is currently pregnant, breastfeeding, or is planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever taking LYT-100 or pirfenidone, even one dose",
+     "src": "Has had any prior exposure to LYT-100 or pirfenidone (even one dose).",
+     "test": [
+      "b17_antifibrotic",
+      "map",
+      {
+       "pirfenidone": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've ever taken pirfenidone (Esbriet)."
+    }
+   ]
+  },
+  "NCT07652658": {
+   "groups": [
+    "lung_fibrosis"
+   ],
+   "short": "AZD8965 for idiopathic pulmonary fibrosis",
+   "summary": "Tests 3 doses of a new medicine, AZD8965, in people with idiopathic pulmonary fibrosis (IPF), whether or not they already take nintedanib, pirfenidone or nerandomilast. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 or older",
+     "src": "Age ≥ 40 years",
+     "test": [
+      "age",
+      ">=",
+      40
+     ],
+     "say": "You need to be at least 40."
+    },
+    {
+     "kind": "need",
+     "text": "Idiopathic pulmonary fibrosis (IPF)",
+     "src": "IPF diagnosis",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "ipf": true,
+       "hp": false,
+       "ctd": false,
+       "nsip": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have idiopathic pulmonary fibrosis (IPF)."
+    },
+    {
+     "kind": "need",
+     "text": "On a steady dose of an approved IPF medicine, or not on IPF treatment",
+     "src": "Participants with IPF receiving locally approved antifibrotic therapies at a stable dose",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "FVC breathing test result 45% of expected or higher",
+     "src": "FVC ≥ 45% predicted of normal",
+     "test": [
+      "b15_fvc",
+      ">=",
+      45
+     ],
+     "say": "You need an FVC of at least 45% of expected."
+    },
+    {
+     "kind": "need",
+     "text": "DLCO (gas transfer test) 25% of expected or higher",
+     "src": "DLCO corrected for hemoglobin ≥ 25% predicted of normal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring (ILD) other than IPF",
+     "src": "ILD other than IPF",
+     "test": [
+      "b17_ild_type",
+      "map",
+      {
+       "hp": false,
+       "ctd": false,
+       "nsip": false
+      }
+     ],
+     "say": "You can't take part if you have a kind of lung scarring other than IPF."
+    },
+    {
+     "kind": "cant",
+     "text": "More emphysema than scarring on a detailed chest CT scan",
+     "src": "The extent of emphysema is greater than the extent of fibrotic changes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sudden IPF flare-up",
+     "src": "Acute exacerbation of IPF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A chest infection that needs treatment",
+     "src": "Lower respiratory tract infection requiring treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, unstable angina, or a sudden blocked heart artery, including one treated with a stent or bypass",
+     "src": "Acute coronary syndrome/acute myocardial infarction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure",
+     "src": "Heart failure",
+     "test": [
+      "hf_dx",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Having had an organ transplant, or likely to get a lung transplant",
+     "src": "History of organ transplantation or is likely to receive lung transplantation",
+     "test": null
+    }
+   ]
+  },
+  "NCT06399302": {
+   "groups": [
+    "transplant"
+   ],
+   "short": "Collecting health data and blood samples to improve lung transplants",
+   "summary": "Collects health information, blood samples and questionnaires from people waiting for or recently given a lung transplant, to learn how donor and medical care choices affect results and to find blood markers that predict problems.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to understand and give informed consent",
+     "src": "Able to understand and provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "≥ 18 years of age at the time of written informed consent",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "On or expected to join the wait list for a lung transplant from a deceased donor, or had one in the last 30 days (repeat or multi-organ is OK)",
+     "src": "Anticipated listing or listed for a single or bilateral cadaveric donor lung transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing (you or your legal representative) to give written consent or follow the study plan",
+     "src": "Unwillingness of a participant or legally authorized representative",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or planning a pregnancy",
+     "src": "Pregnancy or plans to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "planning": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Other medical problems or test results that the study doctor thinks add risk or affect the study",
+     "src": "Past or current medical problems or findings from physical examination",
+     "test": null
+    }
+   ]
+  },
+  "NCT04851015": {
+   "groups": [
+    "serious_infection",
+    "hiv",
+    "transplant"
+   ],
+   "short": "Lower-dose antibiotic (TMP-SMX) for pneumocystis pneumonia",
+   "summary": "Compares a lower dose of the antibiotic trimethoprim-sulfamethoxazole (Septra or Bactrim) with the usual dose for pneumocystis pneumonia (PCP) in people with a weak immune system, to see if it works as well with fewer side effects.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A weak immune system, for example from HIV, a transplant, cancer, chemotherapy, long-term steroids or other immune-lowering medicines",
+     "src": "Immunocompromised (including but not limited to HIV",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Seen at a day hospital or emergency department, or admitted to hospital",
+     "src": "Presentation to a day hospital, emergency department, or admitted to hospital",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pneumocystis pneumonia (PCP) that is proven or likely",
+     "src": "Proven or probable diagnosis of PCP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe reaction before to TMP-SMX (Septra or Bactrim), any sulfa drug, or anything in it",
+     "src": "Previous severe adverse reaction to TMP-SMX",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking TMP-SMX regularly to prevent PCP for 4 weeks or more when joining",
+     "src": "Compliant with PCP prophylaxis for ≥4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 96 hours of any treatment for PCP already",
+     "src": "More than 96 hours of any therapy for PCP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver problems with a liver blood test (ALT) 5 times normal or more",
+     "src": "Hepatic impairment marked by alanine aminotransferase levels",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "G6PD deficiency (an inherited red blood cell condition)",
+     "src": "Known G6PD deficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Porphyria",
+     "src": "Known diagnosis of porphyria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Known pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "No one able to give consent (you or a substitute decision maker), refusing consent, or no reliable phone, email or text contact",
+     "src": "Unable to provide informed consent and no available healthcare proxy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having been in this study before",
+     "src": "Previously enrolled",
+     "test": null
+    }
+   ]
+  },
+  "NCT07305207": {
+   "groups": [
+    "healthy",
+    "viral_resp"
+   ],
+   "short": "Planned flu infection study in healthy adults (flu challenge model)",
+   "summary": "Healthy adults are given a weakened lab strain of flu (H3N2) through the nose and stay in a study unit, to set up a Canadian model for testing future flu vaccines and medicines safely.",
+   "kind": "Tests a controlled flu infection in healthy volunteers",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written informed consent",
+     "src": "Written informed consent obtained from the participant.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 45",
+     "src": "18-45 years of age.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       45
+      ]
+     ],
+     "say": "You need to be between 18 and 45."
+    },
+    {
+     "kind": "need",
+     "text": "Good general health, checked with a history and physical exam in the 30 days before the challenge",
+     "src": "Good general health status, as determined by history and physical examination",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low antibody levels against this flu strain (checked by a blood test)",
+     "src": "HAI antibody titer ≤1:40",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood test results within normal limits (blood counts, kidney and liver tests, CRP)",
+     "src": "Eligibility laboratory values",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Normal vital signs: pulse, blood pressure, oxygen level, breathing rate and temperature within the study's ranges",
+     "src": "Pulse is 47 to 99 beats per minute",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: birth control for 28 days before and until 60 days after the challenge, and negative pregnancy tests",
+     "src": "If a person is at risk of becoming pregnant, has practiced adequate contraception for 28 days",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study plan, including a stay in the study unit, an online diary and follow-up visits",
+     "src": "Participants who, in the opinion of the Investigator/study physician, can and will comply",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term condition that needs regular check-ups with a doctor, like diabetes or a seizure disorder",
+     "src": "Underlying chronic medical condition requiring ongoing follow-up and monitoring",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes or another long-term condition that needs a doctor's follow-up."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney disease that needs regular check-ups with a doctor",
+     "src": "Underlying renal disease or disorders requiring ongoing follow-up",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have kidney disease that needs follow-up."
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding or clotting disorder",
+     "src": "Underlying coagulation disorder history.",
+     "test": [
+      "b18_bleeding",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure, angina, or a heart attack in the past",
+     "src": "Hypertension, angina, or prior myocardial infarction",
+     "test": [
+      "all",
+      [
+       [
+        "b08_htn",
+        "is",
+        "no"
+       ],
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have high blood pressure or have had a heart attack."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart disease affecting its structure or pumping, like cardiomyopathy or heart failure",
+     "src": "Structural or functional cardiac disease",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure or another heart disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart rhythm problem now or in the past, like atrial fibrillation",
+     "src": "With a history of arrhythmias/dysrhythmias",
+     "test": [
+      "all",
+      [
+       [
+        "has_af",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had atrial fibrillation or another heart rhythm problem."
+    },
+    {
+     "kind": "cant",
+     "text": "A problem with the heart's electrical signals, like heart block",
+     "src": "Cardiac conduction abnormalities",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker or another heart rhythm device."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood salt levels (like potassium, magnesium or calcium) that are off and not corrected",
+     "src": "Uncorrected or ongoing serum electrolyte abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lung disease, like asthma, emphysema, chronic bronchitis or TB of the lungs",
+     "src": "Underlying pulmonary disease including asthma, emphysema, chronic bronchitis",
+     "test": [
+      "all",
+      [
+       [
+        "b16_asthma",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "b16_lung_other",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have asthma or another lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A breathing test that suggests blocked airflow (FEV1/FEV6 under 0.73)",
+     "src": "FEV1/FEV6 \\< 0.73",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to anything in the challenge virus liquid",
+     "src": "Known allergy to excipients in the challenge virus inoculum",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe anxiety or mood symptoms, or a major mental health condition now, like schizophrenia, bipolar, PTSD, OCD or an eating disorder",
+     "src": "Moderate or severe symptoms of health anxiety, anxiety, and mood symptoms.",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "other": false
+        }
+       ],
+       [
+        "b11_eating_disorder",
+        "map",
+        {
+         "current": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have schizophrenia, bipolar disorder, an eating disorder or another major mental health condition now."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking or vaping tobacco, e-cigarettes or marijuana more than 4 times a week and not able to stop during the study",
+     "src": "Habitual\\*\\*\\* smoker of tobacco, e-cigarettes or marijuana.",
+     "test": [
+      "any",
+      [
+       [
+        "all",
+        [
+         [
+          "b41_smoke_last",
+          "map",
+          {
+           "over12m": true,
+           "never": true
+          }
+         ],
+         [
+          "b11_cannabis",
+          "map",
+          {
+           "no": true
+          }
+         ]
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you smoke or vape often and can't stop during the study."
+    },
+    {
+     "kind": "cant",
+     "text": "Daily drug use that you couldn't stop during the isolation stay",
+     "src": "Any current daily use of illicit drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Daily drinking that you couldn't stop during the isolation stay",
+     "src": "Any current daily alcohol consumption",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergic rhinitis (hay fever) or another condition with similar symptoms, including chronic cough",
+     "src": "History of allergic rhinitis and/or any condition that causes similar symptoms",
+     "test": [
+      "all",
+      [
+       [
+        "b90_crs",
+        "map",
+        {
+         "polyps": false,
+         "no_polyps": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hay fever, chronic sinusitis or another condition like it."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant (known before or established at the time of screening",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system, for example from HIV, steroid treatment or another medicine or condition",
+     "src": "Immunocompromised (with HIV/AIDS or receiving immunosuppressive therapy involving steroids)",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "steroids",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or take medicine that weakens your immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Screening blood tests positive for hepatitis B, hepatitis C or HIV",
+     "src": "Screening blood work positive for HBV, HCV, or HIV.",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Flu or another breathing infection found in a nose swab before the challenge",
+     "src": "Influenza virus detected in NPS sample prior to challenge",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A flu shot in the 4 months before screening, or planned before study day 57",
+     "src": "Received influenza vaccination within the last 4 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Living or working closely with babies under 6 months, or with people at high risk from flu who haven't had a flu shot in the last year",
+     "src": "Living with, working with, or in close contact with children less than 6 months of age",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take the flu medicines oseltamivir (Tamiflu) or zanamivir (Relenza), like a bad reaction before or lactose intolerance",
+     "src": "Any contraindication to receiving oseltamivir or zanamivir",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nose or sinus surgery in the 6 months before screening, or nasal polyps",
+     "src": "Recent (within the 6 months before Screening Day) nasal or sinus surgery",
+     "test": [
+      "all",
+      [
+       [
+        "b90_crs",
+        "map",
+        {
+         "polyps": false
+        }
+       ],
+       [
+        "b90_sinus_surgery",
+        "map",
+        {
+         "m1": false,
+         "m3": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have nasal polyps or had nose or sinus surgery recently."
+    },
+    {
+     "kind": "cant",
+     "text": "Using nose sprays (steroid, antihistamine or any other) in the 4 weeks before screening",
+     "src": "Recent use (4 weeks of Screening Day) of intranasal steroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An experimental drug or vaccine in the 6 months before the challenge",
+     "src": "Receipt of any investigational drug or vaccine within 6 months",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Any approved vaccine in the 2 weeks before the challenge",
+     "src": "Receipt of any authorized vaccines within 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay in the past for COVID-19, flu or another breathing virus like RSV",
+     "src": "Previous moderate or severe laboratory-confirmed SARS-CoV-2/COVID-19",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A head injury (like a skull fracture near the nose) in the past year",
+     "src": "Head trauma (e.g., fracture of the cribriform plate)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of a breathing illness (like fever, cough or trouble breathing) at check-in or before the challenge",
+     "src": "Symptoms indicative of acute respiratory illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bell's palsy, Guillain-Barré syndrome or facial paralysis in the past",
+     "src": "History of Bell's Palsy, Guillain-Barre",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Facial fillers or Botox-type injections in the past 3 months",
+     "src": "Receipt of facial cosmetic filler, or any facial neuromodulator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sleep apnea that needs a CPAP machine",
+     "src": "Self-reported sleep apnea that requires a continuous positive airway pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood or blood products in the 6 months before the challenge",
+     "src": "Receipt of blood or blood products during the six months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to give blood during the study",
+     "src": "Plans to donate blood anytime throughout the study.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Anything else that the study doctor thinks makes you unsuitable",
+     "src": "Any other finding that the Investigator/study physician considers",
+     "test": null
+    }
+   ]
+  },
+  "NCT07739719": {
+   "groups": [
+    "healthy",
+    "viral_resp"
+   ],
+   "short": "Nasal spray flu vaccine you give yourself at home (FluMist), Burlington",
+   "summary": "Tests whether offering families the FluMist nasal spray flu vaccine to pick up at a pharmacy and give at home gets more people vaccinated than usual care. Households with children in Burlington, Ontario are chosen at random for each approach.",
+   "kind": "Tests a new way to get a vaccine already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Living in a Burlington, Ontario household with at least one child aged 2 to 17",
+     "src": "Households with at least one child aged 2 to 17 years, living in Burlington, Ontario",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 2 to 59",
+     "src": "Age 2 years to 59 years",
+     "test": [
+      "age",
+      "between",
+      [
+       2,
+       59
+      ]
+     ],
+     "say": "You need to be between 2 and 59."
+    },
+    {
+     "kind": "cant",
+     "text": "Everyone in the household had a flu vaccine in the 2 years before the study",
+     "src": "Households where all members have received influenza vaccine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breast feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "pregnant": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious allergic reaction before to anything in the vaccine (like gentamicin, gelatin or arginine) or to a flu vaccine",
+     "src": "Past serious allergic reaction to study vaccine components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe asthma, or wheezing right now",
+     "src": "Severe asthma or active wheezing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Guillain-Barré syndrome within 6 weeks of a past flu vaccine",
+     "src": "History of Guillain-Barre syndrome within 6 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Children 2 to 17 taking aspirin or other salicylate medicines",
+     "src": "Children 2 to 17 receiving aspirin or salicylate -containing medications.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severely weakened immune system",
+     "src": "Severely immunocompromised person",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Caring for, or living with, someone with a severely weakened immune system in the 2 weeks after vaccination",
+     "src": "People who will provide care to severely immunocompromised persons",
+     "test": null
+    }
+   ]
+  },
+  "NCT03827694": {
+   "groups": [
+    "childhood_cancer",
+    "serious_infection"
+   ],
+   "short": "Blood and urine tests to diagnose mould lung infections in children",
+   "summary": "Tests ways to diagnose a serious mould (fungal) lung infection without invasive procedures, in children and young people at high risk because of a weak immune system, such as after a stem cell transplant or during cancer treatment.",
+   "kind": "Tests a new test or scan",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age over 120 days and under 22 years",
+     "src": "Males or females age \\> 120 days and \\< 22 years",
+     "test": [
+      "age",
+      "<",
+      22
+     ],
+     "say": "You need to be under 22."
+    },
+    {
+     "kind": "need",
+     "text": "A condition with a high risk of fungal infection: a stem cell transplant, aplastic anemia or bone marrow failure, an immune deficiency, or cancer",
+     "src": "Have at least one of the following conditions associated with a known high incidence of IFI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "New spots or patches in the lungs on a scan in the last 96 hours that could be a fungal infection",
+     "src": "New (last 96 hours) radiographic evidence",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Very low neutrophils (white blood cells) for 5+ days in the past 30 days, treatment for graft-versus-host disease, or neutrophils that don't work well",
+     "src": "Prolonged neutropenia (absolute neutrophil count",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent from you or your parent or guardian (and the child's agreement when appropriate)",
+     "src": "Subject consent or parental/guardian permission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weighing less than 3 kg",
+     "src": "Weight \\<3 kg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having been in this study before",
+     "src": "Previous inclusion in this study",
+     "test": null
+    }
+   ]
+  }
+ }
+}

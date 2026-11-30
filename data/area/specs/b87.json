@@ -1,0 +1,4432 @@
+{
+ "batch": "b87",
+ "facts": {
+  "b87_idh": {
+   "ask": "Has gene testing of your tumour found an IDH1 or IDH2 gene change (mutation)?",
+   "type": "choice",
+   "label": "IDH gene change",
+   "options": [
+    {
+     "label": "Yes, IDH1",
+     "value": "idh1"
+    },
+    {
+     "label": "Yes, IDH2",
+     "value": "idh2"
+    },
+    {
+     "label": "No IDH change was found",
+     "value": "none"
+    },
+    {
+     "label": "My tumour hasn't been tested for it",
+     "value": "untested"
+    }
+   ],
+   "help": "It's in your pathology or gene (molecular) test report, or your cancer doctor can tell you. It is often tested in chondrosarcoma, glioma and some leukemias and bile duct cancers.",
+   "phrases": {
+    "topic": "whether your tumour has an IDH1 or IDH2 gene change",
+    "idh1": "your tumour has an IDH1 gene change",
+    "idh2": "your tumour has an IDH2 gene change",
+    "none": "testing found no IDH gene change in your tumour",
+    "untested": "your tumour hasn't been tested for IDH gene changes"
+   }
+  }
+ },
+ "trials": {
+  "NCT06029270": {
+   "groups": [
+    "head_neck_cancer"
+   ],
+   "short": "Adding relatlimab to nivolumab after first treatment for nasopharyngeal cancer",
+   "summary": "Everyone first gets chemotherapy with the immunotherapy nivolumab. People whose cancer has not grown are then randomly given nivolumab alone or nivolumab plus relatlimab as ongoing treatment. No placebo is used.",
+   "kind": "Tests adding a new medicine to standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Nasopharyngeal cancer that came back or spread, and can't be cured with surgery or more radiation",
+     "src": "proven diagnosis of nasopharyngeal carcinoma (NPC) that has recurred locoregionally",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Tumour linked to Epstein-Barr virus (EBV): positive EBER test on the tumour, or EBV DNA found in the blood",
+     "src": "Tumor showing (histological/cytological) Epstein-Barr encoded",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "EBV DNA has been found in a blood test at some point (another way to qualify)",
+     "src": "A known history of detectable plasma EBV DNA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Measurable disease as defined by RECIST 1.1 criteria",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A contrast CT scan of the chest",
+     "src": "Contrast enhanced CT scan of the chest",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A CT of the belly and pelvis if the doctor thinks it's needed",
+     "src": "CT the abdomen and pelvis, if clinically indicated",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An MRI or CT of the nose area and neck if the cancer is there",
+     "src": "Patients with known locoregional disease must have contrast enhanced MRI or CT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any spread to the brain or its lining must be treated, stable for 2 months, and off higher-dose steroids for 4 weeks",
+     "src": "Symptomatic and active brain metastases and/or leptomeningeal metastasis",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can only take part if any cancer in your brain is not growing or causing symptoms."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer at the base of the skull is OK unless it grows into the brain with symptoms or swelling",
+     "src": "Patients with base of skull involvement by NPC are allowed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>= 18 years.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) (Zubrod) performance status of 0-2.",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about for more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "A negative pregnancy test, if you could become pregnant",
+     "src": "Negative urine or serum pregnancy test",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Enough white blood cells (neutrophils)",
+     "src": "Absolute neutrophil count (ANC)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Enough platelets",
+     "src": "Platelets \\>= 100,000 cells/mm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hemoglobin at least 8.0 g/dL (transfusion is OK)",
+     "src": "Hemoglobin (Hgb) \\>= 8.0 g/dL",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bilirubin (a liver test) within the study's limits",
+     "src": "Total bilirubin =\\< 1.5 × institutional upper limit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "ALT (a liver test) within the study's limits",
+     "src": "Alanine transaminase (ALT)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney function good enough (creatinine or creatinine clearance within limits)",
+     "src": "Serum creatinine =\\< 1.5 × ULN or calculated creatinine clearance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood calcium level within the study's limits",
+     "src": "Albumin-adjusted calcium level",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No earlier drug treatment (like chemo) for nasopharyngeal cancer that came back or spread; treatment for the first cancer is OK",
+     "src": "No prior systemic treatment of palliative intent",
+     "test": [
+      "b81_adv_tx",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you haven't had drug treatment for cancer that came back or spread."
+    },
+    {
+     "kind": "need",
+     "text": "No earlier checkpoint immunotherapy (PD-1, PD-L1, LAG-3, CTLA-4 and similar), except PD-1 or CTLA-4 given around curative treatment",
+     "src": "No prior treatment with a PD-1 inhibitor",
+     "test": [
+      "prior_io",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you haven't had checkpoint immunotherapy, unless it was given around curative treatment."
+    },
+    {
+     "kind": "need",
+     "text": "At least 6 months between the end of curative treatment and the cancer coming back",
+     "src": "The interval between the last dose of curative-intent treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Side effects from earlier treatment mostly gone (some, like hair loss, dry mouth or hearing loss, are OK)",
+     "src": "Clinically significant toxicities from any prior systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No palliative radiation in the last 30 days to the tumours being measured",
+     "src": "No prior palliative RT within 30 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No major surgery in the last 30 days",
+     "src": "No major surgical procedures within 30 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No hospital stay for unstable angina in the last 6 months",
+     "src": "No history of unstable angina requiring hospitalization",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No heart attack in the last 6 months",
+     "src": "No history of myocardial infarction within the last 6 months",
+     "test": [
+      "mi_months",
+      ">=",
+      6
+     ],
+     "say": "You can only take part if you haven't had a heart attack in the last 6 months."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure, if any, no worse than mild (NYHA class II or better), and heart problems well controlled",
+     "src": "New York Heart Association Functional Classification II or better",
+     "test": [
+      "nyha",
+      "<=",
+      2
+     ],
+     "say": "You can only take part if heart failure doesn't limit you with light activity or at rest."
+    },
+    {
+     "kind": "need",
+     "text": "Never had myocarditis (inflammation of the heart muscle)",
+     "src": "No prior history of myocarditis.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No infection now that needs IV antibiotics, antivirals or antifungals",
+     "src": "No active infection requiring IV antibiotics",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No pneumonitis that needed steroids, and no lung scarring (IPF) or organizing pneumonia",
+     "src": "No history of (non-infectious) pneumonitis that required steroids",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you haven't had pneumonitis that needed steroids, and don't have it now."
+    },
+    {
+     "kind": "need",
+     "text": "No active TB or drug-resistant TB; TB treated more than 2 years ago is OK",
+     "src": "No history of multi-drug resistant mycobacterium tuberculosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No earlier organ or bone marrow transplant",
+     "src": "No prior solid organ transplant or bone marrow transplant.",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you haven't had an organ or bone marrow transplant."
+    },
+    {
+     "kind": "need",
+     "text": "No steroid pills above 10 mg prednisone a day or other immune-weakening medicines in the 14 days before joining",
+     "src": "No conditions requiring systemic treatment with either immunosuppressive doses",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No autoimmune disease that needed whole-body treatment in the last 2 years (vitiligo, type 1 diabetes and a few others are OK)",
+     "src": "No active autoimmune disease requiring systemic treatment",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you haven't needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "need",
+     "text": "No live vaccine in the last 30 days (flu shots and approved COVID-19 vaccines are OK)",
+     "src": "No prior live vaccine within 30 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No severe allergy to cisplatin, carboplatin or gemcitabine",
+     "src": "No known history of grade 3-4 allergic reaction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No life-threatening reaction to an antibody medicine",
+     "src": "No known history of grade 4 hypersensitivity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A blood sample for EBV DNA before treatment starts",
+     "src": "Collection of plasma EBV DNA at baseline is mandatory",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Second step: completed 3 to 6 cycles of the first treatment within 20 weeks",
+     "src": "All patients must have received minimum of 3 cycles",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Second step: a CT scan in the 30 days before being randomized",
+     "src": "A CT scan within 30 days prior to Step 3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Second step: no reason to stop study treatment during the first phase, including serious immune side effects from nivolumab",
+     "src": "Did not meet any criteria that result in permanent discontinuation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Second step: fit to start the ongoing treatment",
+     "src": "Must meet the criteria for starting/resuming a new cycle",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Second step: no immune side effects from nivolumab that would stop it for good",
+     "src": "Did not experience any nivolumab-related autoimmune toxicities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Second step: a blood sample for EBV DNA after the first treatment",
+     "src": "Collection of the plasma EBV DNA post-induction treatment is mandatory.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06457503": {
+   "groups": [
+    "head_neck_cancer"
+   ],
+   "short": "Toripalimab with chemotherapy for nasopharyngeal cancer that came back or spread",
+   "summary": "Everyone gets the immunotherapy toripalimab together with cisplatin (or carboplatin) and gemcitabine chemotherapy, as a first treatment for nasopharyngeal cancer that came back or spread. There is no placebo.",
+   "kind": "Tests a medicine combined with chemotherapy (everyone gets it)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Nasopharyngeal cancer that came back or spread, confirmed by biopsy (EBV-positive or EBV-negative)",
+     "src": "Histological or cytological confirmation of recurrent/metastatic nasopharyngeal cancer",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "EBV-negative tumours are included",
+     "src": "EBER/EBV-negative (HPV+/-)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "EBV-positive tumours are included",
+     "src": "EBER/EBV-positive (HPV+/-)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stage IVB, or cancer that came back more than 6 months after radiation or chemo meant to cure it",
+     "src": "Recurrent/metastatic (stage IV-B as defined by the International Union",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Measurable disease based on RECIST v 1.1 as determined by the site.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that could still be treated with surgery or radiation meant to cure it",
+     "src": "Disease that is suitable for local therapy administered with curative intent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier drug treatment for cancer that came back or spread, or cancer that came back within 6 months of chemoradiation",
+     "src": "Prior systemic therapy administered in the recurrent or metastatic setting.",
+     "test": [
+      "b81_adv_tx",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had drug treatment for cancer that came back or spread."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer growing very fast, like tumour bleeding or pain that isn't controlled",
+     "src": "Rapidly progressing disease (e.g., tumor bleeding, uncontrolled tumor pain)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Spread to the brain or its lining that is active or not treated (treated and stable for 1 month, off higher-dose steroids, is OK)",
+     "src": "Active or untreated central nervous system (CNS) metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "untreated": false,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is untreated or active."
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules set out in the study plan",
+     "src": "Other protocol-defined inclusion and exclusion criteria apply.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06697301": {
+   "groups": [
+    "skin_cancer"
+   ],
+   "short": "EIK1001 with pembrolizumab as first treatment for advanced melanoma",
+   "summary": "Compares pembrolizumab (Keytruda) plus a new immune-boosting medicine, EIK1001, with pembrolizumab plus a placebo, as the first treatment for melanoma that can't be removed or has spread.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Be ≥ 18 years of age on the day of signing",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 3 months",
+     "src": "Have a life expectancy of at least 3 months.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Melanoma that is stage 3 and can't be removed by surgery, or stage 4, and suitable for pembrolizumab",
+     "src": "Stage 3 (unresectable) or Stage 4 metastatic melanoma",
+     "test": [
+      "b77_mel_stage",
+      "map",
+      {
+       "s0_1": false,
+       "s2a": false,
+       "s2bc": false,
+       "s4": true
+      }
+     ],
+     "say": "You need melanoma that is stage 3 and can't be removed, or stage 4."
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on a CT or MRI scan",
+     "src": "Have at least 1 lesion with measurable disease at Baseline",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BRAF V600 gene test done already, or agree to have it",
+     "src": "Have known BRAF V600 mutation status",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any radiation finished at least 2 weeks before starting",
+     "src": "Have completed prior radiotherapy at least 2 weeks prior",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Have an ECOG Performance Status of 0 to 1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Blood counts, clotting, liver and other blood tests within normal limits (checked at screening)",
+     "src": "Have adequate organ and marrow function as defined by normal CBC",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A negative pregnancy test, if you could become pregnant",
+     "src": "Have a negative serum pregnancy test within 72 hours",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: willing to use 2 forms of birth control or not have sex",
+     "src": "Be willing to use either 2 adequate methods of contraception",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Men with a partner who could become pregnant: willing to use birth control",
+     "src": "Agree to use an approved adequate contraceptive method throughout the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give written consent",
+     "src": "Be willing and able to provide written, informed consent for the study.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Melanoma that started in the eye",
+     "src": "Has melanoma of ocular origin.",
+     "test": [
+      "b05_melanoma_type",
+      "map",
+      {
+       "eye": false,
+       "skin": true,
+       "mucosal": true,
+       "unknown": true
+      }
+     ],
+     "say": "You can't take part if your melanoma started in the eye."
+    },
+    {
+     "kind": "cant",
+     "text": "A study medicine in the last 4 weeks",
+     "src": "Is currently enrolled in or has recently participated in a study of an IMP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drug treatment already given for advanced melanoma (treatment before or after surgery is OK if it ended at least 6 months before the cancer grew)",
+     "src": "has received systemic therapy for advanced melanoma.",
+     "test": [
+      "b81_adv_tx",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had drug treatment for advanced melanoma."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment around surgery is OK only if side effects settled and it ended 6 months or more before the cancer grew",
+     "src": "prior adjuvant or neoadjuvant melanoma therapies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe side effect (grade 3 or higher) from earlier PD-1 immunotherapy",
+     "src": "Experienced a ≥ Grade 3 AE while receiving prior anti PD 1 therapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 3 weeks",
+     "src": "Has had major surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the last 30 days",
+     "src": "Has received a live-virus vaccination within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer, unless treated to cure it with no sign of it for 5 years",
+     "src": "Has a known history of prior malignancy",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you had another cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active spread to the brain or its lining (treated spread stable for 4 weeks and not needing higher-dose steroids is OK)",
+     "src": "Has known active CNS metastases and/or carcinomatous meningitis.",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart rhythm test (QTcF) over 470 ms",
+     "src": "There is a mean resting QTcF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Autoimmune disease that needed whole-body treatment in the last 2 years (type 1 diabetes, thyroid pills, and some skin conditions are OK)",
+     "src": "There is active autoimmune disease that has required systemic treatment",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term steroid pills or other immune-weakening medicines, or either in the last 14 days",
+     "src": "There is either chronic treatment with systemic steroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma inhalers, steroid injections into a joint, and steroid replacement for adrenal problems are OK",
+     "src": "Participants with asthma that require intermittent use of bronchodilators",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonitis or lung scarring (ILD) that needed steroids, or that you have now",
+     "src": "There is a history of (noninfectious) pneumonitis",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or ILD now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now that needs treatment",
+     "src": "There are any active infections requiring therapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV that isn't well controlled",
+     "src": "There is uncontrolled human immunodeficiency virus",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV that isn't well controlled."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B or C virus found in the blood",
+     "src": "There is a positive test result for hepatitis B virus",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or treatment that could affect the study results or your safety",
+     "src": "There is a history or clinical evidence of any condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health or substance use problem that would make it hard to follow the study",
+     "src": "Known psychiatric or substance abuse disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regular street drug use, or alcohol or drug misuse in the last year",
+     "src": "There is a known history of regular illicit drug use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or planning to have or father a child during the study",
+     "src": "Participant is pregnant, breastfeeding, or planning to conceive",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain medicines that strongly affect how the study drug is broken down (CYP3A4 or CYP1A2)",
+     "src": "Participant is currently receiving medications known to be strong inhibitors",
+     "test": null
+    }
+   ]
+  },
+  "NCT05875168": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "DS-3939a, a new antibody-drug, for advanced solid tumours",
+   "summary": "A first-in-human study of DS-3939a, an antibody linked to a cancer drug that targets the TA-MUC1 marker, in people with advanced solid tumours. It looks for a safe dose and whether it shrinks tumours. Everyone gets the study drug.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Willing to sign the consent form",
+     "src": "Sign and date the main Informed Consent Form (ICF).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart pumping strength (ejection fraction) of 50% or more on a recent heart scan",
+     "src": "Has a left ventricular ejection fraction ≥50%",
+     "test": [
+      "lvef",
+      ">=",
+      50
+     ],
+     "say": "You need an ejection fraction of at least 50%."
+    },
+    {
+     "kind": "need",
+     "text": "Organ function within the study's limits (checked at screening)",
+     "src": "Has adequate organ function.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Measurable disease based on RECIST V1.1.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group performance status score of 0 or 1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Part 1: a solid tumour that is advanced, has spread or can't be removed by surgery",
+     "src": "Has a histologically or cytologically documented locally advanced, metastatic, or unresectable solid malignant tumors.",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Part 2: an advanced cancer of a type the study is looking for",
+     "src": "documented locally advanced, metastatic, or unresectable cancer meeting the protocol criteria",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2: able to give a tumour sample, either a new biopsy or one from the last 6 months",
+     "src": "Is able to provide either of the following baseline tumor samples",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A new needle biopsy, or an equivalent biopsy done with forceps or by bronchoscopy, counts",
+     "src": "Fresh core needle biopsy sample",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A stored tumour sample from a biopsy or surgery in the last 6 months also counts",
+     "src": "FFPE tumor tissue samples obtained by biopsy or surgery performed within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment that targets MUC1 or TA-MUC1",
+     "src": "Has had prior treatment targeting mucin 1 (MUC1) or TA-MUC1.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pressure on the spinal cord, or active spread to the brain or spinal cord",
+     "src": "Has spinal cord compression or clinically active central nervous system metastases.",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the last 3 years (some skin cancers and early cancers that were cured are OK)",
+     "src": "Has multiple primary malignancies, except adequately resected non-melanoma skin cancer",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Any past or current lung inflammation (pneumonitis) or interstitial lung disease (radiation pneumonitis that didn't need steroids is OK)",
+     "src": "Has any history of ILD/pneumonitis irrespective of steroid use",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or ILD now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV that is active or not controlled",
+     "src": "Has active or uncontrolled human immunodeficiency virus (HIV) infection.",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV that isn't controlled."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B or C that is active or not controlled",
+     "src": "Has evidence of active or uncontrolled hepatitis B virus",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke, mini-stroke (TIA) or other artery clot in the last 6 months",
+     "src": "Any of the following within the past 6 months: cerebrovascular accident",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that is active (causing symptoms or being treated), known or suspected",
+     "src": "Has an active (ie, symptomatic and/or on-treatment), known, or suspected autoimmune disease.",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study that tests a treatment (follow-up only is OK)",
+     "src": "Current participation in other therapeutic investigational procedures",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT07213830": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "IPN01203 for advanced solid tumours after immunotherapy",
+   "summary": "A first-in-human study of IPN01203 in adults with advanced solid tumours that grew on or after checkpoint immunotherapy. It finds a safe dose and checks whether the drug shrinks tumours. Everyone gets the study drug.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participant must be ≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that is advanced or has spread, with at least one tumour that can be measured on scans",
+     "src": "Measurable disease per RECIST version 1.1",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Side effects from earlier treatment mostly gone (mild nerve damage or hair loss is OK)",
+     "src": "All acute, clinically significant (CS) treatment-related AEs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live long enough, as judged by the study doctor",
+     "src": "Have a life expectancy for disease-related mortality",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use birth control as local rules require",
+     "src": "Contraceptive use by men or women should be consistent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood counts and organ function within the study's limits (checked at screening)",
+     "src": "Adequate haematologic and end organ function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent",
+     "src": "Participant is capable of giving signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain tumour, or spread to the brain, its lining or spinal cord, that is untreated or active",
+     "src": "Have untreated or active primary brain tumour",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "untreated": false,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is untreated or active."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe immune side effects or infusion reactions that stopped earlier immunotherapy for good",
+     "src": "Experienced severe, life-threatening immune-mediated AEs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known autoimmune disease",
+     "src": "History of known autoimmune disease",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Stroke, serious brain blood vessel disease, brain infection, a brain disease like Parkinson's, or seizures not controlled in the last year",
+     "src": "History of stroke or significant cerebrovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last year."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart disease in the last 6 months, like unstable angina, a heart attack, heart surgery, or heart failure that limits you",
+     "src": "History of CS cardiac disease within 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "nyha",
+        "<",
+        2
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 6 months or have heart failure that limits you."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart pumping strength (ejection fraction) under 45%",
+     "src": "Left ventricular ejection fraction",
+     "test": [
+      "lvef",
+      ">=",
+      45
+     ],
+     "say": "You can't take part if your ejection fraction is under 45%."
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT on a heart rhythm test, or a serious irregular heartbeat",
+     "src": "QT interval corrected by Fridericia (QTcF)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious lung disease in the last 6 months, like severe COPD or asthma",
+     "src": "History of CS respiratory disease within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An earlier organ transplant",
+     "src": "Prior organ transplantation.",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had an organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term or active infection in the 4 weeks before starting",
+     "src": "Chronic or ongoing active infections within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive hepatitis B test (surface antigen or core antibody)",
+     "src": "Presence of hepatitis B surface antigen (HBsAg)",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "A positive hepatitis C antibody test",
+     "src": "Positive hepatitis C antibody test result at screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, unless it is well controlled on steady treatment with a good CD4 count, no virus found, and no HIV-related illness in 6 months",
+     "src": "Participants with known history of HIV infection are excluded",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV, unless it's well controlled."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV: on steady HIV medicines for at least 4 weeks",
+     "src": "Stable Antiretroviral Therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV: CD4 count of at least 200",
+     "src": "CD4+ T cell Count",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV: no virus found in the blood",
+     "src": "Viral Load: Participants must have an undetectable viral load",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV: no HIV-related infections or illness in the last 6 months",
+     "src": "No Opportunistic Infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in recent years",
+     "src": "History of other malignancy within the last years.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious health problem that isn't controlled and would make the study unsafe",
+     "src": "Significant concurrent, uncontrolled medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroids above 10 mg prednisone a day or other immune-weakening medicines in the last 7 days (creams, eye drops, inhalers and nasal sprays are OK)",
+     "src": "Treatment with \\>10 mg per day of prednisone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study that tests a treatment",
+     "src": "Concurrent participation in another therapeutic treatment study.",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Living in an institution by legal or court order",
+     "src": "Participants accommodated in an institution because of regulatory or legal order",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "France only: under court protection or without social security",
+     "src": "For French participants only",
+     "test": null
+    }
+   ]
+  },
+  "NCT04243720": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "Tumour biopsy study for cancers that grew on immunotherapy",
+   "summary": "Collects a one-time tumour biopsy, blood samples, stored tissue and a stool sample from people whose solid cancer grew on PD-1 or PD-L1 immunotherapy, to learn why immunotherapy stops working. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A solid cancer with at least one tumour that can be safely biopsied with a needle, and you agree to the biopsy",
+     "src": "Patients with a histological or cytological diagnosis of solid malignancies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that grew on PD-1 or PD-L1 immunotherapy, which was your most recent treatment",
+     "src": "Patients must have progressed on immunotherapy",
+     "test": [
+      "all",
+      [
+       [
+        "prior_io",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "cancer_course",
+        "map",
+        {
+         "new": false,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that grew on checkpoint immunotherapy."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Patients must be of good performance status, ECOG 0-1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients must be ≥ 18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give written consent",
+     "src": "Patients must have provided voluntary written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition like dementia that makes it hard to give consent",
+     "src": "Any condition that could interfere with a patient's ability to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have blood taken",
+     "src": "Any contraindication to undergoing venipuncture.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor thinks would affect your safety or the results",
+     "src": "Any condition that, in the opinion of the Investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT06127407": {
+   "groups": [
+    "sarcoma"
+   ],
+   "short": "Ivosidenib for advanced chondrosarcoma with an IDH1 gene change",
+   "summary": "Compares ivosidenib, a daily pill that blocks the IDH1 enzyme, with a placebo in people with chondrosarcoma (a bone cancer) that has an IDH1 gene change, has grown, and can't be removed by surgery.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Conventional chondrosarcoma (grade 1, 2 or 3) that is advanced or has spread and can't be cured with surgery",
+     "src": "Have a histopathological diagnosis consistent with locally advanced or metastatic conventional chondrosarcoma",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans (outside an area treated with radiation, or growing since)",
+     "src": "Have at least one BICR-confirmed measurable lesion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No more than 2 earlier drug treatments for advanced chondrosarcoma",
+     "src": "Have received 0 to 2 prior systemic treatment regimens",
+     "test": [
+      "b75_adv_tx",
+      "map",
+      {
+       "not_adv": false,
+       "none": true,
+       "one": true
+      }
+     ],
+     "say": "You need advanced cancer and no more than 2 earlier drug treatments for it."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that grew or came back on scans recently",
+     "src": "Have radiographic progression/recurrence of disease according to RECIST v1.1 defined as:",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "remission": false
+      }
+     ],
+     "say": "You need cancer that grew or came back."
+    },
+    {
+     "kind": "need",
+     "text": "Growth seen on 2 scans no more than 6 months apart, in the last 12 months",
+     "src": "Radiographic progression of disease (local and/or distant) documented by 2 imaging",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: cancer came back after full surgery, seen on a scan in the last 6 months",
+     "src": "Any recurrence of disease (local and/or distant) after complete surgical resection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An IDH1 gene change in the tumour (confirmed by the study's lab)",
+     "src": "Have documented IDH1 gene-mutated disease",
+     "test": [
+      "b87_idh",
+      "map",
+      {
+       "idh1": true,
+       "idh2": false,
+       "none": false
+      }
+     ],
+     "say": "You need a tumour with an IDH1 gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Recovered from the effects of earlier surgery, radiation or other cancer treatment",
+     "src": "Have recovered from any clinically relevant sequelae",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to swallow pills",
+     "src": "Are unable to swallow oral medication.",
+     "test": [
+      "b89_swallow",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or lactating women.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study that tests a treatment (registries are OK)",
+     "src": "Are participating in another interventional study at the same time",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "An earlier IDH1-blocking medicine, like ivosidenib (Tibsovo) or olutasidenib",
+     "src": "Have received prior therapy with an IDH1 inhibitor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer drug treatment in the last 2 weeks (4 weeks for study or immune drugs)",
+     "src": "Have received systemic anticancer therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation in the last 2 weeks",
+     "src": "Have received radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Brain spread causing symptoms and needing more than 10 mg prednisone a day (treated spread, stable for 3 months, is OK)",
+     "src": "Have known symptomatic brain metastases requiring steroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the last year (some skin, early prostate and in situ cancers are OK)",
+     "src": "Have a history of another primary cancer, with the exception of",
+     "test": [
+      "all",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had another cancer in the last year, and the study team decides on older ones."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 4 weeks",
+     "src": "Have had major surgery within 4 weeks prior to randomization.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart disease or stroke in the last 6 months, like severe heart failure, a heart attack or unstable angina",
+     "src": "Have significant active cardiac disease within 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "nyha",
+        "<=",
+        2
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or stroke in the last 6 months, or have severe heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart pumping strength (ejection fraction) under 40%",
+     "src": "Have LVEF \\<40% by ECHO scan",
+     "test": [
+      "lvef",
+      ">=",
+      40
+     ],
+     "say": "You can't take part if your ejection fraction is under 40%."
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT on a heart rhythm test, or other risks for dangerous heart rhythms",
+     "src": "Have a heart-rate corrected QT interval",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had PML, a rare brain infection",
+     "src": "Have known medical history of progressive multifocal leukoencephalopathy (PML).",
+     "test": null
+    }
+   ]
+  },
+  "NCT04983199": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "Smart shirt to track side effects during pain-relief radiation",
+   "summary": "Checks whether people having radiation to ease pain from cancer that has spread can wear a sensor shirt (Hexoskin) and use an app, and whether this helps spot and treat side effects early. No cancer treatment is tested.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Planned to have radiation to ease pain",
+     "src": "Planned to receive palliative radiotherapy for pain",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A known cancer diagnosis",
+     "src": "Known cancer diagnosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to wear the Hexoskin sensor shirt",
+     "src": "Able to wear Hexoskin Medical Shirt",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to use the phone app (Zamplo), with or without help",
+     "src": "Ability to use and populate the mobile app",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In bed or a chair less than almost all day (ECOG 0 to 3)",
+     "src": "ECOG: 0-3",
+     "test": [
+      "ecog",
+      "<=",
+      3
+     ],
+     "say": "You can only take part if you're not in bed or a chair almost all day."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to share a list of your pain medicines",
+     "src": "Willing to provide a list of analgesic",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to fill in questionnaires",
+     "src": "Willing to complete questionnaires",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 3 months",
+     "src": "Life expectancy of at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having radiation to the whole brain",
+     "src": "Receiving whole brain radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious memory, thinking or mental health problems",
+     "src": "Major cognitive or psychiatric impairments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to polyester or synthetic fabrics",
+     "src": "Allergies to: polyester, synthetic fibers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker or defibrillator (ICD)",
+     "src": "Patients with pacemakers or implantable cardioverter-defibrillator (ICD)",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false,
+       "icd": false,
+       "monitor": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "Wearing a Holter heart monitor",
+     "src": "Patients on a Holter Monitor",
+     "test": null
+    }
+   ]
+  },
+  "NCT04989725": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "Focused radiation for a few growing tumours in cancer that has spread",
+   "summary": "For people whose spread cancer is growing in only 1 to 5 spots while on drug treatment. Compares usual care (the doctor's choice) with strong, focused radiation (SABR) to every growing spot while staying on the current drug treatment.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer of any type that has spread, proven by biopsy or scans",
+     "src": "Metastatic cancer (any histology), with pathological or radiological proof",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": false,
+       "metastatic": true
+      }
+     ],
+     "say": "You need cancer that has spread to other parts of your body."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Ability to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about for more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that grew on scans while on drug treatment",
+     "src": "Progressive disease while on systemic treatment (any line)",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "new": false,
+       "remission": false
+      }
+     ],
+     "say": "You need cancer that grew while you were on drug treatment."
+    },
+    {
+     "kind": "need",
+     "text": "Growth in only 1 to 5 spots outside the brain, each 5 cm or smaller, in no more than 3 organs",
+     "src": "Oligoprogression to 1-5 extracranial lesions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "All growing spots can be safely treated with focused radiation, in the doctor's view",
+     "src": "All sites of disease can, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spots treated earlier with radiation, surgery or ablation are OK",
+     "src": "Patients with prior metastases that have been treated with ablative therapies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem that rules out radiation or follow-up",
+     "src": "Any medical condition that could, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer pressing on the spinal cord",
+     "src": "Presence of spinal cord compression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Spread cancer that grows into the gut (esophagus, stomach or bowel)",
+     "src": "Metastatic disease that invades the GI tract",
+     "test": null
+    }
+   ]
+  },
+  "NCT05508464": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "Focused radiation to every tumour in cancer with 11 or more spread spots",
+   "summary": "For people whose cancer has spread to 11 or more spots. Compares usual care with strong, focused radiation (SABR) to every spot. Twice as many people get SABR as usual care.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "willing and able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "ECOG performance status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about for more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 6 months",
+     "src": "Life expectancy \\> or equal to 6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer confirmed by biopsy that has spread, seen on scans",
+     "src": "Histologically confirmed malignancy with evidence of metastatic disease on imaging",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": false,
+       "metastatic": true
+      }
+     ],
+     "say": "You need cancer that has spread to other parts of your body."
+    },
+    {
+     "kind": "need",
+     "text": "Every spot can be safely treated, based on a first radiation plan",
+     "src": "All sites of disease can be safely treated on a preliminary radiation plan",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 11 spots of spread (the main tumour can count too, if it can be treated)",
+     "src": "or equal to 11 metastases",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scans needed within 12 weeks of joining:",
+     "src": "Investigations required within 12 weeks of enrollment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A brain MRI if you have or had brain spread",
+     "src": "Brain: MRI is required for all patients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A PET scan, or CT scans and a bone scan, of the body",
+     "src": "Body: 18-FDG PET/CT imaging is recommended",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A liver MRI if you have liver spread",
+     "src": "Liver: For patients with liver metastases",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No plans for chemo, targeted drugs or immunotherapy for 3 months (hormone therapy for breast or prostate cancer is OK)",
+     "src": "No plans for systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Radiation can start within 2 weeks of joining",
+     "src": "SABR or palliative radiotherapy should commence no later than 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If brain spread will be treated anyway, there must also be spread outside the brain",
+     "src": "For patients with brain metastases that are going to be treated regardless",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious health problem that rules out radiation, like lung scarring, Crohn's, colitis, lupus or scleroderma near the area to be treated",
+     "src": "Serious medical comorbidities precluding radiotherapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver spread with moderate or severe liver problems (Child-Pugh B or C)",
+     "src": "For patients with liver metastases, moderate/severe liver dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Too much overlap with an area treated with radiation before",
+     "src": "Substantial overlap with a previously treated radiation volume.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not all spots can be treated, or brain spread that is too large",
+     "src": "Inability to treat all sites of disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A single large brain tumour spot that needs surgery",
+     "src": "Solitary or dominant brian metastasis requiring surgical decompression.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer pressing on the spinal cord",
+     "src": "Radiologic evidence of spinal cord compression.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Widespread cancer in the linings of the brain, belly or lungs, or in the lung's lymph vessels",
+     "src": "Disseminated disease, including leptomeningeal metastases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or lactating women.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT07403721": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "AMG 436 for advanced MSI-high or dMMR solid tumours",
+   "summary": "An early study of a new medicine, AMG 436, alone or with other cancer treatments, in people with advanced solid tumours that are MSI-high or mismatch repair deficient. It looks for a safe dose. Everyone gets the study drug.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years (or ≥ legal age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A solid tumour that is advanced or has spread and is MSI-high or mismatch repair deficient (dMMR)",
+     "src": "Histologically confirmed MSI-H or dMMR metastatic or locally advanced solid tumor",
+     "test": [
+      "b76_msi",
+      "map",
+      {
+       "msih": true,
+       "mss": false
+      }
+     ],
+     "say": "You need a tumour that is MSI-high or dMMR."
+    },
+    {
+     "kind": "need",
+     "text": "A stored tumour sample, or a new biopsy before treatment",
+     "src": "Tumor tissue (formalin-fixed, paraffin-embedded sample) archival block",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Disease measurable as defined by Response Evaluation Criteria",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group performance (ECOG) 0-1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Organ function within the study's limits (checked at screening)",
+     "src": "Adequate organ function as defined in the protocol.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour that started in the brain or spinal cord",
+     "src": "Participants with primary central nervous system (CNS) tumors.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weak heart function or serious heart disease",
+     "src": "Impaired cardiac function or clinically significant cardiac disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 28 days",
+     "src": "Major surgery within 28 days of trial day 1.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer drug treatment in the last 21 days (sometimes shorter, depending on the drug)",
+     "src": "Antitumor therapy (chemotherapy, antibody therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation in the last 28 days (14 days for small pain-relief radiation)",
+     "src": "Radiation therapy within 28 days of the first dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A gut problem that stops you taking or absorbing pills, needing IV feeding, or Crohn's or colitis that isn't controlled",
+     "src": "Gastrointestinal tract disease causing the inability to take per os",
+     "test": null
+    }
+   ]
+  },
+  "NCT07457866": {
+   "groups": [
+    "leukemia",
+    "other_blood_cancer",
+    "lymphoma"
+   ],
+   "short": "Exercise and rehab program before and after a donor stem cell transplant",
+   "summary": "Compares a rehabilitation program (exercise and support before and after the transplant) with usual care for people with blood cancer having a donor (allogeneic) stem cell transplant at Princess Margaret.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Scheduled to have a donor (allogeneic) stem cell transplant; a second transplant is OK",
+     "src": "scheduled to undergo alloBMT and are:",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "18 years of age;",
+     "test": [
+      "age",
+      ">",
+      18
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "Being treated for a blood cancer",
+     "src": "receiving treatment for a hematologic cancer;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having your care before and after the transplant at Princess Margaret",
+     "src": "completing pre- and post-transplant care at PM;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to get online for study material",
+     "src": "able to access on-line study material; and",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need a smartphone or computer with internet."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand spoken and written English",
+     "src": "able to understand (spoken and written) English.",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to read and speak English well enough to fill in forms."
+    },
+    {
+     "kind": "cant",
+     "text": "Going into hospital for the transplant less than 2 weeks after the first assessment",
+     "src": "scheduled to be admitted to the hospital for their alloBMT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another clinical trial or support program study",
+     "src": "are participating in any other clinical trials or supportive care intervention studies",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Other health or bone and muscle problems that rule out the exercise program",
+     "src": "have comorbidities or musculoskeletal complications",
+     "test": null
+    }
+   ]
+  },
+  "NCT07162246": {
+   "groups": [
+    "brain_tumour",
+    "advanced_solid"
+   ],
+   "short": "Gamma Knife plus linac radiosurgery for large brain spread",
+   "summary": "For people with large spots of cancer spread in the brain (or large spaces left after surgery). Everyone gets focused radiation over a few sessions that combines two machines, the Gamma Knife and a linear accelerator, to see if this controls the tumours with fewer side effects.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Up to two large spots of cancer (or surgery spaces) in the brain",
+     "src": "Presence of up to two large intracranial lesions",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need cancer that has spread to your brain."
+    },
+    {
+     "kind": "need",
+     "text": "Up to 10 brain spots in total that are new or growing after earlier treatment, to be treated with radiosurgery",
+     "src": "Up to 10 (previously untreated, or progressing after previous treatment) brain metastases",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age =\\> 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status of 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about for more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 3 months",
+     "src": "Expected survival \\>3 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Suitable for both Gamma Knife and linac treatment",
+     "src": "Patients that are deemed suitable for both GK and Linac based treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to pause chemo or immunotherapy for 2 days before and after each radiation session",
+     "src": "Patients that are able to hold systemic cancer chemotherapy/immunotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiosurgery to the large spots",
+     "src": "Prior SRS to the ILLs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier whole-brain radiation, or whole-brain radiation planned at the same time",
+     "src": "Prior WBRT, or plan for concurrent WBRT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the linings of the brain, now or before",
+     "src": "Presence or history of any leptomeningeal/pachymeningeal disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Spread inside the fluid spaces of the brain or the corpus callosum",
+     "src": "Metastatic disease within the ventricles of the brain or corpus callosum",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell cancer, a blood cancer, or a germ cell cancer as the original cancer",
+     "src": "Small cell, hematopoietic or germ cell primaries",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can never have an MRI",
+     "src": "Patient with absolutely contraindications for MRI",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you can never have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Symptoms so severe that an MRI or the usual treatment steps can't be done",
+     "src": "Severe symptoms that preclude MRI or treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or lactating patient",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to give consent or come to follow-up visits",
+     "src": "Inability or unwillingness to undergo informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT01120353": {
+   "groups": [
+    "childhood_cancer",
+    "cancer_general",
+    "healthy"
+   ],
+   "short": "Long-term health of people who had cancer as a child (CCSS)",
+   "summary": "Follows people who survived at least 5 years after a childhood cancer diagnosed between 1970 and 1999, plus some of their brothers and sisters, to learn about the late effects of cancer and its treatment. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "First group: survived 5 years after certain childhood cancers diagnosed before age 21, from 1970 to 1986, at a study centre",
+     "src": "Five-year survival following diagnosis of leukemia, lymphoma, CNS tumor, bone tumor, Wilms tumor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Added group: alive 5 years after one of these cancers diagnosed before age 21, from 1987 to 1999, at a study centre",
+     "src": "Five-year survival following diagnosis of leukemia, lymphoma, CNS tumor, bone tumor, kidney tumor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spoke English or Spanish and lived in the U.S. or Canada when diagnosed",
+     "src": "English- or Spanish-speaking and living in the U.S. or Canada",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour that wasn't cancer (like Langerhans cell histiocytosis, meningioma or craniopharyngioma) treated with radiation or chemo",
+     "src": "Diagnosis of non-malignant tumors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English, or living outside the U.S. or Canada",
+     "src": "Non-English speaking or residence outside the US or Canada.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Brothers and sisters of survivors are chosen by the study team to take part for comparison",
+     "src": "For comparison purposes, a group of sibling controls",
+     "test": null
+    }
+   ]
+  },
+  "NCT02355171": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "Cancer research registry and tissue bank at the Jewish General Hospital",
+   "summary": "People with cancer agree to let researchers use leftover tumour samples and their medical records, and to be contacted about other research, including clinical trials. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult (age of majority in your province)",
+     "src": "Age of majority in the province of recruitment.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be an adult."
+    }
+   ]
+  },
+  "NCT03599843": {
+   "groups": [
+    "cancer_general",
+    "rehab"
+   ],
+   "short": "Group exercise program in Halifax for people with cancer",
+   "summary": "A 12-week supervised exercise program in Halifax for adults with cancer, before, during or after treatment. Everyone gets the program; the study measures how it affects fitness and well-being.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A cancer diagnosis",
+     "src": "Have a diagnosis of cancer;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Be 18+ years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Before treatment, on treatment, treated in the last 5 years, or living with lasting side effects of cancer",
+     "src": "Be pre-treatment, receiving active treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do at least mild physical activity",
+     "src": "Be able to participate in mild levels of physical activity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to go to a 12-week exercise program in Halifax",
+     "src": "Be willing to attend a 12-week exercise program in Halifax;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent in English",
+     "src": "Be able to provide informed written consent in English.",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to read and speak English well enough to fill in forms."
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Less than 18 years of age.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    }
+   ]
+  },
+  "NCT03899155": {
+   "groups": [
+    "advanced_solid",
+    "cancer_general"
+   ],
+   "short": "Continued nivolumab and other treatment for people from earlier BMS studies",
+   "summary": "Lets people who were in an earlier Bristol Myers Squibb cancer study, and are still benefiting, keep getting their study treatment (like nivolumab) and be checked for long-term safety.",
+   "kind": "Continues treatment from an earlier study",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Willing to sign the consent form",
+     "src": "Signed Written Informed Consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In an earlier BMS study and still able to keep getting its treatment",
+     "src": "Eligible to receive continued study treatment per the Parent Study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: on a treatment break in the earlier study after a long response, or able to restart treatment",
+     "src": "On treatment hold in the Parent Study following long-lasting response",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use birth control as the study explains",
+     "src": "WOCBP and male participants who are sexually active must agree",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to keep getting treatment under the earlier study's rules",
+     "src": "Participant is not eligible for study treatment per the Parent Study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not benefiting from the treatment, in the study doctor's view",
+     "src": "Participants not receiving clinical benefit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A side effect, test result or illness that makes the study not in your best interest",
+     "src": "Any clinical adverse event (AE), laboratory abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules set out in the study plan",
+     "src": "Other protocol-defined Inclusion/Exclusion Criteria apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT04115267": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "Registry of side effects from radiation given with targeted or immune drugs",
+   "summary": "Collects information on side effects in people who get radiation while taking a targeted drug or immunotherapy, to learn how the two treatments interact. No new treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Agree to join the AtTRIBut registry",
+     "src": "Consent to be part of the AtTRIBut registry",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A cancer confirmed by biopsy",
+     "src": "Prior histological diagnosis of primary cancer.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If the cancer has spread, the spread is shown on scans or a biopsy",
+     "src": "If the patient has metastatic disease, there must be radiological",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "Age\\> 18 years",
+     "test": [
+      "age",
+      ">",
+      18
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "Taking a targeted (molecular) drug or immunotherapy",
+     "src": "Receiving a molecular therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Radiation is recommended for you",
+     "src": "Indicated to receive radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The radiation can be given with standard techniques (3D, IMRT or SBRT)",
+     "src": "Radiation therapy can be administered using 3D conventional",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Refusing or not able to have radiation",
+     "src": "Refusal or inability to receive radiotherapy",
+     "test": null
+    }
+   ]
+  },
+  "NCT04358913": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "MRI scans on the Alberta linac-MR radiation machine",
+   "summary": "Tests the image quality of MRI scans taken on a new machine at the Cross Cancer Institute that combines a radiation machine with an MRI scanner. People get scans only; no radiation is given on this machine in this study.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults ≥ 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Fit for high-dose radiation, in your radiation oncologist's view",
+     "src": "Patients deemed fit to undergo high dose external beam radiation therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI",
+     "src": "Patients with contraindications for MRI",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to lie flat and still for the scan",
+     "src": "Patients who are unable to lie flat and still for the duration of the expected scan acquisition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Patients who are unable to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT05413473": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "Radiation treatment guided by MRI on the Alberta linac-MR",
+   "summary": "Tests giving radiation treatment on a new machine at the Cross Cancer Institute that uses MRI scans, instead of CT, to aim the radiation. Everyone is treated on this machine.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults ≥ 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Fit for radiation treatment, in your radiation oncologist's view",
+     "src": "Patients deemed fit to undergo external beam radiation therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to come back for follow-up",
+     "src": "Accessible for follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI",
+     "src": "Patients with contraindications for MRI",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to lie flat and still for the scans and treatment",
+     "src": "Patients who are unable to lie flat and still for the duration of the expected scan acquisition and treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Patients who are unable to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An MRI-based plan that would be clearly worse than a standard CT-based plan",
+     "src": "Patients with clinically significant inferior treatment plans",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT05465161": {
+   "groups": [
+    "cancer_general",
+    "surgery_anesthesia"
+   ],
+   "short": "Testing a new tumour marker device on organs removed in surgery",
+   "summary": "Tests a new marker (STING-MARK) that helps aim image-guided treatment, by placing it in organs or tissue already removed during surgery or a transplant. Nothing is placed in your body.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having surgery to remove all or part of a solid organ",
+     "src": "Patients undergoing surgical resection of solid organs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: receiving a solid organ transplant",
+     "src": "Recipients of solid organ transplantation",
+     "test": null
+    }
+   ]
+  },
+  "NCT05862285": {
+   "groups": [
+    "advanced_solid",
+    "cancer_general"
+   ],
+   "short": "Continued treatment for people from earlier Roche or Genentech cancer studies",
+   "summary": "Lets people still on treatment in an earlier Roche or Genentech cancer study, who can't get the drug locally, keep getting it. It also checks long-term safety.",
+   "kind": "Continues treatment from an earlier study",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "In an earlier Roche or Genentech study and able to keep getting its study drug",
+     "src": "Eligible for continuing Roche IMP-based therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: able to keep getting the comparison drug from that study, which you can't get otherwise",
+     "src": "Eligible for continuing the comparator agent(s)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "First dose within 7 days of the treatment break the earlier study allows",
+     "src": "First dose of study treatment in this extension study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Still benefiting from the treatment, in the study doctor's view",
+     "src": "Continue to benefit from the Roche IMP-based therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow the study plan",
+     "src": "Ability to comply with the extension study protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Meeting any reason to stop treatment under the earlier study",
+     "src": "Meet any of the study treatment discontinuation criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The drug is sold and available to you in your country for your cancer",
+     "src": "Study treatment or comparator agent is commercially marketed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other cancer treatment since your last dose in the earlier study",
+     "src": "Treatment with any anti-cancer treatment (other than treatment permitted",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stopped all study treatment for good",
+     "src": "Permanent discontinuation of all study treatment(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious side effect that hasn't settled (the study doctor may allow it if stable)",
+     "src": "Ongoing SAE(s) that has not resolved",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another treatment study besides the earlier one",
+     "src": "Concurrent participation in any therapeutic clinical trial",
+     "test": null
+    }
+   ]
+  },
+  "NCT06156800": {
+   "groups": [
+    "cancer_general",
+    "advanced_solid"
+   ],
+   "short": "Urgent pain-relief radiation before the biopsy results are back",
+   "summary": "For people who very likely have cancer that can't be cured and urgently need radiation. Checks whether it is safe and practical to give the radiation before the biopsy confirms the cancer, instead of waiting.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give consent",
+     "src": "Willing to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Treatment aims to ease symptoms: cancer that has spread or can't be cured",
+     "src": "Palliative treatment intent: either metastatic or incurable locally advanced disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The radiation dose doesn't depend on the biopsy result",
+     "src": "Tissue diagnosis is not required for determination of dose/fractionation scheme",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A CT, MRI or PET scan of the area in the last 3 months",
+     "src": "Recent cross-sectional imaging",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your doctor is more than 95% sure it is cancer, based on exams and scans",
+     "src": "Treating physician considers the pre-test probability of cancer greater than 95 percent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one spot of cancer that can be biopsied",
+     "src": "The patient has at least 1 site of cancer amenable to biopsy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If the only spot that can be biopsied will get radiation, the risk of waiting must clearly outweigh the risk of an unclear biopsy",
+     "src": "As per standard practices, if the radiation oncologist will be radiating the only site",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Reasons to treat a single spot before biopsy include:",
+     "src": "Reasons for radiating a participant with a single lesion prior to biopsy include",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pressure on the spinal cord that can't be operated on",
+     "src": "Spinal cord compression (actual or impending) and inoperable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Brain spread with serious symptoms that can't be operated on",
+     "src": "Brain metastasis with significant symptoms or neurologic deficits and inoperable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Other spots causing nerve problems",
+     "src": "Other lesions causing neurologic deficit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A lung tumour blocking or about to block an airway",
+     "src": "Pulmonary lesion causing or threatening lung obstruction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bleeding that isn't controlled, like coughing or peeing blood",
+     "src": "Uncontrolled bleeding (including hemoptysis and hematuria)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blockage of the large vein from the upper body (superior vena cava)",
+     "src": "Superior vena cava obstruction (actual or impending)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gene testing of the tumour would add little, as judged by the cancer doctor",
+     "src": "Limited upside to molecular testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Radiation is urgent (needed before the biopsy date)",
+     "src": "Radiation is considered urgent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Painful spots not eased enough by pain medicine",
+     "src": "Painful metastases or primary lesion not adequately responding to analgesia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Brain spread causing symptoms",
+     "src": "Symptomatic brain metastases",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A bone about to break because of cancer",
+     "src": "Impending pathologic fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treatment that could cure the cancer may be possible",
+     "src": "Participant is potentially eligible for curative treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The doctor suspects lymphoma (signs like fevers, night sweats or certain lymph node patterns)",
+     "src": "Clinical suspicion of lymphoma",
+     "test": null
+    }
+   ]
+  },
+  "NCT06323707": {
+   "groups": [
+    "cancer_general",
+    "rehab"
+   ],
+   "short": "Exercise program at the cancer centre during cancer treatment",
+   "summary": "Compares a supervised exercise program plus online self-management lessons with usual care for adults having cancer treatment at certain Ontario cancer centres.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult with any type or stage of cancer",
+     "src": "adults with a cancer diagnosis (any type or stage)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having cancer treatment now",
+     "src": "individuals are currently receiving treatment for cancer",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "new": false,
+       "remission": false,
+       "first": true
+      }
+     ],
+     "say": "You need to be having cancer treatment now."
+    },
+    {
+     "kind": "need",
+     "text": "Cleared for exercise by your cancer care team",
+     "src": "individuals have been cleared for exercise by their oncology care team",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term condition, memory problem or injury that stops you doing moderate exercise",
+     "src": "Self-report any chronic condition, cognitive impairment, or injury",
+     "test": null
+    }
+   ]
+  },
+  "NCT06464471": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Online health check for adults 70 and older before surgery",
+   "summary": "Tests an online questionnaire (CHAMP) that older adults fill in before surgery for a non-cancer problem, to help plan their care. Everyone uses the questionnaire.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 70 or older and referred for surgery that isn't for cancer",
+     "src": "Patients aged 70 years old and over who have been referred",
+     "test": [
+      "age",
+      ">=",
+      70
+     ],
+     "say": "You need to be 70 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak English",
+     "src": "Able to speak English",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to speak English well enough to fill in forms."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT06872840": {
+   "groups": [
+    "childhood_cancer",
+    "cancer_general"
+   ],
+   "short": "Online group therapy for parents' fear of their child's cancer coming back",
+   "summary": "Tests an online group therapy program (Parent-FORT) for parents of children who finished cancer treatment and who worry a lot that the cancer will come back. Some parents get the program now and others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A parent or main caregiver of a child under 18 who finished cancer treatment at least 1 month ago and whose cancer hasn't come back",
+     "src": "Parent (or primary caregiver) caring for a childhood cancer survivor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A high score on a fear-of-recurrence questionnaire (13 or more)",
+     "src": "A score of 13 or greater on the Fear of Cancer Recurrence Inventory",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A computer with internet",
+     "src": "Access to a computer and internet connection",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a computer with internet."
+    },
+    {
+     "kind": "need",
+     "text": "Living in Canada",
+     "src": "Living in Canada",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your child is now 18 or older",
+     "src": "Being the parent of a pediatric cancer survivor who is now 18 years of age or older",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your child had a stem cell transplant and has graft-versus-host disease that hasn't been stable for 3 months",
+     "src": "Being the parent of a pediatric cancer survivor who has undergone hematopoietic cell transplantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English",
+     "src": "Non-English speakers",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you don't speak English."
+    },
+    {
+     "kind": "cant",
+     "text": "Already in another therapist-led support group",
+     "src": "Currently participating in another therapist-led psychosocial therapy group",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition that isn't well managed and would affect the group",
+     "src": "Parent with unmanaged/undermanaged mental health disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another parent of the same child is already taking part",
+     "src": "only one parent/caregiver per child can participate",
+     "test": null
+    }
+   ]
+  },
+  "NCT06905002": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "Clinical trial navigators to help people with cancer find trials",
+   "summary": "Tests a Clinical Trials Navigator program that helps people with cancer, their families and their care teams find and join suitable clinical trials elsewhere in Canada. It is being started in Thunder Bay and Winnipeg.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A patient or health professional at the Thunder Bay or Winnipeg sites",
+     "src": "Limited to Thunder Bay and Winnipeg health care professionals and patients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being outside these two sites",
+     "src": "People outside of these two expansion sites",
+     "test": null
+    }
+   ]
+  },
+  "NCT07024329": {
+   "groups": [
+    "cancer_general"
+   ],
+   "short": "Weekly online symptom check-ins with nurse support during cancer care",
+   "summary": "Tests a program where people with cancer at certain Alberta clinics fill in a symptom questionnaire online between visits and get a call with advice from a study nurse when needed. It is compared with usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Having cancer",
+     "src": "Have cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting care at one of the study clinics",
+     "src": "Receiving care in one of the participating clinics.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to sign up for MyAHS Connect and give consent",
+     "src": "Able to sign up for MyAHS Connect and consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A digital device at home",
+     "src": "Have access to a digital device at home",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need a smartphone or computer with internet."
+    },
+    {
+     "kind": "need",
+     "text": "Able to fill in the online questionnaire on your own, weekly or monthly",
+     "src": "Able to complete their electronic PROs questionnaire without support",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Regular access to a telephone so the nurse can call",
+     "src": "Regular access to a telephone in order for the study nurse to call",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thinking or memory problem, or not able to report your symptoms on your own",
+     "src": "Patients with cognitive disabilities or who cannot reliably report symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not living in Alberta",
+     "src": "Patients not residing in Alberta",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No regular access to a telephone",
+     "src": "Patients who do not have regular access to a telephone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English, with no English-speaking friend or family member to help",
+     "src": "Patients who do not speak English, or who do not have an English-speaking friend",
+     "test": null
+    }
+   ]
+  },
+  "NCT07101302": {
+   "groups": [
+    "sleep",
+    "cancer_general"
+   ],
+   "short": "Phone app therapy for insomnia after cancer (iCANSleep)",
+   "summary": "Tests a smartphone app that teaches cognitive behavioural therapy for insomnia (CBT-I) to cancer survivors with insomnia. It is compared with a wait list, where people get the app later.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Someone who has had cancer",
+     "src": "Cancer survivors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Over 18",
+     "src": "Over 18 years of age",
+     "test": [
+      "age",
+      ">",
+      18
+     ],
+     "say": "You need to be over 18."
+    },
+    {
+     "kind": "need",
+     "text": "Living in Canada",
+     "src": "Lives in Canada",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fluent in English or French",
+     "src": "Understands English or French fluently",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to understand English or French fluently."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with insomnia",
+     "src": "DSM-5 diagnosis of insomnia",
+     "test": [
+      "b46_sleep_trouble",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to have insomnia (trouble sleeping)."
+    },
+    {
+     "kind": "need",
+     "text": "A score of 8 or more on the Insomnia Severity Index questionnaire",
+     "src": "ISI score of 8 or higher",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Good performance status as indicated by a score of 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about for more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Internet access",
+     "src": "Access to internet connection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your own smartphone",
+     "src": "Ownership of smartphone",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need your own smartphone."
+    },
+    {
+     "kind": "need",
+     "text": "Comfortable using phone apps",
+     "src": "Fluency using mobile applications.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Solid tumour: no sign of cancer or stable for 3 months, or on the same treatment for 3 months if it has spread",
+     "src": "Individuals with non-hematological malignancies must show no evidence of cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood cancer: in remission and finished treatment at least 3 months ago",
+     "src": "Individuals with hematological malignancies must be in remission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another sleep problem that isn't treated, like untreated sleep apnea",
+     "src": "Presence of a sleep disorder other than insomnia that is not adequately treated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition that isn't treated or would make it hard to take part",
+     "src": "Presence of a psychological disorder that is currently untreated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major loss of sight or hearing",
+     "src": "Major sensory deficit (e.g., blindness)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already had CBT for insomnia",
+     "src": "Previous experience receiving CBT-I.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sleep medicines are allowed; the study just keeps track of them",
+     "src": "The use of medications prescribed for sleep",
+     "test": null
+    }
+   ]
+  },
+  "NCT06979596": {
+   "groups": [
+    "breast_cancer",
+    "gyn_cancer"
+   ],
+   "short": "Opevesostat (MK-5684) for advanced breast, ovarian or uterine cancer",
+   "summary": "Compares opevesostat (MK-5684), a pill that stops the body making steroid hormones, with standard treatment in three groups: hormone-positive breast cancer, high-grade ovarian cancer and low-grade endometrial (uterine) cancer. People on MK-5684 also take steroid replacement pills.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Breast group: HR-positive, HER2-negative breast cancer that has spread or can't be removed and cured",
+     "src": "Has a diagnosis of hormone receptor positive/Human Epidermal Growth Factor Receptor 2 negative",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breast group: cancer grew on hormone therapy for advanced cancer, after 1 combination or 2 or more hormone treatments",
+     "src": "Has experienced disease progression on or after at least 1 prior endocrine-based therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ovarian group: high-grade epithelial ovarian, fallopian tube or peritoneal cancer",
+     "src": "Has histologically confirmed high-grade epithelial",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ovarian group: had 4 to 8 cycles of platinum chemo as third treatment",
+     "src": "Has received between 4 to 8 cycles of platinum-based doublet chemotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Uterine group: low-grade endometrioid uterine cancer that is advanced or came back",
+     "src": "Histologically confirmed diagnosis of primary advanced or recurrent low-grade endometrioid carcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Uterine group: no treatment yet, or no more than 1 earlier platinum chemo",
+     "src": "Treatment naïve or has received up to 1 prior line of platinum-based therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Side effects from earlier cancer treatment are mild or gone",
+     "src": "Participants who have AEs due to previous anticancer therapies must have recovered",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "HIV, if any, well controlled on treatment",
+     "src": "Human immunodeficiency virus (HIV)-infected participants must have well controlled HIV",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis B, if any, treated for at least 4 weeks with no virus found",
+     "src": "Participants who are Hepatitis B surface antigen positive are eligible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis C, if any, with no virus found",
+     "src": "Participants with a history of Hepatitis C virus (HCV) infection are eligible",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breast group: breast cancer that could be cured",
+     "src": "Breast cancer amenable to treatment with curative intent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breast group: fast-growing spread to organs that could soon be life-threatening",
+     "src": "Has advanced/metastatic, symptomatic visceral spread",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ovarian group: certain other ovarian tumour types (like germ cell, borderline, mucinous or low-grade)",
+     "src": "Has nonepithelial cancers (germ cell tumors and sex cord-stromal tumors)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ovarian group: cancer that grew within 6 months of first platinum chemo (platinum-resistant)",
+     "src": "Has platinum-resistant ovarian cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ovarian group: surgery or radiation to cure the cancer is an option",
+     "src": "Is a candidate for curative-intent surgery or curative-intent radiotherapy for ovarian cancer.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uterine group: high-grade or other types of uterine cancer, or uterine sarcoma",
+     "src": "Has high-grade (FIGO Grade 3 or poorly differentiated) endometrioid carcinoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uterine group: surgery or radiation to cure the cancer is an option",
+     "src": "Is a candidate for curative-intent surgery or curative-intent radiotherapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to the adrenal glands (confirmed or suspected)",
+     "src": "Has confirmed or suspected adrenal metastases.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble swallowing or absorbing pills",
+     "src": "Has known difficulty in tolerating oral medications",
+     "test": [
+      "b89_swallow",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "Adrenal insufficiency (adrenal glands not making enough hormones), now or before",
+     "src": "Has any prior history or current condition of adrenal insufficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV with a history of Kaposi sarcoma or Castleman disease",
+     "src": "HIV-infected participants with a history of Kaposi",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the last 30 days",
+     "src": "Has received a live or live-attenuated vaccine within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or was treated in the last 3 years",
+     "src": "Has a known additional malignancy that is progressing or has required active treatment within the past 3 years.",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active spread to the brain or its lining",
+     "src": "Has known active central nervous system metastases and/or carcinomatous meningitis.",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "A stem cell or organ transplant",
+     "src": "Has a history of stem cell/solid organ transplant.",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not recovered from major surgery",
+     "src": "Has not adequately recovered from major surgery or has ongoing surgical complications.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07247110": {
+   "groups": [
+    "advanced_solid",
+    "lung_cancer",
+    "gi_cancer"
+   ],
+   "short": "MK-4716 for advanced solid tumours with a KRAS gene change",
+   "summary": "An early study of MK-4716, a new pill aimed at tumours with KRAS gene changes, alone or with cetuximab or pembrolizumab. It looks for a safe dose. Everyone gets the study drug.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Dose-finding and cetuximab groups: a solid tumour that has spread or can't be removed",
+     "src": "Has a confirmed diagnosis of locally advanced unresectable or metastatic solid tumor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Dose-finding and cetuximab groups: a KRAS gene change in the tumour",
+     "src": "Subset of arm MK-4716 Dose Escalation and subset of arm MK-4716 + Cetuximab: Must demonstrate presence of Kirsten",
+     "test": [
+      "b84_kras",
+      "map",
+      {
+       "none": false
+      }
+     ],
+     "say": "You need a tumour with a KRAS gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Dose-finding and cetuximab groups: at least 1 earlier drug treatment for advanced cancer",
+     "src": "Has received at least 1 prior line of systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pembrolizumab group: non-small cell lung cancer that has spread",
+     "src": "Has a confirmed diagnosis of metastatic non-small cell lung cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pembrolizumab group: a KRAS gene change in the tumour",
+     "src": "Arm MK-4716 + Pembrolizumab: Must demonstrate presence of KRAS alteration",
+     "test": [
+      "b84_kras",
+      "map",
+      {
+       "none": false
+      }
+     ],
+     "say": "You need a tumour with a KRAS gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Pembrolizumab group: no treatment yet",
+     "src": "Arm MK-4716 + Pembrolizumab: Must be untreated",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Has measurable disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to swallow and keep down pills",
+     "src": "Has the ability to swallow and retain oral medication",
+     "test": [
+      "b89_swallow",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "Pembrolizumab group: immune deficiency, or steroids above 10 mg prednisone a day or other immune-weakening medicines in the last 7 days",
+     "src": "Has a diagnosis of immunodeficiency or is receiving chronic systemic steroid therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pembrolizumab group: earlier immunotherapy that had to be stopped",
+     "src": "Has received any prior immunotherapy and was discontinued",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pembrolizumab group: autoimmune disease that needed whole-body treatment in the last 2 years (hormone replacement is OK)",
+     "src": "Has active autoimmune disease that has required systemic treatment in the past 2 years.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, now or before",
+     "src": "History of human immunodeficiency virus infection",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or was treated in the last 2 years",
+     "src": "Has a known additional malignancy that is progressing or has required active treatment within the past 2 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      2
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active spread to the brain or its lining",
+     "src": "Has a known active central nervous system metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonitis or lung scarring (ILD) that needed steroids, or that you have now",
+     "src": "History of (noninfectious) pneumonitis/interstitial lung disease that required steroids",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or ILD now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needs treatment by pill or IV",
+     "src": "Has active infection requiring systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B or C",
+     "src": "Has Hepatitis B or Hepatitis C virus infection",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "A stem cell or organ transplant",
+     "src": "History of stem cell/solid organ transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not recovered from major surgery",
+     "src": "Has not adequately recovered from major surgery or has ongoing surgical complications",
+     "test": null
+    }
+   ]
+  },
+  "NCT07600749": {
+   "groups": [
+    "gi_cancer",
+    "gu_cancer",
+    "lung_cancer"
+   ],
+   "short": "MK-4884 for advanced bowel, kidney, lung or bile duct cancer",
+   "summary": "An early study of a new medicine, MK-4884, in people with advanced bowel, clear cell kidney, non-squamous non-small cell lung, or bile duct and gallbladder cancer. It looks for a safe dose. Everyone gets the study drug.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "One of these cancers, confirmed by biopsy, that can't be removed or has spread:",
+     "src": "Has a histologically or cytologically confirmed diagnosis of 1 of the following",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Bowel (colorectal) cancer",
+     "src": "Colorectal carcinoma (CRC)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney cancer with a clear cell part",
+     "src": "Renal cell carcinoma (RCC) that contains a clear cell component",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Non-squamous non-small cell lung cancer",
+     "src": "Nonsquamous non-small cell lung cancer (NSCLC)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bile duct cancer (cholangiocarcinoma) or gallbladder cancer",
+     "src": "Biliary tract cancer (BTC)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Has measurable disease by Response Evaluation Criteria",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Organ function within the study's limits (checked at screening)",
+     "src": "Has adequate organ function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "HIV, if any, well controlled on steady treatment for at least 4 weeks",
+     "src": "Participants with human immunodeficiency virus (HIV) infection must have well controlled HIV",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis B, if any, treated for at least 4 weeks with no virus found",
+     "src": "Participants who are hepatitis B surface antigen (HBsAg) positive are eligible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis C, if any, with no virus found",
+     "src": "Participants with a history of Hepatitis C virus (HCV) infection are eligible",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A gut problem or surgery that could affect absorbing the study drug",
+     "src": "Has gastrointestinal malabsorption, a surgical procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart, blood vessel or stroke-related disease, now or before",
+     "src": "Has a history of clinically significant cardiac, cardiovascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious wound, ulcer or broken bone that isn't healing",
+     "src": "Has a serious nonhealing wound, ulcer, or bone fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needs treatment by pill or IV",
+     "src": "Has an active infection(s) requiring systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV with a history of Kaposi sarcoma or Castleman disease",
+     "src": "HIV-infected participants with a history of Kaposi",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or was treated in the last 2 years",
+     "src": "Known additional malignancy that is progressing",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      2
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active spread to the brain or its lining",
+     "src": "Has known active central nervous system (CNS) metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "A stem cell or organ transplant",
+     "src": "Has a history of stem cell/solid organ transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not recovered from major surgery",
+     "src": "Has not adequately recovered from major surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT03435796": {
+   "groups": [
+    "lymphoma",
+    "myeloma",
+    "leukemia"
+   ],
+   "short": "Long-term follow-up after gene-modified T-cell (CAR-T) therapy in a BMS study",
+   "summary": "Follows people for many years after they got gene-modified T-cell therapy (like CAR-T) in an earlier Celgene, Juno or BMS study, to check long-term safety and how well it worked. No new treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had at least one gene-modified T-cell infusion in an earlier Celgene, Juno, BMS or partner study, and finished or left that study",
+     "src": "Received at least one gene-modified (GM) T-cell infusion",
+     "test": [
+      "b03_prior_cart",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to have had gene-modified T-cell therapy, like CAR-T, in an earlier study."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and sign the consent (or assent) form",
+     "src": "Must understand and voluntarily sign an Informed Consent Form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules set out in the study plan",
+     "src": "Other protocol-defined inclusion/exclusion criteria apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT06311578": {
+   "groups": [
+    "advanced_solid",
+    "lung_cancer"
+   ],
+   "short": "JNJ-87704916, a cancer-killing virus injected into tumours",
+   "summary": "An early study of JNJ-87704916, a virus made to infect and kill cancer cells, injected straight into a tumour, alone or with the immunotherapy cetrelimab or another PD-1 drug. It looks for a safe dose. Everyone gets the study treatment.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Part 1: an advanced solid tumour with no standard treatments left; Part 2: non-small cell lung cancer that is advanced or has spread",
+     "src": "For Part 1: Individuals with a diagnosis of advanced or metastatic solid tumor",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "new": false,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need advanced cancer that has already been treated."
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be injected",
+     "src": "Have at least 1 injectable tumor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern cooperative oncology group (ECOG) performance status of grade 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "A negative pregnancy test, if you could become pregnant",
+     "src": "A participant who can have children must have a negative pregnancy test",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Thyroid blood tests in the normal range (thyroid pills are OK)",
+     "src": "Thyroid function laboratory values within normal range",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer in the brain or spinal cord, like a brain tumour or spread (some exceptions)",
+     "src": "Active disease involvement of the CNS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious herpes infections, now or before (like in the eye or brain), or herpes needing ongoing antiviral pills",
+     "src": "Prior history of, or active, significant herpetic infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection treated with antibiotics, antifungals or antivirals in the last 7 days, or long-term use of them",
+     "src": "Active infection or condition that requires treatment with systemic anti-infective agents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An organ or stem cell transplant",
+     "src": "History of solid organ or hematologic stem cell transplantation",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV or another immune deficiency",
+     "src": "Known positive test result for human immunodeficiency virus (HIV)",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to protein medicines, or a serious drug allergy (like anaphylaxis)",
+     "src": "History of allergy to protein-based therapies",
+     "test": null
+    }
+   ]
+  },
+  "NCT06551142": {
+   "groups": [
+    "advanced_solid"
+   ],
+   "short": "Ris-Rez (GSK5764227) alone or with other drugs for advanced solid tumours",
+   "summary": "An early study of risvutatug rezetecan (Ris-Rez), an antibody linked to a cancer drug that targets the B7-H3 marker, given alone or with chemotherapy, immunotherapy or other cancer drugs. It looks for safe doses. Everyone gets the study drug.",
+   "kind": "Tests a new medicine (early safety study)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Male or female participants at least 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A solid tumour that is advanced or has spread, of a type the study is looking for",
+     "src": "Participants with histologically confirmed advanced/metastatic solid tumors, as defined",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need cancer that is present now; this study isn't for people with no sign of cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Phase 1a: a solid tumour that is advanced or has spread",
+     "src": "Participants with advanced/metastatic solid tumors.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Study drug alone: cancer grew on, or you couldn't tolerate, all standard treatments",
+     "src": "For monotherapy dose escalation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "With other drugs: no more than 3 earlier drug treatments for advanced cancer",
+     "src": "For combination dose escalation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Has at least 1 target lesion per RECIST 1.1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Has an ECOG performance status of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Organ function within the study's limits (checked at screening)",
+     "src": "Has adequate organ function.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A stored tumour sample, where available",
+     "src": "Where available, participants should provide a formalin fixed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Side effects from earlier treatment that haven't settled to mild",
+     "src": "Has ongoing adverse reaction(s) from prior therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment aimed at B7-H3 (like I-DXd, orlotamab or enoblituzumab)",
+     "src": "Prior treatment with orlotamab, enoblituzumab, I-Dxd",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain tumour or brain spread, unless it causes no symptoms, has been stable 4 weeks and needs no steroids; spinal cord pressure",
+     "src": "Primary brain tumor or evidence of brain metastasis",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart rhythm test problems:",
+     "src": "Any of the following cardiac examination abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT on a heart rhythm test",
+     "src": "Has QT interval, corrected for heart rate (QTc)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious irregular heartbeat or other heart rhythm test problem",
+     "src": "Evidence of current clinically significant arrhythmias",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Risks for dangerous heart rhythms, like heart failure, low potassium or a family history of long QT or sudden death",
+     "src": "Risk factors of prolonged QTc or arrhythmia events",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart pumping strength (ejection fraction) under 50%",
+     "src": "Left ventricular ejection fraction (LVEF)",
+     "test": [
+      "lvef",
+      ">=",
+      50
+     ],
+     "say": "You can't take part if your ejection fraction is under 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart or blood vessel disease, poorly controlled high blood pressure, serious bleeding or serious blood clots",
+     "src": "Has severe, uncontrolled or active CV disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonitis or lung scarring (ILD) now, or before needing high-dose steroids",
+     "src": "Participants with evidence of current ILD/non-infectious pneumonitis",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or ILD now."
+    },
+    {
+     "kind": "cant",
+     "text": "Autoimmune disease that needed whole-body treatment in the last 2 years (thyroid pills or insulin are OK)",
+     "src": "Has a history of autoimmune disease that has required systemic treatments",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Any earlier bone marrow (stem cell) or organ transplant",
+     "src": "Has any history of prior allogenic or autologous bone marrow transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer treatment in the last 28 days, or needing to keep taking it",
+     "src": "Has received prior anticancer therapy within 28 days",
+     "test": null
+    }
+   ]
+  }
+ }
+}

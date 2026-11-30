@@ -1,0 +1,5914 @@
+{
+ "batch": "b79",
+ "facts": {},
+ "trials": {
+  "NCT03747133": {
+   "groups": [
+    "gu_cancer"
+   ],
+   "short": "Precise high-dose radiation (SABR) for kidney tumours",
+   "summary": "Tests a few sessions of very precise, high-dose radiation (SABR) for kidney tumours in people who can't have surgery or choose not to. Quality of life and scans are followed for 2 years.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A solid kidney tumour 6 cm or smaller that can be treated with SABR",
+     "src": "Solid Kidney Mass (primary RCC or metastasis) amenable to SABR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney tumour diagnosed by biopsy or by scans",
+     "src": "Histological or radiological diagnosis of renal tumor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Surgery is too risky for you, or you chose not to have it",
+     "src": "Inoperable: High risk for surgery or declined surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about for at least part of the day (ECOG 0 to 3)",
+     "src": "ECOG performance status of 0-3",
+     "test": [
+      "ecog",
+      "<=",
+      3
+     ],
+     "say": "You need to be out of bed or a chair for at least part of the day."
+    },
+    {
+     "kind": "cant",
+     "text": "5 or more active spots of cancer spread",
+     "src": "≥5 active metastases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer drug treatment (other than hormone therapy) in the 60 days before radiation",
+     "src": "Systemic therapy (except endocrine therapy) within 60 days prior to SABR",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past belly radiation that already gave the kidney too high a dose",
+     "src": "Prior abdominal radiotherapy with fields overlap",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure (stage 5 kidney disease)",
+     "src": "Patients with end stage renal failure",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        15
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have kidney failure (eGFR under 15 or on dialysis)."
+    },
+    {
+     "kind": "cant",
+     "text": "An inherited kidney condition: Von Hippel-Lindau disease, polycystic kidney disease, hereditary papillary kidney cancer or tuberous sclerosis",
+     "src": "Familial Syndrome: Von Hippel-Lindau disease",
+     "test": null
+    }
+   ]
+  },
+  "NCT07566156": {
+   "groups": [
+    "gu_cancer"
+   ],
+   "short": "Enfortumab vedotin plus pembrolizumab or chemoradiation for bladder cancer",
+   "summary": "For bladder cancer that has grown into the bladder muscle but not spread, compares two drugs (enfortumab vedotin and pembrolizumab) with the usual chemotherapy plus radiation. Both aim to keep the bladder.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Bladder cancer (mainly urothelial) that has grown into the bladder muscle, stage T2 to T4a, not in lymph nodes or elsewhere",
+     "src": "Has histologically confirmed initial diagnosis of muscle-invasive bladder cancer",
+     "test": [
+      "all",
+      [
+       [
+        "b02_bladder_muscle",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "cancer_spread",
+        "map",
+        {
+         "nodes": false,
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your bladder cancer has grown into the muscle but hasn't spread to lymph nodes or other parts of your body."
+    },
+    {
+     "kind": "need",
+     "text": "Tumour tissue sent to the study for staging",
+     "src": "Tissue comprising muscle-invasive urothelial cancer must be submitted",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to have, and willing to have, chemotherapy with radiation",
+     "src": "Eligible for and agree to receive chemoradiotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fit for cancer drugs and choosing to keep your bladder (including if you can't or won't have it removed)",
+     "src": "Fit for systemic therapy and elect bladder preservation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "Has Eastern Cooperative Oncology Group (ECOG) performance status of 0, 1, or 2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in lymph nodes or elsewhere, a non-urothelial type, widespread CIS, or urothelial cancer outside the bladder in the last 2 years",
+     "src": "Advanced or metastatic disease (N+, M1), non-urothelial carcinoma",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "nodes": false,
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your cancer has spread to lymph nodes or other parts of your body."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier cancer drugs into the body, chemoradiation or radiation for bladder cancer",
+     "src": "Has received any prior systemic treatment, chemoradiation, and/or radiation for MIBC or NMIBC",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation to the pelvis at any time, for any reason",
+     "src": "Prior pelvic radiation for any reason",
+     "test": [
+      "b01_pelvic_rt",
+      "map",
+      {
+       "pelvis": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "A bladder that doesn't work well enough",
+     "src": "Inadequate bladder function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another active cancer in the last 3 years",
+     "src": "Other active malignancies within 3 years prior to randomization",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had another cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with enfortumab vedotin (Padcev) or a similar MMAE antibody-drug",
+     "src": "Previously treated with enfortumab vedotin or other MMAE-based antibody-drug conjugates",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a PD-1 or PD-L1 immunotherapy, like pembrolizumab or nivolumab",
+     "src": "Previously treated with a PD(L)-1 inhibitor",
+     "test": [
+      "prior_io",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a PD-1 or PD-L1 immunotherapy drug."
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that isn't under control",
+     "src": "Uncontrolled diabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking antibiotic, antiviral or antifungal medicine for an active infection when the study starts (preventive use is OK)",
+     "src": "Currently receiving systemic antimicrobial treatment for active infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B or C, or HIV",
+     "src": "Known active hepatitis B, active hepatitis C, or human immunodeficiency virus (HIV) infection",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "hiv",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have active hepatitis B or C, or HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery (general anesthetic and over a day in hospital) in the last 4 weeks",
+     "src": "Received major surgery (defined as requiring general anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergy to an ingredient of enfortumab vedotin",
+     "src": "Known severe (≥ Grade 3) hypersensitivity to any enfortumab vedotin excipient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An inherited condition that makes you very sensitive to radiation, like ataxia telangiectasia",
+     "src": "Known genetic disorders associated with radiosensitivity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active inflammation or ulcers of the cornea (front of the eye)",
+     "src": "Active keratitis or corneal ulcerations",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that needed treatment through the body in the last 2 years",
+     "src": "History of autoimmune disease that has required systemic treatment in the past 2 years",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Lung scarring (idiopathic pulmonary fibrosis), organizing pneumonia, or pneumonitis (lung inflammation), now or before",
+     "src": "History of idiopathic pulmonary fibrosis, organizing pneumonia",
+     "test": [
+      "b05_lung_scar",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had lung scarring or pneumonitis."
+    },
+    {
+     "kind": "cant",
+     "text": "An organ transplant or a stem cell transplant from a donor",
+     "src": "Prior allogeneic stem cell or solid organ transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had an organ transplant or a stem cell transplant from a donor."
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the last 30 days",
+     "src": "Received a live attenuated vaccine within 30 days",
+     "test": null
+    }
+   ]
+  },
+  "NCT07277270": {
+   "groups": [
+    "gi_cancer",
+    "prostate_cancer",
+    "advanced_solid"
+   ],
+   "short": "GSK5764227 with standard treatment for bowel or prostate cancer",
+   "summary": "An early study of a new antibody-drug (GSK5764227) that carries a toxin to cancer cells. It is given with standard treatment to people with advanced bowel cancer or prostate cancer, to check safety and early signs it works.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1), with no decline in the 2 weeks before starting",
+     "src": "Has an ECOG performance status of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Organs working well enough (checked with blood tests)",
+     "src": "Has adequate organ function.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cohort A only: bowel cancer (adenocarcinoma of the colon or rectum) that can't be removed by surgery or has spread",
+     "src": "Has histologically confirmed unresectable adenocarcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cohort B only: prostate cancer (adenocarcinoma) confirmed by biopsy or cell test",
+     "src": "Histologically or cytologically confirmed adenocarcinoma of the prostate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that grew or needed treatment in the last 2 years (some skin cancers and removed early cancers are OK)",
+     "src": "Has a malignancy (except disease under study) that has progressed or required active treatment within the past 24 months",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      2
+     ],
+     "say": "You can't take part if you needed treatment for another cancer in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the 28 days before starting",
+     "src": "Has had any major surgery within 28 days prior to first dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious bleeding, or a strong tendency to bleed, in the last month",
+     "src": "Has clinically significant bleeding symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious infection in the 4 weeks before starting",
+     "src": "Has serious infection within 4 weeks prior to the first dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to the brain or spinal cord that isn't treated or has grown",
+     "src": "Has untreated brain or central nervous system (CNS) metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "treated": true,
+       "untreated": false,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain hasn't been treated or is growing."
+    },
+    {
+     "kind": "cant",
+     "text": "Lung inflammation (pneumonitis) or interstitial lung disease now, or in the past if it needed high-dose steroids",
+     "src": "Any evidence of current interstitial lung disease (ILD) or pneumonitis",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": null,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have lung inflammation (pneumonitis) or interstitial lung disease now."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that needed treatment through the body in the last 2 years",
+     "src": "Has a history of autoimmune disease that has required systemic treatments",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Immune-weakening medicine in the last 30 days or needed long term (low-dose prednisone, 10 mg a day or less, is OK)",
+     "src": "Has received immunosuppressive agents within 30 days prior to first dose",
+     "test": [
+      "b14_immune_med",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system."
+    }
+   ]
+  },
+  "NCT03844399": {
+   "groups": [
+    "gi_cancer",
+    "gu_cancer"
+   ],
+   "short": "3D ultrasound to guide liver or kidney tumour treatment and biopsy",
+   "summary": "Adds 3D ultrasound images during a planned liver or kidney tumour ablation or biopsy, to see if it helps guide the needle. The procedure itself is standard care.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Booked for a standard liver or kidney tumour ablation or biopsy",
+     "src": "Patients who are scheduled for standard care liver or kidney ablation or biopsy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No exclusions are listed",
+     "src": "None",
+     "test": null
+    }
+   ]
+  },
+  "NCT06521710": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Nerve graft during robotic prostate surgery to protect erections",
+   "summary": "Tests adding a nerve graft during robotic prostate removal for high-risk prostate cancer, to see if it is safe and helps men recover erections within a year.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having robotic prostate removal for high-risk cancer that hasn't spread (Gleason 8+, PSA 20+, or past the prostate on MRI)",
+     "src": "Patients undergoing standard of care robotic radical prostatectomy for high-risk localized prostate cancer",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your prostate cancer hasn't spread to other parts of your body."
+    },
+    {
+     "kind": "need",
+     "text": "Good erections before surgery (IIEF score 17 or higher)",
+     "src": "Patients must have preoperative erectile function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier surgery in the pelvis",
+     "src": "Patients with previous pelvic surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the pelvis",
+     "src": "Patients with previous pelvic radiotherapy",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier focal therapy for prostate cancer (treating only part of the prostate)",
+     "src": "Patient with previous focal therapy for prostate cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18 when diagnosed",
+     "src": "Patients aged \\< 18 years at diagnosis",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you were under 18 when diagnosed."
+    },
+    {
+     "kind": "cant",
+     "text": "Not legally able to make your own decisions",
+     "src": "Legally incapable patients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to fill in questionnaires, with no one to help",
+     "src": "Patients who are unable to complete questionnaires",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having surgery for another cancer at the same time",
+     "src": "Patients undergoing a concomitant cancer surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An existing nerve or brain disease",
+     "src": "Patients with pre-existing neurologic disease",
+     "test": null
+    }
+   ]
+  },
+  "NCT07483658": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Shorter radiation schedule when prostate cancer returns after surgery",
+   "summary": "For prostate cancer that comes back after prostate removal (the PSA rises), compares the usual 25 sessions of radiation to the prostate area and pelvis with a shorter 20-session schedule.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy",
+     "src": "Histologically confirmed prostate adenocarcinoma.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Had your prostate removed, and your PSA is now 0.2 or higher",
+     "src": "Prior radical prostatectomy with detectable PSA",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "none": false,
+         "radiation": false,
+         "surgery": true,
+         "both": true
+        }
+       ],
+       [
+        "b02_psa",
+        ">=",
+        0.2
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had your prostate removed and your PSA is now at least 0.2."
+    },
+    {
+     "kind": "need",
+     "text": "No cancer spread to distant parts of the body on scans",
+     "src": "No evidence of distant metastasis",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "metastatic": false,
+       "local": true,
+       "nodes": true
+      }
+     ],
+     "say": "You can only take part if your cancer hasn't spread beyond the pelvis."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that came back in lymph nodes in the pelvis is OK",
+     "src": "Patient with Nodal recurrence within the pelvis are eligible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "ECOG performance status 0-2.",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Kidney, liver and blood tests within the study's limits",
+     "src": "Adequate baseline renal, hepatic, and hematologic function.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the pelvis",
+     "src": "Prior pelvic radiotherapy.",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "A visible tumour that came back in the prostate area on scans",
+     "src": "Macroscopic local relapse on imaging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that has spread to distant parts of the body",
+     "src": "Presence of metastatic disease.",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "metastatic": false,
+       "local": true,
+       "nodes": true
+      }
+     ],
+     "say": "You can't take part if your cancer has spread beyond the pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "Active inflammatory bowel disease or another gut condition that radiation could make worse",
+     "src": "Active inflammatory bowel disease or other GI conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that aren't under control",
+     "src": "Uncontrolled comorbidities affecting study participation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier cancer drug treatment for the returned cancer (hormone therapy started in the last 6 months is OK)",
+     "src": "Prior systemic therapy for recurrent prostate cancer",
+     "test": null
+    }
+   ]
+  },
+  "NCT03908684": {
+   "groups": [
+    "prostate_cancer",
+    "head_neck_cancer",
+    "gi_cancer"
+   ],
+   "short": "Ultrasound to spot early response to radiation for 3 cancers",
+   "summary": "Takes extra ultrasound scans during radiation treatment for prostate, rectal or head and neck cancer, to find out whether ultrasound can show early on how well the cancer is responding.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate, rectal, or head and neck cancer that hasn't been treated yet and will be treated with radiation",
+     "src": "Histologically or cytologically confirmed prostate, rectum and head and neck carcinoma",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "remission": false,
+         "progressed": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer hasn't been treated yet."
+    },
+    {
+     "kind": "need",
+     "text": "Tumour that can be measured on ultrasound or MRI",
+     "src": "Measurable disease by ultrasound, or MRI performed within 28 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Co-operative Oncology Group (ECOG) Performance Status of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 6 months",
+     "src": "Life expectancy of at least 6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood, liver and kidney tests within the study's limits",
+     "src": "Adequate bone marrow, liver and renal function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and sign the consent form",
+     "src": "Patients should have the ability to understand and the willingness to sign",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy, radiation or major surgery in the last 4 weeks, or side effects from earlier treatment that haven't settled",
+     "src": "Chemotherapy, radiotherapy, or major surgery within 4 weeks prior to registering",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting any other study medicine",
+     "src": "Receiving any other investigational agents",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're getting a study medicine in another trial."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to the brain",
+     "src": "Known brain metastases",
+     "test": [
+      "brain_mets",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if cancer has spread to your brain."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergic reactions to similar substances",
+     "src": "History of allergic reactions attributed to compounds of similar chemical",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have radiation, like earlier radiation to the same area, active collagen vascular disease, or an inherited radiation sensitivity",
+     "src": "Contraindications to radiotherapy such as but not limited to",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious infection that needs antibiotic, antifungal or antiviral medicine",
+     "src": "Any clinically serious infections requiring systemic anti-bacterial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another illness that isn't under control, like an active infection, heart failure with symptoms, unstable angina or a heart rhythm problem",
+     "src": "Uncontrolled intercurrent illness including",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health or life situation that would make it hard to follow the study",
+     "src": "Psychiatric illness/social situations that would limit compliance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active seizure disorder, substance use, or another condition that could interfere with the study",
+     "src": "History of active ongoing seizure disorder, substance abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any unstable condition that could affect your safety in the study",
+     "src": "Any condition that is unstable or could jeopardize the safety",
+     "test": null
+    }
+   ]
+  },
+  "NCT04901702": {
+   "groups": [
+    "childhood_cancer",
+    "sarcoma"
+   ],
+   "short": "Onivyde combinations for returning solid tumours in young people",
+   "summary": "For children and young adults whose solid tumour (including Ewing sarcoma) came back or didn't respond to treatment, tests Onivyde (a form of irinotecan) combined with either talazoparib or temozolomide. The first part finds safe doses; the second checks how well it works in Ewing sarcoma.",
+   "kind": "Tests new combinations of cancer medicines",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Older than 12 months and younger than 30 years",
+     "src": "Patients must be \\> 12 months and \\< 30 years at the time of enrollment",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">",
+        1
+       ],
+       [
+        "age",
+        "<",
+        30
+       ]
+      ]
+     ],
+     "say": "You need to be older than 1 and younger than 30."
+    },
+    {
+     "kind": "need",
+     "text": "Phase I: a solid tumour outside the brain and spine that came back or didn't respond, and can't be cured (confirmed by biopsy)",
+     "src": "Patients with refractory or recurrent non-central nervous system (CNS) solid tumors",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "new": false,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if the cancer came back or kept growing after treatment."
+    },
+    {
+     "kind": "need",
+     "text": "Phase II: Ewing sarcoma that came back or kept growing during or after first treatment",
+     "src": "Patients with refractory or recurrent Ewing sarcoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Phase II: Ewing sarcoma with an EWSR1 gene rearrangement found at diagnosis",
+     "src": "Patients must have a histologic diagnosis of Ewing sarcoma with EWSR1- FLI1 translocation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that can be measured or tracked on scans or tests",
+     "src": "Patients must have either measurable or evaluable disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least part of the day (Karnofsky or Lansky score over 50); a wheelchair counts",
+     "src": "Performance level: Karnofsky \\> 50%",
+     "test": [
+      "b89_lansky",
+      ">",
+      50
+     ],
+     "say": "You need to be up and about for at least part of the day, even if in a wheelchair."
+    },
+    {
+     "kind": "need",
+     "text": "Phase I: earlier irinotecan, temozolomide, or a PARP inhibitor other than talazoparib is OK",
+     "src": "Phase I Patients who have received prior therapy with an irinotecan-based",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Phase II: had first treatment and now at first relapse or not responding",
+     "src": "Patients should have received first line therapy and developed either refractory or recurrent disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood counts within the study's limits (neutrophils, platelets without recent transfusion, hemoglobin)",
+     "src": "Must have adequate organ and bone marrow function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Phase I: cancer in the bone marrow is OK if transfusions still work",
+     "src": "patients with solid tumors metastatic to bone marrow or with bone marrow hypocellularity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney function within the study's limits",
+     "src": "Adequate renal function defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Liver tests within the study's limits",
+     "src": "Adequate liver function defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not short of breath at rest, with normal oxygen levels",
+     "src": "Adequate pulmonary function defined as no evidence of dyspnea at rest",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Recovered from side effects of earlier treatment",
+     "src": "Patients must have fully recovered from the acute toxic effects",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No chemotherapy that lowers blood counts in the last 3 weeks (8 weeks after a very high-dose treatment)",
+     "src": "Myelosuppressive chemotherapy: Patient has not received myelosuppressive chemotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Enough time since blood-count boosting shots, biologic drugs and antibody drugs",
+     "src": "Hematopoietic growth factors: At least 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 7 days since a biologic cancer drug",
+     "src": "Biologic (anti-neoplastic agent): At least 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 28 days (or 3 half-lives) since an antibody drug",
+     "src": "Monoclonal antibodies: At least 3 half-lives",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 weeks since radiation (6 weeks after radiation to the brain and spine, MIBG treatment or large bone marrow areas)",
+     "src": "Radiotherapy: At least 2 weeks must have elapsed since any irradiation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Girls and women who have started periods: a negative pregnancy test",
+     "src": "Female participant who is post-menarchal must have a negative urine or serum pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use effective birth control during the study",
+     "src": "Female or male participant of reproductive potential must agree to use effective contraceptive",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breast-feeding women will not be entered on this study",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to avoid donating sperm or eggs during and after the study",
+     "src": "Male and female participants must agree not to donate sperm or eggs",
+     "test": null
+    }
+   ]
+  },
+  "NCT07535905": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Tamoxifen to speed testosterone recovery after hormone therapy",
+   "summary": "For men who finished hormone therapy (ADT) as part of treatment to cure prostate cancer, tests whether tamoxifen pills help testosterone come back faster. Some people get no extra treatment for comparison.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "At least 18 years of age;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with prostate cancer, and able to understand the study and sign consent",
+     "src": "Ability to understand the purposes and risks of the trial",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Finished 6 months or 18 to 36 months of hormone therapy (ADT) given to cure the cancer, with no more ADT since the last shot wore off",
+     "src": "Patient received ADT for a duration of either 6 or 18-36 months",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "never": false,
+         "resistant": false,
+         "past": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've finished hormone therapy given to cure your prostate cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Testosterone still very low (under 1.7 nmol/L) in the 6 weeks before joining",
+     "src": "Have effectively castrated testosterone",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "ECOG Performance status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "cant",
+     "text": "Certain CYP2D6 gene types, or regularly taking a medicine that blocks CYP2D6",
+     "src": "Harbouring certain CYP2D6 alleles",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a blood clot in a vein or the lungs",
+     "src": "History of blood clots (venous thromboembolism or pulmonary embolism);",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a stroke or mini-stroke (TIA)",
+     "src": "History of stroke or transient ischemic attack (TIA);",
+     "test": [
+      "stroke_months",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had a stroke or mini-stroke."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver tests outside the study's limits in the last 120 days, or other liver disease",
+     "src": "Reduced liver function within last 120 days prior to enrolment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval on a heart tracing (ECG)",
+     "src": "Baseline QT/QTc \\> 500ms;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an SSRI antidepressant, like paroxetine, sertraline or escitalopram",
+     "src": "Active therapy with selective serotonin reuptake inhibitor (SSRI) antidepressants",
+     "test": [
+      "b11_antidep",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take an SSRI antidepressant."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking warfarin or a similar blood thinner",
+     "src": "Active therapy with coumarin-type anticoagulants;",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "warfarin": false,
+       "xa": true,
+       "dabigatran": true,
+       "heparin": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take warfarin or acenocoumarol."
+    },
+    {
+     "kind": "cant",
+     "text": "Getting chemotherapy now",
+     "src": "Active therapy with cytotoxic agents;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an aromatase inhibitor, like letrozole or anastrozole",
+     "src": "Active therapy with aromatase inhibitors;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another invasive cancer in the last 5 years (basal or squamous skin cancer is OK)",
+     "src": "Other invasive malignancy within the last 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had another cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A study or unapproved medicine in the 3 months before joining",
+     "src": "Treatment with a non-approved or experimental drug during the 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An inherited problem digesting galactose or lactose",
+     "src": "Patients known to have one of the following hereditary illnesses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious condition that could affect the study or your safety",
+     "src": "Any other significant concomitant disease or condition",
+     "test": null
+    }
+   ]
+  },
+  "NCT06072911": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Recovery of bladder control, sex life and fitness after prostate surgery",
+   "summary": "Follows men having prostate removal surgery to see how bladder control, sexual function and fitness recover. Some people also get a 12-week pelvic floor or general exercise program.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed with prostate cancer (stage I to IV)",
+     "src": "have a diagnosis of prostate cancer (stage I to IV);",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Booked for surgery to remove the prostate (any method)",
+     "src": "be scheduled for a prostatectomy surgery",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "surgery": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're booked for prostate removal surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do at least mild physical activity (checked with a health questionnaire)",
+     "src": "have no restriction to participate in at least mild levels of physical activity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speak and understand English",
+     "src": "speak and understand English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak and understand English."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "adult: 18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "For the optional exercise part: able to commit to a 12-week program",
+     "src": "optional exercise component: willing and able to commit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that affects bladder control, like a nerve disease",
+     "src": "have any medical conditions that may interfere with continence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't do exercise testing or training",
+     "src": "have any contraindications to exercise testing or training;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent changes to a medicine for bladder leaks, like Myrbetriq",
+     "src": "have recent (\\>6 months) modifications to any medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No regular access to the internet and a smart device or computer",
+     "src": "do not have regular access to the internet",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't have a smartphone or computer with internet you can use."
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a pelvic floor program with a physiotherapist",
+     "src": "are already receiving a pelvic floor exercise program",
+     "test": null
+    }
+   ]
+  },
+  "NCT05214937": {
+   "groups": [
+    "prostate_cancer",
+    "cancer_general"
+   ],
+   "short": "Coaching to sit less for men after prostate cancer",
+   "summary": "For men with prostate cancer who sit a lot, tests 6 coaching sessions with a movement specialist plus a Fitbit, compared with a Fitbit and public health information alone.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "\\>= 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer that is only in the prostate area, or has spread but causes no symptoms",
+     "src": "Diagnosed with localized or asymptomatic metastatic primary prostate cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not having radiation or chemotherapy right now",
+     "src": "Not currently undergoing radiation or chemotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Good English",
+     "src": "Proficient in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and speak English well."
+    },
+    {
+     "kind": "need",
+     "text": "Less than 150 minutes a week of moderate or hard exercise",
+     "src": "Not physically active (self report",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Sitting more than 8 hours a day",
+     "src": "Self-report \\>8 hours of daily sedentary behaviour",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Thinking about or getting ready to become more active (checked with a questionnaire)",
+     "src": "In the contemplation or preparation stage for motivational readiness",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Access to a smartphone, tablet or computer",
+     "src": "Access to a smartphone, tablet, or computer",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need a smartphone, tablet or computer you can use."
+    },
+    {
+     "kind": "need",
+     "text": "No heart problem that makes exercise unsafe (like unstable angina, a rhythm problem, heart failure or a narrow aortic valve)",
+     "src": "No cardiac contraindications",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "OK from your family doctor or nurse practitioner, if needed",
+     "src": "Medical clearance from a primary health care provider",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in Canada",
+     "src": "Currently residing in Canada",
+     "test": [
+      "b44_canada",
+      "is",
+      "yes"
+     ],
+     "say": "You need to live in Canada."
+    },
+    {
+     "kind": "cant",
+     "text": "Not planning to live in Canada for the next 12 months",
+     "src": "Not planning to live in Canada for the next 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that stops you walking, like severe knee or hip arthritis",
+     "src": "A medical condition that prohibits walking",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another invasive cancer now (non-melanoma skin cancer is OK)",
+     "src": "Presence of other primary or recurrent invasive cancer",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have another cancer now."
+    },
+    {
+     "kind": "cant",
+     "text": "A fall in the last 12 months",
+     "src": "Have had a prior fall within the last 12-months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using a walking aid, like a cane or walker",
+     "src": "Use a gait aid device",
+     "test": null
+    }
+   ]
+  },
+  "NCT07302763": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "PET scans with several tracers for advanced prostate cancer",
+   "summary": "For prostate cancer that has spread and kept growing despite hormone therapy and pills like enzalutamide, does PET scans with different tracers at four times to see how each spot of cancer responds to treatment.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Male at birth, age 18 or older",
+     "src": "Assign male at birth, any gender ≥ 18 years old;",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "age",
+        ">=",
+        18
+       ]
+      ]
+     ],
+     "say": "You need to be male at birth and at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy or cell test",
+     "src": "Histologically or cytologically proven adenocarcinoma of the prostate;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 active spots of cancer spread on a bone scan or CT scan",
+     "src": "Metastatic disease documented by at least 3 metastatic active lesions",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has spread."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that grew while on hormone therapy and on a pill like abiraterone, enzalutamide, apalutamide or darolutamide",
+     "src": "CRPC \\& post-androgen receptor pathway inhibitor (ARPI)",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "never": false,
+         "controlled": false,
+         "resistant": true
+        }
+       ],
+       [
+        "b02_arpi",
+        "map",
+        {
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer grew during hormone therapy and you've taken a pill like abiraterone or enzalutamide."
+    },
+    {
+     "kind": "need",
+     "text": "Able to have taxane chemotherapy or PSMA radioligand therapy next, and able to sign consent and follow the study",
+     "src": "Eligible for taxane chemotherapy or PSMA-radioligand therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spots counted must meet size rules (a bone spot treated with radiation doesn't count)",
+     "src": "Metastatic lesions on imaging are defined either",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The scan showing 3 spots must be done after the PSA rose, or at least 90 days after the last treatment started",
+     "src": "The reference imaging (scan with 3 metastases) confirming eligibility",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer (not skin, but including melanoma) diagnosed in the past 5 years",
+     "src": "Another non-cutaneous malignancy or melanoma diagnosed in the past 5 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had another cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in a randomized trial now where you don't know your group",
+     "src": "Currently under a randomized controlled trial with unknown allocation",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another treatment study right now."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that would stop you doing the study procedures",
+     "src": "Any disease or condition limiting the patient's capacity",
+     "test": null
+    }
+   ]
+  },
+  "NCT05327647": {
+   "groups": [
+    "gu_cancer"
+   ],
+   "short": "Bicalutamide added to BCG for early bladder cancer in men",
+   "summary": "For men with bladder cancer only in the bladder lining who are starting BCG treatment into the bladder, tests whether adding bicalutamide pills (a hormone blocker) helps. Others get BCG alone.",
+   "kind": "Tests adding a medicine to standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Male, age 18 or older",
+     "src": "Males, age 18 or greater.",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "age",
+        ">=",
+        18
+       ]
+      ]
+     ],
+     "say": "You need to be male and at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Bladder cancer (urothelial) only in the bladder lining, not the muscle, confirmed by biopsy",
+     "src": "Patients with histologically confirmed non-muscle invasive urothelial carcinoma.",
+     "test": [
+      "all",
+      [
+       [
+        "b02_bladder_muscle",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your bladder cancer hasn't grown into the bladder muscle."
+    },
+    {
+     "kind": "need",
+     "text": "Your urologist has recommended a starting course of BCG into the bladder",
+     "src": "Patients have been recommended for a course of intravesical BCG induction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A single dose of chemotherapy into the bladder right after surgery is OK",
+     "src": "Patients who received gemcitabine, epirubicin or mitomycin C instillations",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If your partner could get pregnant: willing to use 2 kinds of birth control",
+     "src": "Patients with partners of child-bearing potential must agree",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A starting course of BCG in the last 5 years",
+     "src": "Patients who have received induction BCG therapy within the last 5 years",
+     "test": [
+      "b02_bcg",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had BCG in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or hospital stay for heart failure in the last 12 months, or an unstable heart condition",
+     "src": "Patients with a history of myocardial infarction or hospital admission for heart failure",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        12
+       ],
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false,
+         "1-3m": false,
+         "3-12m": false,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or a hospital stay for heart failure in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that stays over 160 despite medicine",
+     "src": "Patients who have uncontrolled hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease with liver tests over twice the normal limit",
+     "src": "Patients with a history of liver disease whose hepatic enzymes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low testosterone, taking testosterone, or prostate cancer or another disease treated with hormone medicine (finasteride or dutasteride is OK)",
+     "src": "Patients with clinical hypogonadism, those on androgen replacement therapy",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "never": true,
+         "controlled": false,
+         "resistant": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on hormone therapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Other cancer treatment now or soon that could shorten your life or change your bladder cancer plan",
+     "src": "Patients who have cancer treatment ongoing or planned in the near future",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study medicine in the 2 weeks before joining",
+     "src": "Patients taking an investigational drug within 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking or planning to take warfarin (Coumadin)",
+     "src": "Patients receiving or planning to receive coumadin therapy",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "warfarin": false,
+       "xa": true,
+       "dabigatran": true,
+       "heparin": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take warfarin (Coumadin)."
+    }
+   ]
+  },
+  "NCT06200974": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Studying how high-dose-rate brachytherapy works on prostate cancer",
+   "summary": "For men with lower-risk prostate cancer having high-dose-rate brachytherapy (temporary internal radiation) as their only treatment, collects samples and scans to study how the treatment affects the tumour and the immune system.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Favourable or intermediate-risk prostate cancer, and expected to live at least 10 more years",
+     "src": "Favorable risk and intermediate-risk prostate cancer with estimated life expectancy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer only in the prostate (stage T1c to T2b), PSA under 20 and Gleason under 8",
+     "src": "Clinical stage T1c-T2b, PSA \\< 20, Gleason \\< 8",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "nodes": false,
+         "metastatic": false
+        }
+       ],
+       [
+        "b02_psa",
+        "<",
+        20
+       ],
+       [
+        "b02_gleason",
+        "map",
+        {
+         "gg4": false,
+         "gg5": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer is only in the prostate, your PSA is under 20 and your Gleason score is under 8."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "ECOG 0-1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Low-tier intermediate risk: one intermediate risk factor (Gleason 3+4 with PSA under 10, or Gleason 6 with PSA 10 to 20)",
+     "src": "Low tier intermediate-risk prostate cancer is defined by",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Extensive favourable risk: stage T1c to T2a, PSA under 10, Gleason 6, cancer in half or more of biopsy cores, high PSA density",
+     "src": "Extensive favorable-risk disease is defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Some other intermediate-risk cases, as the team decides",
+     "src": "Selected intermediate risk patients not defined above",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No hormone therapy (ADT)",
+     "src": "No androgen deprivation therapy (ADT)",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": true,
+       "controlled": false,
+       "resistant": false
+      }
+     ],
+     "say": "You can only take part if you're not on hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent for the study",
+     "src": "Signed study specific informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier surgery to remove the prostate",
+     "src": "Prior radical surgery for carcinoma of the prostate,",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "radiation": true,
+       "surgery": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had your prostate removed."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the pelvis",
+     "src": "Prior pelvic radiation",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier chemotherapy for prostate cancer",
+     "src": "Prior chemotherapy for prostate cancer,",
+     "test": [
+      "prior_chemo",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had chemotherapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Fear of tight spaces, or unable to have an MRI",
+     "src": "Claustrophobic or unable to undergo MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have a general anesthetic, can't pause a blood thinner for a day, or a condition that makes radiation unsafe (like scleroderma or IBD)",
+     "src": "Patients unsuitable for general anesthesia",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have inflammatory bowel disease."
+    }
+   ]
+  },
+  "NCT07213674": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Xaluritamig plus abiraterone for advanced prostate cancer",
+   "summary": "For prostate cancer that has spread and kept growing despite hormone therapy and one pill like enzalutamide, but before chemotherapy for this stage, compares a new immune medicine (xaluritamig) plus abiraterone with the doctor's choice of docetaxel, cabazitaxel or abiraterone.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Signed consent before any study steps",
+     "src": "Participant has provided informed consent before initiation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years (or ≥ legal age within the country",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy, with no mixed types like neuroendocrine",
+     "src": "Participant must have histological, pathological, and/or cytological confirmation of adenocarcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Castration-resistant prostate cancer with at least one spot of spread on a recent scan",
+     "src": "Metastatic castration-resistant prostate cancer (mCRPC) with ≥ 1 metastatic lesion",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": true,
+         "never": false,
+         "controlled": false
+        }
+       ],
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your prostate cancer has spread and kept growing during hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that is growing now (rising PSA, growing tumours, or new bone spots)",
+     "src": "Evidence of progressive disease (PD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Testicles removed or on hormone therapy now, with very low testosterone",
+     "src": "Participants must have had prior orchiectomy and/or ongoing androgen-deprivation therapy",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": false
+      }
+     ],
+     "say": "You need to be on hormone therapy, or have had your testicles removed."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew on exactly one of enzalutamide, apalutamide or darolutamide",
+     "src": "Prior disease progression on 1, and only 1, androgen receptor pathway inhibitor",
+     "test": [
+      "b02_arpi",
+      "map",
+      {
+       "none": false,
+       "more": false
+      }
+     ],
+     "say": "You can only take part if your cancer grew on one (and only one) of enzalutamide, apalutamide or darolutamide."
+    },
+    {
+     "kind": "need",
+     "text": "For cabazitaxel: no more than 6 cycles of docetaxel earlier, when the cancer still responded to hormone therapy",
+     "src": "Participants intended to receive cabazitaxel must have previously received",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status (PS) of 0 or 1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Organs working well enough (checked with blood tests)",
+     "src": "Adequate organ function.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that has ever spread to the brain or spinal cord",
+     "src": "Participants with a history of central nervous system (CNS) metastases.",
+     "test": [
+      "brain_mets",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if cancer has ever spread to your brain."
+    },
+    {
+     "kind": "cant",
+     "text": "Side effects from earlier cancer treatment that haven't settled (hair loss or stable, controlled effects may be OK)",
+     "src": "Unresolved toxicities from prior antitumor therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment aimed at STEAP1",
+     "src": "Prior six transmembrane epithelial antigen of the prostate 1 (STEAP1)-targeted therapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that grew on abiraterone, or abiraterone side effects you couldn't handle",
+     "src": "Prior disease progression on or intolerance to abiraterone.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any chemotherapy after the cancer became castration-resistant, or more than 6 cycles of docetaxel before that",
+     "src": "Prior treatment with any chemotherapy regimen in the mCRPC setting",
+     "test": [
+      "prior_chemo",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had chemotherapy after your cancer stopped responding to hormone therapy."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer treatment, immunotherapy or a study medicine in the 4 weeks before starting (2 weeks for pills like enzalutamide; hormone shots are OK)",
+     "src": "Any anticancer therapy, immunotherapy, or investigational agent within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radioligand therapy (like Pluvicto) in the last 8 weeks",
+     "src": "Prior radioligand therapy (RLT) within 8 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radium-223 (Xofigo) in the last 2 months",
+     "src": "Prior radionuclide therapy (radium-223) within 2 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation for symptom relief in the last 2 weeks, or side effects from it that haven't settled",
+     "src": "Prior palliative radiotherapy within 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting other cancer treatments at the same time, like chemotherapy, enzalutamide-type pills, immunotherapy, Pluvicto, PARP inhibitors or study drugs",
+     "src": "Concurrent cytotoxic chemotherapy, ARPI, immunotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the 4 weeks before starting",
+     "src": "Treatment with live and live-attenuated vaccines within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a CD3-directed medicine (a T-cell engager)",
+     "src": "Prior CD3-directed therapy.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07611110": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "AZD2265 radioactive medicine after Pluvicto for advanced prostate cancer",
+   "summary": "For prostate cancer that has spread and kept growing after hormone pills, chemotherapy and Pluvicto, compares a new radioactive medicine (AZD2265, actinium-225) with standard treatments like cabazitaxel, a hormone pill or radium-223.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "≥ 18 years of age.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma)",
+     "src": "Diagnosis of adenocarcinoma of prostate.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Testicles removed or on hormone therapy now, with very low testosterone",
+     "src": "Must have had prior orchiectomy and/or ongoing ADT",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": false
+      }
+     ],
+     "say": "You need to be on hormone therapy, or have had your testicles removed."
+    },
+    {
+     "kind": "need",
+     "text": "Castration-resistant cancer that has spread and grew after your latest treatment, with a spot that scans can track",
+     "src": "Progressive mCRPC following the most recent treatment",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": true,
+         "never": false,
+         "controlled": false
+        }
+       ],
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your prostate cancer has spread and kept growing during hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 cycles of a PSMA radioactive medicine like Pluvicto (lutetium-177)",
+     "src": "Previously treated with at least 2 cycles of PSMA-directed",
+     "test": [
+      "all",
+      [
+       [
+        "b02_lu_psma",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had Pluvicto or a similar PSMA radioactive medicine."
+    },
+    {
+     "kind": "need",
+     "text": "At least one course of docetaxel or cabazitaxel chemotherapy",
+     "src": "Previously treated with at least 1 taxane-based chemotherapy regimen",
+     "test": [
+      "b02_taxane",
+      "map",
+      {
+       "none": false
+      }
+     ],
+     "say": "You need to have had docetaxel or cabazitaxel."
+    },
+    {
+     "kind": "need",
+     "text": "At least one hormone pill like abiraterone, enzalutamide, apalutamide or darolutamide",
+     "src": "Previously treated with at least 1 ARPI",
+     "test": [
+      "b02_arpi",
+      "map",
+      {
+       "none": false
+      }
+     ],
+     "say": "You need to have taken abiraterone, enzalutamide, apalutamide or darolutamide."
+    },
+    {
+     "kind": "need",
+     "text": "A PSMA PET scan that shows the cancer",
+     "src": "Positive PSMA PET/CT scans",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "ECOG performance status of 0 to 2.",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Organs and bone marrow working well enough (checked with blood tests)",
+     "src": "Adequate organ and bone marrow function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing not to father a child or donate sperm during the study and for 6 months after",
+     "src": "Participants must not father children or donate sperm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use a condom with all partners during the study and for 6 months after",
+     "src": "Participants must use a condom from signing ICF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with an alpha-emitting targeted radioactive medicine (radium-223 is OK)",
+     "src": "Prior treatment with an α-emitting molecular targeted therapeutic radioconjugate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that grew on Pluvicto-type treatment before the third dose",
+     "src": "Progression on PSMA-directed β-emitting radioconjugate prior to the administration of Cycle 3.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 6 cycles of Pluvicto-type treatment",
+     "src": "Receipt of \\> 6 cycles of PSMA-directed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the past (some exceptions)",
+     "src": "History of another primary malignancy, with exceptions.",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had another cancer, unless the study team says it's an allowed exception."
+    },
+    {
+     "kind": "cant",
+     "text": "Ongoing moderate or worse side effects from earlier cancer treatment (some exceptions)",
+     "src": "Persistent toxicities (CTCAE Grade ≥ 2)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pressure on the spinal cord, or cancer in the brain, unless it causes no symptoms, is stable and hasn't needed steroids for 4 weeks",
+     "src": "Spinal cord compression or brain metastases unless asymptomatic",
+     "test": [
+      "all",
+      [
+       [
+        "brain_mets",
+        "map",
+        {
+         "no": true,
+         "active": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious changes on a heart tracing (ECG), with some exceptions",
+     "src": "Clinically significant ECG abnormalities",
+     "test": null
+    }
+   ]
+  },
+  "NCT06136650": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Opevesostat versus a second hormone pill for advanced prostate cancer",
+   "summary": "For prostate cancer that has spread and grew after one hormone pill like enzalutamide or abiraterone, compares a new pill (opevesostat, taken with steroid pills) with switching to the other pill, abiraterone or enzalutamide.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy, with no small cell type",
+     "src": "Have histologically or cytologically confirmed adenocarcinoma of the prostate without small cell histology",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew while on hormone therapy (or after testicle removal) in the 6 months before screening",
+     "src": "Has prostate cancer progression while receiving androgen deprivation therapy",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": true,
+         "never": false,
+         "controlled": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer grew while you were on hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that has spread to distant parts of the body (bones or other organs) on scans",
+     "src": "Has current evidence of distant metastatic disease (M1 disease)",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": false
+      }
+     ],
+     "say": "You can only take part if your cancer has spread."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew after at least 8 weeks on one hormone pill like abiraterone or enzalutamide (up to 6 cycles of earlier docetaxel is OK)",
+     "src": "Has disease that progressed during or after treatment with one next-generation hormonal agent",
+     "test": [
+      "b02_arpi",
+      "map",
+      {
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you've taken abiraterone, enzalutamide, apalutamide or darolutamide."
+    },
+    {
+     "kind": "need",
+     "text": "Had a PARP inhibitor (like olaparib), or it wasn't suitable, or you chose not to",
+     "src": "Has had prior treatment with poly (ADP-ribose) polymerase inhibitor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On hormone therapy now, with very low testosterone",
+     "src": "Has ongoing androgen deprivation therapy (ADT)",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": false
+      }
+     ],
+     "say": "You need to be on hormone therapy, or have had your testicles removed."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Has an eastern clinical oncology group (ECOG) performance status of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Organs working well enough (checked with blood tests)",
+     "src": "Has adequate organ function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A new biopsy of tumour tissue for the study",
+     "src": "Has provided tumor tissue from a fresh core or excisional biopsy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis B is OK if treated for at least 4 weeks and the virus can't be detected",
+     "src": "Participants who are hepatitis B surface antigen (HBsAg) positive are eligible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Past hepatitis C is OK if the virus can't be detected",
+     "src": "Participants with history of hepatitis C virus (HCV) infection are eligible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Recovered from side effects of earlier cancer treatment (some mild ones are OK)",
+     "src": "Participants who have adverse event (AEs) due to previous anticancer therapies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you have HIV: well controlled on HIV medicine",
+     "src": "Human immunodeficiency virus (HIV)-infected participants must have well controlled HIV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach or bowel condition (that could affect taking pills)",
+     "src": "Has presence of gastrointestinal condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to swallow capsules or tablets",
+     "src": "Is unable to swallow capsules/tablets",
+     "test": [
+      "b89_swallow",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "A pituitary gland problem, now or before",
+     "src": "Has history of pituitary dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that is poorly controlled",
+     "src": "Has poorly controlled diabetes mellitus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Potassium or sodium levels that are clearly off",
+     "src": "Has clinically significant abnormal serum potassium or sodium level",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure (top number under 110), or high blood pressure that isn't controlled",
+     "src": "Hypotension: systolic blood pressure (BP)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active or unstable heart or blood vessel disease, including blood clots",
+     "src": "Has a history of active or unstable cardio/cerebrovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long QT syndrome in you or your family",
+     "src": "History or family history of long QTc syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure in the last 6 months, or a condition that makes seizures more likely",
+     "src": "Has a history of seizure(s) within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart rhythm problems from the lower heart, or a severe heart block without a pacemaker",
+     "src": "Has a history of clinically significant ventricular arrhythmias",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Docetaxel or cabazitaxel after the cancer became castration-resistant",
+     "src": "Has received a taxane-based chemotherapy for metastatic castration-resistant prostate cancer",
+     "test": [
+      "b02_taxane",
+      "map",
+      {
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you've had docetaxel or cabazitaxel after your cancer stopped responding to hormone therapy."
+    },
+    {
+     "kind": "cant",
+     "text": "Not recovered from major surgery",
+     "src": "Has not adequately recovered from major surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain seizure medicines (like carbamazepine or phenytoin)",
+     "src": "Is currently being treated with Cytochrome P450 (CYP450)-inducing antiepileptic drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thyroid medicine dose that has changed a lot in the last 6 months",
+     "src": "Participants on an unstable dose of thyroid hormone therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation in the 2 weeks before starting, or radiation side effects needing steroids",
+     "src": "Receives prior radiotherapy within 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer drugs, including study drugs, in the 4 weeks before starting",
+     "src": "Receives prior systemic anticancer therapy including investigational agents within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Certain medicines that interact strongly (CYP3A4 inducers or P-gp inhibitors) in the last 2 weeks",
+     "src": "Has systemic use of strong Cytochrome P450 3A4 (CYP3A4) inducers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A targeted cancer pill or hormone pill like enzalutamide in the 4 weeks before starting",
+     "src": "Has received prior targeted small molecule therapy or NHA treatment within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the 30 days before starting",
+     "src": "Received a live or live-attenuated vaccine within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study medicine or study device in the last 4 weeks",
+     "src": "Has received an investigational agent or has used an investigational device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to any of the study medicines or steroids",
+     "src": "Has known hypersensitivity to the components or excipients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bone scan so full of cancer that new spots couldn't be seen (a \"superscan\")",
+     "src": "Has a \"superscan\" bone scan",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that grew or needed treatment in the last 3 years",
+     "src": "Has known additional malignancy that is progressing or has required active treatment within the past 3 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you needed treatment for another cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system, or immune-weakening medicine or steroids over 10 mg of prednisone a day in the last 7 days",
+     "src": "Diagnosis of immunodeficiency or is receiving chronic systemic steroid therapy",
+     "test": [
+      "all",
+      [
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer in the brain or its lining (treated spots that are stable and off steroids are OK)",
+     "src": "Has known active central nervous system (CNS) metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "treated": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "An active autoimmune disease that needed treatment through the body in the last 2 years (replacement hormones are OK)",
+     "src": "Has active autoimmune disease that has required systemic treatment in the past 2 years",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection that needs treatment through the body",
+     "src": "Active infection requiring systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B and hepatitis C at the same time",
+     "src": "Has concurrent active Hepatitis B virus and Hepatitis C virus infection",
+     "test": null
+    }
+   ]
+  },
+  "NCT07570979": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "INR731 pill, alone or with a hormone pill, for advanced prostate cancer",
+   "summary": "An early study of a new pill (INR731) for prostate cancer that has spread, given alone or with enzalutamide or abiraterone, to find a safe dose and early signs it works.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "An Eastern Cooperative Oncology Group (ECOG) Performance Status (PS) ≤2.",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy; a small neuroendocrine part is OK",
+     "src": "Participants must have histological and/or cytological confirmation of adenocarcinoma of the prostate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one spot of cancer spread on a recent CT, MRI or bone scan",
+     "src": "At least 1 metastatic lesion",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has spread."
+    },
+    {
+     "kind": "need",
+     "text": "Very low testosterone level",
+     "src": "Patients must have a castrate level of serum/plasma testosterone",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "never": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had hormone therapy that lowers testosterone."
+    },
+    {
+     "kind": "need",
+     "text": "Ongoing hormone therapy (shots, or testicles removed) is allowed",
+     "src": "Ongoing androgen deprivation therapy (ADT) either via orchiectomy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Castration-resistant cancer that grew on, or can't have, standard treatments (the combination part needs no earlier treatment at this stage)",
+     "src": "Participants must be mCRPC patients who have either progressed on or are not candidates for other SOC",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": true,
+         "never": false,
+         "controlled": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer kept growing during hormone therapy."
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Age \\< 18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "A prostate cancer that isn't adenocarcinoma",
+     "src": "Histological and/or cytological confirmation of non-adenocarcinoma of the prostate.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only a rising PSA, with no spread seen on scans",
+     "src": "Patients with biochemical recurrence only",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if scans show no cancer spread."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a cereblon-based degrader drug",
+     "src": "Patients previously treated with a cereblon-based degrader.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, or a weak immune system",
+     "src": "Patients who are HIV+ or immune compromised.",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines that affect heart rhythm (QT), unless you can stop them for the study",
+     "src": "Use of agents known to prolong QT interval",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study medicine in the 7 days before starting",
+     "src": "Treatment with an investigational agent within 7 days",
+     "test": null
+    }
+   ]
+  },
+  "NCT07711002": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Saruparib added to a hormone pill for spread prostate cancer",
+   "summary": "For prostate cancer that has spread but still responds to hormone therapy, after docetaxel or Lu-PSMA treatment, tests adding saruparib (a PARP inhibitor pill) to a hormone pill like enzalutamide, darolutamide or abiraterone. Some people get a placebo instead of saruparib.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participant must be ≥ 18 at the time of signing the informed consent.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy that still responds to hormone therapy",
+     "src": "Histologically documented diagnosis of prostate adenocarcinoma that is de novo or recurrent and hormone-sensitive.",
+     "test": [
+      "all",
+      [
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer still responds to hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer had spread before you started docetaxel or Lu-PSMA treatment",
+     "src": "Metastatic disease confirmed prior to initiation of previous treatment",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has spread."
+    },
+    {
+     "kind": "need",
+     "text": "Had docetaxel or Lu-PSMA treatment, with the last dose in the past 6 months",
+     "src": "Previous treatment with docetaxel (IV, Q3w)- or Lu-PSMA (IV, Q6w)",
+     "test": [
+      "all",
+      [
+       [
+        "any",
+        [
+         [
+          "b02_taxane",
+          "map",
+          {
+           "none": false
+          }
+         ],
+         [
+          "b02_lu_psma",
+          "is",
+          "yes"
+         ]
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had docetaxel or Lu-PSMA (like Pluvicto)."
+    },
+    {
+     "kind": "need",
+     "text": "On hormone shots (or testicles removed), with no sign the cancer grew, and side effects from earlier treatment settled",
+     "src": "Must be receiving ADT with a GnRH analogue",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": false,
+       "resistant": false
+      }
+     ],
+     "say": "You need to be on hormone therapy, with no sign the cancer has grown."
+    },
+    {
+     "kind": "need",
+     "text": "PSA 0.2 or higher in the 14 days before joining",
+     "src": "PSA ≥ 0.2 ng/mL within 14 days prior to randomization.",
+     "test": [
+      "b02_psa",
+      ">=",
+      0.2
+     ],
+     "say": "Your PSA needs to be at least 0.2."
+    },
+    {
+     "kind": "need",
+     "text": "Very low testosterone level",
+     "src": "Serum testosterone \\< 1.7 nmol/L or 50 ng/dL.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Radiation for symptom relief is OK if finished 2 to 4 weeks before joining",
+     "src": "Palliative radiotherapy for symptoms management will be permitted",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tumour tissue and a blood sample for the study",
+     "src": "Provision of a FFPE tumor tissue sample and a blood sample",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Known results for DNA repair gene (HRR, HRD) and PTEN testing",
+     "src": "Confirmed HRRm, HRD and PTEN status.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Organs and bone marrow working well enough (checked with blood tests)",
+     "src": "Adequate organ and bone marrow function.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 6 months",
+     "src": "Minimum life expectancy of 6 months.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Male at birth (any gender identity)",
+     "src": "Male, assigned at birth, inclusive of all gender identities.",
+     "test": [
+      "sex",
+      "is",
+      "male"
+     ],
+     "say": "You need to be male at birth."
+    },
+    {
+     "kind": "need",
+     "text": "Birth control as local rules require",
+     "src": "Contraceptive use by participants or participant partners",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent",
+     "src": "Capable of giving signed informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy or other reason you can't take saruparib or the hormone pills",
+     "src": "Hypersensitivity to saruparib, ARPI or any excipients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very low blood counts lasting more than 2 weeks, at any time",
+     "src": "Any history of persisting (\\> 2 weeks) severe cytopenia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Something that makes you likely to bleed, like a bleeding disorder, an active stomach ulcer or a bleeding stroke in the last 6 months",
+     "src": "Any known predisposition to bleeding",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "map",
+        {
+         "no": true,
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Pressure on the spinal cord, or cancer in the brain, unless it causes no symptoms and is stable",
+     "src": "Spinal cord compression or brain metastases unless asymptomatic and stable.",
+     "test": [
+      "all",
+      [
+       [
+        "brain_mets",
+        "map",
+        {
+         "no": true,
+         "active": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "MDS or AML (blood cancers), or signs of them, now or before",
+     "src": "History of MDS/AML or with features suggestive of MDS/AML",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the past (some exceptions)",
+     "src": "History of another primary malignancy, with some exceptions.",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had another cancer, unless the study team says it's an allowed exception."
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term gut condition, or trouble swallowing, that would stop the pills being absorbed",
+     "src": "Any chronic gastrointestinal diseases or conditions including inability to swallow",
+     "test": [
+      "all",
+      [
+       [
+        "b89_swallow",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures, or something that makes them likely, including passing out or a mini-stroke (TIA) in the last 12 months",
+     "src": "History of seizure or predispose to seizure",
+     "test": [
+      "all",
+      [
+       [
+        "b10_seizures",
+        "map",
+        {
+         "no": true,
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious health problem or infection that isn't under control",
+     "src": "Serious, uncontrolled medical disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery or a serious injury in the last 4 weeks, or major surgery expected during the study",
+     "src": "Major surgical procedure or significant traumatic injury within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Switched hormone pills earlier because the cancer grew (switching for other reasons is OK)",
+     "src": "Switched ARPI agent in previous treatment for mHSPC due to disease progression.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any earlier PARP inhibitor (like olaparib) or platinum chemotherapy (like carboplatin)",
+     "src": "Any prior treatment with a PARPi or platinum chemotherapy.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05404139": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Adding abiraterone and a statin to radiation for limited prostate cancer spread",
+   "summary": "For prostate cancer that has come back with a few spots of spread, everyone gets targeted radiation and hormone therapy. Some also get abiraterone for 8 to 9 months, and some get abiraterone plus atorvastatin (a cholesterol pill) for 2 years.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\> 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy",
+     "src": "Histologic diagnosis of prostate adenocarcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "ECOG performance status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that came back with 1 to 10 spots of spread in the last 6 months and still responds to hormone therapy (at most 1 seen on CT, bone scan or MRI)",
+     "src": "Stage IV castrate sensitive metachronous metastatic prostate cancer",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has spread and still responds to hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Every spot of cancer can be safely treated with radiation",
+     "src": "All sites of disease are amenable to and can be safely treated with radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You choose not to stay on hormone therapy long term",
+     "src": "Patients decline continuous use of ADT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that make hormone therapy, abiraterone or enzalutamide, or targeted radiation unsuitable (problems only with the statin are OK)",
+     "src": "Significant comorbidities rendering patient not suitable for ADT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the past 5 years that wasn't treated to cure it (non-melanoma skin and in-situ cancers are OK)",
+     "src": "History of malignancy within the past 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier cancer drug treatment for cancer that came back",
+     "src": "Prior use of salvage systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pressure on the spinal cord from the cancer",
+     "src": "Evidence of spinal cord compression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Statin group only: liver tests over 3 times the normal limit",
+     "src": "ALT/AST \\> 3 x ULN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Statin group only: myasthenia gravis, now or before",
+     "src": "History of myasthenia gravis or active myasthenia gravis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Statin group only: ocular myasthenia (affecting the eyes), now or before",
+     "src": "History of ocular myasthenia or active ocular myasthenia",
+     "test": null
+    }
+   ]
+  },
+  "NCT05582772": {
+   "groups": [
+    "prostate_cancer",
+    "cancer_general"
+   ],
+   "short": "Geriatric care and symptom check-ins for older men with advanced prostate cancer",
+   "summary": "For men 65 and older starting a hormone pill like enzalutamide or abiraterone, tests a geriatric health check with follow-up care, phone symptom monitoring by a nurse, both, or neither.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Starting a hormone pill like enzalutamide, apalutamide, darolutamide or abiraterone (or started in the last 2 weeks, or switching)",
+     "src": "Starting an ARAT or started an ARAT within 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer that has spread, or castration-resistant prostate cancer that hasn't spread",
+     "src": "Diagnosed with mPC (castration-sensitive or resistant) or nmCRPC",
+     "test": [
+      "any",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false,
+         "metastatic": true
+        }
+       ],
+       [
+        "b02_hormone",
+        "map",
+        {
+         "resistant": true,
+         "never": false,
+         "controlled": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has spread, or kept growing during hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Age 65 or older",
+     "src": "At least 65 years old",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be at least 65."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Able to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A working telephone",
+     "src": "Has a working telephone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to speak English",
+     "src": "Unable to speak English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't speak English."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe depression, or moderate to severe dementia",
+     "src": "Major neuropsychiatric abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 3 months",
+     "src": "Life expectancy \\<3 months",
+     "test": null
+    }
+   ]
+  },
+  "NCT06990880": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "GSK5458514, alone or combined, for advanced prostate cancer",
+   "summary": "An early study of a new medicine (GSK5458514) for prostate cancer that has spread and kept growing after hormone pills and chemotherapy. It first finds a safe dose, then tests it in more people.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give signed consent and follow the study rules",
+     "src": "Provide signed informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Male, age 18 or older",
+     "src": "Male participants greater than equal to",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "age",
+        ">=",
+        18
+       ]
+      ]
+     ],
+     "say": "You need to be male and at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "During the study and for 195 days after: no sperm donation, and either no sex with women or using condoms",
+     "src": "Male participants are eligible to participate if they agree to the following",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing not to donate sperm",
+     "src": "Refrain from donating sperm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not having sex with women as your usual lifestyle is OK instead of birth control",
+     "src": "Be abstinent from heterosexual intercourse",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Using a male condom (a partner who could get pregnant should also use reliable birth control)",
+     "src": "Agree to use a male condom",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy or cell test",
+     "src": "Histologically or cytologically confirmed adenocarcinoma of the prostate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer spread seen on PET, CT, MRI or a bone scan",
+     "src": "Metastatic disease diagnosed either by radiologic imaging",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has spread."
+    },
+    {
+     "kind": "need",
+     "text": "Castration-resistant (cancer grew while on hormone therapy)",
+     "src": "Castration-resistant status as per PCWG3 criteria",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "resistant": true,
+       "never": false,
+       "controlled": false
+      }
+     ],
+     "say": "You can only take part if your cancer kept growing during hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew on a hormone pill like enzalutamide or abiraterone, and on 1 or 2 courses of docetaxel or cabazitaxel",
+     "src": "Has prior novel anti-androgen receptor therapy failure",
+     "test": [
+      "all",
+      [
+       [
+        "b02_arpi",
+        "map",
+        {
+         "none": false
+        }
+       ],
+       [
+        "b02_taxane",
+        "map",
+        {
+         "none": false,
+         "more": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had a pill like enzalutamide or abiraterone and 1 or 2 courses of docetaxel or cabazitaxel."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer the study can track: a soft-tissue tumour, a rising PSA of 2 or more, or 2 or more bone spots",
+     "src": "Has (1) at least 1 soft tissue target lesion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew on your most recent cancer treatment",
+     "src": "Documented disease progression on most recent systemic anti-cancer therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Very low testosterone, with testicles removed or on hormone shots for at least 4 weeks and staying on them",
+     "src": "Have serum testosterone \\<50 ng/dL",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": false
+      }
+     ],
+     "say": "You need to be on hormone therapy, or have had your testicles removed."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1), with no decline in the 2 weeks before starting",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status \\<=1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Tumour tissue for testing (a new biopsy is preferred)",
+     "src": "Have supplied tumor tissue from a newly obtained biopsy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Organs working well enough (checked with blood tests)",
+     "src": "Participants must have adequate organ function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell, neuroendocrine or any type other than adenocarcinoma",
+     "src": "Pathological finding consistent with small cell, neuroendocrine carcinoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that has ever spread to the brain, spinal cord or their lining",
+     "src": "History of central nervous system (CNS) metastases or leptomeningeal disease.",
+     "test": [
+      "brain_mets",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if cancer has ever spread to your brain."
+    },
+    {
+     "kind": "cant",
+     "text": "Another invasive cancer in the last 5 years (OK if cured and gone for 2 years, or for some skin, early bladder or in-situ breast cancers)",
+     "src": "Diagnosis of invasive malignancy or history of invasive malignancy other than the disease under study",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had another cancer in the last 5 years, unless it's an allowed exception."
+    },
+    {
+     "kind": "cant",
+     "text": "Side effects from earlier treatment that haven't settled (some, like hair loss, are OK)",
+     "src": "Has ongoing adverse reaction(s) from prior therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that needed treatment through the body in the last 2 years (hormone replacement like thyroid pills or insulin is OK)",
+     "src": "Confirmed history or recurrent autoimmune disease",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Interstitial lung disease or pneumonitis now, or in the past if it needed steroids",
+     "src": "Has evidence of interstitial lung disease, non-infectious pneumonitis",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have lung inflammation now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer treatment or biologic drug, including immunotherapy, in the 30 days before starting",
+     "src": "Has received any anti-cancer therapy or prior systemic biologic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "PSMA radioactive treatment (like Pluvicto) in the last 2 months, unless fewer than 2 cycles",
+     "src": "Prior PSMA radionuclide therapy within 2 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier PSMA CAR-T cells or a T-cell engager aimed at prostate cancer",
+     "src": "Prior PSMA-Chimeric antigen receptor T cell therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any bone marrow, stem cell or organ transplant",
+     "src": "Has any history of prior allogenic or autologous bone marrow transplant",
+     "test": [
+      "transplant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had a bone marrow, stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to the study medicine or its ingredients",
+     "src": "Has known sensitivity to study intervention components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe nerve, brain or mental health condition (like epilepsy, dementia or major depression) that would interfere with the study",
+     "src": "History of severe neurological or psychiatric disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the 4 weeks before starting",
+     "src": "Has had any major surgery (such as craniotomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious infection in the last 4 weeks, or antibiotics for an active infection recently (preventive antibiotics are OK)",
+     "src": "Serious infections within 4 weeks prior to the first dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver enzyme (ALT) too high",
+     "src": "Has an Alanine aminotransferase (ALT) value",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bilirubin over 1.5 times the normal limit",
+     "src": "Has a total bilirubin value",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis, or liver or bile duct disease that isn't stable",
+     "src": "Has cirrhosis or current unstable liver or biliary disease",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B, or hepatitis C that isn't cured",
+     "src": "Has documented presence of Hepatitis B surface antigen (HBsAg)",
+     "test": [
+      "hepatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "A positive hepatitis C antibody test, unless a virus (RNA) test shows it's cleared",
+     "src": "Has a positive Hepatitis C virus (HCV) antibody test result",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive hepatitis C virus (RNA) test",
+     "src": "Has a positive HCV ribonucleic acid (RNA) test result",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to follow the study visits, procedures and rules",
+     "src": "Is unable to adhere to the protocol defined SoA",
+     "test": null
+    }
+   ]
+  },
+  "NCT07332455": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "First study in people of GSK5471713 for advanced prostate cancer",
+   "summary": "The first study in people of a new medicine (GSK5471713) for prostate cancer that has spread and kept growing after hormone pills and chemotherapy. It checks safety, dose and early signs it works.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Castration-resistant prostate cancer (adenocarcinoma) that has spread, confirmed by biopsy",
+     "src": "Participants with mCRPC that have histologically or cytologically confirmed adenocarcinoma",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your prostate cancer has spread."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew while on hormone therapy (ADT)",
+     "src": "Participants with mCRPC that has prostate cancer progression while on Androgen deprivation therapy",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "resistant": true,
+       "never": false,
+       "controlled": false
+      }
+     ],
+     "say": "You can only take part if your cancer kept growing during hormone therapy."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1), and expected to live at least 3 months",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status (PS) 0 or 1 and life expectancy",
+     "test": [
+      "all",
+      [
+       [
+        "ecog",
+        "<=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Had a hormone pill like enzalutamide, 1 or 2 courses of docetaxel or cabazitaxel, and all other standard treatments you could get",
+     "src": "Progression on ADT and \\>=1 prior Androgen receptor pathway inhibitors",
+     "test": [
+      "all",
+      [
+       [
+        "b02_arpi",
+        "map",
+        {
+         "none": false
+        }
+       ],
+       [
+        "b02_taxane",
+        "map",
+        {
+         "none": false,
+         "more": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had a pill like enzalutamide or abiraterone and 1 or 2 courses of docetaxel or cabazitaxel."
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell, neuroendocrine or any type other than adenocarcinoma",
+     "src": "Pathological finding consistent with small cell, neuroendocrine carcinoma of the prostate, or any histology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weak heart function or serious heart disease",
+     "src": "Impaired cardiac function or clinically significant cardiac disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical problem, like an uncontrolled infection or very abnormal lab tests",
+     "src": "Any significant medical condition, such as uncontrolled infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with an androgen receptor (AR) degrader drug",
+     "src": "Prior therapy with Androgen receptor (AR) Degrader targeted therapy.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07802704": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Risvutatug rezetecan versus standard care for advanced prostate cancer",
+   "summary": "For prostate cancer that has spread and kept growing despite hormone therapy, compares a new antibody-drug (risvutatug rezetecan) with standard care, which may include a hormone pill like enzalutamide or abiraterone.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participants ≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy or cell test",
+     "src": "Has histologically or cytologically confirmed adenocarcinoma of the prostate.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1), with no decline in the 2 weeks before joining",
+     "src": "Has an Eastern Cooperative Oncology Group (ECOG) PS of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 4 months",
+     "src": "Has a life expectancy of at least 4 months.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Organs working well enough (checked with blood tests)",
+     "src": "Has adequate organ function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell, neuroendocrine, mixed or any type other than adenocarcinoma",
+     "src": "Pathological finding consistent with small cell, neuroendocrine carcinoma of the prostate, mixed histologies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour with mismatch repair deficiency (dMMR), MSI-H or high TMB, if you can get immunotherapy for it",
+     "src": "Participants with known mismatch repair deficient (dMMR)/MSI-H/TMB-H status",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that grew or needed treatment in the last 2 years (some skin cancers and in-situ cancers are OK)",
+     "src": "Has a malignancy (except disease under study) that has progressed or required active treatment within the past 24 months",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      2
+     ],
+     "say": "You can't take part if you needed treatment for another cancer in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery, including a procedure on the prostate (a biopsy is OK), in the 28 days before joining",
+     "src": "Has undergone major surgery, including local prostate intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious bleeding, or a strong tendency to bleed, in the last month",
+     "src": "Has clinically significant bleeding symptoms or significant bleeding tendency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection that needs treatment through the body, or HIV",
+     "src": "Known active infectious diseases requiring systemic treatment or known human immunodeficiency virus",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to the brain or spinal cord that isn't treated or has grown",
+     "src": "Has untreated brain or central nervous system (CNS) metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "treated": true,
+       "untreated": false,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain hasn't been treated or is growing."
+    },
+    {
+     "kind": "cant",
+     "text": "Immune-weakening medicine in the 30 days before starting, or needing it long term",
+     "src": "Has received systemic immunosuppressive agents within 30 days",
+     "test": [
+      "b14_immune_med",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with an antibody-drug that carries a topoisomerase-1 drug, like Enhertu or Trodelvy",
+     "src": "Has received any prior therapy with an ADC with a topoisomerase 1 inhibitor",
+     "test": [
+      "b01_top1_adc",
+      "map",
+      {
+       "no": true,
+       "tdxd": false,
+       "other": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had an antibody-drug like Enhertu, Trodelvy or another one ending in -tecan."
+    }
+   ]
+  },
+  "NCT00913939": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "MRI-guided high-dose-rate brachytherapy for prostate cancer",
+   "summary": "Tests using MRI to guide the needles for high-dose-rate brachytherapy (temporary internal radiation) to the prostate. It is used either for cancer that came back after radiation, or as a boost with external radiation for higher-risk cancer.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Arm 1 only: already enrolled in a related Princess Margaret MRI biopsy study",
+     "src": "Prior enrollment of UHN 05-0641-C or UHN 12-5015-C (Arm 1)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Arm 1 only: prostate cancer that came back, confirmed by biopsy",
+     "src": "Histological evidence of recurrent prostate adenocarcinoma (Arm 1)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Arm 1 only: PSA taking more than 6 months to double",
+     "src": "PSA doubling time \\> 6 months (Arm 1)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Arm 2 only: intermediate or high-risk prostate cancer that hasn't spread",
+     "src": "Intermediate and High-risk localized prostate cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Arm 2 only: planned for external radiation plus a brachytherapy boost (with or without hormone therapy)",
+     "src": "Planned for EBRT + HDR boost",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "ECOG 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\> 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent before any study steps",
+     "src": "Informed consent: All patients must sign a document of informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to lymph nodes or other parts of the body on scans",
+     "src": "Radiological evidence of regional or distant metastases",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": false,
+       "metastatic": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to lymph nodes or other parts of your body."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI, like a pacemaker, brain aneurysm clips, shrapnel or another implant that isn't MRI-safe",
+     "src": "Contraindications to MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding disorder, or a blood thinner you can't stop briefly during brachytherapy",
+     "src": "Bleeding diathesis and anti-coagulative therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier prostate brachytherapy (seed or internal radiation)",
+     "src": "Previous prostate brachytherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arm 1 only: on hormone therapy at the time of brachytherapy",
+     "src": "Active hormonal therapy at time of brachytherapy (Arm 1)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arm 2 only: earlier radiation to the pelvis",
+     "src": "Previous pelvic radiotherapy (Arm 2)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have a probe in the rectum, have no rectum, severe hemorrhoids, or earlier bowel surgery",
+     "src": "Contraindications to endorectal coil",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Latex allergy",
+     "src": "Latex Allergy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have sedation, local anesthetic, or a spinal or epidural anesthetic",
+     "src": "Contraindications to conscious sedation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bad urinary symptoms (IPSS score over 18)",
+     "src": "IPSS \\>18",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A large gap left in the prostate from an earlier TURP",
+     "src": "Large TURP defect",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A TURP in the past 6 months",
+     "src": "TURP within the past 6 months",
+     "test": [
+      "b02_turp",
+      "map",
+      {
+       "no": true,
+       "earlier": true
+      }
+     ],
+     "say": "You can't take part if you had a TURP in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Arm 2, whole-gland treatment only: prostate larger than 80 cc",
+     "src": "Prostate gland size \\>80cc",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ulcerative colitis or lupus (SLE), unless your doctor decides the benefit outweighs the risk",
+     "src": "History of Ulcerative Colitis and SLE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that makes this procedure unsuitable, as the study doctor decides",
+     "src": "Other medical conditions deemed by the PI",
+     "test": null
+    }
+   ]
+  },
+  "NCT05946213": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "5-session SBRT versus usual radiation for high-risk prostate cancer",
+   "summary": "For high-risk prostate cancer that hasn't spread beyond the pelvic lymph nodes, compares 5 sessions of very precise radiation (SBRT) over 2 weeks with the usual 20 to 45 sessions over 4 to 9 weeks.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy or cell test",
+     "src": "Pathologically (histologically or cytologically) proven diagnosis of adenocarcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "High-risk cancer: tumour just outside the prostate (T3), PSA over 20 before hormone therapy, Gleason 8 to 10, or a pelvic node 1 cm or larger",
+     "src": "High-risk disease defined as having at least one or more of the following",
+     "test": [
+      "any",
+      [
+       [
+        "b02_gleason",
+        "map",
+        {
+         "gg4": true,
+         "gg5": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your prostate cancer is high-risk."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate smaller than 100 cc before hormone therapy",
+     "src": "Prostate gland volume less than 100 cc",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No cancer spread beyond the pelvic lymph nodes on scans",
+     "src": "No definitive clinical or radiologic evidence of metastatic disease outside of the pelvic nodes",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": true,
+       "metastatic": false
+      }
+     ],
+     "say": "You can only take part if your cancer hasn't spread beyond the pelvic lymph nodes."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>= 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) Performance Status of 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "No earlier radiation to the same area",
+     "src": "No prior radiotherapy to the region of the study cancer",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can only take part if you haven't had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "need",
+     "text": "No earlier surgery to remove the prostate",
+     "src": "No prior radical prostatectomy",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "radiation": true,
+       "surgery": false,
+       "both": false
+      }
+     ],
+     "say": "You can only take part if you haven't had your prostate removed."
+    },
+    {
+     "kind": "need",
+     "text": "No earlier focal or ablation treatment of the prostate, like HIFU, laser, freezing (cryotherapy) or photodynamic therapy",
+     "src": "No prior ablative or focal therapy to the prostate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hormone therapy already started is OK only if it began within 185 days before joining",
+     "src": "Prior pharmacologic androgen ablation for prostate cancer is allowed only if",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to have a prostate MRI",
+     "src": "No contraindication to prostate MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to have an MRI."
+    },
+    {
+     "kind": "need",
+     "text": "If also in the NRG-GU009 trial: enrolled in this trial before radiation planning",
+     "src": "Patients enrolled in NRG-GU009 must be enrolled in NRG-GU013",
+     "test": null
+    }
+   ]
+  },
+  "NCT02573636": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Tumour gene markers to predict hormone therapy results in prostate cancer",
+   "summary": "For men with high-risk prostate cancer whose PSA rose again after radiation and who start hormone shots, studies whether two tumour gene changes (TMPRSS2-ERG and PTEN) predict how well the treatment works.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Tumour stage T3a or higher (grown outside the prostate)",
+     "src": "T3a +",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "PSA over 20",
+     "src": "PSA \\> 20",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gleason score 8 or higher",
+     "src": "Gleason 8 or higher",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to care for yourself (Karnofsky score 70 or higher)",
+     "src": "Karnofsky performance status ≥ 70.",
+     "test": [
+      "any",
+      [
+       [
+        "ecog",
+        "<=",
+        1
+       ],
+       [
+        "all",
+        [
+         [
+          "ecog",
+          "<=",
+          2
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be able to care for yourself, even if you can't do normal work."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent for the study",
+     "src": "Signed study-specific informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT03594760": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "PSMA PET scan patterns to predict prostate cancer growth and response",
+   "summary": "For men with prostate cancer whose doctor at CHUM has asked for a PSMA PET scan, studies whether computer analysis of the scans can predict how the cancer will grow and respond to treatment.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer followed and treated at CHUM, with a PSMA PET scan requested by your CHUM doctor",
+     "src": "Patients with prostate cancer, being followed and treated at CHUM",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fear of tight spaces, or unable to finish the scan",
+     "src": "Claustrophobia/inability to complete imaging procedure.",
+     "test": null
+    }
+   ]
+  },
+  "NCT03650595": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "MRI-guided laser treatment of part of the prostate for early prostate cancer",
+   "summary": "For men with low or intermediate-risk prostate cancer on one side of the prostate, tests using MRI to guide a laser that heats and destroys just the tumour area. Results are checked with MRI and biopsy.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 80",
+     "src": "Men 40-80 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       80
+      ]
+     ],
+     "say": "You need to be between 40 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "Low or intermediate-risk prostate cancer confirmed by biopsy (Gleason 7 or lower)",
+     "src": "Histologically proven low-intermediate risk prostate carcinoma",
+     "test": [
+      "b02_gleason",
+      "map",
+      {
+       "gg1": true,
+       "gg2": true,
+       "gg3": true,
+       "gg4": false,
+       "gg5": false
+      }
+     ],
+     "say": "You can only take part if your Gleason score is 7 or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer only in the prostate (stage T1c or T2)",
+     "src": "Prostate cancer clinical stage T1c and T2",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": true,
+         "nodes": false,
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer is only in the prostate."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer seen on MRI, or mapped by biopsy, in one side of the prostate only",
+     "src": "MR site suspicious for cancer or cancer mapped to one lobe",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tumour on MRI smaller than 20 mm",
+     "src": "Size of MR visible tumor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The spot seen on MRI matches where the biopsy found cancer",
+     "src": "Suspicious site on Prostate MRI must coincide with sector positive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "PSA under 15",
+     "src": "Prostate specific antigen (PSA) level \\<15 ng/mL",
+     "test": [
+      "b02_psa",
+      "<",
+      15
+     ],
+     "say": "Your PSA needs to be under 15."
+    },
+    {
+     "kind": "need",
+     "text": "Fill in urinary and sexual health questionnaires before the procedure",
+     "src": "IPSS, ICIQ-UI-SF, IIEF complete prior to procedure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 10 years, based on your other health conditions",
+     "src": "Life expectancy of greater than 10 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fit enough for focal prostate treatment",
+     "src": "Medically unfit for focal therapy of the prostate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling or unable to give consent",
+     "src": "Patients who are unwilling or unable to give informed consent;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any hormone therapy that lowers testosterone, now or before",
+     "src": "Patients who have received androgen suppression therapy",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": true,
+       "controlled": false,
+       "resistant": false,
+       "past": false
+      }
+     ],
+     "say": "You can't take part if you've had hormone therapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy for prostate cancer, now or before",
+     "src": "Patients who have received or are receiving chemotherapy for prostate carcinoma;",
+     "test": [
+      "prior_chemo",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had chemotherapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Any earlier prostate surgery or procedure, including TURP, HIFU, freezing (cryotherapy) or any treatment meant to cure the cancer",
+     "src": "Patients previously treated with surgery to the prostate",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "none": true,
+         "radiation": true,
+         "surgery": false,
+         "both": false
+        }
+       ],
+       [
+        "b02_turp",
+        "map",
+        {
+         "no": true,
+         "recent": false,
+         "earlier": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had prostate surgery, including a TURP or laser procedure."
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation for prostate cancer or to the pelvis",
+     "src": "Patients who have undergone radiation therapy for prostate cancer or to the pelvis",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition, illness or surgery that could confuse the results or add risk, like serious heart problems or allergies",
+     "src": "Any condition, or history of illness or surgery that, in the opinion of the Investigator, might confound",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of not following medical treatment or advice",
+     "src": "Patients with a history of noncompliance with medical therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling or unable to fill in the questionnaires",
+     "src": "Patients who are unwilling or unable to complete the patient self-assessment questionnaires",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Prostate inflammation, a nerve-related bladder problem, a urinary infection, or another problem peeing normally",
+     "src": "Chronic or acute prostatitis, neurogenic bladder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another clinical study, or a study treatment, in the past 90 days",
+     "src": "Patients who have participated in a clinical study",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another treatment study now."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI, like a pacemaker, hip replacement, severe fear of tight spaces, brain aneurysm clip or MRI dye allergy",
+     "src": "Patients with contraindication to MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that the study doctor thinks would add risk",
+     "src": "Any condition, or history of illness that, in the opinion of the investigator will confound",
+     "test": null
+    }
+   ]
+  },
+  "NCT03861507": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Doppler ultrasound to see needles during prostate brachytherapy",
+   "summary": "During planned high-dose-rate brachytherapy (temporary internal radiation) to the prostate, tests a gentle vibration on the needle plus Doppler ultrasound to help doctors see where each needle is.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Male, age 18 or older",
+     "src": "Male, aged 18 years or older",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "age",
+        ">=",
+        18
+       ]
+      ]
+     ],
+     "say": "You need to be male and at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give written consent",
+     "src": "Willing to provide written consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer confirmed on an earlier biopsy",
+     "src": "Pathologically confirmed prostate cancer on previous biopsy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Suitable for, and agreeing to, high-dose-rate brachytherapy as your standard treatment",
+     "src": "Suitable for and consenting to high-dose-rate brachytherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the prostate",
+     "src": "Previous radiotherapy to the prostate",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate."
+    }
+   ]
+  },
+  "NCT04004312": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "One session of precise radiation (SBRT) for lower-risk prostate cancer",
+   "summary": "For low or favourable intermediate-risk prostate cancer, tests giving radiation in a single very precise high-dose session (SBRT), after a gel spacer is placed between the prostate and rectum to protect the bowel.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy, only in the prostate (T1 to T2b), with Gleason 6 or 3+4 (or 4+3 with PSA under 10)",
+     "src": "Histologically proven adenocarcinoma of the prostate.",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "local": true,
+         "nodes": false,
+         "metastatic": false
+        }
+       ],
+       [
+        "b02_gleason",
+        "map",
+        {
+         "gg1": true,
+         "gg2": true,
+         "gg4": false,
+         "gg5": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer is only in the prostate and your Gleason score is 7 or lower."
+    },
+    {
+     "kind": "need",
+     "text": "A PSA test in the last 30 days under 15 (under 10 for Gleason 4+3), taken well after stopping finasteride or dutasteride",
+     "src": "Recent PSA under 15 ng/dL",
+     "test": [
+      "b02_psa",
+      "<",
+      15
+     ],
+     "say": "Your PSA needs to be under 15."
+    },
+    {
+     "kind": "need",
+     "text": "Mild urinary symptoms (IPSS under 16) and a prostate smaller than 80 cc",
+     "src": "International Prostate Symptom Score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (Zubrod 0 or 1)",
+     "src": "Zubrod Performance Status 0-1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>: 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent before joining",
+     "src": "Patient must be able to provide study-specific informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Choosing another treatment, like surgery, or active surveillance",
+     "src": "Patients who opt to receive another treatment modality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another invasive cancer or blood cancer, unless free of it for 5 years (non-melanoma skin and in-situ cancers are OK, except bladder)",
+     "src": "Prior or concurrent invasive malignancy (except non-melanomatous skin cancer)",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had another cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to distant parts of the body",
+     "src": "Evidence of distant metastases",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": true,
+       "metastatic": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to other parts of your body."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in nearby lymph nodes",
+     "src": "Regional lymph node involvement",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to lymph nodes."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier prostate removal, freezing (cryotherapy) or HIFU, pelvic radiation, brachytherapy, testicle removal, or any hormone therapy",
+     "src": "Previous radical surgery (prostatectomy), cryosurgery, or HIFU",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "none": true,
+         "surgery": false,
+         "radiation": false,
+         "both": false
+        }
+       ],
+       [
+        "b02_hormone",
+        "map",
+        {
+         "never": true,
+         "controlled": false,
+         "resistant": false,
+         "past": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had prostate surgery, pelvic radiation or hormone therapy."
+    },
+    {
+     "kind": "cant",
+     "text": "Finasteride in the 30 days before joining",
+     "src": "Use of finasteride within 30 days prior to registration.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dutasteride in the 90 days before joining",
+     "src": "Use of dutasteride within 90 days prior to registration.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy for prostate cancer, now or before",
+     "src": "Previous or concurrent cytotoxic chemotherapy for prostate cancer",
+     "test": [
+      "prior_chemo",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had chemotherapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina, or a hospital stay for heart failure, in the last 6 months",
+     "src": "Unstable angina and/or congestive heart failure requiring hospitalization",
+     "test": [
+      "all",
+      [
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false,
+         "1-3m": false,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you were in hospital for heart failure in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A major (transmural) heart attack in the last 6 months",
+     "src": "Transmural myocardial infarction within the last 6 months",
+     "test": [
+      "any",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a major heart attack in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection needing IV antibiotics or antifungals when you join",
+     "src": "Acute bacterial or fungal infection requiring intravenous antibiotics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A COPD flare-up or other lung illness needing a hospital stay when you join",
+     "src": "Chronic obstructive pulmonary disease exacerbation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver failure causing jaundice or clotting problems (blood thinners are OK)",
+     "src": "Hepatic insufficiency resulting in clinical jaundice",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "AIDS",
+     "src": "Acquired Immune Deficiency Syndrome (AIDS)",
+     "test": [
+      "any",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have AIDS."
+    }
+   ]
+  },
+  "NCT04100174": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Targeted brachytherapy boost with precise radiation for prostate cancer",
+   "summary": "For prostate cancer planned for external radiation plus a brachytherapy boost, compares the usual approach with a short course of very precise radiation (SBRT) plus a brachytherapy boost aimed only at the tumour, to see if it causes fewer urinary problems.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer confirmed by biopsy, planned for external radiation plus a high-dose-rate brachytherapy boost to cure it",
+     "src": "Histological diagnosis of prostate cancer planned for curative-intent HDR brachytherapy boost",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "ECOG 0-1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Not too many other health problems (Charlson score 4 or less)",
+     "src": "Charlson Comorbidity Index ≤ 4",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tumour visible on scans, taking up less than half the prostate, and matching the biopsy",
+     "src": "Imaging visible disease encompassing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No exclusions are listed",
+     "src": "Exclusion - none",
+     "test": null
+    }
+   ]
+  },
+  "NCT04249154": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "Shorter radiation plus hormone shots after prostate surgery",
+   "summary": "For men who had their prostate removed and have high-risk features or a rising PSA, tests a shorter, higher-dose course of radiation to the prostate area together with hormone shots (Eligard).",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "After-surgery group: high-risk features after prostate removal (like positive margins or Gleason over 7), no lymph node spread, and PSA under 0.4",
+     "src": "Histologically proven high risk (any of the following risk factors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Salvage group: PSA rising twice in a row after prostate removal, no lymph node spread, and PSA under 2.0",
+     "src": "Histologically proven adenocarcinoma after a radical prostatectomy with pathologically negative lymph nodes",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A bone scan showing no spread to the bones",
+     "src": "Negative bone metastases proven by bone scan.",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_spread",
+        "map",
+        {
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer hasn't spread to other parts of your body."
+    },
+    {
+     "kind": "need",
+     "text": "A medical history and physical exam (including a rectal exam) in the 90 days before joining",
+     "src": "History and physical examination (including digital rectal exam)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood counts within the study's limits",
+     "src": "Adequate marrow reserve defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Liver tests (AST or ALT) under twice the normal limit",
+     "src": "AST or ALT \\<2 x the upper limit of normal",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "PSA and testosterone tests in the month before joining, and age 18 or older",
+     "src": "PSA and testosterone levels within one month of registration",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (Zubrod 0 or 1)",
+     "src": "Zubrod Performance Status 0-1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent for the study",
+     "src": "Patients must sign a study-specific consent form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any earlier hormone therapy that lowers testosterone",
+     "src": "Previous exposure to androgen deprivation",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": true,
+       "controlled": false,
+       "resistant": false,
+       "past": false
+      }
+     ],
+     "say": "You can't take part if you've had hormone therapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy before or after prostate surgery",
+     "src": "Chemotherapy before or after prostatectomy",
+     "test": [
+      "prior_chemo",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had chemotherapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the pelvis",
+     "src": "Prior pelvic radiotherapy",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer, unless free of it for more than 5 years (non-melanoma skin cancer is OK)",
+     "src": "Previous malignancies (except non-melanomatous skin cancer) unless disease-free",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had another cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe, active health problem that makes the study treatments unsafe",
+     "src": "Severe, active medical condition that makes the use of any of the therapies",
+     "test": null
+    }
+   ]
+  },
+  "NCT04654338": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "One SABR session plus one brachytherapy session for lower-risk prostate cancer",
+   "summary": "For low or favourable intermediate-risk prostate cancer, tests treating it with just two radiation sessions: one very precise external radiation session (SABR) and one MRI-guided high-dose-rate brachytherapy session.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy",
+     "src": "Histologically confirmed diagnosis of adenocarcinoma of the prostate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low or favourable intermediate risk: Gleason 6 or 3+4, PSA 20 or lower, stage T1 to T2c, and cancer in no more than half the biopsy cores",
+     "src": "Favorable risk disease defined as either",
+     "test": [
+      "all",
+      [
+       [
+        "b02_gleason",
+        "map",
+        {
+         "gg1": true,
+         "gg2": true,
+         "gg3": false,
+         "gg4": false,
+         "gg5": false
+        }
+       ],
+       [
+        "b02_psa",
+        "<=",
+        20
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your Gleason score is 6 or 3 + 4 and your PSA is 20 or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Prostate smaller than 60 cc",
+     "src": "Prostate volume \\< 60 cc",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to have an MRI",
+     "src": "Ability to undergo MR imaging",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to have an MRI."
+    },
+    {
+     "kind": "need",
+     "text": "Written consent",
+     "src": "Provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to lymph nodes or other parts of the body",
+     "src": "Documented nodal or distant metastases",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": false,
+       "metastatic": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to lymph nodes or other parts of your body."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the pelvis",
+     "src": "Previous pelvic radiotherapy",
+     "test": [
+      "b02_prostate_tx",
+      "map",
+      {
+       "none": true,
+       "surgery": true,
+       "radiation": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "An earlier TURP, prostate removal or HIFU",
+     "src": "Previous transurethral resection of prostate, previous prostatectomy or HIFU",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "none": true,
+         "radiation": true,
+         "surgery": false,
+         "both": false
+        }
+       ],
+       [
+        "b02_turp",
+        "map",
+        {
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had your prostate removed."
+    },
+    {
+     "kind": "cant",
+     "text": "Hormone therapy that lowers testosterone (finasteride or dutasteride is OK)",
+     "src": "Use of androgen deprivation therapy.",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": true,
+       "controlled": false,
+       "resistant": false
+      }
+     ],
+     "say": "You can't take part if you're on hormone therapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Bad urinary symptoms (IPSS score over 15)",
+     "src": "Poor baseline urinary function defined as International Prostate Symptom Score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes prostate radiation unsafe, like connective tissue disease or inflammatory bowel disease",
+     "src": "Contra-indication to radical prostate radiotherapy",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have inflammatory bowel disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that make a general anesthetic unsafe",
+     "src": "Significant medical co-morbidity rendering patient unsuitable for general anaesthesia",
+     "test": null
+    }
+   ]
+  },
+  "NCT04861415": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "SBRT versus usual radiation after a brachytherapy boost for prostate cancer",
+   "summary": "For prostate cancer treated with high-dose-rate brachytherapy, compares adding a short course of very precise radiation (SBRT) with the usual longer course of external radiation.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Consent for treatment and the study",
+     "src": "Informed consent for treatment and study participation completed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Prostate cancer (adenocarcinoma) confirmed by biopsy",
+     "src": "Pathologically proven diagnosis of prostate adenocarcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "ECOG Performance Status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "No earlier pelvic radiation, brachytherapy, freezing (cryotherapy), HIFU, TURP or prostate removal",
+     "src": "No prior history of pelvic radiotherapy, brachytherapy, cryosurgery, HIFU, TURP or radical prostatectomy",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "none": true,
+         "surgery": false,
+         "radiation": false,
+         "both": false
+        }
+       ],
+       [
+        "b02_turp",
+        "map",
+        {
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you haven't had prostate surgery or radiation to your prostate or pelvis."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to lymph nodes or other parts of the body on scans",
+     "src": "Presence of nodal or distant metastasis on staging MRI",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": false,
+       "metastatic": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to lymph nodes or other parts of your body."
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy planned after radiation",
+     "src": "Plan for adjuvant chemotherapy post-radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious health problems or another reason brachytherapy isn't safe",
+     "src": "Serious medical comorbidities or other contraindications to HDR brachytherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory bowel disease (Crohn's or colitis)",
+     "src": "Presence of inflammatory bowel disease",
+     "test": [
+      "b13_ibd_type",
+      "map",
+      {
+       "crohns": false,
+       "uc": false,
+       "ibdu": false,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you have inflammatory bowel disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue disease that makes radiation unsafe",
+     "src": "Presence of connective tissue disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fit for a general or spinal anesthetic",
+     "src": "Medically unfit for general/spinal anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to fill in questionnaires",
+     "src": "Unable or unwilling to complete questionnaires",
+     "test": null
+    }
+   ]
+  },
+  "NCT04895839": {
+   "groups": [
+    "prostate_cancer",
+    "cancer_general"
+   ],
+   "short": "Online wellness program for men with prostate cancer",
+   "summary": "Tests a 6-month online program (the Prostate Cancer Patient Empowerment Program) of daily emails, videos, exercise and life-skills coaching to improve mental health, fitness and quality of life.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Have had prostate cancer",
+     "src": "History of a prostate cancer diagnosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Safe to exercise and do strength training (some people need a doctor's OK)",
+     "src": "Safe to exercise and do strength training",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An email account, or willing to set one up",
+     "src": "Existing (or willingness to create) email account",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to read emails or text messages every day",
+     "src": "Willingness to access and use daily email and/or text messages",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to click links and watch YouTube videos",
+     "src": "Ability to follow website links to watch YouTube videos",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Understand and speak English",
+     "src": "Ability to understand and speak English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to understand and speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light to moderate physical activity",
+     "src": "Ability to participate in low to moderate levels of physical activity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to fill in online surveys over 2 years, plus a weekly one for 6 months",
+     "src": "Ability and willingness to fill out an online survey",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 2 years",
+     "src": "Deemed to have an expected survival greater than 2 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fit for light exercise (like a heart attack or stroke in the last year) without your doctor's OK",
+     "src": "Patients deemed unfit to participate in low level exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No internet, computer or cellphone for the program's emails and videos",
+     "src": "Unable to access the internet and lack of a computer or cellphone",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't have a smartphone or computer with internet you can use."
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 2 years",
+     "src": "Men with a predicted survival less than 2 years.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05033301": {
+   "groups": [
+    "prostate_cancer",
+    "cancer_general"
+   ],
+   "short": "Nurse-led virtual follow-up care after prostate cancer treatment",
+   "summary": "For men who finished treatment to cure prostate cancer, compares virtual follow-up care led by a nurse with the usual follow-up led by a specialist.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Finished treatment meant to cure prostate cancer",
+     "src": "Completed curative-intent treatment",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "new": false,
+       "first": false,
+       "remission": true
+      }
+     ],
+     "say": "You can only take part if you've finished treatment meant to cure your prostate cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Getting follow-up care at UHN, Trillium, Niagara Health, the Prostate Cancer Centre in Calgary, or QEII in Halifax",
+     "src": "Receiving PCa survivorship care at University Health Network",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low risk of the cancer coming back, as your specialist decides",
+     "src": "Low risk of recurrence as determined by their treatment specialist",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Enough English for the study, or a caregiver who can translate",
+     "src": "Adequate English ability (or a caregiver willing to provide translation)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An email address (yours or a caregiver's)",
+     "src": "Have an email address",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Prostate cancer that has spread to other parts of the body",
+     "src": "Patients with metastatic PCa are not eligible",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": true,
+       "metastatic": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to other parts of your body."
+    }
+   ]
+  },
+  "NCT05169112": {
+   "groups": [
+    "prostate_cancer"
+   ],
+   "short": "One year of hormone therapy right after prostate surgery",
+   "summary": "For men at high risk of prostate cancer coming back after prostate removal, compares 1 year of hormone shots (Lupron) started right after surgery with no extra treatment.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had your prostate removed, with PSA undetectable (under 0.02) within 16 weeks after surgery",
+     "src": "undetectable PSA (\\<0.02 ng/ml) within 16 weeks post-operative",
+     "test": [
+      "all",
+      [
+       [
+        "b02_prostate_tx",
+        "map",
+        {
+         "none": false,
+         "radiation": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had your prostate removed."
+    },
+    {
+     "kind": "need",
+     "text": "At least a 25% chance of PSA coming back within 5 years (worked out by your doctor)",
+     "src": "≥25% predicted risk of PSA recurrence within 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling to have hormone therapy",
+     "src": "Unwilling to receive ADT;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any earlier hormone therapy that lowers testosterone",
+     "src": "previously received ADT;",
+     "test": [
+      "b02_hormone",
+      "map",
+      {
+       "never": true,
+       "controlled": false,
+       "resistant": false,
+       "past": false
+      }
+     ],
+     "say": "You can't take part if you've had hormone therapy for prostate cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to lymph nodes",
+     "src": "lymph node metastases",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": true,
+       "nodes": false
+      }
+     ],
+     "say": "You can't take part if your cancer has spread to lymph nodes."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to any kind of hormone therapy",
+     "src": "allergy to any form of ADT",
+     "test": null
+    }
+   ]
+  }
+ }
+}

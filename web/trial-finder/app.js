@@ -244,8 +244,9 @@ async function chooseCategory(cat) {
     { label: 'Back', quiet: true, run: async () => { you('Back'); offerConditions(); } }]);
 }
 
-// Only ask how long someone has had it when a trial in that group asks.
-const usesDuration = id => trialsFor(DATA, id).some(t => t.reqs.some(r => factsIn(r.test).has('years_dx')));
+// Only ask how long someone has had it when a trial mainly about that condition asks.
+// (A trial filed under several groups means its own main condition, the first one.)
+const usesDuration = id => trialsFor(DATA, id).some(t => t.groups[0] === id && t.reqs.some(r => factsIn(r.test).has('years_dx')));
 
 // ---------- simulated patients: descriptions an AI model read ahead of time (see presets.js)
 
@@ -279,7 +280,7 @@ async function usePreset(p) {
     return offerConditions(DATA.conditions.map(x => x.id));
   }
   if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx');
-  return askNext();
+  return askArea();
 }
 
 // Fetch a condition's trials, with a typing indicator. Returns false if it failed.

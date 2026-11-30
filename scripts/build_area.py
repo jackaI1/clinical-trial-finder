@@ -131,6 +131,15 @@ PLAN = re.compile(r'plan|intend|wish|desire|become pregnant|get pregnant|conceiv
 CONTRA = re.compile(r'contracept|birth control|childbearing|child-bearing|reproductive potential', re.I)
 NURSE = re.compile(r'breast|lactat|nursing', re.I)
 PARENT = re.compile(r'\b(parents?|caregivers?|guardians?|mothers?|fathers?)\s+(of|to|who|whose)\b', re.I)
+# "No X within 14 days before the first dose": the window ends at a future date, so someone
+# taking X today may stop in time. For medicine questions, such a line can't fail anyone.
+FUTURE_WINDOW = re.compile(r'within\s+\d+\s*(days?|weeks?|months?|hours?)\s+(before|prior to|of)\s+(the\s+)?'
+                           r'(first|initiation|start|randomi|enrol|study|day 1|treatment|anticipated|planned|surgery|procedure|radio|dosing|baseline|screening|cycle)'
+                           r'|\b(prior to|before)\s+(the\s+)?(first dose|randomi|study (drug|treatment|intervention)|day 1|enrol)', re.I)
+MEDICINES = {'steroids', 'b14_immune_med', 'glp1', 'insulin', 'metformin_1500', 'b11_cannabis', 'b60_opioid', 'b07_sglt2',
+             'b59_wl_med', 'b47_benzo', 'b55_sleep_meds', 'b13_antibiotics', 'b09_antibiotics', 'b25_anticoag', 'anticoag',
+             'b25_antiplatelet', 'b57_noninsulin', 'b58_lipid_meds', 'b49_anticonvulsant', 'b71_hrt', 'b45_ad_meds',
+             'b41_asthma_bio', 'b17_biologic'}
 STUDY = re.compile(r'(participat|enrol|taking part)\w*\b.{0,60}\b(another|other|concurrent|any|second|different)\b.{0,40}\b(study|studies|trial|trials|investigation|research)', re.I)
 
 
@@ -173,6 +182,12 @@ def fix_test(test, quote):
         # any spread excluded (treated too) means untreated is excluded; otherwise untreated goes to the team
         new['untreated'] = False if old['treated'] is False and old['active'] is False else (None if old['active'] is False else old['active'])
         return ['brain_mets', 'map', {k: v for k, v in new.items() if v is not None}]
+    if fact in MEDICINES and FUTURE_WINDOW.search(quote):
+        if op == 'map':
+            res = {k: v for k, v in value.items() if v is not False}
+            return [fact, 'map', res] if res else None
+        if op == 'is':
+            return [fact, 'map', {value: True}]
     if fact == 'other_trial' and not STUDY.search(quote):
         res = answers(op, value, ('yes', 'no')) if op == 'is' else dict(value)
         res.pop('yes', None)

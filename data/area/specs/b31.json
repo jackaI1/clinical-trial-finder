@@ -1,0 +1,4140 @@
+{
+ "batch": "b31",
+ "facts": {
+  "b31_glaucoma": {
+   "ask": "Have you been diagnosed with glaucoma? If so, which kind?",
+   "type": "choice",
+   "label": "Glaucoma",
+   "options": [
+    {
+     "label": "Yes, primary open-angle glaucoma (POAG), including normal-tension glaucoma",
+     "value": "poag"
+    },
+    {
+     "label": "Yes, angle-closure glaucoma",
+     "value": "angle"
+    },
+    {
+     "label": "Yes, secondary glaucoma, caused by another problem like an eye injury, eye inflammation (uveitis), new blood vessels (neovascular), steroids, pseudoexfoliation or pigment dispersion",
+     "value": "secondary"
+    },
+    {
+     "label": "Yes, another kind, like glaucoma since birth or childhood",
+     "value": "other"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Your eye doctor can tell you which kind. If you have more than one kind, choose the one in the eye that would be treated.",
+   "phrases": {
+    "topic": "whether you have glaucoma, and which kind",
+    "poag": "you have primary open-angle glaucoma",
+    "angle": "you have angle-closure glaucoma",
+    "secondary": "you have secondary glaucoma, caused by another eye problem",
+    "other": "you have another kind of glaucoma",
+    "no": "you don't have glaucoma"
+   }
+  },
+  "b31_chd": {
+   "ask": "Were you born with a heart condition (congenital heart disease)? If so, has it needed heart surgery? If you're answering for your child, choose theirs.",
+   "type": "choice",
+   "label": "Heart condition from birth",
+   "options": [
+    {
+     "label": "Yes, and it has needed heart surgery (or surgery is planned)",
+     "value": "surgery"
+    },
+    {
+     "label": "Yes, but it hasn't needed heart surgery",
+     "value": "no_surgery"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Congenital heart disease is a problem with how the heart or its main blood vessels formed before birth, like a hole in the heart, a narrowed valve or a missing chamber.",
+   "phrases": {
+    "topic": "whether you were born with a heart condition",
+    "surgery": "you were born with a heart condition that has needed heart surgery",
+    "no_surgery": "you were born with a heart condition that hasn't needed heart surgery",
+    "no": "you weren't born with a heart condition"
+   }
+  },
+  "b31_pericarditis": {
+   "ask": "Have you had pericarditis (inflammation of the sac around the heart)? If so, has it come back after getting better?",
+   "type": "choice",
+   "label": "Pericarditis",
+   "options": [
+    {
+     "label": "Yes, and it has come back at least once",
+     "value": "recurrent"
+    },
+    {
+     "label": "Yes, but only once",
+     "value": "once"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you've had pericarditis that came back",
+    "recurrent": "you've had pericarditis that came back",
+    "once": "you've had pericarditis only once",
+    "no": "you haven't had pericarditis"
+   }
+  },
+  "b31_ontario": {
+   "ask": "Do you live in Ontario?",
+   "type": "choice",
+   "label": "Live in Ontario",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "phrases": {
+    "topic": "whether you live in Ontario",
+    "yes": "you live in Ontario",
+    "no": "you don't live in Ontario"
+   }
+  }
+ },
+ "trials": {
+  "NCT05907694": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "Closing a PFO heart hole after stroke in people over 60",
+   "summary": "Compares closing a patent foramen ovale (PFO, a small flap-like hole between the upper heart chambers) with a catheter plus medicine, against medicine alone, in people over 60 who had a stroke with no other clear cause.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A stroke with no clear cause found (cryptogenic stroke)",
+     "src": "Cryptogenic stroke",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        "<",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had a stroke."
+    },
+    {
+     "kind": "need",
+     "text": "Age over 60",
+     "src": "Age >60 years",
+     "test": [
+      "age",
+      ">",
+      60
+     ],
+     "say": "You need to be over 60."
+    },
+    {
+     "kind": "need",
+     "text": "Blood passing from the right to the left side of the heart through a hole, seen on an ultrasound through the throat (TEE)",
+     "src": "Right-to-left shunt as evaluated by echocardiography",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Age 60 or younger",
+     "src": "-≤60 year-old",
+     "test": [
+      "age",
+      ">",
+      60
+     ],
+     "say": "You can't take part if you're 60 or younger."
+    },
+    {
+     "kind": "cant",
+     "text": "A lacunar stroke (a small stroke deep in the brain from a blocked tiny artery)",
+     "src": "Lacunar (small vessel) stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "AF or atrial flutter that comes and goes or is permanent",
+     "src": "Permanent or paroxysmal atrial fibrillation/flutter",
+     "test": [
+      "all",
+      [
+       [
+        "any",
+        [
+         [
+          "has_af",
+          "is",
+          "no"
+         ],
+         [
+          "af_type",
+          "map",
+          {
+           "paroxysmal": false,
+           "permanent": false
+          }
+         ]
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have AF that comes and goes or is permanent."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a blood thinner long term",
+     "src": "Need for chronic anticoagulation therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to take antiplatelet medicines (aspirin, clopidogrel, ticagrelor)",
+     "src": "Any contraindication for antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Narrowing of 50% or more from plaque in an artery leading to the part of the brain the stroke hit",
+     "src": "Presence of extracranial or intracranial atherosclerosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thick, broken or loose plaque in the aorta near the heart, seen on TEE",
+     "src": "Presence of complex atheroma plaques",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot inside the heart, seen on TEE",
+     "src": "Presence of intracardiac thrombus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure over 160/90 despite the best treatment",
+     "src": "Uncontrolled hypertension (systemic pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past heart attack, or a past stent or bypass for the heart arteries",
+     "src": "History of myocardial infarction or coronary intervention",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack."
+    },
+    {
+     "kind": "cant",
+     "text": "Past heart valve surgery or a valve repair through a catheter",
+     "src": "History of prior valve surgery or transcatheter valve repair",
+     "test": [
+      "all",
+      [
+       [
+        "b07_aortic_valve",
+        "map",
+        {
+         "surgery": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had surgery to replace your aortic valve."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot in a deep vein (DVT) when the stroke happened",
+     "src": "Presence of deep venous thrombosis at the time of index stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction under 50%",
+     "src": "Left ventricular ejection fraction <50%",
+     "test": [
+      "lvef",
+      ">=",
+      50
+     ],
+     "say": "You can't take part if your ejection fraction is under 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe heart valve disease",
+     "src": "Significant (moderate or severe) valvular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure, now or in the past",
+     "src": "History of congestive heart failure.",
+     "test": [
+      "hf_dx",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease (eGFR under 30) or being on dialysis",
+     "src": "Severe chronic kidney dysfunction",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 30 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A different hole between the upper heart chambers (ASD) with enough flow that it needs closing",
+     "src": "Isolated ASD or ASD associated with PFO",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another clear cause for the stroke, like inflamed or torn arteries, migraine, artery spasm or drug use",
+     "src": "Other specific cause of stroke identified",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery or catheter procedure to close a PFO or ASD",
+     "src": "Prior surgical or endovascular treatments of PFO or ASD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Rheumatic heart disease",
+     "src": "Rheumatic heart disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An enlarged left upper heart chamber, as measured on ultrasound",
+     "src": "Left atrial enlargement defined as",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Many extra early heartbeats from the upper chambers (over 500 a day) on a heart monitor",
+     "src": "Presence of high burden of premature atrial contractions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to come to follow-up visits or follow the study plan",
+     "src": "Follow-up impossible or expected poor compliance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that is active now",
+     "src": "Active cancer.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A filter in the large vein to the heart (IVC filter)",
+     "src": "Presence of an inferior vena cava filter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe high blood pressure in the lungs",
+     "src": "Severe pulmonary artery hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing help to walk or with your own body care (Rankin score over 3)",
+     "src": "Functional dependency as measured by a modified Rankin Scale",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem expected to limit life to under 2 years",
+     "src": "Any medical condition determining a life expectancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study that assigns treatment by chance",
+     "src": "Participation in another randomized study",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another randomized study."
+    },
+    {
+     "kind": "cant",
+     "text": "Not giving signed consent",
+     "src": "Failure to provide signed informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT06670781": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "Coached or self-directed straining during a bubble heart ultrasound",
+   "summary": "Compares two ways of doing the strain-and-hold move (Valsalva) during a bubble-test heart ultrasound that looks for a PFO, a small hole in the heart: a coached, measured version or the usual self-directed one.",
+   "kind": "Tests a new way of doing a test",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Referred by your doctor for a heart ultrasound with a bubble test",
+     "src": "Patients referred for a clinically indicated TTE and bubble study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Inability to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An IV line can't be put in",
+     "src": "Inability to insert an IV line",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the strain-and-hold move (Valsalva) on your own",
+     "src": "Inability to perform a Self-Directed Valsalva maneuver",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Wanting to keep your face mask on during the test",
+     "src": "Patient wishing to keep his mask on",
+     "test": null
+    }
+   ]
+  },
+  "NCT05257954": {
+   "groups": [
+    "af"
+   ],
+   "short": "Frailty in people having a left atrial appendage closure",
+   "summary": "Measures frailty in people having a catheter procedure to close the left atrial appendage (a pouch in the heart where clots can form with AF), and how it relates to the procedure, later health and quality of life.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a catheter procedure to close the left atrial appendage (LAAC)",
+     "src": "Transcatheter LAAC with any approved device",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Unable to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe mental health or brain-related impairment",
+     "src": "Severe neuropsychiatric impairment",
+     "test": null
+    }
+   ]
+  },
+  "NCT06393868": {
+   "groups": [
+    "vascular",
+    "blood_disorder"
+   ],
+   "short": "Omeprazole to prevent gut bleeding on blood thinners for a new clot",
+   "summary": "Tests whether omeprazole, a stomach-protecting pill, lowers bleeding from the stomach and gut in people 65 and older starting blood thinners for a new blood clot. Some people get a placebo. This first study checks whether a larger study can work.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 or older",
+     "src": "Male or female 65 years or older",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be at least 65."
+    },
+    {
+     "kind": "need",
+     "text": "A newly found blood clot in a vein, anywhere in the body (like a leg or arm, the lungs, the brain or the belly)",
+     "src": "Newly diagnosed VTE which includes VTE at any site",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Planned to take a full-dose blood thinner for at least 3 months",
+     "src": "Planned for 3 months (90 days) or more of therapeutic anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You, or someone acting for you, can do the follow-up checks",
+     "src": "Patient or delegate is able and willing to comply",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already on a full-dose blood thinner for more than 7 days",
+     "src": "Therapeutic anticoagulation therapy for more than 7 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a proton pump inhibitor (like omeprazole or pantoprazole) every day (famotidine-type medicines are OK)",
+     "src": "Currently prescribed PPI for regular daily use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past bleeding from the stomach, esophagus or upper gut",
+     "src": "Previous upper GI bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing two antiplatelet medicines together (like aspirin plus clopidogrel)",
+     "src": "Need for dual antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to take omeprazole (allergy to it or similar pills, or medicines that interact with it, like rilpivirine)",
+     "src": "Contraindications to omeprazole (hypersensitivity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 3 months",
+     "src": "Life expectancy is less than 3 months",
+     "test": null
+    }
+   ]
+  },
+  "NCT05749094": {
+   "groups": [
+    "immune_other",
+    "eye_ear"
+   ],
+   "short": "Optic nerve ultrasound to diagnose giant cell arteritis",
+   "summary": "Tests whether an ultrasound of the sheath around the optic nerve can help diagnose giant cell arteritis (inflamed arteries in the head) and track flare-ups, in people referred for a suspected new case.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age over 50",
+     "src": "Age > 50 years.",
+     "test": [
+      "age",
+      ">",
+      50
+     ],
+     "say": "You need to be over 50."
+    },
+    {
+     "kind": "need",
+     "text": "Referred to a giant cell arteritis clinic for a suspected new case",
+     "src": "Referral to a GCA clinic for suspected, new-onset GCA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and sign a consent form",
+     "src": "Ability to understand and willingness to sign",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to come to study visits and do the tests",
+     "src": "Willingness to comply with study visits and procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being referred for a suspected flare of giant cell arteritis you had before",
+     "src": "Referral for a suspected GCA relapse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already on steroid pills (like prednisone) for 14 days in a row in the last 30 days, or 7 days if you also had steroids by IV",
+     "src": "Current use of systemic glucocorticoids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an immune-suppressing medicine now (like methotrexate or a biologic)",
+     "src": "Current use of any conventional or biologic immunosuppressive therapy",
+     "test": [
+      "b14_immune_med",
+      "map",
+      {
+       "now": false,
+       "recent": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system now."
+    },
+    {
+     "kind": "cant",
+     "text": "Past retina or optic nerve disease, a demyelinating disease like MS, normal-pressure hydrocephalus, a brain tumour, or raised pressure in the skull",
+     "src": "Known previous medical history of retinal diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Anything that stops the optic nerve ultrasound or the eye exam from being done",
+     "src": "Any condition that impairs the ability to perform optic nerve sheath ultrasound",
+     "test": null
+    }
+   ]
+  },
+  "NCT02084745": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "When to add a glaucoma drain with an artificial cornea",
+   "summary": "Compares putting in a glaucoma drainage device (a tiny tube that drains fluid from the eye) at the same time as a Boston keratoprosthesis (an artificial cornea) with putting it in 6 months later, in people whose past cornea transplants failed.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Needing a new cornea because it has gone cloudy",
+     "src": "Candidate for corneal transplantation due to loss of corneal clarity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one past full-thickness cornea transplant that failed",
+     "src": "Verifiable history of one or more previous full thickness donor corneal transplantation failure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Vision of 20/80 or worse in the eye for surgery",
+     "src": "Pre-operative visual acuity of ≤20/80",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy enough for surgery",
+     "src": "Physical condition suitable for undergoing surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage glaucoma",
+     "src": "Terminal glaucoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage retina disease",
+     "src": "Terminal retinal diseases",
+     "test": null
+    }
+   ]
+  },
+  "NCT04339907": {
+   "groups": [
+    "eye_ear",
+    "healthy"
+   ],
+   "short": "Eye fluid and tear markers of glaucoma after cornea transplant",
+   "summary": "Collects tears and fluid from inside the eye during planned eye surgery to look for signs of inflammation that may predict glaucoma after a cornea transplant or artificial cornea. People without glaucoma also take part for comparison.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Aged 18 years old or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to be followed for the length of the study",
+     "src": "Ability to be followed for the duration of the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having the eye condition that fits one of the study groups",
+     "src": "Presence of ocular disease specified for each group",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 1 only: no glaucoma and no body-wide disease",
+     "src": "Group 1 : have no glaucoma and no systemic diseases",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 2 only: needing glaucoma surgery, with no past cornea transplant",
+     "src": "Group 2 : need to have glaucoma filtration surgery without prior corneal transplantation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 3 only: needing a cornea transplant or artificial cornea (Boston KPro), with or without glaucoma",
+     "src": "Group 3 : need to have corneal transplantation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 4 only: needing eye surgery after a past cornea transplant or artificial cornea",
+     "src": "Group 4 : need to have intraocular surgery after prior corneal transplantation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Group 5 only: needing glaucoma surgery after a past cornea transplant or artificial cornea",
+     "src": "Group 5 : need to have glaucoma filtration surgery with prior corneal transplantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Aged less than 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Inability to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eye diseases other than the ones studied",
+     "src": "Presence of ocular diseases other than those studied herein",
+     "test": null
+    }
+   ]
+  },
+  "NCT05924477": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Two places to put a glaucoma drainage tube in the eye",
+   "summary": "Compares placing a glaucoma drainage tube in the front chamber of the eye with placing it in the space behind the iris (sulcus), to see which loses fewer of the cells that keep the cornea clear.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Glaucoma not controlled by medicine and needing a drainage tube (alone or with cataract surgery)",
+     "src": "Medically uncontrolled glaucoma requiring GDD",
+     "test": [
+      "all",
+      [
+       [
+        "b31_glaucoma",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have glaucoma."
+    },
+    {
+     "kind": "need",
+     "text": "Suitable for either tube position",
+     "src": "Candidate for GDD implantation for ciliary sulcus and AC tube",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age greater than or equal to 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "A cornea problem that affects its inner cell layer, or a past cornea transplant",
+     "src": "Preexisting corneal condition that would affect the corneal endothelium",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having or having had a CyPass Micro-Stent",
+     "src": "Presence or history of Cypass Micro-Stent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A glaucoma drain or stent (tube, Xen or Preserflo) removed less than 6 months before surgery",
+     "src": "Previous GDD, Xen Gel Stent or Preserflo MicroShunt removed less than 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A glaucoma drain or stent (tube, Xen or Preserflo) in the eye now",
+     "src": "Presence of GDD implantation, Xen Gel Stent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trabeculectomy or minimally invasive glaucoma surgery in the past 6 months",
+     "src": "Previous trabeculectomy and/or minimally invasive glaucoma surgery within the past 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lens implant in the front chamber of the eye",
+     "src": "AC intraocular lens",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A very small eye, uncontrolled eye inflammation, silicone oil in the eye, Sturge-Weber syndrome or other causes of high vein pressure around the eye",
+     "src": "Presence of nanophthalmos, uncontrolled uveitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing or able to consent, be assigned by chance, or come to study visits",
+     "src": "Unwilling or unable to give consent, unwilling to accept randomization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No light perception in the study eye, or vision worse than 20/200 in the other eye",
+     "src": "No light perception vision in the study eye",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing other eye surgery at the same time (like a cornea transplant or retina surgery) or expected soon",
+     "src": "Need for glaucoma surgery combined with other ocular procedures",
+     "test": null
+    }
+   ]
+  },
+  "NCT07409077": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Biofeedback eye training for glaucoma",
+   "summary": "Tests whether visual biofeedback training, which teaches the eyes to aim at the parts of the retina that still see best, improves vision and quality of life in people with glaucoma. Some people get the training later or not at all for comparison.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 95",
+     "src": "18-95 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       95
+      ]
+     ],
+     "say": "You need to be between 18 and 95."
+    },
+    {
+     "kind": "need",
+     "text": "Glaucoma with eye pressure well controlled",
+     "src": "Glaucoma cases with adequate intraocular pressure control",
+     "test": [
+      "all",
+      [
+       [
+        "b31_glaucoma",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have glaucoma."
+    },
+    {
+     "kind": "need",
+     "text": "Blind spots very close to the centre of your vision",
+     "src": "Presence of paracentral scotomata",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow instructions for the training",
+     "src": "Ability to follow instructions for biofeedback training.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past or current low-vision rehabilitation",
+     "src": "Prior or current low vision rehabilitation treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other eye diseases or serious health problems not related to glaucoma",
+     "src": "Ocular diseases or severe clinical conditions unrelated to glaucoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cloudiness in both eyes (like a dense cataract) that stops reliable testing",
+     "src": "Media opacities that prevent reliable microperimetry testing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the study tests or follow training instructions",
+     "src": "Inability to perform study assessments",
+     "test": null
+    }
+   ]
+  },
+  "NCT07739784": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Personality and side effects of glaucoma eye drops",
+   "summary": "A questionnaire study of whether personality traits are linked to how often or how badly people get eye side effects from glaucoma medicines. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with glaucoma",
+     "src": "Diagnosis of glaucoma.",
+     "test": [
+      "b31_glaucoma",
+      "map",
+      {
+       "poag": true,
+       "angle": true,
+       "secondary": true,
+       "other": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you have glaucoma."
+    },
+    {
+     "kind": "need",
+     "text": "Use, or have used, one or more glaucoma medicines",
+     "src": "Current or previous treatment with one or more glaucoma medications.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to fill in the questionnaires in English or French",
+     "src": "Able to complete the study questionnaires in English or French.",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you can fill in forms in English or French."
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled anxiety or depression that started before glaucoma medicine",
+     "src": "Uncontrolled anxiety or depression that was present",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Unable to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to fill in the questionnaires in English or French",
+     "src": "Unable to complete the study questionnaires in English or French.",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't fill in forms in English or French."
+    }
+   ]
+  },
+  "NCT07063537": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Virtual reality visual field test for open-angle glaucoma",
+   "summary": "Compares a virtual reality headset test of side vision (visual field) with the standard Humphrey machine in people with open-angle glaucoma, to see if the results match.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Primary open-angle glaucoma",
+     "src": "diagnosis of primary open-angle glaucoma",
+     "test": [
+      "b31_glaucoma",
+      "map",
+      {
+       "poag": true,
+       "angle": false,
+       "secondary": false,
+       "other": false,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you have primary open-angle glaucoma."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do a visual field test",
+     "src": "ability to perform visual field testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "capacity to provide informed consent to research protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Secondary glaucoma, or optic nerve damage from something other than glaucoma",
+     "src": "diagnosis of secondary glaucoma or non-glaucomatous optic neuropathy",
+     "test": [
+      "all",
+      [
+       [
+        "b31_glaucoma",
+        "map",
+        {
+         "secondary": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have secondary glaucoma."
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery inside the eye (cataract surgery and minimally invasive glaucoma surgery are OK)",
+     "src": "previous intraocular surgery (excluding cataract surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major cloudiness in the eye (like a dense cataract)",
+     "src": "significant media opacity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder",
+     "src": "seizure disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker or other implanted device",
+     "src": "cardiac pacemaker/other implantable device",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker, defibrillator or implanted heart monitor."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe vertigo or balance problems",
+     "src": "severe vertigo/balance disorder",
+     "test": null
+    }
+   ]
+  },
+  "NCT07358650": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "MIST device to lower eye pressure in open-angle glaucoma",
+   "summary": "Tests the safety and performance of the MIST device, which makes a tiny drainage opening in the white of the eye to lower eye pressure, in adults whose open-angle glaucoma isn't controlled by eye drops. Everyone gets the device.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 or older with mild to moderate primary open-angle glaucoma that isn't controlled",
+     "src": "Adults ≥ 40 years with uncontrolled mild to moderate POAG.",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        40
+       ],
+       [
+        "b31_glaucoma",
+        "map",
+        {
+         "poag": true,
+         "angle": false,
+         "secondary": false,
+         "other": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're at least 40 and have primary open-angle glaucoma."
+    },
+    {
+     "kind": "need",
+     "text": "Eye pressure of 18 or higher while using at least one glaucoma eye drop",
+     "src": "IOP ≥ 18 mmHg on ≥1 topical IOP-lowering medications.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An open drainage angle on eye exam (gonioscopy)",
+     "src": "Open angle on gonioscopy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A clear cornea and healthy eye surface",
+     "src": "Clear cornea and healthy ocular surface",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to consent, willing to take part and to come to follow-up",
+     "src": "Capable of giving informed consent, willingness to participate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Side vision loss from glaucoma that meets the study's test limits, with vision of 20/100 or better and healthy tissue where the device goes",
+     "src": "Glaucomatous visual field loss in one or both eyes at presentation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No other eye surgery (like cataract surgery) expected in the 3 months after joining",
+     "src": "No anticipated need for other ocular surgeries",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past glaucoma surgery (trabeculectomy, tube or valve) in the area to be treated",
+     "src": "Prior glaucoma filtering surgery (trabeculectomy, shunt or valve)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Angle-closure, neovascular, uveitic or injury-related glaucoma",
+     "src": "Angle-closure, neovascular, uveitic, or traumatic glaucoma.",
+     "test": [
+      "b31_glaucoma",
+      "map",
+      {
+       "poag": true,
+       "angle": false
+      }
+     ],
+     "say": "You can't take part if you have angle-closure glaucoma."
+    },
+    {
+     "kind": "cant",
+     "text": "Scarring, past surgery or other problems of the eye surface tissue in the area to be treated",
+     "src": "Eyes with conjunctival scarring, prior conjunctival surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thinning, bulging or other structural problems of the white of the eye in the area to be treated",
+     "src": "Eyes with scleral thinning, staphyloma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eye pressure over 35 at screening",
+     "src": "Uncontrolled IOP > 35 mmHg at screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active eye infection or inflammation (like blepharitis, conjunctivitis, keratitis or uveitis)",
+     "src": "Active ocular infection or inflammation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "New blood vessels on the iris now or in the last 6 months in the area to be treated",
+     "src": "Active or recent (within 6 months) iris neovascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor drainage in the veins on the surface of the eye",
+     "src": "Impaired episcleral venous drainage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lens implant in the front chamber of the eye",
+     "src": "Anterior chamber intraocular lens",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An uncontrolled bleeding disorder, or a blood thinner that can't be safely managed around surgery",
+     "src": "Patients with uncontrolled bleeding disorders or those receiving anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced optic nerve damage from glaucoma",
+     "src": "Advanced glaucomatous optic neuropathy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fuchs dystrophy of the cornea with signs of the cornea failing",
+     "src": "Fuchs endothelial dystrophy with clinical signs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cornea thicker than 600 microns",
+     "src": "Central corneal thickness (CCT) > 600",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe (pathological) short-sightedness",
+     "src": "Pathological myopia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to follow the after-surgery visits or instructions",
+     "src": "Patients unable to comply with postoperative follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy, or able to get pregnant and not using reliable birth control",
+     "src": "Women who are (i) pregnant, (ii) nursing, (iii) planning a pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    }
+   ]
+  },
+  "NCT07484828": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Breathing machine settings after cardiac arrest or cardiogenic shock",
+   "summary": "Looks back at the records of adults put on a breathing machine in the coronary care unit after a cardiac arrest or cardiogenic shock, comparing their settings and blood acid levels with a computer formula (VentilO).",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult (Age >=18 years old)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "On a breathing machine through a tube in the windpipe after a cardiac arrest or cardiogenic shock",
+     "src": "Under mechanical ventilation with endotracheal tube for",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood gas results available within 4 hours of arriving in the coronary care unit",
+     "src": "Bood gases result availability up to 4 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No height and weight in the medical record",
+     "src": "Lack of patient anthropometric data",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No record of the humidifier used at the first blood gas test",
+     "src": "No information in the record regarding the data on the humidification systems",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stabilized at another hospital first, or breathing settings changed after a blood gas test",
+     "src": "Patient stabilzed in other hospital before coronary unit admission",
+     "test": null
+    }
+   ]
+  },
+  "NCT07778823": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Augmented reality feedback for child CPR, in simulation",
+   "summary": "Tests whether an augmented reality headset that gives live feedback on chest compressions helps children's hospital nurses and technicians give good CPR during a simulated child cardiac arrest. No patients are treated.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A credentialed nurse or clinical technician in a children's emergency department or intensive care unit at a study site",
+     "src": "Actively credentialed pediatric emergency department",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Current Pediatric Advanced Life Support (PALS) certification",
+     "src": "Current American Heart Association (AHA) Pediatric Advanced Life Support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not physically able to do chest compressions",
+     "src": "Inability to physically perform chest compressions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing prescription glasses or contacts and not having them with you",
+     "src": "Need for prescription corrective lenses",
+     "test": null
+    }
+   ]
+  },
+  "NCT05166343": {
+   "groups": [
+    "critical_care",
+    "child_health"
+   ],
+   "short": "Early epinephrine shot into the muscle for children in cardiac arrest",
+   "summary": "Tests whether first responders giving an early epinephrine (adrenaline) injection into the muscle helps children who have a cardiac arrest outside hospital, compared with usual care. Areas switch to the new approach at different times.",
+   "kind": "Tests a new way of giving a standard medicine",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child aged 1 day to 17 years having a cardiac arrest outside hospital",
+     "src": "Children aged 1 day to and including 17 years experiencing an out-of-hospital cardiac arrest",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting at least 1 minute of CPR from trained first responders (police, fire or paramedics)",
+     "src": "Must be receiving at least 1 minute of CPR",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiac arrest caused by an obvious injury",
+     "src": "Children who experience OHCA due to an obvious traumatic event.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07829887": {
+   "groups": [
+    "critical_care",
+    "brain_injury"
+   ],
+   "short": "Brain oxygen monitoring to guide care after cardiac arrest",
+   "summary": "Tests whether using a forehead sensor that measures oxygen in the brain to guide intensive care treatment after a cardiac arrest helps protect the brain, compared with usual care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age >= 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A cardiac arrest (in or out of hospital) lasting 5 minutes or more",
+     "src": "Cardiac arrest (in- or out-of-hospital) lasting",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In a coma (Glasgow Coma Scale 8 or less, with a motor score of 5 or less)",
+     "src": "Glasgow Coma Scale score <= 8",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiac arrest caused by a brain injury",
+     "src": "Cardiac arrest cause was any form of brain injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't be enrolled within 6 hours",
+     "src": "Cannot be enrolled within 6 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Too unwell for treatment to help",
+     "src": "Unsupportable physiology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A CT scan showing widespread brain damage",
+     "src": "CT scan (not mandated) showing diffuse loss",
+     "test": null
+    }
+   ]
+  },
+  "NCT05733676": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "MI Paste Plus or resin infiltration for white spots after braces",
+   "summary": "Compares two treatments for chalky white spots on the front teeth after braces come off: MI Paste Plus (a calcium, phosphate and fluoride paste) and resin infiltration (a resin that fills the spots).",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 12 to 21, and had fixed braces for 12 to 36 months",
+     "src": "Individuals in the age range of 12-21 years",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         12,
+         21
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be between 12 and 21."
+    },
+    {
+     "kind": "need",
+     "text": "At least one white spot on the front of an upper or lower front tooth after the braces came off",
+     "src": "Should have at least one white spot lesion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mild to moderate plaque build-up and fair mouth hygiene",
+     "src": "Patients with mild to moderate plaque accumulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor mouth hygiene",
+     "src": "Poor oral hygiene Simplified Oral Hygiene Index",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Underdeveloped enamel or other developmental defects on the front of the front teeth",
+     "src": "Patients with hypoplasia or any developmental defects",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fillings on the front of the front teeth",
+     "src": "Patients with any restorations on the buccal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "White spots on the front teeth before the braces went on",
+     "src": "Patients that have presented WSL on the buccal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any remineralizing product other than regular toothpaste in the last 3 months",
+     "src": "Patients that have received any re-mineralizing agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to milk or milk products",
+     "src": "Patient with allergy to milk",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any medical, mouth or mental health condition",
+     "src": "Patient with any medical / oral or mental condition",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a medical, mouth or mental health condition."
+    },
+    {
+     "kind": "cant",
+     "text": "You or your parent or guardian don't speak or read English",
+     "src": "Patients or legal guardians that does not speak or read English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't read and speak English."
+    }
+   ]
+  },
+  "NCT04559425": {
+   "groups": [
+    "pregnancy",
+    "rhythm"
+   ],
+   "short": "Registry of unborn babies with immune-related heart block",
+   "summary": "Follows pregnancies where the unborn baby has a slow heartbeat from heart block caused by the mother's anti-Ro or anti-La antibodies, including whether the mother gets dexamethasone, to learn which care works best.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Written consent from the mother",
+     "src": "Written informed maternal consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant, with the baby diagnosed with second- or third-degree heart block by 32 weeks",
+     "src": "High-degree (2nd; 2:1; 2nd-3rd or 3rd degree) AVB diagnosed",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "no": false,
+       "planning": false
+      }
+     ],
+     "say": "You can only take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 8 days of the heart block diagnosis",
+     "src": "Enrollment within maximally 8 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Anti-Ro or anti-La antibody test positive or still pending",
+     "src": "Positive or pending anti-Ro/La antibody test results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart block linked to a major heart defect in the baby",
+     "src": "AVB associated with major CHD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known negative anti-Ro or anti-La antibody test",
+     "src": "AVB with known negative anti-Ro",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only first-degree heart block",
+     "src": "1st degree AVB",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A slow heartbeat with normal heart conduction (sinus bradycardia)",
+     "src": "Sinus bradycardia with normal 1:1 AV conduction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blocked extra beats from the upper chambers (blocked atrial bigeminy)",
+     "src": "Blocked atrial bigeminy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned early delivery so the baby can be treated after birth",
+     "src": "Primary delivery for postnatal treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions in mother or baby likely to cause early birth or death (like kidney failure, serious infection, major defects or early broken waters)",
+     "src": "Maternal-fetal conditions (other than cardiac NL)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition in the mother from before (like bipolar disorder, mania, severe depression or substance use)",
+     "src": "Preexisting maternal mental disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poorly controlled diabetes treated with insulin (A1C over 7%) when the heart block was found",
+     "src": "Poorly controlled insulin-dependent diabetes",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "insulin",
+        "is",
+        "no"
+       ],
+       [
+        "hba1c",
+        "<=",
+        7
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use insulin and your A1C is over 7%."
+    },
+    {
+     "kind": "cant",
+     "text": "Low amniotic fluid",
+     "src": "Oligohydramnios (deepest/maximal vertical pocket",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A baby much smaller than expected for the stage of pregnancy (below the 3rd percentile)",
+     "src": "Severe IUGR (estimated fetal weight",
+     "test": null
+    }
+   ]
+  },
+  "NCT05015660": {
+   "groups": [
+    "rhythm"
+   ],
+   "short": "Left bundle branch pacing or standard pacing for heart block",
+   "summary": "Compares placing the pacemaker lead in the heart's own wiring (left bundle branch pacing) with the standard right ventricle position, in people with heart block who will need pacing most of the time.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction over 35%",
+     "src": "Patients with an ejection fraction of",
+     "test": [
+      "lvef",
+      ">",
+      35
+     ],
+     "say": "You need an ejection fraction over 35%."
+    },
+    {
+     "kind": "need",
+     "text": "Heart block that needs a pacemaker, expected to pace over 90% of the time",
+     "src": "Patients with an indication for ventricular pacing and high-degree atrioventricular block",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A heart ultrasound in the last 3 months",
+     "src": "Echocardiogram within the last 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a defibrillator (ICD)",
+     "src": "Indication for an implantable cardioverter defibrillator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical tricuspid valve",
+     "src": "Presence of a mechanical tricuspid valve",
+     "test": [
+      "b25_mech_valve",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a mechanical tricuspid valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Any past attempt to put in a defibrillator, a CRT device, or His bundle or left bundle pacing",
+     "src": "Any prior attempt at implantation of an ICD",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a defibrillator or special pacing device put in."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to consent",
+     "src": "Lack of capacity to consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness with life expectancy under 2 years",
+     "src": "Other serious medical condition with life expectancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart conduction problem expected to be temporary or to recover",
+     "src": "conduction system abnormality is expected to be transient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Permanent AF",
+     "src": "Patients with permanent atrial fibrillation",
+     "test": [
+      "any",
+      [
+       [
+        "has_af",
+        "is",
+        "no"
+       ],
+       [
+        "af_type",
+        "map",
+        {
+         "paroxysmal": true,
+         "persistent": true,
+         "longstanding": true,
+         "permanent": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have permanent AF."
+    }
+   ]
+  },
+  "NCT03209583": {
+   "groups": [
+    "rhythm",
+    "heart_surgery"
+   ],
+   "short": "Pacing to stop fast rhythms in congenital heart disease",
+   "summary": "Collects information on how well anti-tachycardia pacing, a device feature that sends quick pulses to stop a fast rhythm, works for upper-chamber arrhythmias in people with congenital heart disease.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Congenital heart disease with an upper-chamber (atrial) arrhythmia, and a device with anti-tachycardia pacing turned on",
+     "src": "must have structural CHD, an atrial arrhythmia and an ATD implanted",
+     "test": [
+      "all",
+      [
+       [
+        "b31_chd",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "device",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you were born with a heart condition and have a pacemaker or similar heart device."
+    },
+    {
+     "kind": "cant",
+     "text": "Other rhythm conditions (long QT, HCM, CPVT, ARVC, Brugada), or a transplant, maze surgery or ablation within 5 years of getting the device",
+     "src": "Other arrhythmias substrates such as Long QT",
+     "test": null
+    }
+   ]
+  },
+  "NCT05997680": {
+   "groups": [
+    "child_health",
+    "neurodevelopmental",
+    "heart_surgery"
+   ],
+   "short": "Parent-child yoga for attention in children with congenital heart disease",
+   "summary": "Tests whether an 8-week parent-child yoga program is practical for children aged 4 to 6 who had heart surgery for congenital heart disease and have trouble paying attention. Families are put into the yoga group or a comparison group by chance.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Congenital heart disease that needed heart surgery",
+     "src": "diagnosis of CHD requiring heart surgery",
+     "test": [
+      "b31_chd",
+      "map",
+      {
+       "surgery": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if your child was born with a heart condition that needed heart surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Age 4 to 6",
+     "src": "aged 4 to 6 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       4,
+       6
+      ]
+     ],
+     "say": "You can only take part if your child is 4 to 6."
+    },
+    {
+     "kind": "need",
+     "text": "Attention problems on a computer attention test (K-CPT2)",
+     "src": "poor attentional skills measured with Variability score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A parent willing to do the 8-week program and the follow-up tests",
+     "src": "parent willing to participate to the 8-week parent-child yoga",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If the child takes ADHD medicine, the parent agrees to pause it for 48 hours before each test",
+     "src": "for children with ADHD medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason not to do yoga",
+     "src": "having a medical contraindication to the practice of yoga",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe developmental or intellectual delay that would stop the study tests",
+     "src": "confirmed diagnosis of severe developmental or intellectual delay",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe physical disability that would need the yoga to be adapted",
+     "src": "presence of severe physical handicap",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The family doesn't speak French or English",
+     "src": "families who do not speak French or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your family doesn't speak French or English."
+    },
+    {
+     "kind": "cant",
+     "text": "A weekly yoga program for a month or more in the past year (a parent's own yoga is OK)",
+     "src": "children who have been engaged in a structured weekly yoga program",
+     "test": null
+    }
+   ]
+  },
+  "NCT06075251": {
+   "groups": [
+    "child_health",
+    "heart_surgery"
+   ],
+   "short": "Online parenting support for families of children with congenital heart disease",
+   "summary": "Tests a virtual parenting program (I-InTERACT-North) that adds more support as needed, to improve parenting skills and child behaviour in families of children aged 3 to 9 born with congenital heart disease. Families are put into groups by chance.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Parent of a child aged 3 to 9 born with congenital heart disease",
+     "src": "Parent of a child aged 3 to 9 years with history of congenital heart disease",
+     "test": [
+      "all",
+      [
+       [
+        "b31_chd",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your child was born with a heart condition."
+    },
+    {
+     "kind": "need",
+     "text": "Your child is a patient at SickKids (The Hospital for Sick Children)",
+     "src": "Parent of a patient at The Hospital for Sick Children",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in Ontario",
+     "src": "Resident of Ontario, Canada",
+     "test": [
+      "b31_ontario",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you live in Ontario."
+    },
+    {
+     "kind": "cant",
+     "text": "Major medical issues needing ongoing hospital care (like big surgery or inpatient treatment)",
+     "src": "Significant major medical issues requiring ongoing inpatient care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part now in a similar parenting program (like Incredible Years or Triple P)",
+     "src": "Current participation in an equivalent family/parent therapy program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in an earlier I-InTERACT-North pilot study",
+     "src": "Previous participation in an I-InTERACT-North pilot study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06153459": {
+   "groups": [
+    "newborn",
+    "pregnancy",
+    "heart_surgery"
+   ],
+   "short": "Timing of cord clamping for newborns with congenital heart disease",
+   "summary": "Compares clamping the umbilical cord about 30 seconds or about 120 seconds after birth, for full-term babies found before birth to have congenital heart disease, to see which leads to better health and development.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant, with the baby found before birth to have congenital heart disease of moderate or higher severity on ultrasound",
+     "src": "Fetal diagnosis of congenital heart disease (CHD) by prenatal ultrasound",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "no": false,
+         "planning": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant with one baby",
+     "src": "Singleton gestation.",
+     "test": [
+      "b23_babies",
+      "map",
+      {
+       "one": true,
+       "twins": false,
+       "more": false
+      }
+     ],
+     "say": "You can only take part if you're pregnant with one baby."
+    },
+    {
+     "kind": "need",
+     "text": "Giving birth between 37 weeks and 41 weeks 6 days of pregnancy",
+     "src": "Gestational age at randomization for impending deliveries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent for you and your baby",
+     "src": "Consent for the participant and their infant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being a surrogate or gestational carrier",
+     "src": "Pregnant individual is a gestational carrier or surrogate.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious pregnancy complications (like vasa previa, placental abruption or uterine rupture), as judged by the care team",
+     "src": "Compromise of the pregnant individual",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Loss of the baby, or a planned end to the pregnancy",
+     "src": "Fetal demise or planned termination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fast heart rhythm in the baby needing medicine given through the mother",
+     "src": "Tachyarrhythmia requiring transplacental therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe fluid build-up in the baby (hydrops)",
+     "src": "Fetal hydrops, severe",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned surgery on the baby before birth",
+     "src": "Planned fetal surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diaphragmatic hernia, omphalocele, gastroschisis or blocked bowel in the baby",
+     "src": "Diaphragmatic hernia, omphalocele, gastroschisis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major chromosome condition found before birth, like trisomy 13 or 18 (Down syndrome is OK)",
+     "src": "Major chromosomal defects (e.g., Trisomy 13, 18)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that affects whether the baby can have heart treatment",
+     "src": "Disease or disorder impacting candidacy for neonatal cardiac interventions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents choosing to limit treatment",
+     "src": "Parents choosing to limit treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Delivery planned at a hospital not linked to a study site",
+     "src": "Delivery planned at an institution not affiliated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another pregnancy study that affects cord clamping or the baby's health",
+     "src": "Participation in another prenatal interventional study",
+     "test": null
+    }
+   ]
+  },
+  "NCT07585175": {
+   "groups": [
+    "heart_surgery"
+   ],
+   "short": "Moving congenital heart care from children's to adult services",
+   "summary": "Follows new patients referred to the adult congenital heart clinic at the University of Ottawa Heart Institute, to study a program that helps people move from children's heart care to adult care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A new patient with congenital heart disease referred from a children's hospital or the community",
+     "src": "All new patients with congenital heart disease referred",
+     "test": [
+      "all",
+      [
+       [
+        "b31_chd",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you were born with a heart condition."
+    },
+    {
+     "kind": "cant",
+     "text": "No exclusions are listed",
+     "src": "None",
+     "test": null
+    }
+   ]
+  },
+  "NCT07732244": {
+   "groups": [
+    "newborn"
+   ],
+   "short": "Wireless brain oxygen sensor for babies in intensive care",
+   "summary": "Tests a wireless sensor that measures oxygen in the brain, worn alongside the usual wired sensor, in babies in the neonatal intensive care unit.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A baby in the NICU at 32 weeks of gestational age or more at the time of monitoring",
+     "src": "Infants admitted to the NICU with a gestational age",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Already monitored with the wired INVOS brain oxygen system",
+     "src": "undergoing monitoring with the INVOS wired NIRS system",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A skin problem that the sensor could injure",
+     "src": "Infants with a skin abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Baby too unstable, or family too stressed to be approached, as judged by the care team",
+     "src": "Patient too unstable or family experiencing too much stress",
+     "test": null
+    }
+   ]
+  },
+  "NCT07556185": {
+   "groups": [
+    "hf",
+    "child_health",
+    "heart_surgery"
+   ],
+   "short": "MedlyPeds phone app to monitor children with heart disease",
+   "summary": "Tests whether MedlyPeds, a smartphone app that tracks symptoms and weight to remotely monitor children and teens with heart disease, is practical, and what needs to change. Everyone uses the app.",
+   "kind": "Tests a new app for home monitoring",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Consent given",
+     "src": "Consent provided.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 8 to 18",
+     "src": "Aged 8-18 years of age.",
+     "test": [
+      "age",
+      "between",
+      [
+       8,
+       18
+      ]
+     ],
+     "say": "You need to be between 8 and 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to use the app (like standing on a scale and answering symptom questions)",
+     "src": "Ability to comply with using Medly",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Followed at SickKids cardiology for heart failure, heart disease from birth or later, high blood pressure in the lungs, or after heart surgery",
+     "src": "Followed at the Hospital for Sick Children Cardiology Clinic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to read or write in English",
+     "src": "Unable to read or write in English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't read and write in English."
+    },
+    {
+     "kind": "cant",
+     "text": "In another clinical trial that could affect the results",
+     "src": "Participating in another clinical trial that may confound",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that could affect the results."
+    }
+   ]
+  },
+  "NCT04374799": {
+   "groups": [
+    "coronary"
+   ],
+   "short": "Heparin doses or placebo during a heart catheter test through the wrist",
+   "summary": "Compares no blood thinner (placebo), a low dose and a high dose of heparin in people having a planned diagnostic heart catheter test through the wrist artery.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a diagnostic heart catheter test",
+     "src": "diagnostic cardiac catheterization",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A small tube (sheath) used in the wrist artery",
+     "src": "Small size sheath",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Good blood flow to the hand through both wrist arteries",
+     "src": "patency of the ulno-palmar circulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor blood flow to the hand through the wrist arteries",
+     "src": "abnormal ulno-palmar circulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past clot in the wrist (radial) artery",
+     "src": "Prior radial artery thrombosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery near the wrist access site",
+     "src": "Prior surgery close to the access site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An emergency heart catheter test",
+     "src": "Emergent cardiac catheterization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past low platelets caused by heparin (HIT), or a heparin allergy",
+     "src": "History of HIT or allergy to heparin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a blood thinner",
+     "src": "Patients requiring anticoagulation",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "xa": false,
+       "dabigatran": false,
+       "warfarin": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a blood thinner pill."
+    }
+   ]
+  },
+  "NCT04823663": {
+   "groups": [
+    "rhythm",
+    "af"
+   ],
+   "short": "Registry of Boston Scientific heart rhythm devices and ablation tools",
+   "summary": "Collects safety and performance information over time from people who get a Boston Scientific pacemaker, defibrillator or similar device, or have a heart rhythm procedure (like an ablation) with Boston Scientific tools.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "You, or a legal representative, agree to take part and to share your health information",
+     "src": "Subject is willing and capable of providing informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scheduled for a heart rhythm device implant or ablation with Boston Scientific products, or had one in the last 10 days",
+     "src": "Subject is (one criterion must be fulfilled)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to be followed at the study centre for at least 1 year after a device implant, or 1 month after an ablation",
+     "src": "Subject is foreseen not to be followed at the enrolling center",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting a product that isn't approved for regular use",
+     "src": "Subject is receiving diagnosis or therapy by means of any product",
+     "test": null
+    }
+   ]
+  },
+  "NCT07685912": {
+   "groups": [
+    "mental_other",
+    "hf",
+    "lung_other"
+   ],
+   "short": "Online well-being program for caregivers in advanced heart or lung disease",
+   "summary": "Tests whether an 8-week virtual wellness program with exercise, healthy eating and stress management is practical for unpaid caregivers of people with advanced heart or lung disease in palliative care. Caregivers are put into groups by chance; patients answer questions.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An unpaid caregiver aged 18 or older",
+     "src": "Informal (unpaid) caregivers aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "The main caregiver of someone with advanced heart or lung disease getting outpatient palliative care at Toronto General Hospital",
+     "src": "Identified as the primary caregiver",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Ability to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem that makes moderate exercise unsafe (like unstable heart disease or a recent injury)",
+     "src": "Presence of any medical condition where moderate physical activity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems, or a language barrier, that would get in the way of the study",
+     "src": "Significant cognitive impairment or language barrier",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No phone or internet for the online sessions",
+     "src": "Lack of access to a phone or internet connection",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you don't have a phone or internet."
+    },
+    {
+     "kind": "need",
+     "text": "Patients only: age 18 or older",
+     "src": "Aged 18 years or older",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patients only: advanced heart or lung disease, getting outpatient palliative care at Toronto General Hospital",
+     "src": "Diagnosis of advanced cardiac or pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Patients only: too unwell to do an interview or questionnaires, as judged by the care team",
+     "src": "Medical instability that would preclude participation",
+     "test": null
+    }
+   ]
+  },
+  "NCT07288216": {
+   "groups": [
+    "immune_other",
+    "cardiomyopathy"
+   ],
+   "short": "Switching to KPL-387 alone for recurrent pericarditis",
+   "summary": "Tests ways of switching people whose recurrent pericarditis is well controlled on standard medicines to KPL-387, an IL-1-blocking medicine, taken on its own, and how well and safely it works. Everyone gets KPL-387.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Recurrent pericarditis that is well controlled now (low CRP blood test and pain of 3 or less out of 10)",
+     "src": "Has well-controlled recurrent pericarditis",
+     "test": [
+      "all",
+      [
+       [
+        "b31_pericarditis",
+        "map",
+        {
+         "once": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had pericarditis that came back."
+    },
+    {
+     "kind": "need",
+     "text": "A past pericarditis episode with a high CRP blood test (over 1 mg/dL)",
+     "src": "Has a documented history of CRP elevation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Treated for recurrent pericarditis for at least 3 months, and now on a steady dose of NSAIDs, colchicine, steroids, anakinra or rilonacept",
+     "src": "Has received treatment for RP for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pericarditis caused by certain specific conditions the study doesn't allow",
+     "src": "Has a diagnosis of pericarditis that is secondary",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pericarditis flare in the last 3 months",
+     "src": "Has had a pericarditis recurrence in the last 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug in the last 4 weeks, or one planned during the study",
+     "src": "Has received an investigational drug during the 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active TB, or a TB infection (latent TB) that wasn't treated",
+     "src": "Has a history of active or untreated, latent tuberculosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system (immunodeficiency)",
+     "src": "Has a history of immunodeficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of a suppressed immune system, including HIV",
+     "src": "Has a history of immunosuppression",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "A chest X-ray showing signs of cancer, TB or an active infection",
+     "src": "Has chest x-ray at Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the past 5 years (treated skin squamous or basal cell cancer, or cervical carcinoma in situ, is OK)",
+     "src": "Has a history of malignancy of any organ system within the past 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now, or more than 3 infections in the past 12 months (like bladder, chest, sinus or skin infections)",
+     "src": "Has a known or suspected current active infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious infection, a hospital stay for infection, or antibiotics for an infection in the 2 weeks before starting",
+     "src": "Has had a serious infection, has been admitted to the hospital",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An organ transplant (a cornea transplant more than 3 months before is OK)",
+     "src": "Has had an organ transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had an organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that the study doctor thinks could affect taking part",
+     "src": "In the Investigator's opinion",
+     "test": null
+    }
+   ]
+  },
+  "NCT04970888": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Brain training plus exercise for thinking skills in heart failure",
+   "summary": "Tests whether combining physical exercise training with brain (cognitive) training improves thinking skills and blood flow to the brain in people 50 and older with heart failure, and whether results differ between men and women. Some people get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 or older",
+     "src": "Age ≥ 50 years old",
+     "test": [
+      "age",
+      ">=",
+      50
+     ],
+     "say": "You need to be at least 50."
+    },
+    {
+     "kind": "need",
+     "text": "Stable heart failure on the best-tolerated medicines for at least 2 months, with any ejection fraction",
+     "src": "Stable chronic HF on maximally tolerated background treatment",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure that doesn't leave you breathless at rest (NYHA class I to III)",
+     "src": "with no limitation of physical activity in ordinary physical activity",
+     "test": [
+      "nyha",
+      "<=",
+      3
+     ],
+     "say": "You can only take part if you're not breathless at rest."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do the brain and exercise training",
+     "src": "Able to perform cognitive and physical training.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart event in the last month, like an emergency visit or hospital stay for heart failure, a heart attack, stroke or mini-stroke",
+     "src": "Acute cardiovascular event 1 month prior to randomization",
+     "test": [
+      "all",
+      [
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "recent_cv",
+          "is",
+          "no"
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you were in hospital for heart failure in the last month."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart procedure planned in the next 6 months (a device, opening or bypassing heart arteries, or a transplant)",
+     "src": "Planned cardiovascular intervention within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe trouble with exercise",
+     "src": "Severe exercise intolerance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't do an exercise test (like severe narrowing of a valve or neck artery, or rhythm problems with light exercise)",
+     "src": "Contraindications for exercise testing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe lung disease",
+     "src": "Severe respiratory disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Something other than the heart or lungs that limits exercise (like arthritis, leg artery pain, or nerve disease such as Parkinson's)",
+     "src": "Non-cardiopulmonary limitation to exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled diabetes or untreated thyroid problems",
+     "src": "Uncontrolled diabetes or untreated thyroid dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Current or recent cancer with life expectancy under 1 year",
+     "src": "Current or recent malignancy with life expectancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On hemodialysis or peritoneal dialysis",
+     "src": "Chronic hemodialysis or peritoneal dialysis",
+     "test": [
+      "dialysis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to read the consent form or understand the explanations",
+     "src": "Unable to read the informed consent form",
+     "test": null
+    }
+   ]
+  },
+  "NCT04347655": {
+   "groups": [
+    "hf",
+    "healthy"
+   ],
+   "short": "Handgrip test to study heart pumping with and without heart failure",
+   "summary": "Uses a handgrip squeeze test and non-invasive measurements to try new ways of measuring blood circulation and heart pumping, in adults with heart failure and adults without it.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure (with reduced or preserved ejection fraction) for the heart failure group, or no heart failure for the comparison group",
+     "src": "Clinical heart failure (HFrEF or HFpEF)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to give consent",
+     "src": "Unable or unwilling to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing IV heart-support medicines (inotropes or pressors)",
+     "src": "On intravenous inotrope or pressor medications",
+     "test": null
+    }
+   ]
+  },
+  "NCT05028686": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Predicting heart failure readmissions with lab tests and AI",
+   "summary": "A registry that collects blood samples, health records and patient surveys from people in hospital or the emergency department with heart failure, to predict who will be readmitted using machine learning.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and admitted to hospital or seen in the emergency department for heart failure",
+     "src": "Any patient aged 18 years or older admitted to hospital",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure confirmed by standard criteria or a BNP blood test",
+     "src": "The diagnosis will be guided by the Framingham criteria",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gives consent",
+     "src": "Provides informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate because of dementia or severe thinking problems",
+     "src": "Patients who cannot communicate due to dementia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not living in Ontario",
+     "src": "non-Ontario residents",
+     "test": [
+      "b31_ontario",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't live in Ontario."
+    },
+    {
+     "kind": "cant",
+     "text": "Living in a nursing home",
+     "src": "nursing home residents",
+     "test": [
+      "b45_ltc",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you live in a nursing home or long-term care home."
+    },
+    {
+     "kind": "cant",
+     "text": "Going to a skilled nursing or long-term care facility instead of home after discharge",
+     "src": "those who are not discharged home",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate, with no one (like a spouse or close family member) to help",
+     "src": "those who are unable to communicate who do not have a proxy",
+     "test": null
+    }
+   ]
+  },
+  "NCT05376254": {
+   "groups": [
+    "hf",
+    "heart_surgery"
+   ],
+   "short": "3D heart ultrasound of the right ventricle during LVAD surgery",
+   "summary": "Studies 3D ultrasound images of the right side of the heart, taken through the throat during surgery to implant a left ventricular assist device (LVAD, a heart pump), to see how well the right side works.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Getting a HeartMate 3, HeartWare HVAD or CentriMag left heart pump (LVAD)",
+     "src": "Patients will be eligible to be included in the study if they receive",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Missing pressure data or heart ultrasound images the study needs",
+     "src": "hemodynamic data needed to calculate PAPi",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Valve repair or replacement done during the same surgery",
+     "src": "additional procedures affecting cardiac geometry",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The chest can't be closed at the end of surgery",
+     "src": "sternal closure at the end of the procedure is not possible",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A right heart pump put in at the same time",
+     "src": "RV mechanical support was introduced concurrently",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Image quality too poor for 3D",
+     "src": "inadequate image quality required to obtain a 3D protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an ultrasound through the throat (TEE)",
+     "src": "known contraindication to TEE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The ultrasound probe can't be passed down the esophagus",
+     "src": "unexpected inability to advance probe",
+     "test": null
+    }
+   ]
+  },
+  "NCT05685303": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Alleviant shunt between heart chambers for heart failure with EF 40% or more",
+   "summary": "Tests whether making a small opening between the upper heart chambers with a catheter (the Alleviant ALV1 System) helps people with heart failure and an ejection fraction of 40% or more. Some people get a sham (pretend) procedure.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Heart failure with symptoms and an ejection fraction of 40% or more",
+     "src": "Symptomatic HFpEF/HFmrEF with LVEF",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "lvef",
+        ">=",
+        40
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have heart failure and an ejection fraction of 40% or more."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure that limits ordinary activity or more (NYHA class II, III, or IV if you can still walk around)",
+     "src": "NYHA Class II, III or ambulatory IV",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You can only take part if heart failure limits you at least with ordinary activity."
+    },
+    {
+     "kind": "need",
+     "text": "High left heart pressure and low lung vessel resistance during an exercise heart catheter test",
+     "src": "Exercise right heart catheterization",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On steady standard heart failure medicines",
+     "src": "Ongoing stable GDMT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced heart failure",
+     "src": "Advanced heart failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker",
+     "src": "Presence of a pacemaker",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "A weak right side of the heart",
+     "src": "Evidence of right heart dysfunction",
+     "test": null
+    }
+   ]
+  },
+  "NCT05714085": {
+   "groups": [
+    "hf",
+    "child_health"
+   ],
+   "short": "Vericiguat for children with heart failure from a weak left ventricle",
+   "summary": "Tests whether vericiguat, a heart failure pill or liquid, lowers a heart strain blood marker (NT-proBNP) in children and teens with heart failure from a weak left ventricle. Some get a placebo at first.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Heart failure with symptoms, caused by a weak left ventricle (the main pumping chamber)",
+     "src": "Has symptomatic chronic heart failure (HF) resulting from systemic left ventricular",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "Two working pumping chambers, with the left ventricle as the main pump",
+     "src": "Has biventricular physiology",
+     "test": [
+      "b07_fontan",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can only take part if you haven't had a Fontan operation."
+    },
+    {
+     "kind": "need",
+     "text": "On steady heart failure medicines",
+     "src": "Is currently receiving stable medical therapy for HF.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction under 45% in the last 3 months",
+     "src": "Has left ventricular ejection fraction (LVEF) <45%",
+     "test": [
+      "lvef",
+      "<",
+      45
+     ],
+     "say": "You need an ejection fraction under 45%."
+    },
+    {
+     "kind": "need",
+     "text": "Older than 28 days and under 18, and weighing at least 3 kg",
+     "src": "Is of any sex/gender, from >28 days to <18 years of age inclusive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant or breastfeeding, and if able to get pregnant, using highly effective birth control",
+     "src": "Female is eligible to participate if not pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant or breastfeeding."
+    },
+    {
+     "kind": "need",
+     "text": "Extension period only: took part in the main part of the study through week 52",
+     "src": "Extension Period: Was randomized",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable right now (like low blood pressure with symptoms, or recent IV heart medicines or water pills)",
+     "src": "Is clinically unstable-with at least one of the following",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to vericiguat or similar medicines (sGC stimulators)",
+     "src": "Has a known allergy or sensitivity to vericiguat",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A single-ventricle heart, or a right ventricle as the main pump",
+     "src": "Has a history of single ventricle heart disease",
+     "test": [
+      "b07_fontan",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you've had a Fontan operation for a single ventricle."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart transplant, being at the top of the transplant waiting list, constant IV heart-support medicine, or a heart pump (VAD)",
+     "src": "Has undergone heart transplantation",
+     "test": [
+      "all",
+      [
+       [
+        "b89_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "An abnormal rhythm causing symptoms that medicine or a device doesn't control",
+     "src": "Has sustained or symptomatic dysrhythmia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent heart surgery or catheter procedure to treat a heart defect from birth",
+     "src": "Has had recent cardiovascular (CV) surgical procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart defect from birth that hasn't been fixed or still causes major problems",
+     "src": "Has unoperated or residual hemodynamically significant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hypertrophic or restrictive cardiomyopathy",
+     "src": "Has hypertrophic or restrictive cardiomyopathy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active or recently diagnosed myocarditis (heart muscle inflammation)",
+     "src": "Has active myocarditis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Acute coronary syndrome, a recent heart artery procedure, or needing one",
+     "src": "Has acute coronary syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Narrowed neck arteries or other brain blood vessel disease causing symptoms",
+     "src": "Has symptomatic carotid stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe high blood pressure in the lungs",
+     "src": "Has severe pulmonary hypertension.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing oxygen at home all the time for lung disease, or interstitial lung disease",
+     "src": "Requires continuous home oxygen",
+     "test": [
+      "all",
+      [
+       [
+        "b15_oxygen",
+        "map",
+        {
+         "most": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use oxygen 16 hours a day or more."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease",
+     "src": "Has severe chronic kidney disease.",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver problems like hepatic encephalopathy, abnormal liver tests or Child-Pugh class C",
+     "src": "Has hepatic disorder such as hepatic encephalopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach, bowel or bile duct problem that could affect how medicines are absorbed or removed",
+     "src": "Has a gastrointestinal or biliary disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant bone disease (other than mild bone thinning)",
+     "src": "Has significant bone disease (other than osteopenia)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking, or planning to take, a PDE5 inhibitor (like sildenafil) or another sGC stimulator",
+     "src": "Has concurrent or anticipated concomitant use of phosphodiesterase",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A COVID-19 vaccine in the week before starting",
+     "src": "Has received a COVID-19 vaccination within 1 week",
+     "test": null
+    }
+   ]
+  },
+  "NCT05724433": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Virtual clinic visits after a heart failure hospital stay",
+   "summary": "Compares 90 days of virtual heart failure clinic visits with routine care after a hospital stay or urgent visit for heart failure, looking at medicine use, health status and later hospital visits.",
+   "kind": "Compares a new way of giving care with usual care",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult patients ≥ 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Leaving hospital after a stay or urgent visit for heart failure, or referred to a heart clinic within 1 week of one",
+     "src": "Are being discharged after hospitalization or urgent visit for HF",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction under 50% in the last 3 months",
+     "src": "Have left ventricular ejection fraction (LVEF) < 50%",
+     "test": [
+      "lvef",
+      "<",
+      50
+     ],
+     "say": "You need an ejection fraction under 50%."
+    },
+    {
+     "kind": "need",
+     "text": "NT-proBNP blood test over 900 during the hospital stay or within 7 days of an emergency visit",
+     "src": "Have NT-proBNP of > 900 pg/ml",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A mailing address for you or a caregiver",
+     "src": "Have a mailing address for patient or caregiver",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gives verbal consent",
+     "src": "Provide verbal consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Died or left hospital against medical advice",
+     "src": "Died or left hospital before medically advised",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to judge or describe your symptoms (like with dementia)",
+     "src": "Unable to self-assess or communicate symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to use digital health tools or do follow-up",
+     "src": "Unable to engage with digital health technology",
+     "test": [
+      "all",
+      [
+       [
+        "smartphone",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't have a smartphone or computer with internet."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart valve disease",
+     "src": "Severe valve disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having or waiting for a heart pump (LVAD) or heart transplant",
+     "src": "Recipient of or on waiting list for LVAD",
+     "test": [
+      "all",
+      [
+       [
+        "b25_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Complex congenital heart disease, hypertrophic obstructive cardiomyopathy, or amyloid heart disease",
+     "src": "Complex congenital heart disease, hypertrophic obstructive",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have ATTR amyloidosis of the heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe lung disease (breathless with little effort, or FEV1 under 1 litre), severe lung high blood pressure, or home oxygen",
+     "src": "Severe lung disease with symptoms on minimal exertion",
+     "test": [
+      "all",
+      [
+       [
+        "b15_oxygen",
+        "map",
+        {
+         "some": false,
+         "most": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use oxygen at home."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease (eGFR under 30 that stays low)",
+     "src": "Severe kidney disease (persistent eGFR",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer",
+     "src": "Active malignancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting palliative care, or expected to live less than 6 months",
+     "src": "Receiving palliative care or expected life expectancy",
+     "test": null
+    }
+   ]
+  },
+  "NCT05873881": {
+   "groups": [
+    "hf",
+    "coronary"
+   ],
+   "short": "Colchicine and thiamine for heart failure from blocked heart arteries",
+   "summary": "Tests whether colchicine (an anti-inflammatory pill) and thiamine (vitamin B1) each lower the risk of heart problems and death in people with heart failure caused by coronary artery disease. Some people get placebos.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 45 or older",
+     "src": "Age >/= 45 years",
+     "test": [
+      "age",
+      ">=",
+      45
+     ],
+     "say": "You need to be at least 45."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure caused by coronary artery disease (like a past heart attack, stent or bypass, or tests showing narrowed heart arteries)",
+     "src": "Documented ischemic HF as the etiology of HF",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "b07_ascvd",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have heart failure and disease of the heart arteries."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure that limits ordinary activity or more (NYHA class II to IV)",
+     "src": "New York Heart Association (NYHA) class II-IV symptoms",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You can only take part if heart failure limits you at least with ordinary activity."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction 45% or lower in the last year",
+     "src": "Documented LVEF </= 45% within 1 year",
+     "test": [
+      "lvef",
+      "<=",
+      45
+     ],
+     "say": "You need an ejection fraction of 45% or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure treatment adjusted to the best level for you",
+     "src": "Optimization of HF treatment based on local practice.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Either not in hospital, or stable in hospital and expected to go home within 72 hours",
+     "src": "Ambulatory HF patients or stable hospitalized patients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant or breastfeeding, or able to get pregnant and not using birth control",
+     "src": "Female who is pregnant, breast-feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking colchicine or thiamine regularly for another reason",
+     "src": "Regular or required use colchicine or thiamine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to colchicine or thiamine, or taking interacting medicines like cyclosporine, verapamil, diltiazem or some antifungals and antibiotics",
+     "src": "History of allergic reaction to colchicine or to thiamine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart pump (VAD) or a past heart transplant",
+     "src": "Use of a ventricular assist device or prior heart transplant",
+     "test": [
+      "all",
+      [
+       [
+        "b25_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "A stent or bypass for the heart arteries in the last 4 weeks, or one planned in the next 4 weeks",
+     "src": "Coronary revascularization (coronary artery bypass graft surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart valve disease",
+     "src": "Severe valvular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease (eGFR under 15)",
+     "src": "Chronic and severe renal dysfunction defined as eGFR",
+     "test": [
+      "egfr",
+      ">=",
+      15
+     ],
+     "say": "You can't take part if your eGFR is under 15."
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis of the liver",
+     "src": "History of liver cirrhosis",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer that needs treatment and limits life to under 2 years (basal cell or treated squamous cell skin cancer is OK)",
+     "src": "Active malignancy (excluding basal cell",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking other study (experimental) medicines",
+     "src": "Concurrent use of other experimental pharmacologic agents",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're taking a study medicine in another trial."
+    }
+   ]
+  },
+  "NCT06424288": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Vicadrostat with empagliflozin for heart failure with EF 40% or more",
+   "summary": "Tests whether vicadrostat, a new medicine that lowers the hormone aldosterone, taken with empagliflozin (Jardiance), helps people with heart failure and an ejection fraction of 40% or more. Some people get a placebo with empagliflozin.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "At least 18 years old and at least of the legal age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "Signed and dated written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant, able to use highly effective birth control",
+     "src": "Women of childbearing potential (WOCBP) must be ready and able",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure diagnosed at least 3 months ago that limits ordinary activity or more (NYHA II to IV), with an ejection fraction of 40% or more",
+     "src": "Chronic Heart failure (HF) diagnosed at least 3 months before Visit 1",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "years_dx",
+        ">=",
+        0.25
+       ],
+       [
+        "nyha",
+        ">=",
+        2
+       ],
+       [
+        "lvef",
+        ">=",
+        40
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had heart failure for at least 3 months, it limits you with ordinary activity, and your ejection fraction is 40% or more."
+    },
+    {
+     "kind": "need",
+     "text": "A structural heart change on imaging (thick heart muscle or an enlarged left upper chamber)",
+     "src": "Presence of structural heart abnormality",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A high NT-proBNP blood test at the first visit (the limit depends on your BMI and whether you have AF)",
+     "src": "Elevated N-terminal pro-brain natriuretic peptide",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one of: a steady dose of a water pill, a heart failure hospital stay in the last 6 months, a very high NT-proBNP, or protein in the urine",
+     "src": "At least one of the following",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Treated with the best standard care for heart failure",
+     "src": "Treated according to best possible standard of care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An MRA medicine (spironolactone, eplerenone or finerenone) in the last 14 days, or needing one",
+     "src": "Treatment with an mineralocorticoid receptor antagonist",
+     "test": [
+      "all",
+      [
+       [
+        "mra",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take spironolactone or eplerenone."
+    },
+    {
+     "kind": "cant",
+     "text": "Amiloride or another potassium-sparing water pill in the last 14 days, or needing one",
+     "src": "Treatment with amiloride, or other potassium-sparing diuretic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a direct renin inhibitor, like aliskiren",
+     "src": "a direct renin inhibitor (e.g. aliskiren) at Visit 2",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than one ACE inhibitor, ARB or ARNI (like Entresto) at the same time",
+     "src": "more than one angiotensin-converting enzyme inhibitor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "If your heart failure suddenly worsened: IV heart-support medicine, a heart pump or a breathing machine in the 24 hours before starting",
+     "src": "i.v. inotrope, i.v. vasodilating drug",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "If your heart failure suddenly worsened: an IV water pill dose raised in the 6 hours before starting (a steady IV dose is OK)",
+     "src": "i.v. diuretic with a dose that has been increased",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a mineralocorticoid hormone replacement, like fludrocortisone",
+     "src": "Systemic mineralocorticoid replacement therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking, or planning to take, another aldosterone synthase blocker, like baxdrostat",
+     "src": "Other aldosterone synthase inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, mini-stroke, stroke, heart bypass, valve procedure or other major surgery in the last 90 days, or major surgery planned",
+     "src": "Myocardial infarction (MI), transient ischemic attack (TIA), stroke",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack, stroke or mini-stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart artery procedure (PCI) or an X-ray dye test in the 7 days before starting",
+     "src": "Percutaneous coronary intervention (PCI) ( scheduled or unscheduled)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart transplant, waiting for one, or a heart pump (LVAD)",
+     "src": "Heart transplant recipient, awaiting heart transplant",
+     "test": [
+      "all",
+      [
+       [
+        "b25_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart muscle disease from amyloid, iron overload, Fabry disease, muscular dystrophy, inherited thickening, constriction, or a reversible cause",
+     "src": "Known cardiomyopathy based on infiltrative diseases",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have ATTR amyloidosis of the heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Acute heart inflammation (like myocarditis) in the last 90 days",
+     "src": "Acute inflammatory heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart valve disease, or a valve procedure planned",
+     "src": "Known severe valvular heart disease",
+     "test": null
+    }
+   ]
+  },
+  "NCT06604468": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Portable chest device to detect fluid in the lungs in heart failure",
+   "summary": "Tests whether a portable device that measures electrical signals across the chest can detect fluid build-up in the lungs, compared with lung ultrasound and other scans, in people with heart failure.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults aged 18 years or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure with a hospital stay or emergency visit for fluid on the lungs in the last 12 months",
+     "src": "Diagnosed with heart failure, defined by the following criterion",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": true,
+       "1-3m": true,
+       "3-12m": true
+      }
+     ],
+     "say": "You can only take part if you've been in hospital for heart failure in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant women at the time of eligibility evaluation.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted electronic device in the chest, like a pacemaker or defibrillator",
+     "src": "Presence of an implanted electronic device in the thorax",
+     "test": [
+      "device",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a pacemaker, defibrillator or implanted heart monitor."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Inability to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in intensive care or the coronary care unit",
+     "src": "Admission to intensive care or the coronary care unit.",
+     "test": null
+    }
+   ]
+  }
+ }
+}

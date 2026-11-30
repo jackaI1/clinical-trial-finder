@@ -1,0 +1,6104 @@
+{
+ "batch": "b29",
+ "facts": {
+  "b29_vte": {
+   "ask": "Have you ever had a blood clot in a vein, like a deep vein clot (DVT) in your leg or arm, or a clot in your lungs (pulmonary embolism)?",
+   "type": "choice",
+   "label": "Blood clot in a vein",
+   "options": [
+    {
+     "label": "Yes, in the last 6 months",
+     "value": "recent"
+    },
+    {
+     "label": "Yes, more than 6 months ago",
+     "value": "past"
+    },
+    {
+     "label": "No, never",
+     "value": "never"
+    }
+   ],
+   "help": "Clots in arteries, like a heart attack or stroke, don't count here. Neither does a sore, inflamed vein just under the skin (superficial phlebitis).",
+   "phrases": {
+    "topic": "whether you've had a blood clot in a vein",
+    "recent": "you've had a blood clot in a vein in the last 6 months",
+    "past": "you had a blood clot in a vein more than 6 months ago",
+    "never": "you've never had a blood clot in a vein"
+   }
+  },
+  "b29_vasculitis": {
+   "ask": "Have you been diagnosed with vasculitis (inflamed blood vessels)? If so, which kind?",
+   "type": "choice",
+   "label": "Type of vasculitis",
+   "options": [
+    {
+     "label": "EGPA (eosinophilic granulomatosis with polyangiitis, once called Churg-Strauss)",
+     "value": "egpa"
+    },
+    {
+     "label": "GPA (once called Wegener's) or MPA (microscopic polyangiitis)",
+     "value": "gpa_mpa"
+    },
+    {
+     "label": "Giant cell arteritis (temporal arteritis)",
+     "value": "gca"
+    },
+    {
+     "label": "Takayasu arteritis",
+     "value": "takayasu"
+    },
+    {
+     "label": "Polyarteritis nodosa (PAN)",
+     "value": "pan"
+    },
+    {
+     "label": "Another kind, like IgA vasculitis, cryoglobulinemic vasculitis or vasculitis only in the skin",
+     "value": "other"
+    },
+    {
+     "label": "No, I don't have vasculitis",
+     "value": "no"
+    }
+   ],
+   "help": "Your rheumatologist or the doctor who treats your vasculitis can tell you which kind you have.",
+   "phrases": {
+    "topic": "which kind of vasculitis you have",
+    "egpa": "you have EGPA",
+    "gpa_mpa": "you have GPA or MPA",
+    "gca": "you have giant cell arteritis",
+    "takayasu": "you have Takayasu arteritis",
+    "pan": "you have polyarteritis nodosa",
+    "other": "you have another kind of vasculitis",
+    "no": "you don't have vasculitis"
+   }
+  },
+  "b29_csu": {
+   "ask": "Have you been diagnosed with chronic spontaneous urticaria (CSU)? That's itchy hives or deep skin swelling that keep coming back for 6 weeks or more, with no clear trigger.",
+   "type": "choice",
+   "label": "Chronic hives (CSU)",
+   "options": [
+    {
+     "label": "Yes, and I still get hives even when I take non-drowsy antihistamine pills every day",
+     "value": "uncontrolled"
+    },
+    {
+     "label": "Yes, and antihistamine pills keep my hives under control",
+     "value": "controlled"
+    },
+    {
+     "label": "No, my hives only come from a trigger, like cold, heat, pressure, scratching or exercise",
+     "value": "inducible"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Non-drowsy antihistamines include cetirizine (Reactine), loratadine (Claritin), desloratadine (Aerius), fexofenadine (Allegra) and bilastine (Blexten). If you get shots for your hives, like Xolair, answer for how your hives were on antihistamine pills alone.",
+   "phrases": {
+    "topic": "whether you have chronic spontaneous urticaria (CSU)",
+    "uncontrolled": "you have CSU that antihistamine pills don't control",
+    "controlled": "you have CSU that antihistamine pills control",
+    "inducible": "your hives only come from a trigger",
+    "no": "you don't have chronic hives"
+   }
+  },
+  "b29_omalizumab": {
+   "ask": "Have you had omalizumab (Xolair) shots? If so, when was your last one?",
+   "type": "choice",
+   "label": "Omalizumab (Xolair)",
+   "options": [
+    {
+     "label": "Yes, my last shot was less than 16 weeks ago, or I'm still on it",
+     "value": "recent"
+    },
+    {
+     "label": "Yes, my last shot was 16 weeks ago or more",
+     "value": "past"
+    },
+    {
+     "label": "No, never",
+     "value": "never"
+    }
+   ],
+   "help": "Xolair is a shot given every 2 to 4 weeks for hives, asthma, allergies or nasal polyps. Count it whatever it was for.",
+   "phrases": {
+    "topic": "whether you've had omalizumab (Xolair)",
+    "recent": "you've had a Xolair shot in the last 16 weeks",
+    "past": "your last Xolair shot was 16 weeks ago or more",
+    "never": "you've never had Xolair"
+   }
+  }
+ },
+ "trials": {
+  "NCT07187830": {
+   "groups": [
+    "ckd",
+    "t2d",
+    "obesity"
+   ],
+   "short": "Belly fat and liver changes with semaglutide in diabetes with kidney disease",
+   "summary": "Looks at how fat around the organs and in the liver changes in people with type 2 diabetes and kidney disease, with or without semaglutide (Ozempic). It only collects information.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients ≥ 18 years of age.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes for more than 18 months, plus kidney disease from stage 1 to 4 (eGFR 15 or higher)",
+     "src": "Patients diagnosed with T2DM (\\>18 months) and CKD in stages G1",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type2": true,
+         "type1": false,
+         "no": false
+        }
+       ],
+       [
+        "b56_diabetes_years",
+        ">=",
+        1.5
+       ],
+       [
+        "egfr",
+        ">=",
+        15
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had type 2 diabetes for more than 18 months and have kidney disease with an eGFR of 15 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Taking semaglutide or not (either is fine)",
+     "src": "with or without semaglutide treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agrees to take part and signs a consent form",
+     "src": "Patients who voluntarily agree to participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 18",
+     "src": "Patients \\<18 years of age.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy, or not using birth control if you could get pregnant",
+     "src": "Pregnant, breastfeeding, or an intention of becoming pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure (stage 5) or being on dialysis",
+     "src": "Patients diagnosed with T2DM and CKD in stage G5",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        15
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 15 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in this study before",
+     "src": "Previous participation in this trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain or mental health condition that makes it hard to understand the study and choose freely",
+     "src": "Patients diagnosed with neuropsychiatric diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the study medicine or its ingredients",
+     "src": "Known or suspected allergy to trial medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't take the study medicine",
+     "src": "Contraindications to study medication(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not wanting to take part, or taking back consent",
+     "src": "Refusal to participate or consent revocation.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05553223": {
+   "groups": [
+    "copd_asthma"
+   ],
+   "short": "Short walking breaks during long sitting for COPD",
+   "summary": "Tests whether getting up for 5 minutes of easy walking every hour during 3 hours of sitting protects blood vessel health in people with COPD. Others sit for the whole time.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Moderate to severe COPD that is stable (no flare-up in the last 6 weeks), and no smoking for more than 6 months",
+     "src": "Non-smoking (\\>6 months) patients with stable moderate-to-severe COPD",
+     "test": [
+      "all",
+      [
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "now": false,
+         "under6m": false,
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have not smoked or vaped for at least 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Doing a structured exercise program or pulmonary rehab now",
+     "src": "performing structured exercise training",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a blood clot in a deep vein (DVT)",
+     "src": "have a history of deep vein thrombosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner (anticoagulant)",
+     "src": "are on anticoagulant medication",
+     "test": [
+      "b25_anticoag",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you take a blood thinner."
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced heart or brain blood vessel disease, like heart failure, a past stroke or a past heart attack",
+     "src": "have advanced cardiac or cerebrovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure or have had a heart attack."
+    },
+    {
+     "kind": "cant",
+     "text": "Having diabetes",
+     "src": "have diabetes",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A muscle, bone or joint problem that limits physical activity",
+     "src": "have musculoskeletal contraindications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood vessel ultrasound measurements can't be taken",
+     "src": "vascular ultrasound measurements cannot be obtained",
+     "test": null
+    }
+   ]
+  },
+  "NCT05633810": {
+   "groups": [
+    "t2d",
+    "cv_risk",
+    "coronary"
+   ],
+   "short": "Colchicine and aspirin to prevent heart problems in type 2 diabetes",
+   "summary": "Tests whether colchicine, low-dose aspirin, or both lower the risk of heart attacks and strokes in people with type 2 diabetes who have never had heart disease. Some people get placebos (dummy pills).",
+   "kind": "Compares medicines already in use with a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 55 to 80",
+     "src": "Men and women aged 55 to 80 years",
+     "test": [
+      "age",
+      "between",
+      [
+       55,
+       80
+      ]
+     ],
+     "say": "You need to be between 55 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes",
+     "src": "Type 2 diabetes treated as per national guidelines",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": true,
+       "type1": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have type 2 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Never had a heart event from blocked heart arteries, like a heart attack",
+     "src": "No previous history of coronary artery disease-related",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've never had a heart attack."
+    },
+    {
+     "kind": "need",
+     "text": "At least one extra risk, like diabetes for 5+ years, A1C 8% or higher, smoking, high blood fats, narrowed leg or neck arteries, or diabetes damage",
+     "src": "And at least one of the following:",
+     "test": [
+      "any",
+      [
+       [
+        "b56_diabetes_years",
+        ">=",
+        5
+       ],
+       [
+        "hba1c",
+        ">=",
+        8
+       ],
+       [
+        "smoking",
+        "is",
+        "current"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need at least one extra risk, like diabetes for 5 years or more, an A1C of 8% or higher, or smoking now."
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test and using birth control during the study",
+     "src": "Women of childbearing potential must have a negative urine pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Patients with the capacity to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a heart attack, angina, a heart stent or bypass, narrowed heart arteries, a stroke, a mini-stroke (TIA) or heart failure",
+     "src": "Any prior history of myocardial infarction, angina",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had a heart attack, stroke, mini-stroke or heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 35",
+     "src": "Known chronic renal insufficiency defined as an estimated",
+     "test": [
+      "egfr",
+      ">=",
+      35
+     ],
+     "say": "You can't take part if your eGFR is under 35."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 3 years (some skin cancers, early cervical cancer and low-grade prostate cancer are allowed)",
+     "src": "History of cancer or lymphoproliferative disease within the last 3 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 3 years, apart from some minor ones."
+    },
+    {
+     "kind": "cant",
+     "text": "Crohn's disease, ulcerative colitis or long-term diarrhea",
+     "src": "Inflammatory bowel disease (Crohn's disease or ulcerative colitis) or chronic diarrhea",
+     "test": [
+      "b13_ibd_type",
+      "map",
+      {
+       "crohns": false,
+       "uc": false,
+       "ibdu": false
+      }
+     ],
+     "say": "You can't take part if you have Crohn's disease or colitis."
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach ulcer in the last 2 years or past bleeding in the gut (you could still get colchicine or placebo, but not aspirin)",
+     "src": "Peptic ulcer diagnosed within the last 24 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A worsening nerve or muscle disease, or a high muscle enzyme (CPK) level",
+     "src": "Pre-existent progressive neuromuscular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low hemoglobin (under 100 g/L)",
+     "src": "hemoglobin \\< 100 g/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low white blood cell count",
+     "src": "white blood cell count \\< 3.0 X 10⁹/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low platelet count",
+     "src": "platelet count \\<110 X 10⁹/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High liver enzyme (ALT)",
+     "src": "ALT \\> 3 times the upper limit of normal (ULN)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High bilirubin, unless from Gilbert syndrome",
+     "src": "total bilirubin \\> 2 times ULN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis, ongoing active hepatitis or other severe liver disease",
+     "src": "History of cirrhosis, chronic active hepatitis or severe hepatic disease",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Female patient who is pregnant, or breast-feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious drug or alcohol misuse in the last year",
+     "src": "History of clinically significant drug or alcohol abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking, or planning, steroid pills or IV steroids long-term (inhaled or skin steroids and adrenal replacement are fine)",
+     "src": "Patient is currently using or plans to begin chronic systemic steroid therapy",
+     "test": [
+      "any",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take steroid pills every day, unless it's for adrenal replacement."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking aspirin or another platelet medicine every day (you could still get colchicine or placebo)",
+     "src": "Current chronic treatment with aspirin or another antiplatelet agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner long-term (you could still get colchicine or placebo)",
+     "src": "Chronic treatment with an anticoagulant agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking colchicine now for another reason, like gout",
+     "src": "Current use of colchicine for other indications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or strong reaction to colchicine",
+     "src": "History of an allergic reaction or significant sensitivity to colchicine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or strong reaction to aspirin (you could still get colchicine or placebo)",
+     "src": "History of an allergic reaction or significant sensitivity to aspirin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an anti-inflammatory medicine long-term, like an anti-TNF biologic or an NSAID such as ibuprofen",
+     "src": "Chronic treatment with an anti-inflammatory agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took a study drug in the last 30 days",
+     "src": "Use of an investigational chemical agent less than 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The study doctor thinks the study isn't right for you",
+     "src": "Patient is considered by the investigator, for any reason",
+     "test": null
+    }
+   ]
+  },
+  "NCT06586203": {
+   "groups": [
+    "t2d",
+    "ckd",
+    "cv_risk"
+   ],
+   "short": "Gene-based risk test for heart and kidney problems in type 2 diabetes",
+   "summary": "Tests whether telling people with type 2 diabetes and their doctors about a gene-based risk score for heart and kidney problems helps them reach treatment targets. Others aren't told their score.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult with type 2 diabetes",
+     "src": "Adult patients with T2D of both sexes",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "diabetes",
+        "map",
+        {
+         "type2": true,
+         "type1": false,
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to be an adult with type 2 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Able to visit the study site 7 times",
+     "src": "Able to visit the study site 7 times",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give consent for the clinical and gene test parts",
+     "src": "Able and willing to provide informed consent to the clinical and PRS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition your doctor thinks would get in the way of taking part",
+     "src": "Any condition that may impact participation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being very frail",
+     "src": "People with a high frailty index",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not wanting to know your heart and kidney risk score",
+     "src": "People who refuse to be informed of their cardiorenal risk score.",
+     "test": null
+    }
+   ]
+  },
+  "NCT03142152": {
+   "groups": [
+    "valve",
+    "hf"
+   ],
+   "short": "Carillon device for a leaky mitral valve in heart failure",
+   "summary": "Tests the Carillon device, placed through a vein, to tighten a leaky mitral heart valve in people with heart failure. Others get a sham (pretend) procedure.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Heart failure with symptoms and a leaky mitral valve caused by the heart's shape (functional mitral regurgitation, at least mild)",
+     "src": "Symptomatic heart failure with functional (secondary) mitral regurgitation",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure that limits you at least with ordinary activity (NYHA II to IV)",
+     "src": "NYHA II, III, or IV",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You need heart failure that limits you at least with ordinary activity."
+    },
+    {
+     "kind": "need",
+     "text": "Can walk between 100 and 600 metres in 6 minutes",
+     "src": "Six Minute Walk distance ≥ 100 meters",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction 50% or lower",
+     "src": "Left Ventricular Ejection Fraction ≤ 50%",
+     "test": [
+      "lvef",
+      "<=",
+      50
+     ],
+     "say": "Your ejection fraction needs to be 50% or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Enlarged left heart chamber on ultrasound (at least 55 mm in women, 57 mm in men)",
+     "src": "≥ 55 mm (women)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Left heart chamber not too large when squeezing (75 mm or less)",
+     "src": "LVESD ≤ 75 mm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "High NT-proBNP blood test, or a heart failure hospital stay or treatment increase in the last year",
+     "src": "Corrected NT-proBNP \\> 1200 pg/ml",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On the best heart failure medicines, checked by a review committee",
+     "src": "Optimal Guideline directed heart failure medical therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "The device can be sized and placed for your heart",
+     "src": "Carillon implant can be sized and placed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agrees to the study, including maybe getting the sham procedure and all follow-up visits",
+     "src": "The subject has been informed of the nature of the trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A replaced or repaired mitral valve (mechanical or tissue valve, ring or clip)",
+     "src": "Presence of a mechanical or bio-prosthetic mitral valve",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Damage to the mitral valve itself, like a floppy valve, rheumatic disease or torn cords",
+     "src": "Significant organic mitral valve pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe leaking of the tricuspid valve with a weak, enlarged right heart",
+     "src": "Severe tricuspid regurgitation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe calcium build-up around the mitral valve",
+     "src": "Severe mitral annular calcification",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe aortic stenosis (narrowed aortic valve)",
+     "src": "Severe aortic stenosis",
+     "test": [
+      "b26_as",
+      "map",
+      {
+       "severe": false,
+       "mild": true,
+       "moderate": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have severe aortic stenosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to need heart surgery in the next year",
+     "src": "Expected to require any cardiac surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness likely to limit life to under a year, or anything else that makes the study unsuitable",
+     "src": "Chronic, severe, medical conditions or pathology",
+     "test": null
+    }
+   ]
+  },
+  "NCT05961176": {
+   "groups": [
+    "critical_care",
+    "child_health"
+   ],
+   "short": "Smart-fabric monitor band for children in heart intensive care",
+   "summary": "Tests whether a soft band with built-in sensors can track heart and breathing signals as well as standard hospital monitors in children in the SickKids heart intensive care unit.",
+   "kind": "Observational: tests a wearable monitor, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Child aged 1 month to 12 years, staying in the SickKids heart intensive care unit for more than 12 hours",
+     "src": "Patients from 1 month of age to 12 years of age",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "<=",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child needs to be 12 or younger."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition where the band could harm the child or get in the way of care, like unstable blood pressure",
+     "src": "Any existing condition, diagnosis or physiologic state",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Wounds or devices, like a chest tube or lines, where the band would go (can be rechecked later)",
+     "src": "Patients with active wounds or devices",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRSA infection that is an infection control risk",
+     "src": "Methicillin-Resistant Staphylococcus aureus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On ECMO (a heart-lung machine)",
+     "src": "Patients cannulated to extracorporeal membrane oxygenation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scans or procedures outside the unit planned in the next 12 hours (can be rechecked later)",
+     "src": "Patients with imaging/procedures scheduled outside of the CCCU",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted defibrillator (ICD)",
+     "src": "Patients with an implanted cardioverter defibrillator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker, implanted or temporary (unused temporary wires are OK; can be rechecked after removal)",
+     "src": "Patients with a pacemaker, either implanted or temporary",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chest or belly too big or small for the band sizes",
+     "src": "Patients whose chest/abdomen size is too large or small",
+     "test": null
+    }
+   ]
+  },
+  "NCT07584967": {
+   "groups": [
+    "hf"
+   ],
+   "short": "AC01 for advanced heart failure with reduced pumping",
+   "summary": "Tests 2 doses of a new medicine, AC01, over 12 weeks in people with advanced heart failure with reduced pumping strength who have a defibrillator. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Heart failure for at least 6 months that limits you at least with ordinary activity (NYHA II to IV)",
+     "src": "History of Chronic Heart Failure (CHF) diagnosed",
+     "test": [
+      "all",
+      [
+       [
+        "years_dx",
+        ">=",
+        0.5
+       ],
+       [
+        "nyha",
+        ">=",
+        2
+       ]
+      ]
+     ],
+     "say": "You need to have had heart failure for at least 6 months, and it needs to limit you at least with ordinary activity."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction 35% or lower, both at least 6 months ago and now, with no reading above 35% in between",
+     "src": "LVEF less than or equal to (\\<=) 35 percentage",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        "<=",
+        35
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your ejection fraction needs to be 35% or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Normal rhythm or atrial fibrillation/flutter, with a resting heart rate in the study's range",
+     "src": "Sinus rhythm or permanent, persistent, or paroxysmal atrial fibrillation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "High NT-proBNP blood test (checked at screening)",
+     "src": "NT-proBNP \\>=400 picograms per milliliter",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A defibrillator (ICD) placed to prevent dangerous rhythms, with back-up pacing set at 40",
+     "src": "Transvenous implantable cardioverter-defibrillator (ICD)",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have a defibrillator (ICD)."
+    },
+    {
+     "kind": "need",
+     "text": "On the best steady heart failure medicines you can take",
+     "src": "Treated with optimal, stable, medical therapy for HF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness that could stop you finishing the study or affect the results",
+     "src": "Any acute or serious co-morbid condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Admitted to hospital for heart failure in the 24 hours before starting, or in hospital for it for more than 10 days",
+     "src": "Admitted to hospital with the primary reason of HF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina, stroke, mini-stroke, serious rhythm problem, or heart procedure or surgery in the last 60 days",
+     "src": "Acute coronary syndrome, stroke or transient ischemic attack",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure too high or too low (checked at screening)",
+     "src": "Systolic blood pressure \\>130 or ˂90",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled diabetes (A1C 9% or higher) or severe diabetes complications",
+     "src": "Uncontrolled diabetes mellitus, defined as Hemoglobin A1c",
+     "test": [
+      "all",
+      [
+       [
+        "hba1c",
+        "<",
+        9
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your A1C is 9% or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Weight under 50 kg, or BMI under 18 or over 45",
+     "src": "Body weight \\<50 kilogram (kg)",
+     "test": [
+      "all",
+      [
+       [
+        "bmi",
+        "between",
+        [
+         18,
+         45
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your BMI is over 45 or under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Certain ECG findings, like a long QT interval or heart block",
+     "src": "Any of the following electrocardiogram (ECG) findings",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past cardiac arrest, sustained fast heart rhythm or born with long QT, or a family history of sudden or rhythm-related death",
+     "src": "History of aborted cardiac arrest",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker, resynchronization (CRT) or contractility device, other than the ICD's back-up pacing",
+     "src": "Cardiac resynchronization therapy, Cardiac Contractility Modulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needed a heart pump, kidney machine or breathing machine in the last 7 days",
+     "src": "Mechanical hemodynamic support, kidney support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IV heart-strengthening or blood-pressure medicines in the last 3 days",
+     "src": "Treatment with i.v. inotropes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IV water pills or extra oxygen in the last 6 hours",
+     "src": "Treatment with any i.v. diuretics or supplemental oxygen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain medicines that strongly change how the liver breaks down drugs (CYP3A4)",
+     "src": "Use of any drugs or substances known to be strong inducers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine that can lengthen the QT interval, like sotalol, dofetilide or some antibiotics, antidepressants or antipsychotics",
+     "src": "Use of any drug that is known to prolong the QT interval",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A change in diabetes medicines in the last 28 days",
+     "src": "Treatment changes in glucose lowering therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 20, being on dialysis, or dialysis planned in the next 6 months",
+     "src": "Estimated glomerular filtration rate (eGFR) \\<20",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        20
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 20 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Potassium level too low or too high",
+     "src": "Serum potassium \\<3.5 or \\>5.2",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High liver tests, cirrhosis, or severe liver or pancreas disease",
+     "src": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) \\>3",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a heart rhythm medicine in the last 28 days, except amiodarone, ivabradine, digoxin or beta blockers",
+     "src": "Use of any anti-arrhythmic drugs within 28 days",
+     "test": null
+    }
+   ]
+  },
+  "NCT05242315": {
+   "groups": [
+    "transplant",
+    "liver"
+   ],
+   "short": "Once-daily tacrolimus (Envarsus) after a liver transplant",
+   "summary": "Compares a once-a-day, slow-release form of the anti-rejection medicine tacrolimus (Envarsus) with the usual twice-a-day form (Prograf) after a liver transplant, looking at side effects and how well it works.",
+   "kind": "Compares two forms of a medicine already in use",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult who had a liver transplant at the University of Alberta",
+     "src": "Adult individuals transplanted at the University of Alberta",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "transplant",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be an adult who has had a liver transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being born with long QT syndrome (a heart rhythm condition)",
+     "src": "Individuals with congenital long QT syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High bilirubin on day 3 after the transplant",
+     "src": "Patients with elevated bilirubin \\> 100 umol/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic kidney disease with eGFR under 45",
+     "src": "Patients with chronic kidney disease (eGFR \\< 45",
+     "test": [
+      "egfr",
+      ">=",
+      45
+     ],
+     "say": "You can't take part if your eGFR is under 45."
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden kidney injury that means stopping tacrolimus-type medicines",
+     "src": "Patients with acute kidney injury requiring discontinuation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver cancer (hepatocellular carcinoma), needing a second transplant, or a multi-organ transplant",
+     "src": "Patients who have hepatocellular carcinoma",
+     "test": null
+    }
+   ]
+  },
+  "NCT04263038": {
+   "groups": [
+    "vascular",
+    "lung_other"
+   ],
+   "short": "Blood thinner or close follow-up for a very small lung clot",
+   "summary": "Tests whether people with a small clot only in the smallest lung arteries (subsegmental pulmonary embolism) can safely skip a blood thinner. Some get rivaroxaban (Xarelto) and some get a placebo, with close follow-up.",
+   "kind": "Compares a medicine already in use with a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Signs a consent form",
+     "src": "Informed Consent as documented by signature",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A scan that shows a clot only in the smallest lung arteries (isolated subsegmental pulmonary embolism)",
+     "src": "Objective diagnosis of symptomatic or asymptomatic isolated SSPE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot in a deep vein of the leg or upper arm (DVT)",
+     "src": "Presence of leg deep vein thrombosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer (treated in the last 6 months, or getting palliative care)",
+     "src": "Active cancer, defined as cancer treated with surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past clot in a vein that happened without a clear cause",
+     "src": "≥1 prior episode of unprovoked VTE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure or low oxygen when you came in",
+     "src": "Clinical instability (systolic blood pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding now, or a high risk of bleeding",
+     "src": "Active bleeding or at high risk of bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney failure (creatinine clearance under 30)",
+     "src": "Severe renal failure (creatinine clearance",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        25
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your kidney function is very low (eGFR under 25)."
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe liver failure (Child-Pugh B or C)",
+     "src": "Severe liver insufficiency (Child-Pugh B or C)",
+     "test": [
+      "b75_child_pugh",
+      "<=",
+      6
+     ],
+     "say": "You can't take part if your Child-Pugh class is B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that strongly change how the liver breaks down drugs (CYP3A4)",
+     "src": "Concomitant use of strong CYP3A4 inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to rivaroxaban",
+     "src": "Known hypersensitivity to rivaroxaban",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a blood thinner for another reason",
+     "src": "Need for therapeutic anticoagulation for another reason",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On full-dose blood thinners for more than 72 hours at screening",
+     "src": "Therapeutic anticoagulation for \\>72 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In hospital for more than 72 hours before the clot was found",
+     "src": "Hospitalized for \\>72 hours prior to the diagnosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Known pregnancy or breast feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Could get pregnant and not using safe birth control",
+     "src": "Lack of safe contraception in women of childbearing potential",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to give consent",
+     "src": "Refusal or inability to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in this study before",
+     "src": "Prior enrolment in this trial",
+     "test": null
+    }
+   ]
+  },
+  "NCT07692191": {
+   "groups": [
+    "spinal_cord",
+    "rehab"
+   ],
+   "short": "Spinal stimulation through the skin during exercise after spinal cord injury",
+   "summary": "Tests whether gentle electrical stimulation of the spinal cord through the skin changes how the body responds to exercise in people with a spinal cord injury. Each person does exercise tests with and without stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A spinal cord injury, from an accident or another cause",
+     "src": "traumatic or non-traumatic spinal cord injury",
+     "test": [
+      "sci_level",
+      "map",
+      {
+       "c1_4": true,
+       "c5_6": true,
+       "c7_8": true,
+       "t1_6": true,
+       "t7_10": true,
+       "t11_12": true,
+       "lumbar": true,
+       "none": false
+      }
+     ],
+     "say": "You need to have a spinal cord injury."
+    },
+    {
+     "kind": "need",
+     "text": "Injury at least 1 year ago, at C5 or lower, AIS grade A to D",
+     "src": "Spinal cord injury of at least one year duration, C5 or lower",
+     "test": [
+      "all",
+      [
+       [
+        "sci_months",
+        ">=",
+        12
+       ],
+       [
+        "sci_level",
+        "map",
+        {
+         "c1_4": false,
+         "c5_6": true,
+         "c7_8": true,
+         "t1_6": true,
+         "t7_10": true,
+         "t11_12": true,
+         "lumbar": true,
+         "none": false
+        }
+       ],
+       [
+        "b09_sci_ais",
+        "map",
+        {
+         "A": true,
+         "B": true,
+         "C": true,
+         "D": true,
+         "E": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need a spinal cord injury from at least 1 year ago, at C5 or lower, with an AIS grade of A to D."
+    },
+    {
+     "kind": "need",
+     "text": "Medically stable and healthy enough to do the exercise tests",
+     "src": "medically stable and healthy enough to engage",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to do the exercise and testing",
+     "src": "willing and able to complete the exercise protocols",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and follow written and spoken instructions",
+     "src": "able to understand and follow written and verbal instructions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to tell the staff about your exercise abilities and preferences",
+     "src": "able to communicate with study staff about their exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious injury of the arms or hands now",
+     "src": "current serious injury (ies) of the upper extremities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known heart or blood vessel disease",
+     "src": "known cardiovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or have heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart tracing (ECG) results that aren't OK at screening",
+     "src": "unsatisfactory results of EKG screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted heart device, like a pacemaker or defibrillator",
+     "src": "implanted electronic cardiac devices",
+     "test": [
+      "device",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a pacemaker, defibrillator or implanted heart monitor."
+    },
+    {
+     "kind": "cant",
+     "text": "A pressure sore now",
+     "src": "current pressure ulcer(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe obesity",
+     "src": "morbid obesity",
+     "test": [
+      "bmi",
+      "<",
+      40
+     ],
+     "say": "You can't take part if your BMI is 40 or more."
+    },
+    {
+     "kind": "cant",
+     "text": "A known thyroid problem",
+     "src": "known thyroid dysfunction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having cancer now",
+     "src": "current cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't under control",
+     "src": "current uncontrolled high blood pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy that isn't under control",
+     "src": "uncontrolled epilepsy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A deep vein blood clot (DVT) now",
+     "src": "current deep vein thrombosis",
+     "test": [
+      "b29_vte",
+      "map",
+      {
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you have a deep vein blood clot now."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a breathing machine (ventilator)",
+     "src": "ventilator dependency",
+     "test": [
+      "b10_ventilator",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you depend on a ventilator."
+    },
+    {
+     "kind": "cant",
+     "text": "Problems with memory or thinking",
+     "src": "cognitive impairment",
+     "test": null
+    }
+   ]
+  },
+  "NCT07588503": {
+   "groups": [
+    "spinal_cord",
+    "cv_risk"
+   ],
+   "short": "Electrical stimulation cycling with leg cuffs after spinal cord injury",
+   "summary": "Tests whether adding cuffs that partly limit blood flow in the legs (blood flow restriction) to cycling driven by electrical muscle stimulation improves heart and metabolic health in people with a spinal cord injury. Some people do the cycling without the cuffs.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "Adult (≥ 18 to ≤ 75yrs)",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be between 18 and 75."
+    },
+    {
+     "kind": "need",
+     "text": "Any sex",
+     "src": "Male or female",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Injury more than 1 year ago",
+     "src": "Chronic Injury (\\>1yr)",
+     "test": [
+      "sci_months",
+      ">=",
+      12
+     ],
+     "say": "You need to have had your spinal cord injury for more than 1 year."
+    },
+    {
+     "kind": "need",
+     "text": "Spinal cord injury between C5 and T10, AIS grade A to D, from an accident or another cause",
+     "src": "Diagnosis of SCI at levels between C5 to T10",
+     "test": [
+      "all",
+      [
+       [
+        "sci_level",
+        "map",
+        {
+         "c1_4": false,
+         "c5_6": true,
+         "c7_8": true,
+         "t1_6": true,
+         "t7_10": true,
+         "t11_12": false,
+         "lumbar": false,
+         "none": false
+        }
+       ],
+       [
+        "b09_sci_ais",
+        "map",
+        {
+         "A": true,
+         "B": true,
+         "C": true,
+         "D": true,
+         "E": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need a spinal cord injury between C5 and T10 with an AIS grade of A to D."
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 heart and metabolic risk factors, like high blood pressure, high blood sugar or high cholesterol (checked by the team)",
+     "src": "≥3 Cardiometabolic risk parameters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a blood clot in a vein (DVT or lung clot)",
+     "src": "A prior or current history of venous thromboembolism",
+     "test": [
+      "b29_vte",
+      "is",
+      "never"
+     ],
+     "say": "You can't take part if you've ever had a blood clot in a vein."
+    },
+    {
+     "kind": "cant",
+     "text": "A pressure sore on the pelvis, thigh or foot",
+     "src": "Pressure injury of the pelvis, mid to upper thigh region, or foot",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken leg bone being treated now",
+     "src": "Managing a lower limb fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a stroke caused by a travelling clot (embolic stroke)",
+     "src": "Any history of embolic stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack",
+     "src": "Myocardial infarction",
+     "test": [
+      "mi_months",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've had a heart attack."
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't being treated",
+     "src": "Current untreated hypertension",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "treated": true,
+       "untreated": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have high blood pressure that isn't treated."
+    },
+    {
+     "kind": "cant",
+     "text": "A language, mental health, thinking or communication problem (like a brain injury) that stops you choosing freely or following the study",
+     "src": "Language, psychiatric, cognitive, or communicative disability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An alcohol or drug use disorder now",
+     "src": "Current alcohol or street drug use disorder.",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an alcohol or drug use disorder now."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner now",
+     "src": "Current use of an anticoagulant medication.",
+     "test": [
+      "b25_anticoag",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you take a blood thinner."
+    },
+    {
+     "kind": "cant",
+     "text": "Frequent autonomic dysreflexia (sudden spikes in blood pressure) that treatment doesn't help, like 3 to 5 times a week",
+     "src": "Frequent episodes of autonomic dysreflexia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A deep vein clot in the last 6 months that hasn't cleared",
+     "src": "Unresolved deep vein thromboembolism (VTE) in the past six months.",
+     "test": [
+      "b29_vte",
+      "map",
+      {
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've had a blood clot in a vein in the last 6 months that hasn't cleared."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe muscle stiffness (spasticity) that stops your legs moving enough to cycle",
+     "src": "Severe spasticity preventing the necessary range of motion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active implanted device, like a pacemaker or a baclofen (ITB) pump",
+     "src": "Active implantable medical device",
+     "test": [
+      "b10_implant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have an implanted pump, stimulator or pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Inability to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe active illness now, like a skin or chest infection, lung problem or pressure sores",
+     "src": "Severe active concurrent medical conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable spine, or broken limb or pelvis bones that haven't healed",
+     "src": "Unstable spine or unhealed limbs or pelvic fractures.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active extra bone growth around the joints (heterotopic ossification) that limits leg movement",
+     "src": "Active heterotopic ossification",
+     "test": null
+    }
+   ]
+  },
+  "NCT06695221": {
+   "groups": [
+    "t2d",
+    "obesity",
+    "cv_risk"
+   ],
+   "short": "Kefir for blood vessel and immune health in prediabetes or type 2 diabetes",
+   "summary": "Tests whether drinking traditional kefir (a fermented milk drink) for 12 weeks improves blood vessel and immune health in people with extra weight who have prediabetes or type 2 diabetes. Others drink plain milk as a placebo.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 24 to 70, living in or within driving distance of Edmonton",
+     "src": "females and males (24-70 years old) living in Edmonton",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         24,
+         70
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be between 24 and 70."
+    },
+    {
+     "kind": "need",
+     "text": "Overweight or obesity (BMI over 25, or over 23 for people of Asian background)",
+     "src": "overweight or obesity (BMI \\>25 Caucasian",
+     "test": [
+      "any",
+      [
+       [
+        "bmi",
+        ">=",
+        27
+       ],
+       [
+        "all",
+        [
+         [
+          "bmi",
+          ">=",
+          23
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need a BMI over 25 (over 23 if you're of Asian background)."
+    },
+    {
+     "kind": "need",
+     "text": "Either higher risk of type 2 diabetes (fasting sugar 5.6 to 6.9 or A1C 5.5 to 6.4%) or type 2 diabetes",
+     "src": "at higher risk of T2D (fasting blood glucose",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": true,
+       "type1": false
+      }
+     ],
+     "say": "You need prediabetes or type 2 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Or: type 2 diabetes (fasting sugar 7.0 or more, or A1C 6.5% or more)",
+     "src": "with diagnosis of T2D (fasting blood glucose ≥ 7.0",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": true,
+       "type1": false
+      }
+     ],
+     "say": "You need prediabetes or type 2 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Usually eating fermented foods (like kefir, kombucha or kimchi, but not cheese) more than 3 times a week in the last 3 months",
+     "src": "a usual high intake (maximum intake 3 servings/week) of fermented foods",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach or bowel condition of any kind",
+     "src": "gastrointestinal (GI) disorders of any kind",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Crohn's disease or colitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "being pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "An inherited cholesterol disorder or a hormone (endocrine) condition other than diabetes",
+     "src": "monogenic dyslipidemias and endocrine disorders except for diabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In the last 3 months: antibiotics or antifungals, steroids, methotrexate or medicines that suppress the immune system",
+     "src": "use of medications within the last 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "b09_antibiotics",
+        "is",
+        "no"
+       ],
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken antibiotics in the last 3 months or take steroid pills every day."
+    },
+    {
+     "kind": "cant",
+     "text": "A health condition the study doctor thinks would affect the results, like kidney or liver disease, cancer, bowel surgery or heavy drinking",
+     "src": "any health conditions deemed to interfere with primary outcomes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker or other electrical implant that rules out a body composition test",
+     "src": "having a pacemaker or any electrical medical device",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "no"
+       ],
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a pacemaker or another implanted electrical device."
+    }
+   ]
+  },
+  "NCT04261478": {
+   "groups": [
+    "stroke",
+    "vascular"
+   ],
+   "short": "Stenting the neck artery during clot removal for stroke with a blocked carotid",
+   "summary": "For people having a clot removed from a brain artery during a stroke who also have a badly narrowed or blocked neck (carotid) artery, compares stenting the neck artery right away with not stenting it then.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A disabling stroke in the front of the brain that can be treated by removing the clot within 24 hours",
+     "src": "Acute ischemic anterior circulation stroke eligible for endovascular therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Badly narrowed (70% or more) or blocked neck artery on the same side, from plaque",
+     "src": "Tandem ipsilateral high-grade (≥70%) cervical internal carotid artery (ICA) stenosis or occlusion of presumed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent from you or a family member, or delayed consent as local rules allow",
+     "src": "Informed consent from patient or surrogate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a lot of help in daily life before the stroke (modified Rankin score 3 or more)",
+     "src": "Pre-existing neurological impairment (modified Rankin score ≥3)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes following the study or the 3-month follow-up unlikely",
+     "src": "Any underlying disease or condition making protocol adherence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known reason you can't have clot removal, stenting or platelet medicines",
+     "src": "Any known contra-indication to EVT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Neck artery narrowing not confirmed on the X-ray dye test (angiogram)",
+     "src": "NOT confirmed on conventional angiography",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Neck artery narrowing or blockage caused by a tear in the artery wall (dissection)",
+     "src": "attributable to clinically or radiologically confirmed arterial dissection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blocked neck artery without a blockage inside the head",
+     "src": "Isolated cervical carotid occlusion without intracranial occlusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT06429332": {
+   "groups": [
+    "stroke",
+    "critical_care"
+   ],
+   "short": "A care bundle for bleeding in the brain (intracerebral hemorrhage)",
+   "summary": "Tests a package of early hospital care for bleeding in the brain: fast reversal of blood thinners, quick blood pressure lowering, treating fever and high blood sugar, and more use of intensive care and surgery. Others get usual care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults (age ≥18 years)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Bleeding in the brain that started on its own (not from an injury), seen on a CT scan",
+     "src": "imaging-verified diagnosis of spontaneous intracerebral haemorrhage",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Within 24 hours of when symptoms started (or when you were last seen well)",
+     "src": "≤24 hours from symptom onset",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Limits on care already in place before (like a do-not-resuscitate order)",
+     "src": "Previous care limitation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious end-stage illness with life expected to be under 6 months, like terminal cancer",
+     "src": "End-stage comorbidity with short life-expectancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding caused by a brain tumour or a clot in a brain vein",
+     "src": "ICH caused by brain tumor or cerebral venous thrombosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs of severe brain swelling pressing on the brainstem when you arrive (no response, both pupils fixed and wide)",
+     "src": "Clinical signs of brain herniation at first presentation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being more than 22 weeks pregnant, unless an obstetrician agrees after talking it through",
+     "src": "Pregnant women beyond 22 weeks gestation",
+     "test": null
+    }
+   ]
+  },
+  "NCT06352632": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "ACT-GLOBAL: a platform trial testing several stroke treatments",
+   "summary": "A large trial that tests several stroke treatments at once, such as clot-busting medicine doses, blood pressure targets and new medicines, to find which give the best recovery. Some parts use a placebo.",
+   "kind": "Compares several treatments, some new and some already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A stroke diagnosed by a doctor",
+     "src": "Clinical diagnosis of stroke",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Each part of the study (domain) has its own extra rules, checked by the team",
+     "src": "Each state and domain will specify additional inclusion and exclusion criteria",
+     "test": null
+    }
+   ]
+  },
+  "NCT06828653": {
+   "groups": [
+    "rehab",
+    "child_health",
+    "neuro_other"
+   ],
+   "short": "3D-printed or traditional ankle-foot braces",
+   "summary": "Compares ankle-foot braces (AFOs) made with 3D scanning and printing against braces made the usual way from a plaster cast, in people aged 8 and up with leg weakness.",
+   "kind": "Compares two treatments already in use",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 8 or older",
+     "src": "Participants must be aged 8 years or older.",
+     "test": [
+      "age",
+      ">=",
+      8
+     ],
+     "say": "You need to be at least 8."
+    },
+    {
+     "kind": "need",
+     "text": "Floppy or stiff leg weakness from a condition like cerebral palsy, stroke, spinal cord injury, spina bifida or a nerve injury",
+     "src": "Participants should have either flaccid or spastic paresis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Needing a custom ankle-foot brace (AFO) for one or both legs",
+     "src": "Participants must require a custom articulating, rigid",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk without another person's help (canes or walkers are fine)",
+     "src": "Participants must be able to ambulate independently",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk without another person's help."
+    },
+    {
+     "kind": "need",
+     "text": "Able to fill in questionnaires with only a little guidance",
+     "src": "Participants must be capable of completing questionnaires",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Meets the rules for Ontario's Assistive Devices Program (ADP) to pay for the brace",
+     "src": "Participants must meet the requirements to have their AFO funded",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing the brace mainly to help a wound heal",
+     "src": "Clients for whom the primary goal of the AFO includes wound management.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brace that isn't worn for walking",
+     "src": "Those whose AFO is not worn for ambulation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Feet without feeling, or past foot ulcers",
+     "src": "Clients with insensate feet or a history of ulcerations.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Never having worn an ankle-foot brace before",
+     "src": "First-time AFO users.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07898384": {
+   "groups": [
+    "child_health",
+    "heart_surgery"
+   ],
+   "short": "Online peer mentoring for teens and young adults with congenital heart disease",
+   "summary": "Tests whether online peer mentoring by text or call helps teens and young adults with congenital heart disease, and their parents, move from children's to adult care. Others get usual care. Some young adults and parents can join as mentors.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Young people: moderate to severe congenital heart disease, with a good expected 5-year survival",
+     "src": "diagnosed with moderate to severe CHD with an expected 5-year survival rate of more than 70%",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Young people: age 16 to 25 and able to give consent",
+     "src": "16-25 years old with the capacity to give consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak and read English",
+     "src": "able to speak and read English,",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to speak and read English."
+    },
+    {
+     "kind": "need",
+     "text": "Young people: willing to have 5 to 10 texts or 20-to-30-minute calls with a mentor over 12 weeks",
+     "src": "willingness to commit to 5-10 texts and/or calls of 20-30 minutes each with a peer mentor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A phone, tablet or computer that can use WhatsApp",
+     "src": "access to a device (e.g., smartphone, tablet, computer)",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a phone, tablet or computer with internet."
+    },
+    {
+     "kind": "need",
+     "text": "Parents: your child is 16 to 25, has moderate to severe congenital heart disease and is followed at SickKids",
+     "src": "parent of an AYA between the ages of 16 and 25 with moderate to severe CHD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parents: willing to have 5 to 10 texts or calls with a parent mentor over 12 weeks",
+     "src": "able to speak and read English, and (4) willingness to commit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Young adult mentors: age 21 to 30 with congenital heart disease, suggested by your care team, and willing to do online mentor training",
+     "src": "Young adult mentors (1)21-30 year old with CHD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parent mentors: parent of a 21-to-30-year-old with congenital heart disease",
+     "src": "parents of AYA with CHD between the ages of 21-30 year old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mentors: willing to do online mentor training",
+     "src": "willingness to commit to virtual peer mentor training,",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Young people: serious thinking or mental health problems, heart surgery in the last 6 months, a heart transplant, or end-of-life care",
+     "src": "AYA mentees will be excluded if they",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents: serious thinking problems (checked by a health provider)",
+     "src": "they have significant cognitive impairments as assessed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents: an active mental health condition, like major depression, that gets in the way of managing your child's care",
+     "src": "they have a diagnosis of an active psychological disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents: your child had heart surgery in the last 6 months",
+     "src": "their child received surgery for a CHD diagnosis in the last 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents: your child has had a heart transplant",
+     "src": "their child has undergone a heart transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in a peer support program now",
+     "src": "they are participating in current peer support programs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parents: your child is getting end-of-life care",
+     "src": "their child is receiving end-of-life care.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Mentors: serious thinking problems (checked by a health provider)",
+     "src": "Significant cognitive impairments as assessed by a qualified healthcare provider, or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Mentors: an active mental health condition that would affect the study or managing your own care",
+     "src": "have a diagnosis of an active psychological disorder (e.g.: Major",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Mentors: being in another peer support or self-management program",
+     "src": "are participating in other peer support or self-management interventions.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05765071": {
+   "groups": [
+    "chronic_pain",
+    "fracture_ortho"
+   ],
+   "short": "Botox injections for exercise-related lower leg compartment pain",
+   "summary": "Tests whether botulinum toxin (Botox) injected into the front and outer lower leg muscles reduces pain during sport in people with chronic exertional compartment syndrome. Some people get salt-water placebo injections.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Chronic exertional compartment syndrome in the front and outer lower leg, confirmed by pressure tests in the muscle after exercise",
+     "src": "Confirmed diagnosis of lower leg anterolateral chronic exertional compartment syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, trying to get pregnant or breastfeeding",
+     "src": "Female patients who are pregnant, trying to get pregnant or lactating",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or trying to get pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A history of keloid scars (thick, raised scars)",
+     "src": "History of keloidal scarring",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious nerve or muscle disease, like ALS, motor neuropathy, myasthenia gravis or Lambert-Eaton syndrome",
+     "src": "History of any significant neurologic disease",
+     "test": null
+    }
+   ]
+  },
+  "NCT04054609": {
+   "groups": [
+    "vascular"
+   ],
+   "short": "FAZA PET/MRI scan for severe leg artery disease before and after treatment",
+   "summary": "Tests a PET/MRI scan with a tracer called FAZA, which shows areas low in oxygen, in people with severe blocked leg arteries (critical limb ischemia), before and after treatment to restore blood flow.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age \\>= 18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Critical limb ischemia (severely blocked leg arteries) and a candidate for a procedure to restore blood flow",
+     "src": "Patients with clinical evidence of critical limb ischemia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test",
+     "src": "A negative urine or serum pregnancy test in women of child-bearing age",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Ability to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have an MRI",
+     "src": "Contraindication for MR as per current institutional guidelines",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to lie on your back for at least 30 minutes",
+     "src": "Inability to lie supine for at least 30 minutes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding;",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to give consent",
+     "src": "Unable or unwilling to provide informed consent;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An amputation expected within 6 weeks",
+     "src": "Impending amputation within 6 weeks of presentation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Metal hardware placed in your legs before, like plates, rods or screws",
+     "src": "Previous metallic hardware in the lower limbs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to have alcohol (ethanol), which is in the tracer",
+     "src": "Unable to have ethanol.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06979284": {
+   "groups": [
+    "vascular"
+   ],
+   "short": "Ultrasound inside the artery to guide leg artery procedures",
+   "summary": "For people with severe blocked leg arteries having a procedure through a catheter to restore blood flow, compares using an ultrasound probe inside the artery (IVUS) to guide the procedure with using X-ray dye pictures alone.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Chronic limb-threatening ischemia: blocked leg arteries causing foot pain at rest, wounds that don't heal, or gangrene for at least 2 weeks",
+     "src": "Patients presenting with lower extremity PAD manifesting as CLTI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Booked for a procedure through a catheter to open the leg arteries",
+     "src": "Scheduled to undergo percutaneous revascularization",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gives consent",
+     "src": "Informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A scan showing a blockage (more than 70%) in an artery of the thigh, knee or lower leg causing the problem",
+     "src": "Imaging evidence of an obstructive or occluded lesion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A lower leg blockage must be in the upper two-thirds of the artery, and the artery wide enough (checked by the team)",
+     "src": "An infrapopliteal lesion must be located in the proximal 2/3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The blockage must end more than 10 cm above the ankle, with an open artery below it (checked by the team)",
+     "src": "The distal margin of the most distal target lesion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health, social or mental health problems that the study doctor thinks would make the study or follow-up hard",
+     "src": "The presence of anatomic or comorbid conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem that rules out a catheter procedure",
+     "src": "The presence of any medical conditions precluding percutaneous revascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past or needed open surgery on the same artery in that leg",
+     "src": "The subject has previously had or requires open surgical revascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being bedridden or unable to walk (walking with help is OK)",
+     "src": "The subject is bedridden or unable to walk",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't walk at all."
+    },
+    {
+     "kind": "cant",
+     "text": "Life expected to be under 12 months",
+     "src": "Life expectancy \\< 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 18",
+     "src": "Age \\< 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Active vasculitis, Buerger's disease, or a sudden blockage threatening the leg",
+     "src": "Active vasculitis, Buerger's disease, or acute limb-threatening ischemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An amputation above the ankle on that leg planned within 4 weeks",
+     "src": "Planned above-ankle amputation of the index limb",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blockage higher up (in the belly or pelvis arteries) that won't be treated within 30 days",
+     "src": "Obstructive supra-inguinal \"inflow\"",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past amputation on that leg other than toes or front of the foot, or a recent major amputation of the other leg and not walking on your own",
+     "src": "The subject has had any amputation to the ipsilateral extremity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very large wounds or bone infection in the foot that would need complex foot surgery to save it",
+     "src": "Extensive tissue loss that is salvageable only with complex foot reconstruction",
+     "test": null
+    }
+   ]
+  },
+  "NCT07655206": {
+   "groups": [
+    "vascular",
+    "rehab"
+   ],
+   "short": "Home pedal exercise for moderate to severe leg artery disease",
+   "summary": "Tests a 12-week home exercise program using a portable pedal exerciser for people with moderate to severe blocked leg arteries. Others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Moderate to severe leg artery disease, shown by low blood pressure readings at the ankle or toe (like an ABI under 0.6)",
+     "src": "Moderate-to-severe peripheral arterial disease defined by at least one",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "With or without a leg wound (either is fine)",
+     "src": "With or without lower limb wound",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Turned down a referral to an in-person supervised exercise program",
+     "src": "Declined referral to an in-person supervised exercise therapy program",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to restore blood flow in the legs in the last 30 days",
+     "src": "Lower limb revascularization within the previous 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to restore blood flow planned in the first 12 weeks of the study",
+     "src": "Planned revascularization during the first 12 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to use a portable pedal exerciser",
+     "src": "Unable to use a portable pedal exerciser",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do a 6-minute walking test",
+     "src": "Unable to perform a 6-minute walk test",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not medically stable, according to your care team",
+     "src": "Medically unstable according to the treating clinical",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in a cardiac rehab program in the last year",
+     "src": "Participation in a cardiovascular rehabilitation program within the previous year",
+     "test": null
+    }
+   ]
+  },
+  "NCT07219615": {
+   "groups": [
+    "skin_other",
+    "immune_other"
+   ],
+   "short": "Ritlecitinib for chronic hives not controlled by antihistamines",
+   "summary": "Tests 2 doses of ritlecitinib (Litfulo), a daily pill, for chronic spontaneous hives that antihistamine pills don't control. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age or older (or the minimum legal adult age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Chronic spontaneous urticaria (CSU): hives that keep coming back with no clear trigger",
+     "src": "Participants must meet the following Chronic Spontaneous Urticaria (CSU) criteria",
+     "test": [
+      "b29_csu",
+      "map",
+      {
+       "uncontrolled": true,
+       "controlled": true,
+       "inducible": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have chronic spontaneous urticaria (CSU)."
+    },
+    {
+     "kind": "need",
+     "text": "CSU for at least 3 months, with itchy hives for at least 6 weeks in a row even while taking non-drowsy antihistamine pills",
+     "src": "Chronic spontaneous urticaria diagnosis for ≥3 months",
+     "test": [
+      "all",
+      [
+       [
+        "years_dx",
+        ">=",
+        0.25
+       ],
+       [
+        "b29_csu",
+        "map",
+        {
+         "uncontrolled": true,
+         "controlled": false,
+         "inducible": false,
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need CSU for at least 3 months that antihistamine pills don't control."
+    },
+    {
+     "kind": "need",
+     "text": "Taking a non-drowsy antihistamine at the usual dose or higher for at least 7 days before the hive scores start",
+     "src": "Participants must have been on a sgAH at locally approved dose",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "High hive and itch scores in your daily diary in the week before starting, with at least 5 diary entries (checked by the team)",
+     "src": "Urticaria Activity Score 7 (UAS7) ≥16",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Either never had anti-IgE shots like Xolair, or had them and stopped at least 16 weeks ago",
+     "src": "Anti-Immunoglobulin E-naïve (IgE-naïve) and Anti-Immunoglobulin E-experienced",
+     "test": [
+      "b29_omalizumab",
+      "map",
+      {
+       "recent": false,
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can only take part if you've never had Xolair or your last shot was at least 16 weeks ago."
+    },
+    {
+     "kind": "cant",
+     "text": "Hives that only come from a trigger (inducible urticaria)",
+     "src": "Urticaria is solely due to inducible urticaria.",
+     "test": [
+      "b29_csu",
+      "map",
+      {
+       "inducible": false,
+       "uncontrolled": true,
+       "controlled": true
+      }
+     ],
+     "say": "You can't take part if your hives only come from a trigger."
+    },
+    {
+     "kind": "cant",
+     "text": "Another active skin condition with hives or swelling, like urticarial vasculitis, mastocytosis or hereditary angioedema",
+     "src": "Active dermatologic diseases (or conditions) other than chronic urticaria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another active itchy skin disease that could affect the results, like eczema (atopic dermatitis)",
+     "src": "Any other active skin disease associated with chronic itching",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergic reaction to a kinase inhibitor medicine, or allergy to the study medicine",
+     "src": "History of severe allergic or anaphylactoid reaction to any kinase inhibitor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious infection needing a hospital stay or IV treatment in the last 3 months",
+     "src": "Having a history of systemic infection requiring hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection needing antibiotic, antiviral or antifungal pills in the last 4 weeks",
+     "src": "Have active acute or chronic infection requiring treatment with oral antibiotics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "TB or TB infection (latent TB) that is untreated, being treated now, or wasn't fully treated",
+     "src": "Evidence or history of untreated, currently treated or inadequately treated",
+     "test": [
+      "all",
+      [
+       [
+        "b16_tb_treated",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b16_tb_test",
+          "is",
+          "no"
+         ],
+         [
+          "all",
+          [
+           [
+            "b16_tb_treated",
+            "is",
+            "past"
+           ],
+           [
+            "team"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have TB or TB infection that hasn't been fully treated."
+    },
+    {
+     "kind": "cant",
+     "text": "Widespread shingles or cold sores, or shingles more than once",
+     "src": "History (single episode) of disseminated herpes zoster",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B or C",
+     "src": "Infected with hepatitis B or hepatitis C viruses",
+     "test": [
+      "hepatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV or another immune deficiency, or a close relative with an inherited immune deficiency",
+     "src": "Have a known immunodeficiency disorder",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe, worsening or uncontrolled illness of another organ, like the kidneys, liver, thyroid, heart or lungs",
+     "src": "Current or recent history of clinically significant severe, progressive, or uncontrolled renal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hearing loss that got worse in the last 5 years, sudden hearing loss, or middle or inner ear disease",
+     "src": "Have hearing loss with progression over the previous 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems on the screening chest X-ray, like TB, infection or a tumour",
+     "src": "Abnormal findings on the screening chest imaging",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer now or before, except treated basal or squamous cell skin cancer or early cervical cancer (in situ)",
+     "src": "Have any malignancies or have a history of malignancies",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had cancer, apart from some skin cancers or early cervical changes."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having lymphoma, leukemia or another lymph or blood cell growth disorder",
+     "src": "Have a history of any lymphoproliferative disorder",
+     "test": [
+      "all",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had lymphoma or leukemia."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious injury or major surgery in the last month, or surgery needed soon",
+     "src": "Significant trauma or major surgery within 1 month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical or mental health condition, or lab result, that makes the study unsafe or unsuitable",
+     "src": "Any medical or psychiatric condition including any active suicidal ideation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using medicines, vaccines or treatments the study doesn't allow, within its time limits",
+     "src": "Current or prior use of any prohibited medication(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study medicine or vaccine in the last 8 weeks, or joining another such study during this one",
+     "src": "Previous administration of an investigational product (drug or vaccine) within 8 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study testing a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood test results outside the study's limits at screening",
+     "src": "Any exclusionary abnormalities in laboratory values at Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart tracing (ECG) problems at screening",
+     "src": "Screening standard 12-lead electrocardiogram (ECG)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Working on this study, or a family member of someone who does",
+     "src": "Investigator site staff directly involved in the conduct of the study",
+     "test": null
+    }
+   ]
+  },
+  "NCT07816328": {
+   "groups": [
+    "skin_other",
+    "immune_other"
+   ],
+   "short": "Remibrutinib, then omalizumab if needed, for chronic hives",
+   "summary": "Tests a treatment plan for chronic spontaneous hives that antihistamine pills don't control: people start remibrutinib, a daily pill, and those who don't improve enough switch to omalizumab (Xolair) shots. There is no placebo.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Male and female adults (age ≥18 years)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Chronic spontaneous urticaria (CSU) for at least 2 months",
+     "src": "CSU duration for ≥2 months prior to screening",
+     "test": [
+      "all",
+      [
+       [
+        "b29_csu",
+        "map",
+        {
+         "uncontrolled": true,
+         "controlled": true,
+         "inducible": false,
+         "no": false
+        }
+       ],
+       [
+        "years_dx",
+        ">=",
+        0.17
+       ]
+      ]
+     ],
+     "say": "You need to have had chronic spontaneous urticaria (CSU) for at least 2 months."
+    },
+    {
+     "kind": "need",
+     "text": "CSU not controlled by non-drowsy antihistamine pills",
+     "src": "Diagnosis of CSU inadequately controlled by sgH1-AH at baseline",
+     "test": [
+      "b29_csu",
+      "map",
+      {
+       "uncontrolled": true,
+       "controlled": false,
+       "inducible": false,
+       "no": false
+      }
+     ],
+     "say": "You need CSU that antihistamine pills don't control."
+    },
+    {
+     "kind": "need",
+     "text": "Itchy hives for at least 6 weeks in a row even while taking antihistamine pills",
+     "src": "The presence of itch and hives for ≥6 consecutive weeks",
+     "test": [
+      "b29_csu",
+      "map",
+      {
+       "uncontrolled": true,
+       "controlled": false,
+       "inducible": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have had itchy hives for at least 6 weeks even while taking antihistamine pills."
+    },
+    {
+     "kind": "need",
+     "text": "A high hive score over 7 days (UAS7 of 16 or more, checked by the team)",
+     "src": "UAS7 score (range: 0-42) ≥16.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hives seen by a doctor or recorded in your chart in the last 2 months",
+     "src": "Documentation of hives within two months prior to baseline",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to fill in a daily hives diary and follow the study plan",
+     "src": "Willing and able to complete an Urticaria Patient Daily Diary",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No more than one missed diary entry in the 7 days before starting",
+     "src": "Participants must not have had more than one missing UPDD entry",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever taking remibrutinib or another BTK inhibitor, or a biologic that can help hives, like omalizumab (Xolair) or dupilumab (Dupixent)",
+     "src": "Previous use of remibrutinib, other Bruton's tyrosine kinase (BTK) inhibitors",
+     "test": [
+      "all",
+      [
+       [
+        "b29_omalizumab",
+        "is",
+        "never"
+       ],
+       [
+        "b03_prior_btki",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had Xolair or a BTK inhibitor."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious heart, lung, kidney, liver, blood, brain or mental health condition, or immune deficiency, that makes it unsafe",
+     "src": "Evidence of clinically significant cardiovascular",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of bleeding or a clotting disorder",
+     "src": "Significant bleeding risk or coagulation disorders.",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Past serious bleeding in the stomach or bowel, like from anti-inflammatory pills (NSAIDs), that needed treatment or a hospital stay",
+     "src": "History of gastrointestinal bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing platelet medicines, except aspirin up to 100 mg a day or clopidogrel up to 75 mg a day alone (not both together)",
+     "src": "Requirement for anti-platelet medication",
+     "test": [
+      "b25_antiplatelet",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you need platelet medicines other than low-dose aspirin or clopidogrel alone."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a blood thinner, like warfarin or apixaban",
+     "src": "Requirement for anticoagulant medication",
+     "test": [
+      "b25_anticoag",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you take a blood thinner."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease now or before, like hepatitis, cirrhosis or liver failure, or high liver tests at screening",
+     "src": "History or current hepatic disease",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Other rules in the full study plan (checked by the team)",
+     "src": "Other protocol-defined inclusion/exclusion criteria may apply.",
+     "test": null
+    }
+   ]
+  },
+  "NCT03004326": {
+   "groups": [
+    "immune_other",
+    "skin_other",
+    "vascular"
+   ],
+   "short": "Skin biopsy study of vasculitis rashes and sores",
+   "summary": "Studies small skin samples (biopsies) and gene activity in skin rashes or sores caused by different kinds of vasculitis (inflamed blood vessels), to learn more about these diseases. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A skin rash, lump or sore that is thought to come from active vasculitis",
+     "src": "Have a cutaneous lesion (purpuric macules, palpable purpura",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Suspected or confirmed vasculitis of a kind the study includes, like EGPA, GPA, MPA or polyarteritis nodosa",
+     "src": "Granulomatosis with polyangiitis (GPA)",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "pan": true,
+       "gca": false,
+       "takayasu": false
+      }
+     ],
+     "say": "You need to have EGPA, GPA, MPA, polyarteritis nodosa or another kind of vasculitis that affects the skin."
+    },
+    {
+     "kind": "need",
+     "text": "Other kinds also count (the team confirms): drug-induced, IgA, cryoglobulinemic, skin-only or urticarial vasculitis",
+     "src": "Isolated cutaneous vasculitis",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "pan": true
+      }
+     ],
+     "say": "You need to have a kind of vasculitis the study includes."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give written consent (or a child's assent with a parent's consent)",
+     "src": "Be willing and able to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 5",
+     "src": "You are less than five years old",
+     "test": [
+      "age",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you're under 5."
+    },
+    {
+     "kind": "cant",
+     "text": "A biopsy isn't safe for you, like a high risk of infection or bleeding, or the doctor thinks the risks are too high",
+     "src": "Considered not to be a candidate for a biopsy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low white cell, platelet or hemoglobin levels",
+     "src": "You have a neutrophil count (type of white blood cell) less than 1500/mm3",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An uncontrolled disease that could stop you finishing the study",
+     "src": "You have an uncontrolled disease that could prevent you",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection, poor blood flow or a bony area near the biopsy spot that raises the risk",
+     "src": "You have an active infection at or near the potential biopsy site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "You are pregnant or nursing",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "You are not able to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT00315380": {
+   "groups": [
+    "immune_other",
+    "vascular"
+   ],
+   "short": "Long-term study of EGPA (Churg-Strauss) to find new blood markers",
+   "summary": "Follows people with EGPA (eosinophilic granulomatosis with polyangiitis) over time and collects samples to find blood markers that show how active the disease is. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "EGPA (eosinophilic granulomatosis with polyangiitis, once called Churg-Strauss)",
+     "src": "Patients with a diagnosis of eosinophilic granulomatosis with polyangiitis",
+     "test": [
+      "b29_vasculitis",
+      "is",
+      "egpa"
+     ],
+     "say": "You need to have EGPA."
+    },
+    {
+     "kind": "need",
+     "text": "For a child: a parent or guardian willing to give consent",
+     "src": "Parent or guardian willing to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent and sign the form",
+     "src": "Inability to give informed consent and to sign the consent form",
+     "test": null
+    }
+   ]
+  },
+  "NCT01241305": {
+   "groups": [
+    "immune_other",
+    "vascular"
+   ],
+   "short": "One-time blood sample to find genes linked to vasculitis",
+   "summary": "Collects one blood sample from people with certain kinds of vasculitis (inflamed blood vessels) to look for genes that raise the risk of these diseases. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed with one of these kinds of vasculitis: giant cell arteritis, Takayasu arteritis, polyarteritis nodosa, GPA, MPA or EGPA",
+     "src": "Diagnostic criteria for Giant Cell Arteritis Age at disease onset",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true,
+       "no": false
+      }
+     ],
+     "say": "You need to have giant cell arteritis, Takayasu arteritis, polyarteritis nodosa, GPA, MPA or EGPA."
+    },
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis: it started after age 50 (required)",
+     "src": "Age at disease onset \\>50 years (required)",
+     "test": [
+      "any",
+      [
+       [
+        "b29_vasculitis",
+        "map",
+        {
+         "egpa": true,
+         "gpa_mpa": true,
+         "takayasu": true,
+         "pan": true
+        }
+       ],
+       [
+        "all",
+        [
+         [
+          "age",
+          ">",
+          50
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "If you have giant cell arteritis, it needs to have started after age 50."
+    },
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis: one of the signs used to confirm it is new head pain",
+     "src": "New onset or new type of localized pain in the head",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have giant cell arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis: another sign is a tender or weak pulse in the temple artery",
+     "src": "Temporal artery abnormality (i.e. temporal artery tenderness",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have giant cell arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis: another sign is a high ESR blood test (over 40)",
+     "src": "ESR of \\>40mm in the first hour",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have giant cell arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis: another sign is an artery biopsy showing vasculitis",
+     "src": "Abnormal artery biopsy (i.e. temporal artery biopsy",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have giant cell arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Giant cell arteritis: another sign is large-artery vasculitis on a scan or biopsy",
+     "src": "Large Vessel Vasculitis (LVV) by angiogram or biopsy",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have giant cell arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: meets the diagnosis signs (checked by the team)",
+     "src": "Diagnostic criteria for Takayasu's Arteritis",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: it started before age 50",
+     "src": "Age at disease onset \\<50 years",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: one of the signs is arm or leg pain with use",
+     "src": "Claudication of extremities",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: another sign is a weak pulse in one or both arms",
+     "src": "Decreased brachial artery pulse (one or both arteries)",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: another sign is a blood pressure difference of more than 10 between the arms",
+     "src": "Blood pressure difference of \\>10mm Hg between the arms",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: another sign is a whooshing sound over the big arteries",
+     "src": "Bruit over subclavian arteries or aorta",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Takayasu arteritis: another sign is artery scan changes typical of Takayasu",
+     "src": "Arteriogram abnormalities compatible with TAK",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have Takayasu arteritis, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Polyarteritis nodosa: major signs, not explained by something else, that the study doctor thinks come from vasculitis",
+     "src": "Diagnostic criteria for Polyarteritis Nodosa Major criteria",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true
+      }
+     ],
+     "say": "You need this only if you have polyarteritis nodosa, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Polyarteritis nodosa: one major sign is artery scan changes",
+     "src": "Arteriographic abnormality",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true
+      }
+     ],
+     "say": "You need this only if you have polyarteritis nodosa, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Polyarteritis nodosa: another major sign is a biopsy showing inflamed artery walls",
+     "src": "Presence of granulocyte or mixed leukocyte infiltrate",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true
+      }
+     ],
+     "say": "You need this only if you have polyarteritis nodosa, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Polyarteritis nodosa: another major sign is nerve damage",
+     "src": "Mononeuropathy or polyneuropathy",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true
+      }
+     ],
+     "say": "You need this only if you have polyarteritis nodosa, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Polyarteritis nodosa: minor signs, like weight loss, skin changes or sores, muscle aches, high blood pressure, kidney test changes or belly pain",
+     "src": "Minor criteria (not explained by other causes)",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true
+      }
+     ],
+     "say": "You need this only if you have polyarteritis nodosa, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "Polyarteritis nodosa: skin-only polyarteritis nodosa also counts if a biopsy proves it",
+     "src": "Biopsy-proven cutaneous PAN",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true
+      }
+     ],
+     "say": "You need this only if you have polyarteritis nodosa, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "GPA or MPA: meets the diagnosis signs (checked by the team)",
+     "src": "Diagnostic criteria for Granulomatosis with Polyangiitis (Wegener's)",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have GPA or MPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "GPA or MPA: diagnosed with GPA (once called Wegener's) or MPA",
+     "src": "Diagnosis of GPA or MPA. Widely accepted",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have GPA or MPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "GPA or MPA: for GPA, at least 2 of 5 signs, like nose or mouth sores, chest X-ray changes, blood in the urine, a biopsy, or a positive ANCA test",
+     "src": "For diagnosis of GPA meets at least 2 of the following 5",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have GPA or MPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "GPA or MPA: for MPA, small blood vessel inflammation that fits the standard definition",
+     "src": "For diagnosis of MPA, meets the Chapel Hill",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "egpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have GPA or MPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: meets the diagnosis signs (checked by the team)",
+     "src": "Diagnostic criteria for Eosinophilic Granulomatosis with Polyangiitis (Churg-Strauss)",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: one of the signs is asthma",
+     "src": "Asthma",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: another sign is high eosinophils (over 10% of white cells)",
+     "src": "Peak peripheral blood eosinophilia of \\>10%",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: another sign is nerve damage from vasculitis",
+     "src": "Peripheral neuropathy attributable to vasculitis",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: another sign is lung shadows on a scan that come and go",
+     "src": "Transient pulmonary infiltrates on chest imaging",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: another sign is sinus problems or nasal polyps",
+     "src": "Paranasal sinus abnormalities or nasal polyposis",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: another sign is a biopsy showing eosinophil inflammation",
+     "src": "Eosinophilic inflammation on tissue biopsy",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA: 4 of these 6 signs is enough, even without proof of small-vessel vasculitis",
+     "src": "If patients have 4 of the above 6 criteria",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true
+      }
+     ],
+     "say": "You need this only if you have EGPA, and the team checks it."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent and sign the form",
+     "src": "Inability to give informed consent and to sign the consent form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in certain other vasculitis research studies (VCRC protocols)",
+     "src": "Enrolled in VCRC protocols 5502",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to give blood for the DNA test",
+     "src": "Unwilling to provide blood for DNA collection",
+     "test": null
+    }
+   ]
+  },
+  "NCT06512883": {
+   "groups": [
+    "immune_other",
+    "child_health",
+    "blood_disorder"
+   ],
+   "short": "Benralizumab for children with EGPA or hypereosinophilic syndrome",
+   "summary": "Tests the safety and effects of benralizumab (Fasenra), a shot that lowers eosinophils (a type of white blood cell), in children aged 6 to 17 with EGPA or hypereosinophilic syndrome (HES). Everyone gets the medicine.",
+   "kind": "Tests a medicine in children, with no placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 6 to 17",
+     "src": "Male or female participants must be aged 6 to \\< 18 years",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        6
+       ],
+       [
+        "age",
+        "<",
+        18
+       ]
+      ]
+     ],
+     "say": "Your child needs to be between 6 and 17."
+    },
+    {
+     "kind": "need",
+     "text": "Weight at least 15 kg",
+     "src": "Body weight greater than (\\>=) 15 kilograms (kg).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "EGPA group: on a steady dose of steroid pills (like prednisone) for at least 4 weeks",
+     "src": "Therapy with corticosteroids: The prescribed dose of oral corticosteroids",
+     "test": [
+      "any",
+      [
+       [
+        "b29_vasculitis",
+        "map",
+        {
+         "gpa_mpa": true,
+         "gca": true,
+         "takayasu": true,
+         "pan": true,
+         "other": true,
+         "no": true
+        }
+       ],
+       [
+        "all",
+        [
+         [
+          "steroids",
+          "is",
+          "yes"
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "If your child has EGPA, they need to be on steroid pills every day."
+    },
+    {
+     "kind": "need",
+     "text": "EGPA group: any immune-suppressing medicine at a steady dose for at least 4 weeks",
+     "src": "Immunosuppressive therapy: If receiving immunosuppressive therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "HES group only: a confirmed diagnosis of hypereosinophilic syndrome (very high eosinophils harming organs, with no other cause)",
+     "src": "Documented HES diagnosis, defined as history of persistent eosinophilia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "HES group only: active symptoms, a past flare, or severe enough per the study doctor",
+     "src": "Symptomatic active HES, or history of a prior flare",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "HES group only: high eosinophil count at screening",
+     "src": "AEC ≥1000 cells/µL at screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "HES group only: a negative test for the FIP1L1-PDGFRA gene change",
+     "src": "Documented negative testing for Fip1-like 1 gene",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer now or in the past",
+     "src": "Any current malignancy or history of malignancy.",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      999
+     ],
+     "say": "Your child can't take part if they've ever had cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergic reaction (anaphylaxis) to a biologic medicine or a vaccine",
+     "src": "History of anaphylaxis to any biologic therapy or vaccine.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another significant health problem in any body system",
+     "src": "Known, pre-existing, clinically significant endocrine, autoimmune",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had benralizumab before in a research study",
+     "src": "Previous receipt of benralizumab in an interventional clinical study.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "EGPA group: diagnosed with GPA (once called Wegener's) or MPA",
+     "src": "Diagnosed with granulomatosis with polyangiitis",
+     "test": [
+      "b29_vasculitis",
+      "map",
+      {
+       "gpa_mpa": false,
+       "egpa": true,
+       "gca": true,
+       "takayasu": true,
+       "pan": true,
+       "other": true,
+       "no": true
+      }
+     ],
+     "say": "Your child can't take part in the EGPA group if they have GPA or MPA."
+    },
+    {
+     "kind": "cant",
+     "text": "EGPA group: an EGPA flare-up or worsening that makes it unstable in the 3 months before starting",
+     "src": "EGPA relapse: any deterioration in EGPA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "EGPA group: life-threatening EGPA in the 3 months before starting",
+     "src": "Life-threatening EGPA: imminently life-threatening EGPA disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HES group: life-threatening HES or its complications",
+     "src": "Life-threatening HES or HES complications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HES group: high eosinophils of unknown importance (HE-US)",
+     "src": "Hypereosinophilia of unknown significance (HE-US).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HES group: systemic mastocytosis",
+     "src": "Diagnosis of systemic mastocytosis.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06601465": {
+   "groups": [
+    "hf",
+    "dementia"
+   ],
+   "short": "Vericiguat for memory and thinking in heart failure",
+   "summary": "Tests whether adding vericiguat (Verquvo), a heart failure medicine, improves memory and thinking and blood flow in people with long-term heart failure and mild to moderate thinking problems. Others continue usual care.",
+   "kind": "Compares adding a medicine already in use with usual care",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult patients",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure for at least 6 months",
+     "src": "Established chronic heart failure (≥ 6 months)",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "Mild to moderate memory or thinking problems (a diagnosis, or a memory test score in the study's range)",
+     "src": "Mild-to-moderate cognitive impairment",
+     "test": [
+      "b45_cog_status",
+      "map",
+      {
+       "mci": true,
+       "mild": true,
+       "moderate": true,
+       "severe": false
+      }
+     ],
+     "say": "You need mild to moderate memory or thinking problems."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take vericiguat: long-acting nitrates, riociguat, erection pills like sildenafil (Viagra), pregnancy or breastfeeding",
+     "src": "Patients who have contraindications for sGC stimulator",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to have a heart or brain MRI",
+     "src": "Unable to undergo CMR imaging or brain MRI.",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "A defibrillator or CRT device that can't go in an MRI, uncontrolled atrial fibrillation, or repeated dangerous heart rhythms",
+     "src": "CMR exclusions: incompatible implantable cardiac device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled thyroid problems, liver failure, a heart stent or bypass in the last 3 months, cancer, or severe dementia",
+     "src": "General medical conditions: uncontrolled thyroid disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b45_cog_status",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have severe dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the study medicines",
+     "src": "Patients with allergies to the study products.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in hospital now",
+     "src": "Patients currently hospitalized.",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": false,
+       "1-3m": true,
+       "3-12m": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part while you're in hospital."
+    }
+   ]
+  },
+  "NCT07695090": {
+   "groups": [
+    "hf",
+    "dementia"
+   ],
+   "short": "Lumacaftor for brain blood flow in heart failure with reduced pumping",
+   "summary": "Tests whether lumacaftor, a medicine used for cystic fibrosis, improves blood flow to the brain and thinking in people with heart failure with reduced pumping strength. Some people get a placebo.",
+   "kind": "Tests a medicine already in use (for another illness) against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Gives written consent",
+     "src": "Provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older, with stable heart failure (NYHA II to III), ejection fraction under 40%, on the best heart failure medicines",
+     "src": "Aged 18 years or older with stable heart failure NYHA class II-III",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "nyha",
+        "between",
+        [
+         2,
+         3
+        ]
+       ],
+       [
+        "lvef",
+        "<",
+        40
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18, with an ejection fraction under 40% and heart failure that limits ordinary or light activity."
+    },
+    {
+     "kind": "need",
+     "text": "No hospital stays in the 3 months before the study",
+     "src": "No hospital admissions for inpatient care in 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false,
+         "1-3m": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you haven't been in hospital for heart failure in the last 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Low brain blood flow on the screening scan (checked by the team)",
+     "src": "CBF at screening of ≤45 mL/100g/min",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow the study steps",
+     "src": "Able to comply with study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women: a negative pregnancy test if you could get pregnant, or past menopause, or surgically sterile",
+     "src": "Female participants must fulfill at least one of the following",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women who could get pregnant: a negative blood pregnancy test at screening",
+     "src": "Negative serum pregnancy (β-hCG) test at screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agrees to avoid pregnancy and use birth control during and after the study (women and men)",
+     "src": "Agree to avoid pregnancy and be willing to use medically acceptable methods",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A defibrillator, pacemaker or other heart device that can't go in an MRI, or one needed in the next 3 months",
+     "src": "Participants with symptomatic HF who have non-MRI compatible cardiac implantable electronic devices",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a heart stent or bypass in the 6 months after the study",
+     "src": "Those requiring coronary revascularisation in 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cystic fibrosis, or another condition that may need CFTR medicines",
+     "src": "Participants with cystic fibrosis (CF)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In the last 30 days: some allergy, antibiotic, seizure, mood, sleep or stomach acid medicines, blood thinners or immune suppressants",
+     "src": "Participants using antiallergics (e.g., montelukast)",
+     "test": [
+      "all",
+      [
+       [
+        "b25_anticoag",
+        "is",
+        "no"
+       ],
+       [
+        "b11_antidep",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner or an antidepressant."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, or active hepatitis B or C",
+     "src": "A history of or known seropositivity for human immunodeficiency virus",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe liver disease, like cirrhosis, or high liver tests",
+     "src": "Participants with moderate or severe hepatic disease",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Resting heart rate over 100",
+     "src": "Resting heart rate of \\>100 bpm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure (top number under 90) with symptoms",
+     "src": "Symptomatic blood pressure \\<90 mmHg systolic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lab or heart tracing (ECG) results the study doctor thinks would affect the trial",
+     "src": "Any major deviation in clinical lab values",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems found on exam, vital signs, safety lab tests or ECG that could affect your safety",
+     "src": "Any clinically significant abnormalities in physical examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent suicidal behaviour or serious suicidal thoughts (checked by the team)",
+     "src": "Any suicidal behaviour in the past 2 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious or unstable medical condition that could stop you finishing the study",
+     "src": "Participants currently experiencing any clinically significant or unstable medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe COPD or low lung function on breathing tests",
+     "src": "Participants with severe chronic obstructive pulmonary disease (COPD)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Women: a hormone implant, shot, ring or IUD in the last 6 months",
+     "src": "Females having used implanted, injected, intravaginal, or intrauterine hormonal contraceptive",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Women: birth control pills or patches in the last 30 days",
+     "src": "Females taking oral or transdermal hormonal contraceptives",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding now or planning to breastfeed",
+     "src": "Female participants who are currently breastfeeding or planning to breastfeed",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that isn't cured (no return for 5 years), except basal cell skin cancer",
+     "src": "Any malignancy not considered cured",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina or a recent heart attack (unstable coronary syndromes)",
+     "src": "Unstable coronary syndromes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe heart valve disease",
+     "src": "Moderate or severe valvular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "Body mass index \\>40 kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 30",
+     "src": "Estimated glomerular filtration rate (eGFR) of \\<30",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "A metal brain aneurysm clip or blood vessel clamp that can't go in an MRI",
+     "src": "Participants with a ferro-magnetic aneurysm clip",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Fear of tight spaces, or not able to have an MRI without sedation",
+     "src": "Claustrophobia or inability to undergo MRI without sedation",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other reason you can't have a heart MRI",
+     "src": "Any other recognized CMRI contraindication",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in a research study in the last 3 months, or plan to join another",
+     "src": "Participants that have participated in a clinical study during the 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study testing a treatment."
+    }
+   ]
+  },
+  "NCT05268861": {
+   "groups": [
+    "stroke",
+    "rehab"
+   ],
+   "short": "Arm training with exaggerated error feedback after stroke",
+   "summary": "Tests whether a virtual reality arm training that exaggerates movement errors helps people relearn arm movements after a stroke, and how memory and attention affect this. Others get the same training without the exaggerated feedback.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A first stroke (from a clot or bleed) less than 3 years ago, and medically stable",
+     "src": "Sustained a first cortical/sub-cortical ischemic/hemorrhagic stroke",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        "<",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had a stroke."
+    },
+    {
+     "kind": "need",
+     "text": "Finished your rehab treatment",
+     "src": "Are no longer receiving treatment.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Normal eyesight, or normal with glasses or contacts",
+     "src": "Normal or corrected-to-normal vision.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Arm weakness and stiffness after the stroke, but able to bend and straighten the elbow a little on purpose",
+     "src": "Have arm paresis (Chedoke-McMaster Arm Scale",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other major nerve, muscle or joint problems that could get in the way of the task",
+     "src": "Other major neurological or musculoskeletal problems",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor sense of where your elbow is (checked by the team)",
+     "src": "Marked elbow proprioceptive deficits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ignoring one side of space after the stroke (neglect)",
+     "src": "Visuospatial neglect (Line Bisection Test",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eyesight problems not corrected by glasses or contacts",
+     "src": "Uncorrected vision.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Depression (a score of 14 or more on a depression questionnaire)",
+     "src": "Depression (≥ 14 Beck Depression Inventory II).",
+     "test": null
+    }
+   ]
+  },
+  "NCT05079464": {
+   "groups": [
+    "dementia",
+    "coronary",
+    "cv_risk"
+   ],
+   "short": "Exercise before brain stimulation for memory problems with heart risk",
+   "summary": "Tests whether doing exercise right before mild brain stimulation through the scalp (tDCS) improves memory in people with heart or blood vessel risk factors and mild thinking problems who finished cardiac rehab. Some people get sham (pretend) stimulation or usual care.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 or older; women must be past menopause",
+     "src": "≥50 years of age; females must be post-menopausal",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        50
+       ],
+       [
+        "b91_can_conceive",
+        "map",
+        {
+         "meno": true,
+         "male": true,
+         "yes": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to be at least 50, and past menopause if you're a woman."
+    },
+    {
+     "kind": "need",
+     "text": "Heart or blood vessel risk factors, or coronary artery disease",
+     "src": "Presence of cerebrovascular and/or cardiovascular risk factors",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A memory test (MoCA) score under 27 (checked by the team)",
+     "src": "Montreal Cognitive Assessment (MoCA) \\<27",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Good enough English",
+     "src": "Sufficiently proficient in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to read and speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to exercise at a moderate level",
+     "src": "Must be able to exercise at a moderate intensity level",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mild weakness on memory or thinking tests in at least one area (checked by the team)",
+     "src": "Presence of modest deficits (1 standard deviation below population norm)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a stroke",
+     "src": "History of stroke",
+     "test": [
+      "any",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke."
+    },
+    {
+     "kind": "cant",
+     "text": "A change in mental health medicines in the last 4 weeks",
+     "src": "Change in psychotropics within the last 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a benzodiazepine now, like lorazepam (Ativan) or clonazepam",
+     "src": "Current benzodiazepine use due",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Metal implants that make brain stimulation or brain scans unsafe",
+     "src": "Metal implants that would preclude safe use of tDCS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant brain or mental health condition, like current major depression, bipolar disorder or schizophrenia",
+     "src": "Significant neurological or psychiatric conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A very low memory test score (MoCA under 18) or a dementia diagnosis",
+     "src": "MoCA \\<18 and/or clinical diagnosis of dementia",
+     "test": [
+      "all",
+      [
+       [
+        "b09_dementia",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've been diagnosed with dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you shouldn't exercise",
+     "src": "Any medical contraindications to exercise",
+     "test": null
+    }
+   ]
+  },
+  "NCT06628973": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Social prescribing to help women with heart failure stay on their medicines",
+   "summary": "Tests whether connecting women with heart failure to community supports and services (social prescribing) helps them keep taking their heart failure medicines. Others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Woman",
+     "src": "Women",
+     "test": [
+      "sex",
+      "is",
+      "female"
+     ],
+     "say": "You need to be a woman."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure of any cause, recorded in your chart",
+     "src": "Documented HF of any etiology",
+     "test": [
+      "hf_dx",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "A valid provincial health card",
+     "src": "Valid personal health identifier",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 points on a short questionnaire about social needs (SPARK)",
+     "src": "Two or more points on the weighted SPARK questionnaire",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not taking any heart failure medicines",
+     "src": "Do not take HF medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not living in the province where you get care, or opted out of the provincial health registry",
+     "src": "Not residents of the province where they are being followed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe memory or thinking problems, or another condition that makes it very hard to take part",
+     "src": "Patients with severe cognitive impairment",
+     "test": [
+      "all",
+      [
+       [
+        "b45_cog_status",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have severe dementia."
+    }
+   ]
+  },
+  "NCT01736748": {
+   "groups": [
+    "obesity",
+    "child_health"
+   ],
+   "short": "Dyn@mo: activity sensors and coaching for children with extra weight",
+   "summary": "Tests whether coaching based on data from wearable activity sensors helps children and teens with obesity and heart and metabolic risks be more active, compared with usual activity advice.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 6 to 18 with a BMI above the 95th percentile for age and sex (obesity)",
+     "src": "children ages 6 to 18 years of age with a BMI",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         6,
+         18
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child needs to be between 6 and 18."
+    },
+    {
+     "kind": "cant",
+     "text": "A physical or mental health condition that makes physical activity hard",
+     "src": "children with a physical or psychological condition",
+     "test": null
+    }
+   ]
+  },
+  "NCT07576647": {
+   "groups": [
+    "stroke"
+   ],
+   "short": "A women-centred way of inviting people to stroke research",
+   "summary": "Tests whether a supported, women-centred and aphasia-friendly way of inviting people (with brochures and videos made with patients) helps more women with stroke or mini-stroke join stroke research, compared with the usual way.",
+   "kind": "Tests a new way of inviting people to join research",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Fits the rules of the StrokeGoRed study",
+     "src": "Participants eligible for StrokeGoRed hospitalized cohort are eligible for ORDERed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Clinic group: sent from the emergency department to an urgent stroke clinic for a suspected mini-stroke (TIA) or minor stroke",
+     "src": "All patients, regardless of age or baseline disability",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hospital group: a stroke from a blocked artery, or bleeding in the brain",
+     "src": "Ischemic stroke",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: a clot in a brain vein (cerebral venous thrombosis)",
+     "src": "Cerebral venous thrombosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: bleeding around the brain (subarachnoid hemorrhage)",
+     "src": "Subarachnoid hemorrhage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: bleeding under the skull's lining (subdural hemorrhage)",
+     "src": "Subdural hemorrhage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: brain bleeding from an injury or a tumour or mass",
+     "src": "Intracranial hemorrhage due to trauma or underlying mass",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: a mini-stroke (TIA) with no damage seen on the brain scan",
+     "src": "Clinical transient ischemic attack without evidence of infarct",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: a scan finding, like a torn or narrowed artery, without signs of a stroke",
+     "src": "Imaging abnormality (e.g., dissection, carotid stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: a stroke that happened while in hospital for something else",
+     "src": "Stroke that occurred while being admitted for another reason",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: a stroke that started more than 14 days before the hospital stay",
+     "src": "Stroke that started more than 14 days prior to admission",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: a stroke first treated outside Canada",
+     "src": "Stroke initially treated outside of Canada",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hospital group: the hospital's stroke or neurology team wasn't asked to see you",
+     "src": "Stroke where inpatient stroke or neurology service was not consulted",
+     "test": null
+    }
+   ]
+  },
+  "NCT05376267": {
+   "groups": [
+    "critical_care",
+    "child_health"
+   ],
+   "short": "How long to cool children after a cardiac arrest outside hospital",
+   "summary": "For children in a coma after their heart stopped outside hospital and was restarted, compares different lengths of time (from 0 to 96 hours) of cooling the body to protect the brain.",
+   "kind": "Compares different lengths of a treatment already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 2 days to 17, born at or near full term (38 weeks or more, corrected)",
+     "src": "Age 2 days to \\< 18 years with corrected gestational age",
+     "test": [
+      "age",
+      "<",
+      18
+     ],
+     "say": "Your child needs to be under 18."
+    },
+    {
+     "kind": "need",
+     "text": "Had chest compressions (CPR) for at least 2 minutes",
+     "src": "Chest compressions for at least 2 minutes",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In a coma or with reduced brain function after being revived from a cardiac arrest outside hospital",
+     "src": "Coma or encephalopathy after resuscitation from Out-of-Hospital Cardiac Arrest",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On a breathing machine through a breathing tube or tracheostomy",
+     "src": "Requires continuous mechanical ventilation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A temperature control device already started",
+     "src": "Definitive temperature control device initiated",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 6 hours of the heart restarting",
+     "src": "Randomization within 6 hours of Return of Spontaneous Circulation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent from a parent or legal guardian, who plans to keep life support going for at least 120 hours",
+     "src": "Informed consent from Legally Authorized Representative (LAR)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moving normally on a coma movement test (motor score of 6)",
+     "src": "Glasgow Coma Motor Score (GCMS) = 6",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The parent or guardian doesn't speak English or Spanish",
+     "src": "LAR does not speak English or Spanish",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "CPR that lasted more than 60 minutes",
+     "src": "Duration of Cardiopulmonary Resuscitation (CPR) \\> 60 minutes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very unstable blood pressure needing high-dose medicines, or starting ECMO (a heart-lung machine)",
+     "src": "Severe hemodynamic instability with continuous infusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe developmental problems before the arrest, or a brain disease that keeps getting worse",
+     "src": "Pre-existing severe neurodevelopmental deficits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A terminal illness before the arrest, not likely to survive a year",
+     "src": "Pre-existing terminal illness, unlikely to survive to one year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiac arrest linked to an injury of the head, chest or belly",
+     "src": "Cardiac arrest associated with brain, thoracic, or abdominal trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe bleeding that can't be stopped",
+     "src": "Active and refractory severe bleeding prior to randomization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Large burns or skin problems that rule out cooling pads",
+     "src": "Extensive burns or skin lesions incompatible with surface cooling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Plans to stop life support before 120 hours",
+     "src": "Planned early withdrawal of life support before 120 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sickle cell anemia",
+     "src": "Sickle cell anemia",
+     "test": [
+      "b95_scd_type",
+      "map",
+      {
+       "ss": false,
+       "none": true
+      }
+     ],
+     "say": "Your child can't take part if they have sickle cell anemia."
+    },
+    {
+     "kind": "cant",
+     "text": "Cryoglobulinemia (blood proteins that clump in the cold) before the arrest",
+     "src": "Pre-existing cryoglobulinemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Near-drowning in ice-covered water",
+     "src": "Non-fatal drowning in ice covered water",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain or spinal cord tumour being treated with chemotherapy",
+     "src": "Central nervous system tumor with ongoing chemotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in this study before",
+     "src": "Previous enrollment in P-ICECAP trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in custody",
+     "src": "Prisoner",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term low body temperature",
+     "src": "Chronic hypothermia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "New diabetes insipidus (a hormone problem causing very high urine output) after the arrest",
+     "src": "New post-cardiac arrest diabetes insipidus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "Your child can't take part if they're pregnant."
+    }
+   ]
+  },
+  "NCT06710080": {
+   "groups": [
+    "infection_other",
+    "cv_risk"
+   ],
+   "short": "Icosapent ethyl (Vascepa) for artery inflammation after pneumonia",
+   "summary": "Tests whether icosapent ethyl (Vascepa), a purified fish oil medicine, taken for 6 months lowers inflammation in the arteries of adults in hospital with pneumonia caught in the community. Some people get a placebo.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "In hospital with pneumonia caught outside hospital (seen on a chest scan, with symptoms like fever and cough)",
+     "src": "Hospitalization with CAP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Over age 18",
+     "src": "age \\> 18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Gives consent",
+     "src": "given informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 3 years, except treated skin squamous or basal cell cancer or early cervical cancer",
+     "src": "history of cancer within the last 3 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had cancer in the last 3 years, apart from some skin cancers."
+    },
+    {
+     "kind": "cant",
+     "text": "An active inflammatory disease, like rheumatoid arthritis, colitis or lupus, or taking medicine like prednisone or methotrexate",
+     "src": "active inflammatory conditions",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take steroid pills like prednisone every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "pregnancy (all women of child bearing potential",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "breastfeeding;",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "pregnant": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to use birth control (2 kinds for women who could get pregnant, 1 for men)",
+     "src": "Women of childbearing potential who refuse to use two forms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to icosapent ethyl",
+     "src": "Allergies to icosapent ethyl",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to fish or shellfish",
+     "src": "allergies to fish or shellfish",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 50 (you'd skip the CT scan of the arteries)",
+     "src": "glomerular filtration rate (GFR) \\<50 ml/min/1.72m2",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "unable to give informed consent;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to scan dye (you'd have a PET/CT scan instead of the CT artery scan)",
+     "src": "Patients with dye allergy will not undergo CTA",
+     "test": null
+    }
+   ]
+  },
+  "NCT07341763": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Mild brain stimulation to help getting around with narrowed vision",
+   "summary": "Tests whether mild electrical noise stimulation through the scalp (tRNS) improves getting around safely (orientation and mobility) in adults whose side vision is narrowed in both eyes by retinitis pigmentosa, rod-cone dystrophy or advanced glaucoma. Each person gets real and sham (pretend) stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy adult with narrowed side vision in both eyes from retinitis pigmentosa, rod-cone dystrophy or advanced glaucoma",
+     "src": "Are healthy, capacitated adults with binocular constricted visual field loss",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Sharp enough central vision (20/40 or better with glasses) and side vision of 50 degrees or less in each eye (checked by the team)",
+     "src": "Have binocular visual acuity or best corrected binocular visual acuity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older and able to give consent",
+     "src": "Are over the age of 18 (inclusive)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Have read and understood the consent letter",
+     "src": "Have read and fully comprehends the information",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow instructions and keep appointments",
+     "src": "Are willing and capable of adhering to instructions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another recent eye study (wait 1 week, or 4 weeks if it involved brain stimulation)",
+     "src": "Are involved in other recent eye-related studies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dementia, diagnosed or self-reported",
+     "src": "Have been diagnosed with dementia or self-reported dementia",
+     "test": [
+      "b45_cog_status",
+      "map",
+      {
+       "normal": true,
+       "scd": true,
+       "mci": true,
+       "mild": false,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems, diagnosed or self-reported",
+     "src": "Have been diagnosed with a cognitive impairment or self-reported",
+     "test": [
+      "b45_cog_status",
+      "map",
+      {
+       "normal": true,
+       "mci": false,
+       "mild": false,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have memory or thinking problems."
+    },
+    {
+     "kind": "cant",
+     "text": "Physical or movement problems that affect walking or balance",
+     "src": "Have been diagnosed with physical or motor impairments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An inner ear (vestibular) problem that affects balance or getting around",
+     "src": "Have been diagnosed with vestibular disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to follow the researcher's instructions",
+     "src": "Are unable to follow the researcher's instructions.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eye treatment or eye surgery expected during the study",
+     "src": "Are anticipating treatment (including ocular surgery)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another eye disease that lowers your vision or side vision (glasses, contacts and mild cataract are OK)",
+     "src": "Have any ocular pathology in addition to retinitis pigmentosa",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe hearing loss",
+     "src": "Have severe hearing impairment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or trying to get pregnant",
+     "src": "Are pregnant or trying to get pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "planning": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or trying to get pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Any usual reason brain stimulation isn't safe (listed below)",
+     "src": "Fit any of the typical contraindicators for brain stimulation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy, or ever having an epileptic seizure",
+     "src": "Diagnosed with epilepsy or have previously experienced an epileptic seizure.",
+     "test": [
+      "b10_seizures",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had seizures or epilepsy."
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted medicine pump or electronic device, like a defibrillator or pacemaker",
+     "src": "Implanted medication pump or implanted electronic device",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "no"
+       ],
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted pump, stimulator, pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "Any metal implant in the head (tooth fillings are OK)",
+     "src": "Any metal implants in the head (excluding tooth fillings).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active electric implant anywhere in the body",
+     "src": "Active electric implants anywhere in the body",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "is",
+        "no"
+       ],
+       [
+        "b10_implant",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an implanted electrical device."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicine that acts on the brain for a mental health or brain condition, like depression or schizophrenia",
+     "src": "On psychoactive medication for any psychiatric or neurological conditions",
+     "test": [
+      "all",
+      [
+       [
+        "b11_antidep",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take an antidepressant."
+    },
+    {
+     "kind": "cant",
+     "text": "Sensitive skin or a skin condition on the face or head, or regular medicine for face skin irritation",
+     "src": "Areas of sensitive skin located on the face or head",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Headaches that keep coming back",
+     "src": "Recurring headaches.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past head injury, skull fracture, or head or brain surgery",
+     "src": "Previous head injury or skull fracture or head/brain surgery.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart disease, a brain or nerve condition, or past heart or brain surgery",
+     "src": "Heart disease, neurological condition, or a history of cardiac or neurological surgery.",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "b26_heart_surgery",
+        "map",
+        {
+         "heart": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack, heart failure or heart surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "A brain tumour now or before (cancer or not), or another brain structure problem",
+     "src": "Current or historical cancerous or noncancerous brain tumor",
+     "test": null
+    }
+   ]
+  },
+  "NCT02744365": {
+   "groups": [
+    "pregnancy"
+   ],
+   "short": "Sample bank to study preterm birth, preeclampsia and other pregnancy problems",
+   "summary": "Stores data and samples from pregnant women in earlier Quebec pregnancy studies, to study preeclampsia, preterm birth and other pregnancy complications. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Fits the rules of one of the original pregnancy studies",
+     "src": "(specific to each study)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 18 when joining",
+     "src": "pregnant women \\<18 years old at recruitment",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "No baby heartbeat found when joining",
+     "src": "negative fetal heart at recruitment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "women not able to provide an informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT04232982": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Laser treatment for glaucoma during Boston artificial cornea surgery",
+   "summary": "For people getting a Boston keratoprosthesis (an artificial cornea), tests whether a laser treatment that lowers eye pressure (transscleral cyclophotocoagulation) during or around the surgery helps prevent glaucoma damage. Others get usual care.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult",
+     "src": "Adults patients",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to give an informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to come to follow-up visits during the study",
+     "src": "Capable of being followed during the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A candidate for a Boston artificial cornea (keratoprosthesis type I)",
+     "src": "Candidate for the Boston keratoprosthesis type I",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 18 or over 80",
+     "src": "Patients younger than 18 years old or older than 80 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       80
+      ]
+     ],
+     "say": "You can't take part if you're under 18 or over 80."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Unable to give an informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another treatment study for glaucoma",
+     "src": "Participating to another interventional glaucoma study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Glaucoma surgery or a glaucoma laser or drainage device in the 3 months before your first visit",
+     "src": "Patients who received a glaucoma surgery or procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to wear a protective contact lens because of an eyelid problem",
+     "src": "Unable to wear a therapeutic contact lens",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe eye surface disease with hardened, skin-like tissue",
+     "src": "Severe Ocular surface Disease with keratinization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour inside the eye",
+     "src": "Intra-ocular tumor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage glaucoma",
+     "src": "Terminal Glaucoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A shrunken eye that no longer works (phthisis bulbi)",
+     "src": "Phthisis bulbi",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ocular albinism",
+     "src": "Ocular albinism",
+     "test": null
+    }
+   ]
+  },
+  "NCT06920927": {
+   "groups": [
+    "ckd",
+    "coronary"
+   ],
+   "short": "Online decision aid on heart procedures for people with kidney disease",
+   "summary": "Tests an online tool, \"My Heart and CKD\", that helps people with kidney disease and heart artery disease and their doctors weigh the benefits and kidney risks of heart tests and procedures. Others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult (18 years of age or older)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Chronic kidney disease",
+     "src": "Chronic kidney disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart artery disease: a heart attack without full blockage (non-ST elevation), or signs of stable heart artery disease",
+     "src": "Coronary artery disease (non-ST elevation acute coronary syndrome",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to talk in English or French, or with help from a support person who does",
+     "src": "Able to communicate in English or French",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to take part in shared decisions, or have a substitute decision maker who can",
+     "src": "Patient has the cognitive ability or has a surrogate decision maker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure treated with dialysis, or eGFR under 10",
+     "src": "End stage kidney failure already being treated with dialysis",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "egfr",
+        ">=",
+        10
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis or your eGFR is under 10."
+    },
+    {
+     "kind": "cant",
+     "text": "A major heart attack with full artery blockage (STEMI)",
+     "src": "ST-elevation myocardial infarction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to survive the hospital stay",
+     "src": "Patient is not expected to survive to hospital discharge",
+     "test": null
+    }
+   ]
+  }
+ }
+}
