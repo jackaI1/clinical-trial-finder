@@ -38,8 +38,12 @@ A refreshed record may have changed or stopped recruiting. Do not overwrite the 
 
 `ottawa.json` was fetched after the Montreal fixes were merged, with the same rule (first four per condition with a recruiting site in Ottawa, Canada, skipping every study in the earlier snapshots and the demo trials). Ottawa had no new lupus or rheumatoid arthritis trials, so there are 12. `ottawa_labels.json` follows the Montreal scope plus two notes written before scoring: when a line has a self-contained part and a qualified part, only the self-contained part gets a rule, and a source unit that looks wrong gets none. The labels were committed before the parser ran on these studies, and the parser hasn't changed since.
 
-## Metro Vancouver snapshot (the trial finder's data)
+## Canada snapshot (the trial finder's data)
+
+`canada.json` is every study the API listed as recruiting with a site in Canada on November 30, 2026 (UTC), made by `scripts/fetch_area.py --canada`. A study is kept only if one of its own Canadian sites is recruiting (3,301 of 3,501). It keeps the same fields as the Metro Vancouver snapshot below, with every recruiting Canadian site and its coordinates. Contacts are left out. The text is unchanged.
+
+## Metro Vancouver snapshot (the first version of the trial finder's data)
 
 `metro_vancouver.json` is every study the API listed as recruiting with a site within 50 km of downtown Vancouver on November 28, 2026, made by `scripts/fetch_area.py`. A study is kept only if one of its own sites in Canada is recruiting and within that radius (578 of 701). It keeps identifiers, titles, design, eligibility text and fields, condition and MeSH tags, and the nearby recruiting sites with their coordinates. Contacts are left out. The text is unchanged.
 
-`area/` holds what the page is built from: the condition groups, the shared questions, the batch inputs given to the agents (`batches/`), their specs (`specs/`), merged questions (`fact_aliases.json`), audit fixes (`overrides.json`) and the two audit samples. See [docs/audits.md](../docs/audits.md).
+`area/` holds what the page is built from: the condition groups, the shared questions, the batch inputs given to the agents (`batches/`), their specs (`specs/`), merged questions (`fact_aliases.json`), audit fixes (`overrides.json`), trials left out or registry errors corrected (`exclude.json`) and the three audit samples, with round 3's verdicts. See [docs/audits.md](../docs/audits.md).
