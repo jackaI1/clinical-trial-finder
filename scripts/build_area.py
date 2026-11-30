@@ -321,7 +321,9 @@ def build(partial=False):
             child = reg_fix.get(nct, {}).get('child_age') or PARENT.search(' '.join(r['text'] for r in reqs if r['kind'] == 'need'))
             if a and child and (years(s['eligibility'].get('maximumAge')) or 99) < 18:
                 # The registry's ages are the child's, but a parent or caregiver is the one taking part.
-                a = dict(kind='need', text=f"The child is {a['text'][4:].replace('or older', 'or older').lower()}", quote=a['quote'], test=None, rule=None)
+                e = s['eligibility']
+                span = ' to '.join(x.lower() for x in (e.get('minimumAge'), e.get('maximumAge')) if x)
+                a = dict(kind='need', text=f"The child is {span} old (the parent or family is who takes part)", quote=a['quote'], test=None, rule=None)
             if a:
                 reqs.insert(0, a)
         if 'sex' not in used and 'sex' not in reg_fix.get(nct, {}).get('skip', []):
