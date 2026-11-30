@@ -265,6 +265,9 @@ def build(partial=False):
                 return o
         return None
 
+    ex_doc = json.loads((AREA / 'exclude.json').read_text(encoding='utf-8')) if (AREA / 'exclude.json').exists() else {}
+    excluded, reg_fix = ex_doc.get('trials', {}), ex_doc.get('registry_fixes', {})
+    studies = {k: v for k, v in studies.items() if k not in excluded}
     trials, problems, applied = [], [], set()
     known = set(questions) | {'area', 'travel'}
     for nct, s in studies.items():
@@ -313,14 +316,14 @@ def build(partial=False):
         used = set()
         for r in reqs:
             facts_in(r['test'], used)
-        if 'age' not in used:
+        if 'age' not in used and 'age' not in reg_fix.get(nct, {}).get('skip', []):
             a = registry_age(s['eligibility'])
             if a and PARENT.search(' '.join(r['text'] for r in reqs if r['kind'] == 'need')) and (years(s['eligibility'].get('maximumAge')) or 99) < 18:
                 # The registry's ages are the child's, but a parent or caregiver is the one taking part.
                 a = dict(kind='need', text=f"The child is {a['text'][4:].replace('or older', 'or older').lower()}", quote=a['quote'], test=None, rule=None)
             if a:
                 reqs.insert(0, a)
-        if 'sex' not in used:
+        if 'sex' not in used and 'sex' not in reg_fix.get(nct, {}).get('skip', []):
             x = registry_sex(s['eligibility'])
             if x:
                 reqs.insert(1 if reqs and reqs[0]['quote'].startswith('Registry age') else 0, x)
