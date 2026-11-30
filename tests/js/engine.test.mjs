@@ -117,7 +117,7 @@ test('location can rule a trial out: the urine salt study is only for the VCH an
 test('every requirement quotes its source and every trial belongs to a condition', () => {
   for (const t of DATA.trials) {
     assert.ok(t.groups.every(g => DATA.conditions.some(c => c.id === g)));
-    for (const r of t.reqs) assert.ok(r.quote.length > 5, `${t.id}: ${r.text}`);
+    for (const r of t.reqs) assert.ok(r.quote.length >= 3, `${t.id}: ${r.text}`);   // some lines are just "Male"
   }
 });
 

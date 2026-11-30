@@ -299,8 +299,10 @@ def build(partial=False):
                 if q is None:
                     problems.append(f'{nct}: src not found: {r["src"][:60]!r}')
                     continue
-                if re.fullmatch(r'(none|n/a|not applicable)\.?', q.strip(), re.I):
+                if re.fullmatch(r'(none|n/?a|not applicable|nil|-+)\.?', q.strip(), re.I) or re.match(r'(exclusion criteria:?\s*)?(none|n/?a)\b', q.strip(), re.I) and len(q) < 40:
                     continue   # "Exclusion criteria: None" isn't a requirement
+                if not r.get('test') and re.match(r'(the trial lists )?no (other )?(exclusions?|reasons)\b', r['text'], re.I):
+                    continue   # a writer's note that nothing is excluded
                 o = override(nct, r)
                 say = r.get('say')
                 if o:
