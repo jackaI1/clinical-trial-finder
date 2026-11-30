@@ -124,7 +124,7 @@ def build():
             missing = {o['value'] for o in q['options']} - set(PHRASES[key])
             if missing:
                 raise ValueError(f'{key}: no phrase for {sorted(missing)}')
-    missing_priority = set(QUESTIONS) - set(PRIORITY) - {'years_dx', 'area'}
+    missing_priority = set(QUESTIONS) - set(PRIORITY) - {'years_dx', 'area', 'travel'}
     if missing_priority:
         raise ValueError(f'Questions missing from PRIORITY: {sorted(missing_priority)}')
     trials = []

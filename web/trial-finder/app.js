@@ -1,6 +1,6 @@
 import { DATA } from './data.js';
 import { PRESETS } from './presets.js';
-import { assess, evalTest, factsIn, isKnown, nextQuestion, rank, reqStatus, trialsFor } from './engine.js';
+import { assess, evalTest, factsIn, isKnown, nextQuestion, rank, reachKm, reqStatus, trialsFor, trialsInReach } from './engine.js';
 
 // Typing is off unless an AI endpoint is configured (see ai/README.md).
 // Set window.TRIAL_FINDER_AI = 'https://your-worker.example/understand' before this script loads.
@@ -13,6 +13,28 @@ const thread = $('thread');
 const choicesEl = $('choices');
 const resultsEl = $('results');
 const talkEl = $('talk');
+
+// data.js is a small index. Each condition's trials are in their own file,
+// fetched the first time someone picks that condition.
+DATA.trials = [];
+const loaded = new Map();   // id -> promise of its file
+const ready = new Set();    // ids whose file has arrived
+function fetchCondition(id) {
+  const c = DATA.conditions.find(x => x.id === id);
+  if (!loaded.has(id)) {
+    loaded.set(id, fetch(new URL(c.file, import.meta.url)).then(r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }).then(chunk => { ready.add(id); return chunk; }).catch(error => { loaded.delete(id); throw error; }));
+  }
+  return loaded.get(id);
+}
+async function loadCondition(id) {
+  const chunk = await fetchCondition(id);
+  Object.assign(DATA.questions, chunk.questions);
+  Object.assign(DATA.phrases, chunk.phrases);
+  DATA.trials = chunk.trials;
+}
 
 let state;
 // Each conversation gets a number. "Start over" bumps it, and anything still
@@ -90,6 +112,7 @@ function offer(options, lead) {
   for (const o of options) {
     const b = el('button', { type: 'button', class: 'choice' + (o.quiet ? ' quiet' : '') + (o.file ? ' file' : '') }, o.file ? fileIcon() : null, o.label,
       o.count != null ? el('span', { class: 'n', 'aria-label': `${o.count} ${o.count === 1 ? 'trial' : 'trials'}`, text: String(o.count) }) : null);
+    if (o.hover) { b.addEventListener('pointerenter', o.hover, { once: true }); b.addEventListener('focus', o.hover, { once: true }); }
     b.addEventListener('click', async () => {
       if (state.busy) return;
       state.busy = true;
@@ -147,14 +170,16 @@ function renderPanel() {
   }
   const narrow = $('narrow');
   if (!state.condition) { narrow.hidden = true; return; }
-  const trials = trialsFor(DATA, state.condition);
+  const trials = trialsInReach(DATA, state.facts, state.condition);
   const live = trials.filter(t => assess(t, state.facts).notmet === 0);
   narrow.hidden = false;
   const label = DATA.conditions.find(c => c.id === state.condition).label;
-  $('narrow-text').textContent = `${live.length} of ${trials.length} ${trials.length === 1 ? 'trial' : 'trials'} for ${label.charAt(0).toLowerCase() + label.slice(1)} still possible`;
+  const reach = reachKm(DATA, state.facts);
+  $('narrow-text').textContent = `${live.length} of ${trials.length} ${trials.length === 1 ? 'trial' : 'trials'} for ${label.charAt(0).toLowerCase() + label.slice(1)}${reach ? ` within ${reach} km` : ''} still possible`;
   const tubes = $('tubes');
   tubes.innerHTML = '';
   tubes.classList.toggle('many', trials.length > 16);
+  tubes.classList.toggle('lots', trials.length > 80);
   for (const t of trials) {
     const r = assess(t, state.facts);
     const tube = el('span', { class: 'tube' + (r.notmet ? ' out' : ''), title: t.title });
@@ -166,12 +191,12 @@ function renderPanel() {
 // ---------- the conversation
 
 async function start() {
-  sayNow(`Hi. I can help you find clinical trials recruiting near Vancouver. I know all ${DATA.trials.length} that have a recruiting site within ${DATA.radius_km || 50} km of downtown.`,
+  sayNow(`Hi. I can help you find clinical trials recruiting in Canada. I know all ${DATA.total.toLocaleString('en-CA')} that have a recruiting site here.`,
     'Tell me about yourself, and add any medical files you have. Let\'s start with your condition. What are you living with?');
   offerConditions();
 }
 
-const conditionChoice = c => ({ label: c.label, count: c.count, run: () => chooseCondition(c) });
+const conditionChoice = c => ({ label: c.label, count: c.count, run: () => chooseCondition(c), hover: () => fetchCondition(c.id).catch(() => {}) });
 
 // Words someone might type for a condition: its label plus the trials' own condition names.
 function matches(query) {
@@ -219,8 +244,9 @@ async function chooseCategory(cat) {
     { label: 'Back', quiet: true, run: async () => { you('Back'); offerConditions(); } }]);
 }
 
-// Only ask how long someone has had it when a trial in that group asks.
-const usesDuration = id => trialsFor(DATA, id).some(t => t.reqs.some(r => factsIn(r.test).has('years_dx')));
+// Only ask how long someone has had it when a trial mainly about that condition asks.
+// (A trial filed under several groups means its own main condition, the first one.)
+const usesDuration = id => trialsFor(DATA, id).some(t => t.groups[0] === id && t.reqs.some(r => factsIn(r.test).has('years_dx')));
 
 // ---------- simulated patients: descriptions an AI model read ahead of time (see presets.js)
 
@@ -233,8 +259,9 @@ async function pickPreset() {
 
 async function usePreset(p) {
   you(p.text);
-  if (p.condition) state.condition = p.condition;
   const c = DATA.conditions.find(x => x.id === p.condition);
+  if (c && !(await loading(c))) return;
+  if (p.condition) state.condition = p.condition;
   const found = [];
   for (const [key, fact] of Object.entries(p.facts)) {
     if (!DATA.questions[key]) continue;
@@ -253,11 +280,34 @@ async function usePreset(p) {
     return offerConditions(DATA.conditions.map(x => x.id));
   }
   if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx');
-  return askNext();
+  return askArea();
 }
 
-async function chooseCondition(c) {
-  you(c.label);
+// Fetch a condition's trials, with a typing indicator. Returns false if it failed.
+async function loading(c) {
+  if (!ready.has(c.id)) {
+    const typing = el('li', { class: 'msg bot' }, el('span', { class: 'typing' }, el('span', { class: 'dots' }, el('i'), el('i'), el('i')),
+      `Loading ${c.count} ${c.count === 1 ? 'trial' : 'trials'}`));
+    thread.append(typing);
+    scrollDown();
+    try {
+      await loadCondition(c.id);
+    } catch {
+      typing.remove();
+      await say('I couldn\'t load those trials just now. Check your connection and try again.');
+      offer([{ label: 'Try again', run: () => chooseCondition(c, true) }, { label: 'Pick another condition', quiet: true, run: async () => offerConditions() }]);
+      return false;
+    } finally {
+      typing.remove();
+    }
+  }
+  await loadCondition(c.id);
+  return true;
+}
+
+async function chooseCondition(c, retry = false) {
+  if (!retry) you(c.label);
+  if (!(await loading(c))) return;
   state.condition = c.id;
   for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
   renderPanel();
@@ -298,12 +348,37 @@ async function addFile(file) {
   await askFiles(true);
 }
 
+// Where you live: province first, then an area in it. Then how far you could travel.
 async function askArea() {
-  if (state.facts.area) return askNext();
-  await ask('area');
+  if (!state.facts.area) return askProvince();
+  if (!state.facts.travel) return ask('travel');
+  return askNext();
+}
+
+async function askProvince() {
+  const q = DATA.questions.area;
+  await say('Which province or territory do you live in?', el('p', { class: 'help', text: 'I use it to find the closest place each trial is recruiting.' }));
+  const provinces = [...new Set(DATA.areas.map(a => a.province))];
+  const answer = async (label, fact) => {
+    you(label);
+    setFact('area', { ...fact, source: 'You said' });
+    state.asked.push('area');
+    renderPanel();
+    return askArea();
+  };
+  offer([...provinces.map(p => ({ label: p, run: async () => {
+    const areas = DATA.areas.filter(a => a.province === p);
+    if (areas.length === 1) return answer(areas[0].label, { value: areas[0].id });
+    you(p);
+    await say(q.ask);
+    offer([...areas.map(a => ({ label: a.label, run: () => answer(a.label, { value: a.id }) })),
+      { label: 'Back', quiet: true, run: async () => { you('Back'); await askProvince(); } }]);
+  } })),
+  { label: 'I\'d rather not say', quiet: true, run: () => answer('I\'d rather not say', { state: 'private' }) }]);
 }
 
 async function ask(key, { forTrial = false } = {}) {
+  if (key === 'area') return askProvince();
   const q = DATA.questions[key];
   const text = q.ask.replace('{condition}', conditionName());
   await say(text, q.help ? el('details', { class: 'help' }, el('summary', { text: 'How do I find this?' }), el('p', { text: q.help })) : null);
@@ -313,6 +388,7 @@ async function ask(key, { forTrial = false } = {}) {
     state.asked.push(key);
     renderPanel();
     if (key === 'years_dx') return askFiles();
+    if (key === 'travel') return askNext();
     if (forTrial) return askOpen(forTrial);
     return askNext();
   };
@@ -324,7 +400,7 @@ async function ask(key, { forTrial = false } = {}) {
 }
 
 async function askNext() {
-  const adaptive = state.asked.filter(k => k !== 'years_dx' && k !== 'area').length;
+  const adaptive = state.asked.filter(k => k !== 'years_dx' && k !== 'area' && k !== 'travel').length;
   const { fits } = rank(DATA, state.facts, state.condition);
   const ready = fits.filter(x => x.result.fit === 'strong' && x.result.ask === 0);
   const next = nextQuestion(DATA, state.facts, state.condition);
@@ -439,7 +515,7 @@ const MARKS = { met: '✓', notmet: '✕', ask: '?', team: '·' };
 // ---------- results
 
 function showResults(focusId) {
-  const { fits, notFits } = rank(DATA, state.facts, state.condition, state.sort);
+  const { fits, notFits, far } = rank(DATA, state.facts, state.condition, state.sort);
   if (focusId) state.index = Math.max(0, fits.findIndex(x => x.trial.id === focusId));
   talkEl.hidden = true;
   resultsEl.hidden = false;
@@ -453,10 +529,16 @@ function showResults(focusId) {
   if (!fits.length) {
     resultsEl.append(el('div', { class: 'nomatch' }, el('h3', { text: 'No trial fits right now' }),
       el('p', { text: 'None of the trials in this group fit what you told me. Trials open and close every week, so this changes.' }),
-      el('p', { text: `This demo covers trials with a recruiting site within ${DATA.radius_km || 50} km of downtown Vancouver.` }),
+      far.length ? el('p', { text: `${far.length} more ${far.length === 1 ? 'trial could fit but is' : 'trials could fit but are'} farther than you said you could travel. They're listed below.` }) : null,
       el('div', { class: 'actions' }, el('button', { type: 'button', class: 'btn', onclick: reset, text: 'Start over' }))));
   } else {
     resultsEl.append(card(fits[state.index], state.index, fits.length));
+  }
+  if (far.length) {
+    const area = DATA.areas.find(a => a.id === state.facts.area?.value);
+    resultsEl.append(el('details', { class: 'others' }, el('summary', { text: `Could fit, but farther than ${reachKm(DATA, state.facts)} km (${far.length})` }),
+      el('ul', {}, far.map(x => el('li', {}, el('a', { href: x.trial.url, target: '_blank', rel: 'noopener', text: x.trial.title }), el('br'),
+        el('span', { class: 'reason', text: `Closest site: ${x.site?.name || 'not named'}${x.site?.city ? `, ${x.site.city}` : ''}, about ${Math.round(x.km).toLocaleString('en-CA')} km from ${area?.place || 'you'}.` }))))));
   }
   if (notFits.length) {
     resultsEl.append(el('details', { class: 'others' }, el('summary', { text: `Not a fit right now (${notFits.length})` }),
@@ -476,11 +558,12 @@ function card({ trial, result: r, km, site }, i, n) {
   const fitText = { strong: 'Everything you could check is met', worth: 'Worth asking about', notfit: 'Not a fit right now' }[r.fit];
   const area = DATA.areas.find(a => a.id === state.facts.area?.value);
   const sites = trial.sites || [];
-  const name = site?.name || trial.site || 'Vancouver';
+  const name = site?.name || trial.site || 'Site not named';
   const generic = /^(research site|site|investigational site|clinical site)\b/i.test(name) || name === trial.site && trial.named_site === false;
-  const others = sites.length > 1 ? ` (${sites.length} sites nearby)` : '';
-  const where = generic ? `${name}, ${site?.city || 'Vancouver'}. The listing doesn't name the exact site.`
-    : km != null && area?.place ? `${name}, about ${Math.max(1, Math.round(km))} km from ${area.place}${others}` : `${name}${others}`;
+  const others = sites.length > 1 ? ` (${sites.length} sites in Canada)` : '';
+  const city = site?.city && !name.includes(site.city) ? `, ${site.city}` : '';
+  const dist = km != null && area?.place ? `, about ${Math.max(1, Math.round(km)).toLocaleString('en-CA')} km from ${area.place}` : '';
+  const where = generic ? `${name}${city}${dist}. The listing doesn't name the exact site.` : `${name}${city}${dist}${others}`;
   const pct = v => `${(100 * v) / r.total}%`;
   const fill = el('div', { class: 'fill grow', role: 'img', 'aria-label': `${r.met} confirmed, ${r.ask} you could answer, ${r.team} checked by the study team, ${r.notmet} not met` },
     el('span', { class: 'met', style: `width:${pct(r.met)}` }), el('span', { class: 'ask', style: `width:${pct(r.ask)}` }),
@@ -545,7 +628,7 @@ function teamEvidence(req) {
 function openHandoff(trial, r) {
   const dialog = $('handoff');
   const list = status => r.rows.filter(x => x.status === status);
-  const about = ['age', 'area'].filter(k => state.facts[k]).map(k => `${factLabel(k)}: ${display(k, state.facts[k])}`);
+  const about = ['age', 'area'].filter(k => isKnown(state.facts[k])).map(k => `${factLabel(k)}: ${display(k, state.facts[k])}`);
   dialog.innerHTML = '';
   dialog.append(el('div', { class: 'inner' },
     el('button', { type: 'button', class: 'btn close', onclick: () => dialog.close(), text: 'Close' }),
@@ -585,7 +668,8 @@ if (AI_ENDPOINT) {
     try {
       const reply = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text, condition: state.condition }) }).then(r => r.json());
-      if (reply.condition && !state.condition) state.condition = reply.condition;
+      const c = !state.condition && DATA.conditions.find(x => x.id === reply.condition);
+      if (c && await loading(c)) state.condition = c.id;
       for (const [key, fact] of Object.entries(reply.facts || {})) {
         if (DATA.questions[key] && !state.facts[key]) setFact(key, { ...fact, source: 'You wrote' });
       }

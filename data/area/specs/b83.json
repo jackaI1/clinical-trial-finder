@@ -1,0 +1,4857 @@
+{
+ "batch": "b83",
+ "facts": {
+  "b83_sclc_stage": {
+   "ask": "What stage was your small cell lung cancer when it was first found? Has it spread since?",
+   "type": "choice",
+   "label": "Small cell lung cancer stage",
+   "options": [
+    {
+     "label": "Limited stage when found, and it hasn't come back or spread",
+     "value": "limited"
+    },
+    {
+     "label": "Limited stage when found, but it has since come back or spread",
+     "value": "limited_then"
+    },
+    {
+     "label": "Extensive stage when found",
+     "value": "extensive"
+    }
+   ],
+   "help": "Limited stage means the cancer was on one side of the chest only, so it could be treated with one radiation area. Extensive stage means it had spread more widely. Your cancer doctor can tell you.",
+   "phrases": {
+    "topic": "the stage of your small cell lung cancer",
+    "limited": "your small cell lung cancer was limited stage when found and hasn't come back or spread",
+    "limited_then": "your small cell lung cancer was limited stage when found but has since come back or spread",
+    "extensive": "your small cell lung cancer was extensive stage when found"
+   }
+  },
+  "b83_surgery_weeks": {
+   "ask": "How long ago was your surgery to remove your lung cancer?",
+   "type": "range",
+   "label": "Time since lung cancer surgery",
+   "options": [
+    {
+     "label": "Less than 4 weeks ago",
+     "lo": 0,
+     "hi": 3.99
+    },
+    {
+     "label": "4 to 12 weeks ago",
+     "lo": 4,
+     "hi": 12
+    },
+    {
+     "label": "13 to 16 weeks ago (about 3 to 4 months)",
+     "lo": 12.01,
+     "hi": 16
+    },
+    {
+     "label": "17 to 30 weeks ago (about 4 to 7 months)",
+     "lo": 16.01,
+     "hi": 30
+    },
+    {
+     "label": "More than 30 weeks ago (over 7 months)",
+     "lo": 30.01,
+     "hi": 999
+    }
+   ],
+   "help": "Count from the day of the operation that took out the lung cancer. A biopsy doesn't count. If you haven't had this surgery, choose \"I don't know\".",
+   "phrases": {
+    "topic": "how long ago your lung cancer surgery was",
+    "v": {
+     "0": "your lung cancer surgery was less than 4 weeks ago",
+     "4": "your lung cancer surgery was 4 to 12 weeks ago",
+     "12.01": "your lung cancer surgery was 13 to 16 weeks ago",
+     "16.01": "your lung cancer surgery was 17 to 30 weeks ago",
+     "30.01": "your lung cancer surgery was more than 30 weeks ago"
+    }
+   }
+  }
+ },
+ "trials": {
+  "NCT07431827": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Calderasib added to pembrolizumab after surgery for KRAS G12C lung cancer",
+   "summary": "Tests whether adding a new pill, calderasib, to pembrolizumab (given as a shot under the skin) after surgery helps keep non-small cell lung cancer with a KRAS G12C gene change from coming back. Some people get a placebo pill with pembrolizumab instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Non-squamous non-small cell lung cancer at stage 2A to 3B (N2), either new and able to be removed with surgery, or already fully removed",
+     "src": "Has a histological/cytological diagnosis of non-small cell lung cancer (NSCLC) with predominantly nonsquamous histology",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b05_lung_type",
+        "map",
+        {
+         "nonsq": true,
+         "squamous": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s2": true,
+         "s3a": true,
+         "s4": false
+        }
+       ],
+       [
+        "b82_lung_surgery",
+        "map",
+        {
+         "done": true,
+         "planned": true,
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have stage 2 or 3 non-squamous non-small cell lung cancer that has been, or can be, removed with surgery."
+    },
+    {
+     "kind": "need",
+     "text": "The tumour has a KRAS G12C gene change",
+     "src": "Tumor tissue shows the presence of Kirsten rat sarcoma viral oncogene homolog G12C (KRAS G12C) mutation",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "kras_g12c": true,
+       "egfr_common": false,
+       "alk": false,
+       "ros1": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if your lung cancer has a KRAS G12C gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Starting the study within 12 weeks of surgery (if treated before surgery) or of the last chemotherapy after surgery",
+     "src": "No more than 12 weeks have elapsed between either the surgery following neoadjuvant treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No sign of cancer on scans after surgery",
+     "src": "Has no evidence of disease based on postsurgical radiological assessment",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "progressed": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer hasn't come back after surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Has an Eastern Cooperative Oncology Group performance status of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "need",
+     "text": "If you have HIV, it is well controlled on treatment",
+     "src": "Human immunodeficiency virus-infected participants must have well controlled HIV",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have HIV, or your HIV is well controlled on treatment."
+    },
+    {
+     "kind": "need",
+     "text": "If you have hepatitis B, it has been treated and the virus can't be found in your blood",
+     "src": "Participants who are Hepatitis B surface antigen positive are eligible",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have hepatitis B now, or it's treated and can't be found in your blood."
+    },
+    {
+     "kind": "need",
+     "text": "If you've had hepatitis C, the virus can't be found in your blood",
+     "src": "Participants with history of hepatitis C virus (HCV) infection are eligible",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have hepatitis C now, or it can't be found in your blood."
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell lung cancer or small cell parts, large cell neuroendocrine or sarcomatoid cancer, or cancer at the very top of the lung (superior sulcus)",
+     "src": "Has a diagnosis of any 1 of the following tumor types/locations",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "sclc": false,
+       "mixed": false
+      }
+     ],
+     "say": "You can't take part if you have small cell lung cancer or a tumour with small cell parts."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV with a history of Kaposi sarcoma or Castleman disease",
+     "src": "HIV-infected participants with a history of Kaposi's sarcoma",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV and have had Kaposi sarcoma or Castleman disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Bowel inflammation (Crohn's disease or ulcerative colitis) now or in the past, or long-term diarrhea",
+     "src": "Has active inflammatory bowel disease requiring immunosuppressive medication",
+     "test": [
+      "b13_ibd_type",
+      "map",
+      {
+       "crohns": false,
+       "uc": false,
+       "ibdu": false
+      }
+     ],
+     "say": "You can't take part if you have or have had Crohn's disease or ulcerative colitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart, blood vessel or stroke problems in the last 6 months that aren't under control",
+     "src": "Has uncontrolled, significant cardiovascular disease or cerebrovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to swallow pills, or a gut problem that affects how pills are absorbed (like stomach removal)",
+     "src": "Is unable to swallow orally administered medication",
+     "test": [
+      "all",
+      [
+       [
+        "b89_swallow",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or needed treatment in the last 3 years",
+     "src": "Has known additional malignancy that is progressing",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had another cancer that needed treatment in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that needed treatment in the last 2 years (hormone replacement is OK)",
+     "src": "Has an active autoimmune disease that has required systemic treatment",
+     "test": [
+      "autoimmune",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonitis or interstitial lung disease (not from infection) that needed steroids, or that you have now",
+     "src": "Has a history of (noninfectious) pneumonitis/interstitial lung disease",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or interstitial lung disease now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needs treatment by pill, shot or IV",
+     "src": "Has active infection requiring systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not yet recovered from major surgery, or ongoing problems from surgery",
+     "src": "Has not adequately recovered from major surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT07513376": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Personalized mRNA cancer vaccine after surgery for stage 1 lung cancer",
+   "summary": "Tests whether intismeran, a personalized mRNA cancer vaccine, given alone or with pembrolizumab (a shot under the skin) after surgery helps keep high-risk stage 1 non-small cell lung cancer from coming back. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Stage 1 non-small cell lung cancer (4 cm or smaller) with a high-risk feature, like a tumour over 2 cm or spread into the lung lining or small vessels",
+     "src": "Has a histological diagnosis of pathological Stage I (tumor ≤4 cm)",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s1": true,
+         "s2": false,
+         "s3a": false,
+         "s3bc": false,
+         "s4": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have stage 1 non-small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Lung cancer fully removed with surgery",
+     "src": "Has undergone a complete surgical resection of the primary NSCLC",
+     "test": [
+      "b82_lung_surgery",
+      "map",
+      {
+       "done": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you've had surgery to remove your lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "No other treatment for this cancer besides surgery (no chemotherapy, immunotherapy, targeted drugs or radiation)",
+     "src": "Has not received other prior treatment outside of definitive surgery",
+     "test": [
+      "all",
+      [
+       [
+        "prior_chemo",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b82_chest_rt",
+        "map",
+        {
+         "this": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had chemotherapy or radiation for this lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Gives a tissue sample from the surgery and a blood sample",
+     "src": "Has provided a tissue sample from recent surgery along with the required blood sample",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you have HIV, it is well controlled on treatment",
+     "src": "Human immunodeficiency virus (HIV)-infected participants must have well-controlled HIV",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have HIV, or your HIV is well controlled on treatment."
+    },
+    {
+     "kind": "need",
+     "text": "If you have hepatitis B, it has been treated for at least 4 weeks and the virus can't be found in your blood",
+     "src": "Participants who are hepatitis B surface antigen (HBsAg) positive are eligible",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have hepatitis B now, or it's treated and can't be found in your blood."
+    },
+    {
+     "kind": "need",
+     "text": "If you've had hepatitis C, the virus can't be found in your blood",
+     "src": "Participants with history of hepatitis C virus (HCV) infection are eligible",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have hepatitis C now, or it can't be found in your blood."
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell lung cancer or small cell parts, large cell neuroendocrine or sarcomatoid cancer, or two separate lung cancers at the same time",
+     "src": "Has diagnosis of any 1 of the following: small cell lung cancer (SCLC)",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "sclc": false,
+       "mixed": false
+      }
+     ],
+     "say": "You can't take part if you have small cell lung cancer or a tumour with small cell parts."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart or blood vessel disease in the last 12 months, like a heart attack, stroke, bypass, stent, valve surgery or severe heart failure",
+     "src": "Has any clinically significant cardiovascular disease within 12 months before randomization",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        12
+       ],
+       [
+        "stroke_months",
+        ">=",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV with a history of Kaposi sarcoma or Castleman disease",
+     "src": "HIV-infected participants with a history of Kaposi's sarcoma",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV and have had Kaposi sarcoma or Castleman disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or needed treatment in the last 3 years",
+     "src": "Has known additional malignancy that is progressing",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had another cancer that needed treatment in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that needed treatment in the last 2 years (hormone replacement like thyroid pills or insulin is OK)",
+     "src": "Has active autoimmune disease that has required systemic treatment in the past 2 years",
+     "test": [
+      "autoimmune",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonitis or interstitial lung disease (not from infection) that needed steroids, or that you have now",
+     "src": "Has history of (noninfectious) pneumonitis/interstitial lung disease",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or interstitial lung disease now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needs treatment by pill, shot or IV (some are allowed)",
+     "src": "Has active infection requiring systemic therapy other than those permitted",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stem cell or organ transplant",
+     "src": "Has history of stem cell/solid organ transplant",
+     "test": [
+      "transplant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had a stem cell or organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not yet recovered from major surgery, or ongoing problems from surgery",
+     "src": "Participants who have not adequately recovered from major surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT07541170": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Divarasib after surgery for KRAS G12C lung cancer",
+   "summary": "Compares divarasib, a new KRAS G12C pill, with standard immunotherapy (pembrolizumab or nivolumab) or check-ups alone after surgery for stage 2 or 3 non-small cell lung cancer with a KRAS G12C change. It's for people who had chemotherapy and immunotherapy before surgery and still had some cancer in the removed tissue.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) Performance Status of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "need",
+     "text": "Non-small cell lung cancer that was stage 2 to 3B when found (squamous or non-squamous)",
+     "src": "Histological or cytological diagnosis of clinical Stage II-IIIB NSCLC",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s2": true,
+         "s3a": true,
+         "s4": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have stage 2 or 3 non-small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Lung cancer fully removed with surgery",
+     "src": "Participants must have had complete resection of NSCLC",
+     "test": [
+      "b82_lung_surgery",
+      "map",
+      {
+       "done": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you've had surgery to remove your lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Had immunotherapy (pembrolizumab or nivolumab) with platinum chemotherapy before surgery",
+     "src": "Prior treatment with neoadjuvant immune checkpoint inhibitor",
+     "test": [
+      "all",
+      [
+       [
+        "prior_io",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "prior_chemo",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you had immunotherapy and chemotherapy before your surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 12 weeks of surgery",
+     "src": "Participants must be randomized within 12 weeks of their surgery date",
+     "test": [
+      "b83_surgery_weeks",
+      "<=",
+      12
+     ],
+     "say": "You can only take part if your surgery was no more than 12 weeks ago."
+    },
+    {
+     "kind": "need",
+     "text": "No sign the cancer has come back or spread",
+     "src": "No evidence of disease recurrence or metastatic disease",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "progressed": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s4": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer hasn't come back or spread."
+    },
+    {
+     "kind": "need",
+     "text": "The tumour has a KRAS G12C gene change",
+     "src": "Documentation of the presence of a KRAS G12C mutation",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "kras_g12c": true,
+       "egfr_common": false,
+       "alk": false,
+       "ros1": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if your lung cancer has a KRAS G12C gene change."
+    },
+    {
+     "kind": "cant",
+     "text": "No cancer left in the removed tissue after the treatment before surgery (a complete response)",
+     "src": "Participants who achieve pCR following neoadjuvant treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a KRAS drug, or other cancer treatment the study doesn't allow",
+     "src": "Prior treatment with a KRAS inhibitor",
+     "test": [
+      "all",
+      [
+       [
+        "b82_kras_drug",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken a KRAS G12C medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation for this lung cancer (short radiation for symptoms before surgery is OK)",
+     "src": "Prior treatment with radiation therapy for NSCLC",
+     "test": [
+      "b82_chest_rt",
+      "map",
+      {
+       "earlier": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had radiation for this lung cancer, other than short radiation for symptoms before surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious immune side effects from the immunotherapy before surgery (grade 3 or higher, or grade 2 that hasn't settled)",
+     "src": "Resolved Grade 3 or greater immune-related AE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease now or in the past, or a weak immune system",
+     "src": "Active or history of autoimmune disease or immune deficiency",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have or have had an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart disease",
+     "src": "Significant cardiovascular disease",
+     "test": null
+    }
+   ]
+  },
+  "NCT06170788": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Sacituzumab tirumotecan with pembrolizumab for lung cancer with high PD-L1",
+   "summary": "Compares sacituzumab tirumotecan (an antibody that carries chemotherapy into cancer cells) plus pembrolizumab with pembrolizumab alone, as a first treatment for non-small cell lung cancer that has spread and has a PD-L1 score of 50% or more.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Non-small cell lung cancer (squamous or non-squamous)",
+     "src": "Histologically or cytologically confirmed diagnosis of squamous or nonsquamous NSCLC",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "nsclc": true,
+       "sclc": false,
+       "mixed": false,
+       "other": false
+      }
+     ],
+     "say": "You can only take part if you have non-small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "No EGFR, ALK or ROS1 gene change that should be treated first with a targeted drug",
+     "src": "Confirmation that epidermal growth factor receptor- (EGFR-), anaplastic lymphoma kinase- (ALK-), or proto-oncogene",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "egfr_common": false,
+       "alk": false,
+       "ros1": false,
+       "kras_g12c": true,
+       "other": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if your lung cancer has an EGFR, ALK or ROS1 gene change."
+    },
+    {
+     "kind": "need",
+     "text": "PD-L1 score of 50% or more (checked by the study's lab)",
+     "src": "Provided tumor tissue that demonstrates programmed cell death ligand 1 (PD-L1) expression in ≥50%",
+     "test": [
+      "all",
+      [
+       [
+        "b81_pdl1",
+        ">=",
+        50
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your PD-L1 score is 50% or more."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "An Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 3 months",
+     "src": "A life expectancy of at least 3 months.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you have HIV, it is well controlled on treatment",
+     "src": "Human immunodeficiency virus (HIV)-infected participants must have well controlled HIV",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have HIV, or your HIV is well controlled on treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell lung cancer, or a tumour with small cell parts",
+     "src": "Diagnosis of small cell lung cancer or, for mixed tumors",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "sclc": false,
+       "mixed": false
+      }
+     ],
+     "say": "You can't take part if you have small cell lung cancer or a tumour with small cell parts."
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve damage in the hands or feet that gets in the way of daily tasks (grade 2 or higher)",
+     "src": "Has Grade ≥2 peripheral neuropathy.",
+     "test": [
+      "b69_neuropathy",
+      "map",
+      {
+       "no": true,
+       "mild": true,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have nerve damage in your hands or feet that makes daily tasks harder."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe dry eye, eyelid inflammation, or a disease of the cornea that slows healing",
+     "src": "History of documented severe dry eye syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bowel inflammation (Crohn's disease or ulcerative colitis) now or in the past, or long-term diarrhea",
+     "src": "Has active inflammatory bowel disease requiring immunosuppressive medication",
+     "test": [
+      "b13_ibd_type",
+      "map",
+      {
+       "crohns": false,
+       "uc": false,
+       "ibdu": false
+      }
+     ],
+     "say": "You can't take part if you have or have had Crohn's disease or ulcerative colitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart, blood vessel or stroke problems in the last 6 months that aren't under control",
+     "src": "Has uncontrolled, significant cardiovascular disease or cerebrovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier cancer drug treatment for lung cancer that has spread",
+     "src": "Received prior systemic anticancer therapy for their metastatic NSCLC.",
+     "test": [
+      "b81_adv_tx",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had cancer drug treatment since your lung cancer became advanced."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier PD-1 or PD-L1 immunotherapy (OK if given around surgery and ended at least 12 months before the cancer spread)",
+     "src": "Received prior therapy with an anti-PD-1, anti-PD-L1, or anti-PD-L2 agent",
+     "test": [
+      "prior_io",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had immunotherapy, unless it was around surgery and ended at least 12 months before the cancer spread."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer drugs, including study drugs, in the last 4 weeks",
+     "src": "Received prior systemic anticancer therapy including investigational agents within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 30 Gy of radiation to the lung in the last 6 months",
+     "src": "Received radiation therapy to the lung that is \\>30 Gy",
+     "test": [
+      "b82_chest_rt",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you had a large dose of radiation to the lung in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation in the last 2 weeks, or radiation side effects that needed steroids",
+     "src": "Received prior radiotherapy within 2 weeks of start of study intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the last 30 days",
+     "src": "Received a live or live-attenuated vaccine within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system, or taking steroid pills long-term",
+     "src": "Diagnosis of immunodeficiency or is receiving chronic systemic steroid therapy",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or needed treatment in the last 3 years",
+     "src": "Known additional malignancy that is progressing or has required active treatment within the past 3 years.",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had another cancer that needed treatment in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer spread to the brain or spinal cord lining",
+     "src": "Known active central nervous system (CNS) metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "treated": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "Bad reaction to sacituzumab tirumotecan or pembrolizumab, or their ingredients",
+     "src": "Known intolerance to sacituzumab tirumotecan or pembrolizumab",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to sacituzumab tirumotecan or other biologic drugs",
+     "src": "Known hypersensitivity to sacituzumab tirumotecan or other biologic therapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease that needed treatment in the last 2 years",
+     "src": "Active autoimmune disease that has required systemic treatment in the past 2 years.",
+     "test": [
+      "autoimmune",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Pneumonitis or interstitial lung disease (not from infection) that needed steroids, or that you have now",
+     "src": "History of (noninfectious) pneumonitis/interstitial lung disease (ILD) that required steroids",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or interstitial lung disease now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needs treatment by pill, shot or IV",
+     "src": "Active infection requiring systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B and hepatitis C at the same time",
+     "src": "Concurrent active Hepatitis B and Hepatitis C virus infection.",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have active hepatitis B and C at the same time."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV with a history of Kaposi sarcoma or Castleman disease",
+     "src": "Human immunodeficiency virus (HIV)-infected participants with a history of Kaposi's sarcoma",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have HIV and have had Kaposi sarcoma or Castleman disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A tissue or organ transplant from a donor",
+     "src": "History of allogeneic tissue/solid organ transplant.",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had an organ or tissue transplant from a donor."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing medicines that strongly change how the liver breaks down drugs (strong CYP3A4 inhibitors or inducers)",
+     "src": "Requires treatment with a strong inhibitor or inducer of Cytochrome P450 3A4",
+     "test": null
+    }
+   ]
+  },
+  "NCT07154706": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Taletrectinib after surgery for ROS1-positive lung cancer",
+   "summary": "Tests whether taletrectinib, a pill that targets the ROS1 gene change, helps keep stage 1B to 3A non-small cell lung cancer from coming back after surgery. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Non-small cell lung cancer at stage 1B, 2 or 3A, based on the surgery results",
+     "src": "Histologically confirmed stage IB, II, or IIIA NSCLC",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s2": true,
+         "s3a": true,
+         "s3bc": false,
+         "s4": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have stage 1B, 2 or 3A non-small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "A ROS1 gene change found in the tumour",
+     "src": "Documented ROS1 rearrangement in primary tumor",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "ros1": true,
+       "egfr_common": false,
+       "egfr_uncommon": false,
+       "alk": false,
+       "kras_g12c": false,
+       "other": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if your lung cancer has a ROS1 gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Enough tumour tissue for the study's lab to confirm the ROS1 change",
+     "src": "Adequate tissue is available for prospective central laboratory confirmatory testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years (or ≥20 years as required by local regulations).",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "need",
+     "text": "Surgery meant to cure the cancer, with all edges clear of cancer",
+     "src": "Received definitive locoregional curative surgery",
+     "test": [
+      "b82_lung_surgery",
+      "map",
+      {
+       "done": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you've had surgery to remove your lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Healed from surgery done 4 to 16 weeks before joining (up to 30 weeks if you had chemotherapy after surgery)",
+     "src": "Complete recovery from surgery (including complete wound healing)",
+     "test": [
+      "all",
+      [
+       [
+        "b83_surgery_weeks",
+        "<=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your surgery was no more than 30 weeks ago."
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation after surgery for this lung cancer, or radiation planned (radiation before surgery is OK)",
+     "src": "Postoperative or planned radiation therapy for the current lung cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treatment after surgery other than standard platinum chemotherapy (up to 4 cycles) or immunotherapy (up to 4 cycles, ended at least 12 weeks before)",
+     "src": "Any adjuvant anticancer therapy (including investigational therapy)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Immunotherapy before surgery that ended less than 12 weeks ago, or its side effects that haven't fully settled (chemotherapy before surgery is OK)",
+     "src": "Neoadjuvant chemotherapy with or without ICIs is allowed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 4 weeks, including the lung cancer surgery",
+     "src": "Major surgery (including surgical resection of the primary tumor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only a small part of the lung removed (a segment or wedge), except for some stage 1B tumours",
+     "src": "Segmentectomies or wedge resections, instead of complete resections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug for any other condition in the last 6 months",
+     "src": "Any investigational therapy for any condition other than NSCLC within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An EGFR or ALK gene change in the tumour as well",
+     "src": "Co-mutations of epidermal growth factor receptor (EGFR)",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "egfr_common": false,
+       "egfr_uncommon": false,
+       "alk": false,
+       "ros1": true
+      }
+     ],
+     "say": "You can't take part if your lung cancer has an EGFR or ALK gene change."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the last 3 years (treated skin cancer that isn't melanoma or cured in situ cancer is OK)",
+     "src": "History of other malignancies except adequately treated non-melanoma skin cancer",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "all",
+        [
+         [
+          "other_cancer_years",
+          ">",
+          3
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart or blood vessel disease in the last 3 months",
+     "src": "Have clinically significant cardiovascular disease within 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't under control",
+     "src": "Have a known history of uncontrolled hypertension.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart rhythm problems, like uncontrolled AF, a long QT interval or a very slow heartbeat, or medicines that can cause them",
+     "src": "Experiencing ongoing cardiac dysrhythmias of ≥Grade 2",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active serious infection, including hepatitis B or C, or an HIV- or AIDS-related illness",
+     "src": "Have active and clinically significant bacterial, fungal, or viral infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Interstitial lung disease now or before, or pneumonitis from drugs or radiation that needed steroids",
+     "src": "Currently have or have a history of interstitial lung disease (ILD)",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have interstitial lung disease or had pneumonitis that needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "Food or medicines that strongly change how the liver breaks down drugs (strong CYP3A inhibitors or inducers) in the last 14 days",
+     "src": "Use of food or drugs that are known as strong cytochrome P450",
+     "test": null
+    }
+   ]
+  },
+  "NCT07361497": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Pumitamig or durvalumab after chemoradiation for stage 3 lung cancer",
+   "summary": "Compares pumitamig, a new antibody medicine, with durvalumab, the usual treatment, for stage 3 non-small cell lung cancer that can't be removed with surgery and didn't grow during chemotherapy with radiation.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Stage 3 non-small cell lung cancer that can't be removed with surgery",
+     "src": "Participants must have a histologically- or cytologically-confirmed diagnoses",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s1": false,
+         "s2": false,
+         "s4": false
+        }
+       ],
+       [
+        "b82_lung_surgery",
+        "map",
+        {
+         "done": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have stage 3 non-small cell lung cancer that hasn't been removed with surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Had at least 2 cycles of platinum chemotherapy at the same time as chest radiation (at least 54 Gy)",
+     "src": "Participants must have received at least 2 cycles of platinum-based concurrent chemoradiotherapy",
+     "test": [
+      "all",
+      [
+       [
+        "prior_chemo",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "b82_chest_rt",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had chemotherapy with radiation to the chest for this cancer."
+    },
+    {
+     "kind": "need",
+     "text": "The cancer didn't grow during or after chemoradiation",
+     "src": "Participants must have no progressive disease (PD) following",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "progressed": false
+      }
+     ],
+     "say": "You can't take part if your cancer kept growing after treatment."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Participants must have an Eastern Cooperative Oncology Group (ECOG) performance status",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "cant",
+     "text": "For non-squamous cancer: an EGFR or ALK gene change",
+     "src": "Participants with non-squamous histology must not have documented",
+     "test": [
+      "any",
+      [
+       [
+        "b05_lung_type",
+        "is",
+        "squamous"
+       ],
+       [
+        "lung_gene",
+        "map",
+        {
+         "egfr_common": false,
+         "alk": false,
+         "ros1": true,
+         "kras_g12c": true,
+         "other": true,
+         "none": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have non-squamous lung cancer with an EGFR or ALK gene change."
+    },
+    {
+     "kind": "cant",
+     "text": "An active autoimmune disease",
+     "src": "Participants must not have an active autoimmune disease.",
+     "test": [
+      "autoimmune",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've needed treatment for an autoimmune disease in the last 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart or blood vessel problems, like heart failure, uncontrolled blood pressure, or a heart attack, major clot or bleed in the last 6 months",
+     "src": "Participants must not have significant cardiovascular impairment",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious lung disease in the last 6 months, pneumonitis or interstitial lung disease that needed steroids, or pneumonitis or ILD now or suspected",
+     "src": "Participants must not have advanced/clinically significant lung disease",
+     "test": [
+      "all",
+      [
+       [
+        "b01_ild",
+        "map",
+        {
+         "now": false,
+         "steroids": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have pneumonitis or interstitial lung disease now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "Other cancer treatment for this stage 3 cancer besides the chemoradiation",
+     "src": "Participants must not have any prior anticancer therapy (outside of CCRT)",
+     "test": null
+    }
+   ]
+  },
+  "NCT06472245": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "OSE2101 vaccine or docetaxel for lung cancer after immunotherapy stops working",
+   "summary": "Compares OSE2101, a cancer vaccine, with docetaxel chemotherapy for non-small cell lung cancer that has spread and started growing again after first responding to immunotherapy. It's for people with the HLA-A2 tissue type, checked by a blood test.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Male or female, aged ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "The HLA-A2 tissue type, found by a blood test from the study",
+     "src": "Patients expressing HLA-A2 phenotype in blood",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stage 4 non-small cell lung cancer, without an EGFR, ALK or ROS1 change that a targeted drug can treat",
+     "src": "Patients with histologically or cytologically squamous or non-squamous documented NSCLC",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s1": false,
+         "s2": false,
+         "s3a": false,
+         "s3bc": false,
+         "s4": true
+        }
+       ],
+       [
+        "lung_gene",
+        "map",
+        {
+         "egfr_common": false,
+         "alk": false,
+         "ros1": false,
+         "none": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have stage 4 non-small cell lung cancer without an EGFR, ALK or ROS1 gene change."
+    },
+    {
+     "kind": "need",
+     "text": "The cancer first responded to immunotherapy, then started growing again",
+     "src": "Patients with secondary resistance to ICI;",
+     "test": [
+      "all",
+      [
+       [
+        "prior_io",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had immunotherapy like pembrolizumab or nivolumab."
+    }
+   ]
+  },
+  "NCT06179160": {
+   "groups": [
+    "advanced_solid",
+    "gi_cancer",
+    "lung_cancer"
+   ],
+   "short": "INCB161734 for advanced solid tumours with a KRAS G12D change",
+   "summary": "An early study testing a new pill, INCB161734, alone or with other cancer drugs, in people with advanced solid tumours (like pancreas, bowel or lung cancer) that have a KRAS G12D gene change. It looks at safety and the best dose.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "≥18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A solid tumour that is locally advanced or has spread, with a KRAS G12D gene change",
+     "src": "Locally advanced or metastatic solid tumor with KRAS G12D mutation.",
+     "test": [
+      "b84_kras",
+      "map",
+      {
+       "g12d": true,
+       "g12c": false,
+       "g12v": false,
+       "other": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if your cancer has a KRAS G12D gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Some groups only: the cancer grew on standard treatment, or standard treatment isn't suitable, was declined or doesn't exist",
+     "src": "For Part 1a and Part 2 Combination Groups 1, 2, and 7",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Other requirements for each study group, set out in the study plan",
+     "src": "Cohort specific requirements aas defined in the protocol.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a KRAS G12D drug",
+     "src": "Prior treatment with any KRAS G12D inhibitor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another invasive cancer in the last year",
+     "src": "Known additional invasive malignancy within 1 year",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      1
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last year."
+    },
+    {
+     "kind": "cant",
+     "text": "An organ transplant or a donor stem cell transplant",
+     "src": "History of organ transplant, including allogeneic stem cell transplantation",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had an organ or donor stem cell transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical condition that isn't under control",
+     "src": "Significant, uncontrolled medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart tracing (ECG) problems now or in the past",
+     "src": "History or presence of an ECG abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Organs not working well enough (checked with blood tests)",
+     "src": "Inadequate organ function",
+     "test": null
+    }
+   ]
+  },
+  "NCT04235114": {
+   "groups": [
+    "lung_cancer",
+    "gi_cancer"
+   ],
+   "short": "New PET scan tracer to show EGFR in lung and bowel cancers",
+   "summary": "Tests whether a radioactive tracer called 89Zr-DFO-nimotuzumab can show tumours that make a lot of the EGFR protein on a PET/CT scan. It's for people with lung or bowel cancer.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 80",
+     "src": "Male or female between 18 and 80 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       80
+      ]
+     ],
+     "say": "You need to be between 18 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer found to be EGFR-positive by a pathologist",
+     "src": "EGFR-positive cancer defined by a board certified pathologist",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour 1.5 cm or larger on scans or exam",
+     "src": "Primary or metastatic lesion size",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent yourself",
+     "src": "Able to give informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant or breastfeeding (a pregnancy test is needed if you could become pregnant)",
+     "src": "Not currently pregnant or nursing",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant or breastfeeding."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (performance status 0 to 2)",
+     "src": "WHO performance status of 0 - 2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "No earlier treatment with anti-EGFR antibodies, like cetuximab or panitumumab",
+     "src": "Patients naïve to anti-EGFR antibodies treatment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to lie still for a 60-minute PET scan",
+     "src": "Unable to tolerate 60 min of PET imaging per session.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05611034": {
+   "groups": [
+    "gi_cancer"
+   ],
+   "short": "Chemotherapy pumped through the lung for bowel cancer spread to the lungs",
+   "summary": "An early study of in vivo lung perfusion: during surgery, the chemotherapy drug oxaliplatin is pumped through one lung only, to treat bowel cancer that has spread to both lungs. It looks for a safe dose.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Colorectal (bowel) cancer",
+     "src": "Diagnosis of Colorectal Carcinoma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer spread to both lungs",
+     "src": "Presence of bilateral pulmonary metastases",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": false,
+       "nodes": false
+      }
+     ],
+     "say": "You can only take part if your cancer has spread to your lungs."
+    },
+    {
+     "kind": "need",
+     "text": "3 or more spots of cancer in the lungs in total",
+     "src": "3 or more lung lesions in total",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 70 or younger",
+     "src": "Age 70 years or less",
+     "test": [
+      "age",
+      "<=",
+      70
+     ],
+     "say": "You need to be 70 or younger."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "ECOG 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "No cancer outside the lungs, except liver spread that can be treated to cure it",
+     "src": "Absence of extra-pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 1000 mg of oxaliplatin in total before",
+     "src": "Patient has previously received more than 1000 mg of oxaliplatin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction (heart pumping strength) under 50%",
+     "src": "Left Ventricular Ejection Fraction",
+     "test": [
+      "lvef",
+      ">=",
+      50
+     ],
+     "say": "You can't take part if your ejection fraction is under 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious lung disease or pneumonitis in the past",
+     "src": "History of significant pulmonary disease or pneumonitis",
+     "test": [
+      "all",
+      [
+       [
+        "b01_ild",
+        "map",
+        {
+         "now": false,
+         "steroids": false,
+         "past": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had pneumonitis or interstitial lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or lactating females",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Age 71 or older, or under 18",
+     "src": "Age 71 or older, or less than 18 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       70
+      ]
+     ],
+     "say": "You can't take part if you're 71 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to understand the consent process",
+     "src": "Inability to understand the informed consent process",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to oxaliplatin",
+     "src": "Hypersenstivity to oxaliplatin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heparin-induced thrombocytopenia (HIT), a reaction to the blood thinner heparin",
+     "src": "Patients with Heparin-induced thrombocytopenia (HIT)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have cefazolin or methylprednisolone (you can still join, without that drug)",
+     "src": "Patients who cannot receive cefazolin or methylprednisolone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study that tests a treatment",
+     "src": "Current participation in another therapeutic clinical trial",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT04871412": {
+   "groups": [
+    "lung_cancer",
+    "gi_cancer"
+   ],
+   "short": "Natural health products and lifestyle support around surgery for chest cancers",
+   "summary": "Tests whether adding natural health products (like vitamin D, probiotics, curcumin and green tea extract) and diet, exercise and stress advice from a naturopathic doctor helps people having surgery for lung, stomach or esophageal cancer. Some people get usual care only.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult who can have surgery to fully remove lung, stomach or esophageal cancer",
+     "src": "Adults eligible for complete resection of lung, gastric or esophageal cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell cancer, a carcinoid tumour or a GIST tumour",
+     "src": "Small cell, carcinoid, or gastrointestinal stromal (GIST) tumours",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "nsclc": true,
+       "sclc": false,
+       "mixed": false
+      }
+     ],
+     "say": "You can't take part if you have small cell lung cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "A wedge resection (removing only a small wedge of lung) for the lung cancer",
+     "src": "Any wedge resections of lung cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treatment for another cancer in the last 3 years (superficial bladder cancer or skin cancer that isn't melanoma is OK)",
+     "src": "History of cancer with active treatment in the last 3 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had another cancer that needed treatment in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Seeing a naturopathic doctor now or in the last 3 months",
+     "src": "Patients currently receiving care guided by an ND",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Any reason the study doctor thinks would stop you from taking part",
+     "src": "Any reason which, in the opinion of the Principal Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug or another research study in the last 30 days",
+     "src": "Use of an investigational drug or participation in an investigational study",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT01487603": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Gene testing on lymph node samples taken during EBUS for lung cancer",
+   "summary": "Uses samples from a standard EBUS-TBNA procedure (a needle biopsy of chest lymph nodes through a breathing tube) to see if they work for gene testing in lung cancer. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Confirmed or suspected lung cancer, needing EBUS-TBNA to check the lymph nodes in the middle of the chest",
+     "src": "Patients with confirmed or suspected lung cancer who require EBUS-TBNA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: enlarged lymph nodes in the middle of the chest that might be lung cancer and need a biopsy",
+     "src": "Patients with undiagnosed enlarged lymph nodes in the mediastinum",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not well enough to have a bronchoscopy",
+     "src": "Patients who are deemed on clinical grounds not to be medically fit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A strong chance the problem is lymphoma",
+     "src": "Patients where there is a high clinical suspicion of lymphoma.",
+     "test": null
+    }
+   ]
+  },
+  "NCT01786590": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "EBUS lymph node check before targeted radiation (SBRT) for early lung cancer",
+   "summary": "Tests whether checking chest lymph nodes with EBUS-TBNA, a needle biopsy through a breathing tube, helps stage early non-small cell lung cancer before targeted high-dose radiation (SBRT) in people who can't have or don't want surgery.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Confirmed lung cancer, needing EBUS-TBNA to check chest lymph nodes before SBRT",
+     "src": "Patients with confirmed lung cancer who require EBUS-TBNA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Performance status score (WHO/ECOG) of 0-2.",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "Non-small cell lung cancer, confirmed by biopsy",
+     "src": "Cytological or histological proof of non-small cell cancer",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "nsclc": true,
+       "sclc": false,
+       "mixed": false,
+       "other": false
+      }
+     ],
+     "say": "You can only take part if you have non-small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "A small tumour (T1 or T2) with no spread to distant parts of the body",
+     "src": "Stage T1-2 disease, with no evidence of distant metastasis",
+     "test": [
+      "all",
+      [
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s4": false
+        }
+       ],
+       [
+        "cancer_spread",
+        "map",
+        {
+         "metastatic": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your lung cancer has spread to distant parts of your body."
+    },
+    {
+     "kind": "need",
+     "text": "Had both a CT scan and a PET scan",
+     "src": "Patients are screened by both computed tomography (CT)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not able to have surgery for medical reasons (or, see next line, chose not to have it)",
+     "src": "Medically inoperable for surgical resection",
+     "test": [
+      "b82_lung_surgery",
+      "map",
+      {
+       "done": false,
+       "planned": false
+      }
+     ],
+     "say": "You can only take part if you're not having surgery for your lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Or: chose not to have surgery",
+     "src": "Patients who refused surgery",
+     "test": [
+      "b82_lung_surgery",
+      "map",
+      {
+       "done": false,
+       "planned": false
+      }
+     ],
+     "say": "You can only take part if you're not having surgery for your lung cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Not well enough to have a bronchoscopy",
+     "src": "Patients who are deemed on clinical grounds not to be medically fit for a bronchoscopy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection in the body, lungs or around the heart",
+     "src": "Active systemic, pulmonary, or pericardial infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Patients who are pregnant or lactating",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Plans for standard radiation, chemotherapy, other drug treatment, vaccine therapy or surgery (unless the cancer grows)",
+     "src": "Patients with plans to receive conventional radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent yourself",
+     "src": "Inability to give informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT04170946": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Talazoparib with low-dose chest radiation for extensive small cell lung cancer",
+   "summary": "An early study testing talazoparib, a PARP inhibitor pill, with low-dose chest radiation after chemotherapy for extensive-stage small cell lung cancer. It looks for the highest safe dose.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Small cell lung cancer, confirmed by a UHN pathologist",
+     "src": "Histological documented diagnosis of SCLC confirmed by a UHN pathologist.",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "sclc": true,
+       "nsclc": false,
+       "other": false
+      }
+     ],
+     "say": "You can only take part if you have small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Extensive-stage disease",
+     "src": "Documented extensive disease",
+     "test": [
+      "b83_sclc_stage",
+      "map",
+      {
+       "extensive": true,
+       "limited": false
+      }
+     ],
+     "say": "You can only take part if your small cell lung cancer is extensive stage."
+    },
+    {
+     "kind": "need",
+     "text": "Finished 4 to 6 cycles of platinum and etoposide chemotherapy",
+     "src": "Completion of induction chemotherapy",
+     "test": [
+      "all",
+      [
+       [
+        "prior_chemo",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had chemotherapy for this cancer."
+    },
+    {
+     "kind": "need",
+     "text": "The cancer didn't grow during that chemotherapy",
+     "src": "No disease progression (i.e.SD or better response by RECIST 1.1)",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "progressed": false
+      }
+     ],
+     "say": "You can't take part if your cancer grew during chemotherapy."
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "Blood, liver and kidney tests within the study's limits",
+     "src": "Adequate organ and marrow function,",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant (a pregnancy test is needed if you could become pregnant)",
+     "src": "Postmenopausal or evidence of non-childbearing status",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer spread to the brain that hasn't been treated",
+     "src": "Untreated brain metastases.",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "treated": true,
+       "untreated": false
+      }
+     ],
+     "say": "You can't take part if cancer has spread to your brain and hasn't been treated."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the chest (earlier breast radiation is OK)",
+     "src": "Previous radiotherapy to thorax (prior breast RT is permitted).",
+     "test": [
+      "b82_chest_rt",
+      "map",
+      {
+       "this": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had radiation to the chest for this lung cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy, radiation or immunotherapy in the last 3 weeks (standard or symptom care is OK)",
+     "src": "Patients receiving any systemic chemotherapy, radiotherapy or immunotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug in the last 30 days (or longer for some drugs)",
+     "src": "Exposure to an investigational product within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a PARP inhibitor, like talazoparib, olaparib or niraparib",
+     "src": "Any previous treatment with PARP inhibitor, including talazoparib.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that strongly block P-gp, a protein that moves drugs out of cells",
+     "src": "Concomitant use of strong P-gp inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking other medicines that block or boost P-gp, or block BCRP",
+     "src": "Concomitant use of other known P-gp inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Side effects from earlier cancer treatment worse than grade 2 that haven't settled (hair loss is OK)",
+     "src": "Persistent toxicities (\\>Common Terminology Criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Myelodysplastic syndrome (MDS) or acute leukemia, or signs of them",
+     "src": "Patients with myelodysplastic syndrome/acute leukaemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 2 weeks, or not yet recovered from it",
+     "src": "Major surgery within 2 weeks of study treatment initiation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious uncontrolled illness, like a heart attack in the last 3 months, dangerous heart rhythms, uncontrolled seizures or an infection",
+     "src": "Patients considered a poor medical risk due to a serious",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to swallow pills, or a gut problem that affects how pills are absorbed",
+     "src": "Patients unable to swallow orally administered medication",
+     "test": [
+      "all",
+      [
+       [
+        "b89_swallow",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't swallow pills."
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system",
+     "src": "Immunocompromised patients,",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A donor bone marrow or cord blood transplant",
+     "src": "Previous allogenic bone marrow transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a donor bone marrow or cord blood transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "A whole blood transfusion in the last 120 days",
+     "src": "Whole blood transfusions in the last 120 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the last 5 years",
+     "src": "Other malignancy within the last 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had another cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer pressing on the spinal cord",
+     "src": "Patients with spinal cord compression",
+     "test": null
+    }
+   ]
+  },
+  "NCT04706754": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Pan-Canadian study collecting information on people with lung cancer",
+   "summary": "Collects health information and questionnaire answers from people in Canada diagnosed with lung cancer since 2000, to learn about their care and how they do. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult diagnosed with lung cancer in 2000 or later",
+     "src": "Adults aged 18 years or older having a documented lung cancer diagnosis since 2000.",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "any",
+        [
+         [
+          "years_dx",
+          "<",
+          10
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18, with lung cancer diagnosed in 2000 or later."
+    },
+    {
+     "kind": "cant",
+     "text": "Not wanting to give consent",
+     "src": "Patients that decline to provide informed consent.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06424327": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Registry for people having segmentectomy surgery for early lung cancer",
+   "summary": "Collects questionnaire answers before and after a segmentectomy, a surgery that removes part of a lung lobe, for stage 1 lung cancer. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Your surgeon thinks segmentectomy (removing part of a lung lobe) suits you",
+     "src": "Patients suitable for segmentectomy, according to the treating surgeon",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stage 1 lung tumour thought to be non-small cell lung cancer (a biopsy isn't needed before joining)",
+     "src": "Clinical Stage I with suspected NSCLC",
+     "test": [
+      "b82_lung_stage",
+      "map",
+      {
+       "s1": true,
+       "s2": false,
+       "s3a": false,
+       "s3bc": false,
+       "s4": false
+      }
+     ],
+     "say": "You can only take part if your lung cancer is stage 1."
+    },
+    {
+     "kind": "cant",
+     "text": "Being treated for lung cancer now, or a lung cancer in the last 5 years",
+     "src": "Actively receiving lung cancer treatment or a history of lung cancer",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "first": false
+      }
+     ],
+     "say": "You can't take part if you're being treated for lung cancer now."
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy or radiation for an earlier lung cancer",
+     "src": "History of chemotherapy or radiation therapy for a previous lung cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the lung or elsewhere at the time of surgery",
+     "src": "Synchronous secondary cancer in the lung or elsewhere",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A carcinoid tumour",
+     "src": "Carcinoid tumors",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "nsclc": true,
+       "sclc": true,
+       "mixed": true
+      }
+     ],
+     "say": "You can't take part if your lung tumour is a carcinoid."
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the last 3 years (skin cancer that isn't melanoma, superficial bladder cancer and early cervix changes are OK)",
+     "src": "History of other malignancies within the past 3 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had another cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Being treated for another cancer now",
+     "src": "Actively receiving treatment for other malignancies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lobectomy plus a segmentectomy of another lobe, or segmentectomies from 2 or more lobes (only left out of the main results)",
+     "src": "Cases of lobectomy in conjunction with segmentectomy",
+     "test": null
+    }
+   ]
+  },
+  "NCT06707519": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Blood, sputum and breath samples to find lung cancer DNA around surgery",
+   "summary": "Collects blood, sputum, lung wash and breath samples before and after surgery for non-small cell lung cancer, to see if they can find cancer DNA and early signs of it coming back. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patient must be at least 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent yourself",
+     "src": "Patient must be able to provide consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Having surgery meant to cure non-small cell lung cancer at St. Joseph's Healthcare Hamilton",
+     "src": "Patients undergoing surgical resection with curative intent",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_surgery",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have non-small cell lung cancer and are having surgery to remove it."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery not meant to cure the cancer, or cancer that has spread",
+     "src": "Resection done with non-curative intent or metastatic disease",
+     "test": [
+      "b82_lung_stage",
+      "map",
+      {
+       "s4": false
+      }
+     ],
+     "say": "You can't take part if your lung cancer has spread to other organs."
+    },
+    {
+     "kind": "cant",
+     "text": "Other cancers",
+     "src": "other malignancies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer treated less than 5 years before this surgery (skin cancer doesn't count)",
+     "src": "Patients with previously treated malignancy less than 5 years prior",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 5 years."
+    }
+   ]
+  },
+  "NCT06794125": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Higher-dose, esophagus-sparing palliative radiation for chest tumours",
+   "summary": "Compares standard palliative chest radiation with a 5-session, slightly higher-dose plan designed to spare the esophagus, for tumours in the chest that cause symptoms or may soon.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A tumour in the chest that needs palliative radiation, for symptoms now or expected in the next 6 months",
+     "src": "Intrathoracic tumour requiring palliative radiation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Willingness and ability to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not in bed or a chair almost all day (ECOG 0 to 3)",
+     "src": "Eastern Cooperative Oncology Group performance status 0-3",
+     "test": [
+      "ecog",
+      "<=",
+      3
+     ],
+     "say": "You can't take part if you're in bed or a chair almost all day (ECOG 4)."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Other cancer drugs before or during are OK if your oncologist agrees",
+     "src": "Prior or planned systemic treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Radiation to other spots at the same time is OK if your radiation oncologist agrees",
+     "src": "Concurrent palliative radiotherapy to other metastatic sites",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 3 months",
+     "src": "Life expectancy greater than 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier chest radiation that makes more chest radiation unsafe",
+     "src": "Prior thoracic radiotherapy which, in the opinion",
+     "test": [
+      "b82_chest_rt",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if earlier chest radiation makes more radiation unsafe."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious health problems that make radiation unsafe, including interstitial lung disease",
+     "src": "Serious medical comorbidities which, in the opinion",
+     "test": [
+      "all",
+      [
+       [
+        "b01_ild",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have interstitial lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or lactating women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to come to all radiation sessions and follow-up visits",
+     "src": "Inability to attend the full course of radiotherapy",
+     "test": null
+    }
+   ]
+  },
+  "NCT06950515": {
+   "groups": [
+    "lung_cancer",
+    "surgery_anesthesia"
+   ],
+   "short": "General anesthesia or sedation for a radial EBUS lung biopsy",
+   "summary": "Compares how often a radial EBUS biopsy of a lung spot (done through a breathing tube) gives a diagnosis when it's done under general anesthesia versus conscious sedation.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and able to give consent",
+     "src": "Age ≥ 18 years and ability to consent",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A lung spot under 5 cm across in the outer part of the lung, seen on CT",
+     "src": "Peripheral lung lesion less than 5cm in average diameter",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A lung specialist thinks the spot can be reached with radial EBUS",
+     "src": "Lesion deemed accessible by pEBUS",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You and your care team chose radial EBUS to diagnose the spot",
+     "src": "Decision by the medical team and the patient to use pEBUS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than one lung spot planned for sampling",
+     "src": "Presence of multiple lung lesions with sampling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned navigation, augmented fluoroscopy or robotic bronchoscopy as well",
+     "src": "Planned use of electromagnetic navigation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Suspicious lymph nodes that will be sampled with linear EBUS",
+     "src": "Presence of suspicious lymph nodes (size ≥ 10mm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have bronchoscopy or biopsies, like an unstable medical condition or a bleeding problem that isn't corrected",
+     "src": "Contraindication to bronchoscopy or biopsies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Current pregnancy or lactation",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give free and informed consent",
+     "src": "Lack of free and informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07143110": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Treatment patterns and costs of lung cancer in Alberta and Ontario",
+   "summary": "Uses existing health records to describe how lung cancer is treated in Alberta and Ontario, how people do, and what care costs. No treatment is given and no visits are needed.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Lung cancer diagnosed in January 2018 or later",
+     "src": "Patients with lung cancer between January 1, 2018",
+     "test": [
+      "all",
+      [
+       [
+        "years_dx",
+        "<",
+        10
+       ],
+       [
+        "any",
+        [
+         [
+          "years_dx",
+          "<",
+          5
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can only take part if your lung cancer was diagnosed in 2018 or later."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older when diagnosed",
+     "src": "Patient is 18 years of age or older on diagnosis date.",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "any",
+        [
+         [
+          "age",
+          ">=",
+          27
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to have been at least 18 when your lung cancer was diagnosed."
+    },
+    {
+     "kind": "need",
+     "text": "At least 12 months of provincial health coverage before the diagnosis",
+     "src": "Patient has at least 12 months of health insurance coverage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer diagnosed in the 5 years before January 2018",
+     "src": "Diagnosed with any other cancer in the 5-year period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer diagnosed on the same date as the lung cancer",
+     "src": "Diagnosed with any other cancer concurrently",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Health records missing key details",
+     "src": "Invalid or incomplete records for key variables",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not living in Ontario or Alberta when diagnosed",
+     "src": "Non-Ontario or non-Alberta resident on diagnosis date.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06354959": {
+   "groups": [
+    "lung_cancer",
+    "gi_cancer"
+   ],
+   "short": "Prehab coaching before surgery for lung or esophageal cancer",
+   "summary": "Tests an 8-week health coaching program before surgery, covering nutrition, quitting smoking, sleep and movement, for people with lung or esophageal cancer. Some people get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Lung or esophageal cancer",
+     "src": "Diagnosed with lung or esophageal cancer",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Surgery scheduled at least 2 weeks away",
+     "src": "Scheduled to receive surgical intervention in minimum 2-weeks",
+     "test": [
+      "b82_lung_surgery",
+      "map",
+      {
+       "done": false,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if your cancer surgery is still ahead."
+    },
+    {
+     "kind": "need",
+     "text": "Your surgeon approves",
+     "src": "Surgeon approval",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and write in English",
+     "src": "Able to read and write in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to read and write in English."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "\\>18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent yourself",
+     "src": "Not able to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07099898": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Risvutatug rezetecan or topotecan for small cell lung cancer that came back",
+   "summary": "Compares risvutatug rezetecan (Ris-Rez), an antibody that carries a chemotherapy drug to cancer cells with the B7-H3 protein, with topotecan chemotherapy for extensive-stage small cell lung cancer that grew after earlier treatment.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older (or the legal adult age where you live)",
+     "src": "Adults \\>18 or the minimum legal adult age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Extensive-stage small cell lung cancer",
+     "src": "Has histologically or cytologically confirmed extensive-stage small cell lung cancer (ES-SCLC).",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "sclc": true,
+         "nsclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b83_sclc_stage",
+        "map",
+        {
+         "extensive": true,
+         "limited": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have extensive-stage small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer grew after one platinum chemotherapy with PD-1 or PD-L1 immunotherapy, over 30 days after chemo ended (earlier tarlatamab is OK)",
+     "src": "Has received 1 prior platinum-based systemic therapy with a PD- (L)1 inhibitor",
+     "test": [
+      "all",
+      [
+       [
+        "prior_chemo",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "prior_io",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "b03_prior_lines",
+        "between",
+        [
+         1,
+         2
+        ]
+       ],
+       [
+        "cancer_course",
+        "map",
+        {
+         "new": false,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer grew after 1 or 2 treatments that included chemotherapy and immunotherapy."
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Has at least 1 target lesion per RECIST 1.1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent and follow the study rules",
+     "src": "Is capable of giving signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood and organ tests within the study's limits, and able to do light work or more (ECOG 0 or 1)",
+     "src": "Has adequate organ function and an ECOG performance status of 0 or 1",
+     "test": [
+      "all",
+      [
+       [
+        "ecog",
+        "<=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "cant",
+     "text": "Combined small cell cancer, or small cell cancer that changed from another lung cancer type",
+     "src": "Pathological diagnosis of complex SCLC or transformed SCLC.",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "mixed": false
+      }
+     ],
+     "say": "You can't take part if your tumour has both small cell and non-small cell parts."
+    },
+    {
+     "kind": "cant",
+     "text": "Small cell lung cancer that was limited stage when first found",
+     "src": "Limited stage small cell lung cancer at diagnosis",
+     "test": [
+      "b83_sclc_stage",
+      "map",
+      {
+       "limited": false,
+       "limited_then": false,
+       "extensive": true
+      }
+     ],
+     "say": "You can't take part if your small cell lung cancer was limited stage when it was found."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier antibody-drug with a topoisomerase-1 drug (like Enhertu, Trodelvy or Datroway), or a drug aimed at B7-H3",
+     "src": "Has received any prior therapy with an Antibody-drug conjugate (ADC)",
+     "test": [
+      "b01_top1_adc",
+      "map",
+      {
+       "tdxd": false,
+       "other": false,
+       "both": false
+      }
+     ],
+     "say": "You can't take part if you've had Enhertu, Trodelvy, Datroway or a similar antibody-drug."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the study drugs or their ingredients",
+     "src": "Has known sensitivity to study intervention components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe, uncontrolled or active heart or blood vessel disease",
+     "src": "Has severe, uncontrolled or active cardiovascular disorders.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious bleeding, or a strong tendency to bleed, in the last month",
+     "src": "Has clinically significant bleeding symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection needing treatment by pill, shot or IV, or HIV",
+     "src": "Known active infectious diseases requiring systemic treatment or known Human immunodeficiency virus (HIV).",
+     "test": [
+      "hiv",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Brain spread that causes symptoms or grew without treatment, or spread to the brain lining, brainstem or spinal cord",
+     "src": "Has symptomatic brain metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "Interstitial lung disease or pneumonitis now, or in the past if it needed high-dose steroids",
+     "src": "Has any evidence of current interstitial lung disease or pneumonitis",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or interstitial lung disease now."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious lung disease or breathing problems, like uncontrolled asthma or COPD",
+     "src": "Has significant pulmonary disease or respiratory impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B or C",
+     "src": "Has active Hepatitis B or Hepatitis C",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have active hepatitis B or C."
+    }
+   ]
+  },
+  "NCT05118789": {
+   "groups": [
+    "lung_cancer",
+    "advanced_solid"
+   ],
+   "short": "Zidesamtinib for advanced ROS1-positive lung cancer and other solid tumours",
+   "summary": "Tests zidesamtinib (NVL-520), a new pill that targets the ROS1 gene change, in people with advanced non-small cell lung cancer or other solid tumours with a ROS1 change. The first part finds the best dose.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older (12 or older in one group for tumours other than lung cancer)",
+     "src": "Age ≥18 years (Cohort 2e only: Age ≥12 years).",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "all",
+        [
+         [
+          "age",
+          ">=",
+          12
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18 (or 12 in one group)."
+    },
+    {
+     "kind": "need",
+     "text": "A solid tumour that is locally advanced or has spread, with a ROS1 gene change (most groups are for non-small cell lung cancer)",
+     "src": "Phase 1: Histologically or cytologically confirmed locally advanced or metastatic solid tumor with documented ROS1 rearrangement.",
+     "test": [
+      "all",
+      [
+       [
+        "lung_gene",
+        "map",
+        {
+         "ros1": true,
+         "egfr_common": false,
+         "egfr_uncommon": false,
+         "alk": false,
+         "kras_g12c": false,
+         "other": false,
+         "none": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s1": false,
+         "s2": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer is advanced and has a ROS1 gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Earlier cancer treatment (not needed in one group)",
+     "src": "Prior anticancer treatment (except cohort 2a).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that can be seen or measured on scans",
+     "src": "Phase 1: Must have evaluable disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood, liver and kidney tests within the study's limits",
+     "src": "Adequate baseline organ function and bone marrow reserve.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another driver gene change in the cancer besides ROS1",
+     "src": "Patient's cancer has a known oncogenic driver alteration other than ROS1.",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "ros1": true,
+       "none": true,
+       "egfr_common": false,
+       "egfr_uncommon": false,
+       "alk": false,
+       "kras_g12c": false,
+       "other": false
+      }
+     ],
+     "say": "You can't take part if your cancer has a driver gene change other than ROS1."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to ingredients of NVL-520",
+     "src": "Known allergy/hypersensitivity to excipients of NVL-520.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 4 weeks",
+     "src": "Major surgery within 4 weeks of first dose of study drug.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer treatment that is still going on",
+     "src": "Ongoing anticancer therapy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting treatment in another study that tests a treatment",
+     "src": "Actively receiving systemic treatment or direct medical intervention on another therapeutic clinical study.",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT06521554": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "NVL-330 for advanced lung cancer with a HER2 gene change",
+   "summary": "An early study testing NVL-330, a new pill that targets HER2, in people with advanced non-small cell lung cancer that has a HER2 gene change. It looks at safety and the best dose.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Non-small cell lung cancer that is locally advanced or has spread",
+     "src": "Histologically or cytologically confirmed locally advanced or metastatic NSCLC",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s1": false,
+         "s2": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have advanced non-small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "A HER2 gene change (mutation, or amplification in the first part)",
+     "src": "Phase 1a: Documented oncogenic HER2 mutation",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "egfr_common": false,
+       "egfr_uncommon": false,
+       "alk": false,
+       "ros1": false,
+       "kras_g12c": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if your lung cancer has a HER2 gene change."
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that can be seen or measured on scans",
+     "src": "Phase 1a: Must have evaluable disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood, liver and kidney tests within the study's limits",
+     "src": "Adequate organ function and bone marrow reserve",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another driver gene change in the cancer besides HER2",
+     "src": "Participant's cancer has known oncogenic driver alteration other than HER2",
+     "test": [
+      "lung_gene",
+      "map",
+      {
+       "egfr_common": false,
+       "egfr_uncommon": false,
+       "alk": false,
+       "ros1": false,
+       "kras_g12c": false,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if your lung cancer has an EGFR, ALK, ROS1 or KRAS G12C change."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to ingredients of NVL-330",
+     "src": "Known allergy/hypersensitivity to excipients of NVL-330",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 4 weeks",
+     "src": "Major surgery within 4 weeks of the first dose of study drug",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer treatment now or recently",
+     "src": "Ongoing or recent anticancer therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting treatment in another study that tests a treatment",
+     "src": "Actively receiving systemic treatment or direct medical intervention on another therapeutic clinical study",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT07209111": {
+   "groups": [
+    "advanced_solid",
+    "lung_cancer"
+   ],
+   "short": "Calderasib alone or with cetuximab for advanced KRAS G12C tumours",
+   "summary": "Tests calderasib, a KRAS G12C pill, alone or with cetuximab, in people with advanced solid tumours (not bowel cancer) that have a KRAS G12C change and grew after standard treatment.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Advanced solid tumour, not bowel cancer, that can't be removed or has spread, and grew on or after standard drug treatment",
+     "src": "Has locally advanced unresectable or metastatic solid tumor malignancy other than colorectal cancer",
+     "test": [
+      "all",
+      [
+       [
+        "cancer_course",
+        "map",
+        {
+         "new": false,
+         "remission": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer grew after standard treatment."
+    },
+    {
+     "kind": "need",
+     "text": "The tumour has a KRAS G12C gene change",
+     "src": "Has a tumor that demonstrates the presence of Kirsten rat sarcoma (KRAS) G12C mutation",
+     "test": [
+      "any",
+      [
+       [
+        "b84_kras",
+        "is",
+        "g12c"
+       ],
+       [
+        "lung_gene",
+        "is",
+        "kras_g12c"
+       ]
+      ]
+     ],
+     "say": "You can only take part if your cancer has a KRAS G12C gene change."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious heart, blood vessel or stroke problems that aren't under control",
+     "src": "Has uncontrolled, significant cardiovascular disease or cerebrovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer that is growing or needed treatment in the last 3 years",
+     "src": "Has known additional malignancy that is progressing or has required active treatment within the past 3 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had another cancer that needed treatment in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer in the brain or its lining, or a brain tumour",
+     "src": "Has known active central nervous system metastases",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true,
+       "treated": true,
+       "active": false
+      }
+     ],
+     "say": "You can't take part if cancer in your brain is growing or causing symptoms."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection that needs treatment by pill, shot or IV (some are allowed)",
+     "src": "Has active infection, other than those permitted per protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not yet recovered from major surgery, or ongoing problems from surgery",
+     "src": "Has not adequately recovered from major surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT07005102": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Telisotuzumab adizutecan with osimertinib for EGFR lung cancer",
+   "summary": "Tests telisotuzumab adizutecan, an antibody that carries a chemotherapy drug to cancer cells with the c-Met protein, with osimertinib as a first treatment for advanced non-squamous lung cancer with a common EGFR change. Some people get osimertinib with standard chemotherapy instead.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Eastern Cooperative Oncology Group (ECOG) performance status (PS) of 0 or 1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "need",
+     "text": "Gives a tumour tissue sample for c-Met testing",
+     "src": "Must consent to provide recently obtained formalin-fixed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans and wasn't treated with radiation",
+     "src": "Must have at least one non-irradiated measurable disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Side effects from earlier cancer drugs settled to grade 1 or less (hair loss or mild nerve damage is OK)",
+     "src": "Any toxicities from prior systemic anti-cancer therapy must have resolved",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No major life-threatening conditions, and expected to live at least 3 months",
+     "src": "Should not have any major, life-threatening conditions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No earlier EGFR pill for advanced cancer (an EGFR pill after surgery may be OK if it ended long enough ago)",
+     "src": "No prior estimated glomerular filtration rate (EGFR) tyrosine kinase inhibitor",
+     "test": [
+      "b82_egfr_tki",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken an EGFR pill for advanced lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Non-squamous non-small cell lung cancer that is locally advanced or has spread, with a common EGFR change (exon 19 deletion or L858R)",
+     "src": "Diagnosis of histologically or cytologically confirmed metastatic/locally advanced non-squamous NSCLC",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "nsclc": true,
+         "sclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b05_lung_type",
+        "map",
+        {
+         "nonsq": true,
+         "squamous": false
+        }
+       ],
+       [
+        "b82_lung_stage",
+        "map",
+        {
+         "s1": false,
+         "s2": false
+        }
+       ],
+       [
+        "lung_gene",
+        "map",
+        {
+         "egfr_common": true,
+         "alk": false,
+         "ros1": false,
+         "kras_g12c": false,
+         "other": false,
+         "none": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have advanced non-squamous lung cancer with a common EGFR change."
+    },
+    {
+     "kind": "cant",
+     "text": "Interstitial lung disease or pneumonitis that needed steroids, or signs of it on the screening CT",
+     "src": "History of interstitial lung disease (ILD), pneumonitis that required treatment with systemic steroids",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have pneumonitis or interstitial lung disease now, or had it and needed steroids."
+    },
+    {
+     "kind": "cant",
+     "text": "Idiopathic pulmonary fibrosis, organizing pneumonia, or pneumonitis from drugs or unknown causes",
+     "src": "History of idiopathic pulmonary fibrosis, organizing pneumonia",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had lung scarring or pneumonitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the lining of the brain, or cancer pressing on the spinal cord that hasn't been treated with surgery or radiation",
+     "src": "Participants has leptomeningeal disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer, unless treated to cure it with no sign of it for 2 years (treated skin cancer that isn't melanoma or cured in situ cancer is OK)",
+     "src": "History of any malignancy other than disease under study except for",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "all",
+        [
+         [
+          "other_cancer_years",
+          ">=",
+          2
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you were treated for another cancer in the last 2 years."
+    }
+   ]
+  },
+  "NCT05235165": {
+   "groups": [
+    "sarcoma",
+    "childhood_cancer"
+   ],
+   "short": "Open or keyhole surgery for osteosarcoma spread to the lungs",
+   "summary": "Compares open chest surgery (thoracotomy) with keyhole surgery (thoracoscopy) to remove osteosarcoma that has spread to the lungs, to see which works better.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Under age 50",
+     "src": "Patients must be \\< 50 years at the time of enrollment.",
+     "test": [
+      "age",
+      "<",
+      50
+     ],
+     "say": "You need to be under 50."
+    },
+    {
+     "kind": "need",
+     "text": "4 or fewer spots per lung that look like spread, at least one 3 mm or more and all 3 cm or less (checked by central review)",
+     "src": "Patients must have =\\< 4 nodules per lung",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung spots that a surgeon can remove with either open or keyhole surgery",
+     "src": "Lung nodules must be considered resectable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Osteosarcoma, confirmed by biopsy",
+     "src": "Patients must have a histological diagnosis of osteosarcoma.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Spread to the lungs when first diagnosed, or at the first return after treatment",
+     "src": "Patients must have evidence of metastatic lung disease at the time of initial diagnosis",
+     "test": [
+      "cancer_spread",
+      "map",
+      {
+       "local": false,
+       "nodes": false
+      }
+     ],
+     "say": "You can only take part if your osteosarcoma has spread to your lungs."
+    },
+    {
+     "kind": "need",
+     "text": "Newly diagnosed: main tumour already fully removed, or to be removed at the same time as the chest surgery",
+     "src": "Patients with newly diagnosed disease must have completed successful gross tumor resection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Newly diagnosed: getting standard osteosarcoma chemotherapy, or finished it in the last 60 days",
+     "src": "Newly diagnosed patients must be receiving or recently completed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "First return: finished standard chemotherapy for the first tumour",
+     "src": "Patients at time of 1st recurrence must have completed systemic therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A main tumour that can't be removed",
+     "src": "Patients with unresectable primary tumor.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung spots that would need a whole lobe or lung removed, or that are near the centre of the lung",
+     "src": "Patients with pulmonary metastatic lesions that would require anatomic resection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Spread in the chest wall or middle of the chest, or a lot of fluid around the lung",
+     "src": "Patients with chest wall or mediastinal based metastatic lesions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that grew during first treatment, in the main tumour or the lungs",
+     "src": "Patients with disease progression at either the primary or pulmonary metastatic site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Spread outside the lungs",
+     "src": "Patients with evidence of extrapulmonary metastatic disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier lung surgery to remove spread",
+     "src": "Patients who received therapeutic pulmonary surgery for lung metastasis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No signed consent from you or your parent or guardian",
+     "src": "All patients and/or their parents or legal guardians must sign a written informed consent.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07016022": {
+   "groups": [
+    "lung_cancer",
+    "gi_cancer",
+    "surgery_anesthesia"
+   ],
+   "short": "Heart and breathing test to predict problems after chest cancer surgery",
+   "summary": "Tests whether measuring small changes in heart rate and breathing before major chest surgery for lung, esophageal, stomach or mediastinal tumours can predict who will have problems after surgery. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult patient (≥18 years of age)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Having major surgery (like a lobectomy, esophagectomy or gastrectomy) for lung, esophageal or stomach cancer or a mediastinal tumour",
+     "src": "Patients undergoing major thoracic resection",
+     "test": [
+      "all",
+      [
+       [
+        "b82_lung_surgery",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're having surgery for your cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Urgent or emergency surgery",
+     "src": "Urgent/emergent cases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Atrial fibrillation or another heart rhythm problem (that comes and goes, or is constant)",
+     "src": "Patients with pre-existing atrial fibrillation or arrhythmia",
+     "test": [
+      "has_af",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have atrial fibrillation."
+    },
+    {
+     "kind": "cant",
+     "text": "Depending on a pacemaker",
+     "src": "Patients that are pacemaker dependent",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you depend on a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to do the heart and breathing test before surgery",
+     "src": "Patients unable to participate in preoperative testing protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Patients that are pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT04952480": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Higher-dose adaptive chest radiation for small cell lung cancer",
+   "summary": "Tests adaptive radiation, where the chest radiation plan is adjusted as the tumour shrinks so a higher dose can be given, along with standard chemotherapy, for newly diagnosed small cell lung cancer.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Minimum 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Small cell lung cancer, confirmed by biopsy, newly found and not yet treated",
+     "src": "Biopsy proven, newly diagnosed, untreated SCLC",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "sclc": true,
+         "nsclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "prior_chemo",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "cancer_course",
+        "map",
+        {
+         "new": true,
+         "remission": false,
+         "progressed": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have newly diagnosed small cell lung cancer that hasn't been treated."
+    },
+    {
+     "kind": "need",
+     "text": "Finished the usual staging scans (like CT, bone scan or PET, and a brain scan)",
+     "src": "Completed standard of care staging investigations",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to have platinum chemotherapy",
+     "src": "Eligible for platinum doublet chemotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to have chest radiation (it can include nodes above the collarbone on the same side)",
+     "src": "Eligible for thoracic radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent (or a legal representative can sign)",
+     "src": "Capable of providing written, informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study rules and follow-up",
+     "src": "Able and willing to comply with protocol rules",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about more than half the day (ECOG 0 to 2)",
+     "src": "Performance status of ECOG 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day (ECOG 0 to 2)."
+    },
+    {
+     "kind": "need",
+     "text": "Breathing tests above the study's limits (FEV1 over 1 litre and DLCO over 50%)",
+     "src": "Pulmonary function tests showing FEV-1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer in the chest that radiation can target",
+     "src": "Radiation-targetable intrathoracic disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No cancer in the chest to target with radiation",
+     "src": "No intrathoracic disease seen to target with radiation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chest cancer that extends outside the chest, beyond nodes above the collarbone on the same side",
+     "src": "Thoracic disease is contiguous to extra-thoracic sites",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Mixed small cell and non-small cell cancer",
+     "src": "Mixed histology disease",
+     "test": [
+      "b81_lung_kind",
+      "map",
+      {
+       "mixed": false
+      }
+     ],
+     "say": "You can't take part if your tumour has both small cell and non-small cell parts."
+    },
+    {
+     "kind": "cant",
+     "text": "An active serious infection that needs treatment",
+     "src": "Active serious infection requiring therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Brain spread that isn't stable on dexamethasone",
+     "src": "Brain metastasis that has not been symptomatically stable on dexamethasone",
+     "test": [
+      "brain_mets",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if cancer has spread to your brain and isn't stable."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in 4 or more places outside the chest",
+     "src": "4 or more sites of extrathoracic disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier radiation to the brain or chest",
+     "src": "Previous CNS or thoracic radiotherapy",
+     "test": [
+      "b82_chest_rt",
+      "map",
+      {
+       "this": false,
+       "earlier": false
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your chest."
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier chemotherapy",
+     "src": "Previous chemotherapy",
+     "test": [
+      "prior_chemo",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had chemotherapy for this cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to have platinum chemotherapy",
+     "src": "Ineligibility for platinum doublet chemotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 3 months",
+     "src": "Life expectancy of less than 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier chest surgery",
+     "src": "Prior thoracic surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another cancer in the last 5 years (basal cell skin cancer is OK)",
+     "src": "History of another primary malignancy other than cutaneous basal cell",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had another cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breast-feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Limited stage: not able to have chemotherapy and radiation at the same time",
+     "src": "In LS-SCLC, patients that are not eligible for concurrent chemoradiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Extensive stage: not able to have chemotherapy and radiation at the same time as in the study's treatment",
+     "src": "In ES-SCLC, patients that are not eligible for concurrent chemoradiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to CT contrast dye, or kidney function too low for contrast",
+     "src": "CT contrast allergy or kidney disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chest cancer that adaptive radiation can't treat",
+     "src": "Lack of intrathoracic disease or intrathoracic disease spread",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being part of the team that runs the study",
+     "src": "Participant in development and conduct of the research study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06203210": {
+   "groups": [
+    "lung_cancer"
+   ],
+   "short": "Ifinatamab deruxtecan or chemotherapy for small cell lung cancer that came back",
+   "summary": "Compares ifinatamab deruxtecan (I-DXd), an antibody that carries a chemotherapy drug to cancer cells with the B7-H3 protein, with the doctor's choice of chemotherapy for extensive-stage small cell lung cancer that grew after one platinum treatment.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Signs the consent form before any study tests",
+     "src": "Sign and date the informed consent form (ICF)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older (or the legal adult age where you live)",
+     "src": "Adults greater than or equal to (≥)18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Extensive-stage small cell lung cancer",
+     "src": "Has histologically or cytologically documented extensive-stage small cell lung cancer (ES-SCLC).",
+     "test": [
+      "all",
+      [
+       [
+        "b81_lung_kind",
+        "map",
+        {
+         "sclc": true,
+         "nsclc": false,
+         "mixed": false,
+         "other": false
+        }
+       ],
+       [
+        "b83_sclc_stage",
+        "map",
+        {
+         "extensive": true,
+         "limited": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have extensive-stage small cell lung cancer."
+    },
+    {
+     "kind": "need",
+     "text": "Gives enough tumour tissue samples",
+     "src": "The participant must provide adequate baseline tumor samples",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Exactly one earlier treatment, platinum chemotherapy (at least 2 cycles), with the cancer growing 30 days or more after the platinum ended",
+     "src": "Has received prior therapy with only one prior platinum-based line",
+     "test": [
+      "all",
+      [
+       [
+        "prior_chemo",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "b03_prior_lines",
+        "between",
+        [
+         1,
+         1
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've had exactly one earlier treatment, with platinum chemotherapy."
+    },
+    {
+     "kind": "need",
+     "text": "At least one tumour that can be measured on scans",
+     "src": "Has at least 1 measurable lesion according to RECIST v1.1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scans show the cancer grew on or after the last treatment",
+     "src": "Has documentation of radiological disease progression",
+     "test": [
+      "cancer_course",
+      "map",
+      {
+       "progressed": true,
+       "new": false,
+       "remission": false
+      }
+     ],
+     "say": "You can only take part if your cancer grew on or after treatment."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do light work or more (ECOG 0 or 1)",
+     "src": "Has ECOG PS of less than or equal to (≤)1",
+     "test": [
+      "ecog",
+      "<=",
+      1
+     ],
+     "say": "You need to be able to do at least light work (ECOG 0 or 1)."
+    },
+    {
+     "kind": "need",
+     "text": "Spread to the brain or its lining is OK if it meets the study's rules",
+     "src": "Participants with brain metastasis/leptomeningeal disease are eligible",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier treatment with a B7-H3 drug, like I-DXd, orlotamab or enoblituzumab",
+     "src": "Has received prior treatment with orlotamab, enoblituzumab",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stopping an exatecan-type antibody-drug (like Enhertu) because of side effects",
+     "src": "Prior discontinuation of an antibody drug conjugate (ADC)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Earlier topotecan, amrubicin, lurbinectedin or another topoisomerase I inhibitor drug",
+     "src": "Has received any of the comparators used in this study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not enough time since earlier treatments",
+     "src": "Has inadequate washout period before randomization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke, mini-stroke or other artery clot in the last 6 months",
+     "src": "Has any of the following conditions within the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled or serious heart or blood vessel disease",
+     "src": "Has uncontrolled or significant cardiovascular (CV) disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious disease of the cornea (the clear front of the eye)",
+     "src": "Has clinically significant corneal disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Interstitial lung disease or pneumonitis now or before, or signs of it on CT (radiation pneumonitis that didn't need steroids is OK)",
+     "src": "All of the following indicators of interstitial lung disease",
+     "test": [
+      "b01_ild",
+      "map",
+      {
+       "now": false,
+       "steroids": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have or had pneumonitis or interstitial lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe lung problems, like lung disease from autoimmune illness, a removed lung, or needing extra oxygen",
+     "src": "Has clinically severe pulmonary compromise",
+     "test": [
+      "b15_oxygen",
+      "map",
+      {
+       "some": false,
+       "most": false
+      }
+     ],
+     "say": "You can't take part if you need extra oxygen."
+    }
+   ]
+  },
+  "NCT07241039": {
+   "groups": [
+    "lung_cancer",
+    "head_neck_cancer",
+    "advanced_solid"
+   ],
+   "short": "ABBV-711 alone or with budigalimab for advanced squamous cancers",
+   "summary": "An early study testing ABBV-711, a new pill, alone or with budigalimab, an immunotherapy given by IV, in adults with advanced squamous cell cancers like head and neck or lung cancer. It looks at safety and the best dose.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Cancer grew on or after standard treatment and can't be cured (or you declined, can't have, or couldn't tolerate standard treatment)",
+     "src": "Must have progressed on or after standard of care therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Earlier PD-1 or PD-L1 immunotherapy is OK",
+     "src": "Received programmed cell death protein 1 (PD-1)/programmed cell death ligand 1 (PD-L1)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stored tumour tissue, or a new biopsy, for gene testing",
+     "src": "Confirmation of available archival tumor tissue",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Head and neck cancer in some groups: agree to two biopsies, before and during treatment",
+     "src": "For head and neck squamous cell carcinoma (HNSCC) participants enrolled in backfill",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cancer that can be measured on scans",
+     "src": "Evaluable and measurable disease per Response Evaluation Criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active autoimmune disease (some mild ones are OK), an immune problem from birth, a bone marrow or organ transplant, or serious bowel inflammation",
+     "src": "Active autoimmune diseases besides vitiligo",
+     "test": [
+      "all",
+      [
+       [
+        "transplant",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an organ or bone marrow transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer treatment in the last 28 days, or radiation for brain spread in the last 14 days (short radiation for symptoms is OK)",
+     "src": "Anti-cancer therapy including chemotherapy, radiation therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines that moderately or strongly slow how the liver breaks down drugs (CYP3A inhibitors) in the last 14 days",
+     "src": "Subject has systemically used known moderate/strong inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines that moderately or strongly speed up how the liver breaks down drugs (CYP3A inducers) in the last 14 days",
+     "src": "Has systemically used known moderate/strong inducers of CYP3A",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing CYP3A-changing medicines during the study",
+     "src": "Requires treatment with known moderate or strong inhibitors or inducers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Grapefruit, Seville oranges or star fruit in the 3 days before starting or during the study",
+     "src": "Administration or consumption of any of the following within 3 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Immune-weakening medicine in the last 14 days (inhaled, skin or joint steroids, or prednisone up to 10 mg a day, are OK)",
+     "src": "Current or prior use of immunosuppressive medication within 14 days",
+     "test": null
+    }
+   ]
+  }
+ }
+}

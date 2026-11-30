@@ -1,0 +1,4168 @@
+{
+ "batch": "b27",
+ "facts": {
+  "b27_pcos": {
+   "ask": "Has a doctor told you that you have polycystic ovary syndrome (PCOS)?",
+   "type": "choice",
+   "label": "PCOS",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "PCOS is a hormone condition that can cause irregular periods, extra hair growth and cysts on the ovaries.",
+   "phrases": {
+    "topic": "whether you have PCOS",
+    "yes": "you've been diagnosed with PCOS",
+    "no": "you haven't been diagnosed with PCOS"
+   }
+  }
+ },
+ "trials": {
+  "NCT02856620": {
+   "groups": [
+    "valve",
+    "hf",
+    "healthy"
+   ],
+   "short": "Heart scans, blood tests and frailty in aortic valve narrowing",
+   "summary": "Collects heart scans, blood tests and frailty measures from people with aortic valve narrowing (aortic stenosis) or heart failure with normal pumping, to better predict who does well after valve replacement. Healthy volunteers are also needed for comparison.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Part I: already in the TOPCAT study, or in Part II of this study",
+     "src": "Part I - Patients part of the TOPCAT cohort",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patient groups: age 18+, with moderate or severe aortic stenosis, or heart failure with normal pumping (EF 45%+) and no major stenosis",
+     "src": "Part II - Segment A and B Age ≥ 18 years old AS classified",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteer group: age 18 or older, healthy, and able to sign the consent form",
+     "src": "Part II - Segment C (Control Group) Age ≥ 18 years old Healthy subject",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Patient groups: an aortic valve already replaced, by surgery or through a catheter",
+     "src": "Prior AVR either by surgery or trans-aortic valve implantation",
+     "test": [
+      "b07_aortic_valve",
+      "map",
+      {
+       "no": true,
+       "surgery": false,
+       "catheter": false
+      }
+     ],
+     "say": "You can't take part if your aortic valve has already been replaced."
+    },
+    {
+     "kind": "cant",
+     "text": "Patient groups: severe mitral valve disease or a leaking aortic valve (aortic regurgitation)",
+     "src": "Severe mitral valve disease or aortic regurgitation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Patient groups: ejection fraction (pumping strength) under 45%",
+     "src": "aortic regurgitation; LVEF \\< 45%",
+     "test": [
+      "lvef",
+      ">=",
+      45
+     ],
+     "say": "You can't take part if your ejection fraction is under 45%."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack in the last 3 months",
+     "src": "Myocardial infarction within the previous 3 months",
+     "test": [
+      "mi_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Chest pain (angina) from severe artery disease that limits walking",
+     "src": "Angina limiting the 6MWTD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or mini-stroke (TIA) in the last 6 months",
+     "src": "Cerebrovascular transient ischemic attack or stroke within the previous 6 months",
+     "test": [
+      "stroke_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection or cancer",
+     "src": "Known active infection or cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor kidney function (eGFR under 30) or kidney failure",
+     "src": "renal insufficiency (glomerular filtration rate",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 30 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe anemia, very low platelets, or a bleeding or clotting disorder",
+     "src": "Significant anemia (haemoglobin",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Another illness (not of the heart) expected to limit life to under 12 months",
+     "src": "Life expectancy \\<12 months due to non-cardiac",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe COPD (GOLD stage 3 or 4)",
+     "src": "Chronic obstructive pulmonary disease with Global initiative",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A muscle, bone or joint problem that stops you doing a 6-minute walking test",
+     "src": "musculoskeletal disease limiting the ability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteer group only: any history of heart or blood vessel disease",
+     "src": "Part II - Segment C (Control Group) History of cardiovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteer group only: treated diabetes, high blood pressure, or BMI over 30",
+     "src": "Risk factors associated with cardiovascular (treated diabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteer group only: being pregnant or breastfeeding, or anything that rules out the patient groups",
+     "src": "Pregnancy or breastfeeding All other cause from Segment A and B",
+     "test": null
+    }
+   ]
+  },
+  "NCT03303612": {
+   "groups": [
+    "valve",
+    "rhythm",
+    "heart_surgery"
+   ],
+   "short": "Heart rhythm tests or monitoring for a new bundle branch block after TAVI",
+   "summary": "For people who develop a new left bundle branch block (a change in the heart's electrical wiring) after a catheter aortic valve (TAVI), compares a rhythm test that guides whether to get a pacemaker with 30 days of wearing a heart monitor. People are put in one group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Informed consent to participate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A new left bundle branch block (LBBB) after TAVI that is still there 2 days later",
+     "src": "Persistent new-onset LBBB after TAVI implantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already having a pacemaker or defibrillator (ICD)",
+     "src": "Prior pacemaker or implantable cardioverter-defibrillator",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you already have a pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "A bundle branch block (right or left) that was there before TAVI",
+     "src": "Pre-existing right bundle branch block (RBBB) or LBBB",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already a clear medical reason to get a pacemaker",
+     "src": "Class I or IIA indication for PPM implantation",
+     "test": null
+    }
+   ]
+  },
+  "NCT07001800": {
+   "groups": [
+    "valve"
+   ],
+   "short": "Ataciguat to slow moderate aortic valve narrowing",
+   "summary": "Tests whether ataciguat, a pill, slows the worsening of moderate calcium-related aortic valve narrowing (aortic stenosis). Some people get a placebo (a dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 or older",
+     "src": "Adult male or female at least 50 years of age",
+     "test": [
+      "age",
+      ">=",
+      50
+     ],
+     "say": "You need to be at least 50."
+    },
+    {
+     "kind": "need",
+     "text": "Moderate aortic valve narrowing from calcium build-up, measured by heart ultrasound and a CT calcium score",
+     "src": "Has moderate CAVS as defined by",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction (pumping strength) of 45% or more, checked by the study's heart ultrasound",
+     "src": "Has a left ventricular ejection fraction (EF) of ≥45%",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        ">=",
+        45
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need an ejection fraction of at least 45%."
+    },
+    {
+     "kind": "need",
+     "text": "Exercise test groups: if you take a beta blocker, the same dose for at least 90 days",
+     "src": "If on beta blockade, the dose must be stable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Exercise test groups: a health problem that would stop you doing the study's exercise tests (like lung disease or joint, leg, hip or back problems)",
+     "src": "could lead to an inability to complete Protocol-required CPET",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Aortic valve replacement, repair or other valve procedure expected in the next 6 months",
+     "src": "Anticipated or planned prior aortic valve replacement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or worse narrowing or leaking of the mitral valve, or leaking of the aortic valve",
+     "src": "Has moderate, moderate-to-severe, or severe (Grade 2 or higher)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An aortic valve problem you were born with, like a bicuspid valve (two flaps instead of three)",
+     "src": "Has suspected or known congenital aortic valve disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure so severe you're breathless at rest (NYHA class IV), or needing heart-strengthening drugs by drip",
+     "src": "New York Heart Association (NYHA) Class IV",
+     "test": [
+      "nyha",
+      "<",
+      4
+     ],
+     "say": "You can't take part if heart failure leaves you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Thickened heart muscle (hypertrophic cardiomyopathy), an inherited cardiomyopathy, or heart disease from amyloid or sarcoid",
+     "src": "Has history of hypertrophic, genetic/familial cardiomyopathy",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have ATTR amyloidosis affecting your heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Blocked heart arteries that aren't treated, or a planned stent",
+     "src": "Has untreated obstructive coronary artery disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An abnormal heart tracing (ECG), or AF that has been constant for over a year or is permanent",
+     "src": "Abnormal electrocardiogram (ECG) results",
+     "test": [
+      "all",
+      [
+       [
+        "af_type",
+        "map",
+        {
+         "longstanding": false,
+         "permanent": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your AF has been constant for over a year or is permanent."
+    }
+   ]
+  },
+  "NCT02967068": {
+   "groups": [
+    "immune_other",
+    "vascular"
+   ],
+   "short": "Tissue samples for vasculitis research",
+   "summary": "Collects tissue samples already taken from people in Vasculitis Clinical Research Consortium studies, to study the causes of vasculitis (inflamed blood vessels).",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Already in (or once in) one of the Vasculitis Clinical Research Consortium's studies",
+     "src": "A participant will be deemed eligible for this study if the participant is/was enrolled",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent (or a guardian, for children)",
+     "src": "Inability to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to let your tissue be used for research",
+     "src": "Unwilling to allow the use of their tissue for research",
+     "test": null
+    }
+   ]
+  },
+  "NCT07732257": {
+   "groups": [
+    "newborn"
+   ],
+   "short": "Tiny wireless vital sign sensors for very premature babies",
+   "summary": "Tests small wireless button sensors that track heart rate, oxygen and skin temperature in babies born very early, in the neonatal intensive care unit (NICU).",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A baby in the NICU born between 22 and 29 weeks and 6 days of pregnancy",
+     "src": "Infants admitted to the NICU with a gestational age of ≥ 22+0 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "More than 72 hours old",
+     "src": "\\>72h of age at time of study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Medically stable",
+     "src": "AND clinically stable",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The NICU nurse practitioner and care team agree the baby can take part",
+     "src": "AND with the Neonatal Nurse Practitioner",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A skin problem that could raise the risk of injury from the sensors",
+     "src": "Infants with a skin abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The baby is too unwell, or the family is under too much stress, to be approached, as judged by the care team",
+     "src": "patient too unstable or family experiencing too much stress",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born before 22 weeks or after 29 weeks and 6 days",
+     "src": "Infants admitted to the NICU with a gestational age of \\< 22+0 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "72 hours old or younger",
+     "src": "and/or ≤ 72h of age at time of study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not meeting all the signs of being medically stable",
+     "src": "and/or not meeting all requirements of clinical stability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The NICU nurse practitioner or care team disagree with taking part",
+     "src": "Healthcare Team in disagreement",
+     "test": null
+    }
+   ]
+  },
+  "NCT00271180": {
+   "groups": [
+    "rhythm",
+    "hf"
+   ],
+   "short": "Long-term performance of Medtronic pacemakers and defibrillators",
+   "summary": "Follows people with Medtronic heart rhythm devices, like pacemakers and defibrillators, to see how well and how long the devices keep working.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "You (or a legal guardian) agree to take part and allow use of your health information",
+     "src": "Subject or appropriate legal guardians provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Getting, or got in the last 30 days, a Medtronic pacemaker, defibrillator or other heart rhythm device",
+     "src": "Subject is indicated for implant or within 30 days post-implant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: took part in an earlier Medtronic device study with full implant and follow-up records, and agree to share that data",
+     "src": "Subjects who participated in a qualifying study (IDE)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to come back for follow-up",
+     "src": "Subjects who are, or will be inaccessible for follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Reasons required by local law (Europe, Middle East and Africa only)",
+     "src": "Subjects with exclusion criteria required by local law",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Device put in at a centre not in the study, if its details can't be confirmed within 30 days",
+     "src": "Subjects receiving an implant of a Medtronic device at a non-participating center",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your device model has already reached its enrolment limit",
+     "src": "predetermined enrollment limit for that specific product",
+     "test": null
+    }
+   ]
+  },
+  "NCT04843683": {
+   "groups": [
+    "rhythm"
+   ],
+   "short": "Focused radiation to treat hard-to-control heart rhythm problems",
+   "summary": "Tests highly focused radiation (stereotactic radiotherapy) aimed at the heart for people whose heart rhythm problem wasn't controlled by medicines or a catheter ablation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A heart rhythm problem that wasn't controlled by medicines, or by at least one catheter ablation",
+     "src": "Patients with heart rate and rhythm condition (arrhythmia) who have failed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your radiation oncologist finds you fit for focused radiation",
+     "src": "Patients deemed medically fit to receive stereotactic ablative radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past high-dose radiation to the same area that rules out more, or another reason you can't have radiation",
+     "src": "Patients who have previously received high dose radiotherapy",
+     "test": null
+    }
+   ]
+  },
+  "NCT06164808": {
+   "groups": [
+    "rhythm",
+    "af"
+   ],
+   "short": "HeartWatch arm monitor compared with a standard Holter heart monitor",
+   "summary": "Compares the HeartWatch, a heart rhythm monitor worn on the upper arm that links to a phone app, with a standard Holter monitor, in people whose doctor has ordered a Holter test.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 22 or older",
+     "src": "At least 22 years of age at time of consent",
+     "test": [
+      "age",
+      ">=",
+      22
+     ],
+     "say": "You need to be at least 22."
+    },
+    {
+     "kind": "need",
+     "text": "Your doctor has ordered a Holter heart monitor test",
+     "src": "Clinically indicated for a Holter monitor test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to wear the HeartWatch on your left upper arm for the whole study",
+     "src": "Able to wear the HeartWatch on the left bicep for the study duration",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow the study plan",
+     "src": "Able to follow the protocol",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No working pacemaker or defibrillator",
+     "src": "No functional implantable pacemaker or defibrillator",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you don't have a working pacemaker or defibrillator."
+    },
+    {
+     "kind": "need",
+     "text": "Left upper arm 22 to 45 cm around",
+     "src": "Left bicep circumference \\>/= 22 cm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Provision of written-informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to any part of the Holter monitor",
+     "src": "Known allergy to any component of the Holter monitor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to any part of the HeartWatch",
+     "src": "Known allergy to any component of the HeartWatch",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem that stops you wearing it on your left arm, like a dialysis fistula, swelling after lymph node surgery, or clots there",
+     "src": "Inability to wear the HeartWatch on the left arm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart on the right side of the chest (dextrocardia)",
+     "src": "Dextrocardia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A working pacemaker or defibrillator implanted",
+     "src": "Implanted functional Pacemaker or Defibrillator",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a working pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "Left upper arm less than 22 cm around",
+     "src": "Left bicep circumference \\< 22 cm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Left upper arm more than 45 cm around (the listing says \"under 45 cm\", which looks like a typo)",
+     "src": "Left bicep circumference \\< 45 cm",
+     "test": null
+    }
+   ]
+  },
+  "NCT06870175": {
+   "groups": [
+    "rhythm"
+   ],
+   "short": "Smart chest band to record heart rhythm for 14 days",
+   "summary": "Tests the Skiin chest band, a garment with built-in sensors that records your heart tracing (ECG) for 14 days and sends it through a phone app, in people whose doctor ordered 14 days of heart monitoring.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Referred to PACE Cardiology, with a 14-day heart monitor test ordered by your doctor",
+     "src": "Being referred to the Partners in Advanced Cardiac Evaluation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and speak English well enough to give consent",
+     "src": "Able to understand and speak English language",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to understand and speak English well enough to give consent."
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Age \\< 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted heart device, like a pacemaker or defibrillator (ICD)",
+     "src": "Cardiovascular Implantable Electronic Devices (CIED)",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an implanted heart device like a pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "No chest band size that fits you",
+     "src": "Absence of chest band that fits the participant's body",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An open wound or dressing where the garment touches your body",
+     "src": "Open wound or dressing on a body part",
+     "test": null
+    }
+   ]
+  },
+  "NCT06371937": {
+   "groups": [
+    "cv_risk",
+    "cardiomyopathy",
+    "rhythm"
+   ],
+   "short": "Stem cell bank from blood of people with heart and blood vessel disease",
+   "summary": "Collects a blood sample and health information from people with heart or blood vessel conditions to grow stem cells and study the causes of these diseases. It aims to include people of many backgrounds.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 80",
+     "src": "Adult (18 to 80 years of age)",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       80
+      ]
+     ],
+     "say": "You need to be between 18 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "One of these: heart disease",
+     "src": "Cardiovascular Disease (CVD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: disease of the blood vessels in the brain, like a past stroke",
+     "src": "Cerebrovascular Disease (CBD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: narrowed or blocked blood vessels in the legs or arms (peripheral vascular disease)",
+     "src": "Peripheral Vascular Disease (PVD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: an inherited heart rhythm problem",
+     "src": "Inherited Arrhythmias",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: a disease of the heart muscle (cardiomyopathy)",
+     "src": "Cardiomyopathies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: a heart problem you were born with",
+     "src": "Congenital Heart Disease (CHD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: disease of the aorta (the body's main artery)",
+     "src": "Aortopathy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: high blood pressure",
+     "src": "Hypertension",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or: heart-related metabolic disease, like diabetes or high cholesterol with heart risk",
+     "src": "Cardiometabolic Disease (CMD)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Younger than 18 years of age.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Patients not able to provide consent.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05452356": {
+   "groups": [
+    "coronary",
+    "af",
+    "hf"
+   ],
+   "short": "VIRTUES phone app for heart care and rehab",
+   "summary": "Tries out VIRTUES, a phone app with heart care education and advice based on current guidelines, in people with heart conditions, including those without a heart clinic nearby.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Any heart or blood vessel condition",
+     "src": "Any patient with a cardiovascular condition.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Ability to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Good English",
+     "src": "Proficient in the English language.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and speak English well."
+    },
+    {
+     "kind": "need",
+     "text": "A phone or tablet that can run apps",
+     "src": "Access to a device capable of running mobile application.",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a smartphone or tablet that can run apps."
+    },
+    {
+     "kind": "need",
+     "text": "Used a phone, tablet or computer in the past 3 months",
+     "src": "Used mobile technology within the past 3 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An illness that makes living another month unlikely",
+     "src": "Any medical condition making 1-month survival unlikely.",
+     "test": null
+    }
+   ]
+  },
+  "NCT04933136": {
+   "groups": [
+    "heart_surgery",
+    "coronary"
+   ],
+   "short": "Wrist band that presses two arteries after a heart catheter test",
+   "summary": "Looks at how often the wrist artery gets blocked after a heart catheter procedure through the wrist or elbow, when a band (Terry2) presses on two arteries at once to stop the bleeding.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a heart catheter test or procedure through the wrist or elbow artery",
+     "src": "Any patient referred for diagnostic or interventional catheterization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to understand the study and sign a consent form",
+     "src": "Unable to understand the study design and sign an informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't take the usual anti-clotting medicines for the procedure (aspirin, clopidogrel, prasugrel or ticagrelor, plus heparin or bivalirudin)",
+     "src": "Unable to receive antiplatelet therapy with aspirin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bruise, swelling or bulging artery at the wrist or elbow that rules out using it",
+     "src": "Presence of any local conditions like hematoma or pseudo-aneurysms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood flow in the hand still shows when both arteries are pressed, so the band can't be used properly (checked by the team)",
+     "src": "Presence of PPG while simultaneously compressing",
+     "test": null
+    }
+   ]
+  },
+  "NCT06981624": {
+   "groups": [
+    "heart_surgery",
+    "coronary"
+   ],
+   "short": "Routine or as-needed heparin to protect the wrist artery after a catheter test",
+   "summary": "For people having a heart catheter test through the wrist, compares always giving the blood thinner heparin with giving it only when needed, to see which better prevents a blocked wrist artery. People are put in one group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a heart catheter test through the wrist artery",
+     "src": "Any patient referred for a diagnostic transradial catheterism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to understand the study or give consent",
+     "src": "Unable to understand study design or provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't take the usual anti-clotting medicines for the procedure (aspirin, clopidogrel, prasugrel or ticagrelor, plus heparin or bivalirudin)",
+     "src": "Unable to receive antiplatelet therapy with aspirina",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bruise, swelling or bulging artery at the wrist that rules out using it",
+     "src": "Local condition such as hematoma or pseudo-aneurims",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood flow in the hand still shows when both wrist arteries are pressed (checked by the team)",
+     "src": "Presence of plethysmographic waveform",
+     "test": null
+    }
+   ]
+  },
+  "NCT06807099": {
+   "groups": [
+    "ckd",
+    "vascular"
+   ],
+   "short": "WRAPSODY stent graft for narrowed dialysis access veins",
+   "summary": "Follows people on hemodialysis who are treated with the WRAPSODY covered stent for a narrowed or blocked vein in their dialysis access, for up to 3 years.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Subject provides written informed consent for study participation.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "with an age ≥ 18 years at date of enrollment",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the clinic's usual care and visits for 36 months",
+     "src": "Subject is willing to comply with site standard of care",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On long-term hemodialysis using the access being treated",
+     "src": "Subject is undergoing chronic hemodialysis",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be on hemodialysis."
+    },
+    {
+     "kind": "need",
+     "text": "Your dialysis access is mature and has been used for at least one dialysis session",
+     "src": "The dialysis access is considered mature",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A narrowed or blocked vein in your dialysis access that is treated with the WRAPSODY device",
+     "src": "Subject has stenosis or occlusion within the dialysis outflow circuit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned surgery to fix or redo your access",
+     "src": "Subject has a planned surgical revision of access site.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection of your dialysis access, or an infection in your blood or whole body",
+     "src": "Subject has a known or suspected infection of the hemodialysis access site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clotting disorder that can't be corrected",
+     "src": "Subject has an uncorrectable coagulation disorder.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to nickel or titanium",
+     "src": "Known hypersensitivity to nickel or titanium.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your access is expected to stop being used within 6 months",
+     "src": "anticipated to be abandoned within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A kidney transplant or switch to peritoneal dialysis planned in the next 6 months",
+     "src": "Subject is scheduled for kidney transplant or peritoneal dialysis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The vein can't be fully stretched open with a balloon first (found during the procedure)",
+     "src": "Full expansion of a PTA balloon cannot be achieved",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The device would need to go in the large vein above the heart (superior vena cava)",
+     "src": "Device would be placed in the Superior Vena Cava",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other narrowings in the access that could make it fail over time",
+     "src": "Any inflow or outflow lesion that could jeopardize",
+     "test": null
+    }
+   ]
+  },
+  "NCT07278609": {
+   "groups": [
+    "arthritis",
+    "lupus",
+    "immune_other"
+   ],
+   "short": "Cutting back risky medicines in older adults with rheumatic conditions",
+   "summary": "Tests whether a computer tool for doctors (MedSafer) plus brochures for patients help reduce medicines that may do more harm than good in people 60 and older with rheumatic conditions who take 5 or more medicines.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 or older",
+     "src": "Aged ≥60",
+     "test": [
+      "age",
+      ">=",
+      60
+     ],
+     "say": "You need to be at least 60."
+    },
+    {
+     "kind": "need",
+     "text": "Seen by a rheumatologist at the McGill University Health Centre (MUHC) for arthritis, lupus, vasculitis or another rheumatic condition",
+     "src": "Followed by a rheumatologist at MUHC",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Taking 5 or more regular medicines, including at least one that may not be a good fit for older adults",
+     "src": "Currently taking ≥5 regular medications and ≥1 PIM",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to keep seeing rheumatology every 3 to 9 months",
+     "src": "Anticipated ongoing clinical follow-up in rheumatology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Unable to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sudden life-threatening illness, or expected to live less than 12 months",
+     "src": "Acute life-threatening illness or life expectancy",
+     "test": null
+    }
+   ]
+  },
+  "NCT06098833": {
+   "groups": [
+    "newborn",
+    "brain_injury"
+   ],
+   "short": "Sildenafil to help heal brain injury in newborns after lack of oxygen at birth",
+   "summary": "Tests whether sildenafil, given by mouth as a liquid, helps repair brain injury in full-term newborns who lacked oxygen around birth and are being treated with cooling. Some babies get a placebo (a liquid with no medicine).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A newborn who meets the rules for cooling treatment after lack of oxygen at birth",
+     "src": "Male and female neonates meeting the criteria for induced hypothermia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Born at 36 weeks of pregnancy or later, weighing at least 1,800 g",
+     "src": "Gestational age ≥36weeks and birth weight ≥1800g",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signs of distress before birth, like a sudden problem during delivery or a very acidic cord blood test",
+     "src": "Evidence of fetal distress, i.e., history of an acute perinatal event",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signs of distress after birth, like a low Apgar score, very acidic blood in the first hour, or needing breathing help for 10+ minutes",
+     "src": "Evidence of neonatal distress, such as an Apgar score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Moderate or severe brain injury signs (encephalopathy) on a nerve exam or brain wave test, treated with 72 hours of whole-body cooling",
+     "src": "Evidence of moderate to severe neonatal encephalopathy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Brain injury seen on an MRI done on day 2 of life",
+     "src": "Evidence of brain injury on a brain magnetic resonance imaging (MRI)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A complex heart problem present from birth",
+     "src": "Neonates with complex congenital heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain that formed differently before birth (brain malformation)",
+     "src": "Neonates with cerebral malformations",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A genetic syndrome",
+     "src": "Neonates with genetic syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding in or around the brain on the day-2 MRI",
+     "src": "Neonates with intraventricular and/or intraparenchymal hemorrhage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Babies who are not expected to survive",
+     "src": "Moribund infants not expected to survive",
+     "test": null
+    }
+   ]
+  },
+  "NCT06693817": {
+   "groups": [
+    "newborn",
+    "healthy"
+   ],
+   "short": "Wireless skin sensors to check newborns' vital signs right after birth",
+   "summary": "Tests new wireless skin sensors that track a healthy newborn's heart rate, breathing and oxygen in the first 2 hours after birth, compared with standard wired monitors. Babies are put in groups by chance.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Born at 35 weeks of pregnancy or later",
+     "src": "Newborns ≥35 weeks (gestational age)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Medically stable at delivery",
+     "src": "Newborns determined to be clinically stable at delivery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No skin problems",
+     "src": "Newborns with no skin abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born at 35 weeks of pregnancy or earlier",
+     "src": "Newborns ≤ 35 weeks (gestational age)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not medically stable at delivery",
+     "src": "Newborns determined to not be clinically stable at delivery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Skin problems",
+     "src": "Newborns with Skin abnormalities",
+     "test": null
+    }
+   ]
+  },
+  "NCT07444567": {
+   "groups": [
+    "copd_asthma",
+    "immune_other",
+    "blood_disorder"
+   ],
+   "short": "Continued benralizumab (Fasenra) after an earlier benralizumab study",
+   "summary": "Lets people who finished an earlier benralizumab (Fasenra) study, for asthma, EGPA or hypereosinophilic syndrome, keep getting it if they're still benefiting, while checking its long-term safety.",
+   "kind": "Gives continued access to a study medicine",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to sign a consent form",
+     "src": "Provision of signed and dated written ICF.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Finished the required part of an earlier benralizumab study, and the study doctor thinks you'll benefit from staying on it",
+     "src": "Participants completing minimum required OLE period",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree to follow the birth control rules from your earlier study until 12 weeks after the last dose",
+     "src": "Participants must agree to follow the contraception requirements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you can't get pregnant now, agree to use birth control if that changes during the study",
+     "src": "Participants without childbearing potential at enrolment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can't get benralizumab outside the study, and still need it",
+     "src": "Participants who are unable to access commercially available benralizumab",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A side effect from the earlier study that paused treatment and hasn't cleared up, if the study doctor thinks it rules out restarting",
+     "src": "Ongoing, unresolved AE requiring interruption",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to get a live vaccine",
+     "src": "Participants who are planning to use live/live-attenuated vaccines.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to use other biologic medicines, unless there is no other option for another condition",
+     "src": "Participants who are planning to use biologic therapies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical or mental health condition (like cancer or hepatitis) that the study doctor thinks would get in the way",
+     "src": "Participants with any medical condition (such as cancer or viral infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another clinical study (apart from the earlier benralizumab study)",
+     "src": "Concurrently enrolled in any clinical study (other than a parent study).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Left the earlier study before finishing the required part",
+     "src": "Participants who discontinued the parent study prior to completing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Able to get benralizumab locally outside the study",
+     "src": "Local access to commercially available benralizumab.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05581368": {
+   "groups": [
+    "cv_risk",
+    "substance_use",
+    "healthy"
+   ],
+   "short": "How regular cannabis use affects blood vessels",
+   "summary": "Compares blood vessel function and signs of inflammation in people who use cannabis regularly with people who don't. It uses a painless blood vessel test and blood samples.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 to 80",
+     "src": "age: 19 to 80",
+     "test": [
+      "age",
+      "between",
+      [
+       19,
+       80
+      ]
+     ],
+     "say": "You need to be between 19 and 80."
+    },
+    {
+     "kind": "need",
+     "text": "Cannabis group: use cannabis at least 3 to 4 times a week for the past 6 months",
+     "src": "cannabis use at least 3-4 times per week or more in the past 6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or comparison group: don't use cannabis",
+     "src": "patients who do not use cannabis (50 volunteers, control group)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No history of heart or blood vessel disease",
+     "src": "no history of cardiovascular disease",
+     "test": [
+      "all",
+      [
+       [
+        "b07_ascvd",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've never had disease from clogged arteries, like a heart attack or stroke."
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis that contains CBD (cannabidiol)",
+     "src": "that ingest cannabis containing cannabidiol (CBD)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to show a receipt for the cannabis products you use",
+     "src": "that are unable to provide a receipt for the cannabis product",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to stop eating soy products or genistein for 48 hours before visits",
+     "src": "that are unwilling to stop consuming soy products",
+     "test": null
+    }
+   ]
+  },
+  "NCT07157774": {
+   "groups": [
+    "cv_risk",
+    "coronary"
+   ],
+   "short": "Muvalaplin to prevent heart attacks and strokes in people with high Lp(a)",
+   "summary": "Tests whether muvalaplin, a pill that lowers lipoprotein(a), reduces heart attacks, strokes and related events in people with high Lp(a) who have heart or blood vessel disease or are at high risk. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Lipoprotein(a), or Lp(a), of 175 nmol/L or more",
+     "src": "Have Lp(a) ≥175 nanomoles per liter",
+     "test": [
+      "b07_lpa",
+      ">=",
+      175
+     ],
+     "say": "You need an Lp(a) of at least 175 nmol/L."
+    },
+    {
+     "kind": "need",
+     "text": "A heart attack, stroke, or procedure to open blocked arteries in the last 10 years",
+     "src": "Have had a prior atherosclerotic cardiovascular disease (ASCVD) event",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or a high risk of a first one, like narrowed heart, neck or leg arteries, a high heart calcium score, or kidney disease with diabetes",
+     "src": "Are at risk for a first ASCVD event",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, stroke, heart surgery or procedure to open blocked arteries in the last 90 days, or before the study starts",
+     "src": "Have experienced a major cardiovascular event or surgery",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to open arteries or major heart surgery planned or expected during the study",
+     "src": "Are planning or expected to undergo a procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't under control",
+     "src": "Have uncontrolled high blood pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure that limits you with light activity or at rest (NYHA class III or IV)",
+     "src": "Have New York Heart Association (NYHA) class III or IV heart failure",
+     "test": [
+      "nyha",
+      "<",
+      3
+     ],
+     "say": "You can't take part if heart failure leaves you breathless with light activity or at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to filter cholesterol out of the blood (apheresis) in the last 90 days, or one planned",
+     "src": "Have undergone a procedure to remove cholesterol from the blood",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease",
+     "src": "Have severe kidney impairment",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 5 years",
+     "src": "Have had cancer within 5 years prior to screening",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you had cancer in the last 5 years."
+    }
+   ]
+  },
+  "NCT06424860": {
+   "groups": [
+    "repro_other",
+    "cv_risk",
+    "t2d"
+   ],
+   "short": "Fish oil, metformin or both for heart health in women with PCOS",
+   "summary": "Compares fish oil, metformin, and the two together to see which best improves blood fats, blood sugar control and heart health in women with polycystic ovary syndrome (PCOS), including those with type 2 diabetes.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed with polycystic ovary syndrome (PCOS)",
+     "src": "diagnosis of PCOS",
+     "test": [
+      "b27_pcos",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you've been diagnosed with PCOS."
+    },
+    {
+     "kind": "need",
+     "text": "BMI over 25",
+     "src": "overweight-obese (BMI \\>25 kg/m2)",
+     "test": [
+      "bmi",
+      ">",
+      25
+     ],
+     "say": "You need a BMI over 25."
+    },
+    {
+     "kind": "need",
+     "text": "High fasting triglycerides (blood fats over 150 mg/dL)",
+     "src": "elevated fasting plasma TG",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or high remnant cholesterol (apoB48 over 20 µg/mL)",
+     "src": "and/or apoB48-remnant cholesterol lipoproteins",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signs your body doesn't respond well to insulin (higher fasting sugar or insulin); type 2 diabetes is allowed",
+     "src": "impaired insulin sensitivity (glucose 100-125 mg/dL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "-pregnancy, lactation",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT02808260": {
+   "groups": [
+    "af",
+    "rhythm"
+   ],
+   "short": "Spotting early AF in people with pacemakers or defibrillators",
+   "summary": "Follows people with a two-lead pacemaker or defibrillator to find out what predicts short, unnoticed AF episodes the device picks up, before AF becomes lasting.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A two-lead (dual chamber) pacemaker or defibrillator put in within the last 10 years",
+     "src": "Dual chamber permanent pacemaker or defibrillator implanted within previous 10 years",
+     "test": [
+      "all",
+      [
+       [
+        "device",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "AF already found on a regular heart tracing (ECG, hospital monitor or Holter), not just by your device",
+     "src": "Clinical atrial fibrillation documented by surface ECG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 2 years because of another illness",
+     "src": "life expectancy less than 2 years due to concomitant disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Participants who are pregnant or breast-feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart problem present from birth",
+     "src": "Congenital heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An inherited heart rhythm condition, like Brugada syndrome or long QT syndrome",
+     "src": "Inherited arrhythmia syndrome, i.e. Brugada",
+     "test": null
+    }
+   ]
+  },
+  "NCT03397602": {
+   "groups": [
+    "af"
+   ],
+   "short": "High-intensity or moderate exercise training for lasting AF",
+   "summary": "For people with persistent or permanent atrial fibrillation, compares high-intensity interval training, steady moderate exercise, and usual care, to see the effect on fitness and quality of life. People are put in a group by chance.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "AF that is persistent or permanent",
+     "src": "persistent or permanent atrial fibrillation;",
+     "test": [
+      "af_type",
+      "map",
+      {
+       "paroxysmal": false,
+       "persistent": true,
+       "longstanding": true,
+       "permanent": true
+      }
+     ],
+     "say": "You need AF that is persistent or permanent, not one that stops on its own within a week."
+    },
+    {
+     "kind": "need",
+     "text": "Heart rate controlled, at 100 beats a minute or less at rest",
+     "src": "rate controlled with a resting ventricular rate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do an exercise test",
+     "src": "able to perform a symptom-limited exercise test;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 40 or older",
+     "src": "at least 40 years of age",
+     "test": [
+      "age",
+      ">=",
+      40
+     ],
+     "say": "You need to be at least 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Already doing regular exercise training more than twice a week",
+     "src": "currently participating in routine exercise training",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable chest pain (angina)",
+     "src": "unstable angina;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe narrowing of the mitral or aortic valve",
+     "src": "diagnosed severe mitral or aortic stenosis;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thickened heart muscle that blocks blood flow (hypertrophic obstructive cardiomyopathy)",
+     "src": "diagnosed hypertrophic obstructive cardiomyopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or planning a pregnancy during the study",
+     "src": "pregnant, lactating or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give written consent",
+     "src": "unable to provide written, informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing or able to come back for follow-up at week 12",
+     "src": "unwilling or unable to return for follow up at week 12.",
+     "test": null
+    }
+   ]
+  },
+  "NCT04045665": {
+   "groups": [
+    "af",
+    "heart_surgery"
+   ],
+   "short": "Blood thinner or not for new AF after bypass surgery",
+   "summary": "For people who develop atrial fibrillation for the first time after heart bypass surgery, tests whether adding a blood thinner to aspirin-type medicine prevents strokes and clots, and how much bleeding it causes. People are put in one group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, having bypass surgery (CABG) alone for blocked heart arteries",
+     "src": "Patients of age ≥18 years who undergo isolated CABG",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "New AF within 7 days after the surgery that lasts over 60 minutes or comes back",
+     "src": "POAF that persists for \\>60 minutes or is recurrent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any AF before the surgery (comes-and-goes, lasting or permanent)",
+     "src": "Clinical history of either permanent, persistent or paroxysmal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already a reason to need a blood thinner long term",
+     "src": "Any pre-existing clinical indication for long-term OAC",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A strong medical reason you must not take a blood thinner",
+     "src": "Any absolute contraindication to OAC",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned use of two platelet medicines after surgery, like after a recent stent",
+     "src": "Planned use of post-operative dual antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shock caused by the heart failing to pump enough blood (cardiogenic shock)",
+     "src": "Cardiogenic shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major problem after surgery, like a stroke, heart attack, major bleeding, severe infection, new dialysis, or another operation",
+     "src": "Major perioperative complication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Closing off the left atrial appendage (a small pouch in the heart) during the bypass",
+     "src": "Concomitant left atrial appendage closure during CABG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Valve surgery during the bypass, or any past heart valve surgery",
+     "src": "Concomitant valve surgery during CABG or prior valve surgery",
+     "test": [
+      "all",
+      [
+       [
+        "b07_aortic_valve",
+        "map",
+        {
+         "surgery": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had heart valve surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Mitral valve repair (annuloplasty) during the bypass",
+     "src": "Concomitant mitral valve annuloplasty during CABG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery to clear a neck artery (carotid endarterectomy) during the bypass",
+     "src": "Concomitant carotid artery endarterectomy during CABG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Replacement of the aortic root during the bypass",
+     "src": "Concomitant aortic root replacement during CABG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery for AF during the bypass",
+     "src": "Concomitant surgery for AF during CABG",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis or severe long-term liver disease (Child-Pugh class C)",
+     "src": "Liver cirrhosis or Child-Pugh Class C",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug or device in the last 30 days, or plans to join another drug or device study",
+     "src": "Pharmacologic therapy with an investigational drug or device",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy at the time of randomization",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to give consent",
+     "src": "Unable or unwilling to provide inform consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to follow the study treatment and follow-up",
+     "src": "Unable or unwilling to comply with the study treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An illness expected to limit life to under a year",
+     "src": "Existence of underlying disease that limits life expectancy",
+     "test": null
+    }
+   ]
+  },
+  "NCT04247685": {
+   "groups": [
+    "af"
+   ],
+   "short": "A 12-lead heart tracing that works during MRI, for people with AF",
+   "summary": "Tests a new 12-lead heart tracing (ECG) system made to work inside an MRI scanner, compared with the usual 3-lead system, in people with atrial fibrillation having a heart MRI.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age and older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Atrial fibrillation",
+     "src": "Atrial fibrillation",
+     "test": [
+      "has_af",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you have atrial fibrillation."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Provision of informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Covered by the Ontario Health Insurance Plan (OHIP)",
+     "src": "Eligible for the Ontario Health Insurance Plan",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not giving consent",
+     "src": "Failure to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have a heart MRI",
+     "src": "CMR contra-indicated",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable blood pressure or circulation",
+     "src": "Hemodynamically unstable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A permanent pacemaker or defibrillator (ICD)",
+     "src": "Permanent pacemaker/ICD",
+     "test": [
+      "device",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "A brain aneurysm clip or a clamp on a neck artery",
+     "src": "Aneurysm clip/carotid artery vascular clamp",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fear of tight spaces (claustrophobia)",
+     "src": "Claustrophobic",
+     "test": null
+    }
+   ]
+  },
+  "NCT04642430": {
+   "groups": [
+    "af"
+   ],
+   "short": "Rivaroxaban or apixaban: which causes less bleeding in new AF",
+   "summary": "For people newly diagnosed with atrial fibrillation who need a blood thinner, compares the bleeding risk of rivaroxaban (Xarelto) and apixaban (Eliquis). People are put on one by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Newly diagnosed AF, confirmed by a heart tracing (ECG), that calls for starting a blood thinner",
+     "src": "Confirmed new diagnosis of AF on ECG",
+     "test": [
+      "all",
+      [
+       [
+        "has_af",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have atrial fibrillation."
+    },
+    {
+     "kind": "cant",
+     "text": "Very poor kidney function (creatinine clearance 15 or less)",
+     "src": "Creatinine clearance =\\<15 ml/min",
+     "test": [
+      "egfr",
+      ">=",
+      15
+     ],
+     "say": "You can't take part if your kidney function number is under 15."
+    },
+    {
+     "kind": "cant",
+     "text": "Another reason you can't take apixaban or rivaroxaban, like active bleeding, two platelet medicines, or liver disease with clotting problems",
+     "src": "Any contraindication for anticoagulation with apixaban or rivaroxaban",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical heart valve",
+     "src": "history of mechanical valve",
+     "test": [
+      "b25_mech_valve",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Another reason for a blood thinner, like a blood clot in a vein",
+     "src": "other indication for anticoagulation (e.g. mechanical valves",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT04823299": {
+   "groups": [
+    "af"
+   ],
+   "short": "Tailored wider ablation or pulsed field ablation for AF that comes and goes",
+   "summary": "For people with atrial fibrillation that comes and goes, compares a tailored, wider radiofrequency ablation with the standard approach of isolating the lung veins using pulsed field ablation. People are put in one group by chance.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years on the date of consent for the trial.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "AF that comes and goes, with an episode in the past 12 months recorded on a heart tracing or monitor (not needed if on a rhythm medicine)",
+     "src": "Subjects must have paroxysmal AF with at least one episode",
+     "test": [
+      "all",
+      [
+       [
+        "af_type",
+        "map",
+        {
+         "paroxysmal": true,
+         "persistent": false,
+         "longstanding": false,
+         "permanent": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need AF that comes and goes and stops on its own within a week."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Subjects must be able to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "AF that is persistent or permanent",
+     "src": "Persistent and permanent AF.",
+     "test": [
+      "af_type",
+      "map",
+      {
+       "paroxysmal": true,
+       "persistent": false,
+       "longstanding": false,
+       "permanent": false
+      }
+     ],
+     "say": "You can't take part if your AF is persistent or permanent."
+    },
+    {
+     "kind": "cant",
+     "text": "A past catheter or surgical ablation for AF, atrial flutter or another fast heart rhythm",
+     "src": "History of previous catheter or surgical ablation for AF",
+     "test": [
+      "all",
+      [
+       [
+        "prior_ablation",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an ablation for AF."
+    },
+    {
+     "kind": "cant",
+     "text": "Atrial flutter or another fast heart rhythm (AVNRT, AVRT or atrial tachycardia) found before the study",
+     "src": "Documented AVNRT, AVRT, AT or Atrial Flutter prior to enrolment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past ablation or surgery in the heart's left upper chamber",
+     "src": "Previous left atrial (LA) ablation or LA surgery.",
+     "test": [
+      "all",
+      [
+       [
+        "prior_ablation",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an ablation for AF."
+    },
+    {
+     "kind": "cant",
+     "text": "A past narrowing of, or stent in, a lung vein",
+     "src": "Previous pulmonary vein stenosis or pulmonary vein stent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Paralysis of one side of the breathing muscle (diaphragm)",
+     "src": "Pre-existing hemi-diaphragmatic paralysis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot inside the heart",
+     "src": "Active intracardiac thrombus.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take a blood thinner",
+     "src": "Contraindication to systemic oral anticoagulation therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that weaken the immune system, like steroids or biologics, unless you can safely stop them for 3 months before and after the ablation",
+     "src": "Current immunosuppressant therapy (corticosteroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "AF with a cause that can be fixed, like an overactive thyroid that isn't controlled, or heart surgery in the last 6 months",
+     "src": "Reversible causes of AF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction (pumping strength) under 35%",
+     "src": "Left ventricular ejection fraction \\<35%.",
+     "test": [
+      "lvef",
+      ">=",
+      35
+     ],
+     "say": "You can't take part if your ejection fraction is under 35%."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure so severe you're breathless at rest (NYHA class 4)",
+     "src": "NYHA Class 4 heart failure.",
+     "test": [
+      "nyha",
+      "<",
+      4
+     ],
+     "say": "You can't take part if heart failure leaves you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Thickened heart muscle (hypertrophic cardiomyopathy)",
+     "src": "Hypertrophic cardiomyopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe narrowing or leaking of the mitral or aortic valve",
+     "src": "Significant valve disease (moderate or severe",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical mitral valve",
+     "src": "Patients with mechanical mitral prosthetic valves",
+     "test": [
+      "b25_mech_valve",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a mechanical mitral valve."
+    },
+    {
+     "kind": "cant",
+     "text": "A known bad reaction to adenosine",
+     "src": "Known adverse reaction to adenosine.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney disease stage 4 or worse (eGFR under 30)",
+     "src": "Chronic Kidney Disease ≥ Stage 4.",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 30 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A major heart problem present from birth, like a hole between the upper chambers (a small flap-like opening called PFO is OK)",
+     "src": "Significant congenital heart disease (including atrial septal defects",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant subjects.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or mini-stroke (TIA) in the last 6 months",
+     "src": "Cerebral ischemic event (stroke or transient ischemic attack)",
+     "test": [
+      "stroke_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot that travelled in the body in the last 6 months",
+     "src": "History of thromboembolic events in the 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part, or planning to, in another drug, device or biologic study that could affect this one",
+     "src": "Currently participating or anticipated to participate in interventional clinical trials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure in the lungs with no other cause (primary pulmonary hypertension)",
+     "src": "Primary pulmonary hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart damage from rheumatic fever (rheumatic heart disease)",
+     "src": "Rheumatic heart disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Too many or too few platelets, or another condition that makes blood clot too easily",
+     "src": "Thrombocytosis, thrombocytopenia and other hypercoagulable states",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection in the body",
+     "src": "Active systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 12 months",
+     "src": "Patients with life expectancy less than 12 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing or able to follow all study steps and follow-up",
+     "src": "Unwilling or unable to comply fully with study procedures",
+     "test": null
+    }
+   ]
+  },
+  "NCT05111015": {
+   "groups": [
+    "af",
+    "heart_surgery"
+   ],
+   "short": "Registry of surgical and hybrid AF ablation with AtriCure devices",
+   "summary": "Collects real-world safety and results data from people who have AF ablation during heart surgery or a hybrid (surgical plus catheter) ablation using AtriCure devices, including closing off the left atrial appendage.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Scheduled for, or already had, a heart ablation procedure",
+     "src": "Patient has been scheduled by physician(s) to undergo or has undergone cardiac ablation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give consent",
+     "src": "Patient is willing to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older (or the legal age to consent where you live)",
+     "src": "Patient whose age is 18 years or above",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Another medical, social or mental health issue that the study doctor thinks would get in the way of consent or following the study",
+     "src": "Other medical, social, or psychological conditions",
+     "test": null
+    }
+   ]
+  },
+  "NCT05136131": {
+   "groups": [
+    "af"
+   ],
+   "short": "Real or sham electrical cardioversion for persistent AF",
+   "summary": "For people with persistent atrial fibrillation who aren't sure how much it affects them, tests whether an electrical shock to restore normal rhythm (cardioversion) improves quality of life. Some people get a sham (pretend) procedure instead.",
+   "kind": "Tests a procedure against a sham (pretend) procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients age ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Persistent AF (episodes last longer than a week)",
+     "src": "Persistent atrial fibrillation",
+     "test": [
+      "af_type",
+      "map",
+      {
+       "paroxysmal": false,
+       "persistent": true,
+       "permanent": false
+      }
+     ],
+     "say": "You need persistent AF."
+    },
+    {
+     "kind": "need",
+     "text": "It's not clear how many of your symptoms come from AF",
+     "src": "Unknown symptom burden related to AF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known blood clot in the left atrial appendage (a small pouch in the heart)",
+     "src": "Known left-atrial appendage thrombus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past catheter or surgical ablation for AF",
+     "src": "Prior catheter or surgical ablation for AF",
+     "test": [
+      "all",
+      [
+       [
+        "prior_ablation",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an ablation for AF."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't take amiodarone (a heart rhythm medicine)",
+     "src": "Intolerance or contraindication to Amiodarone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take a blood thinner",
+     "src": "Contraindication to appropriate anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another randomized clinical trial",
+     "src": "Patient is included in another randomized clinical trial",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to give consent",
+     "src": "Patient is unable or unwilling to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of not taking medicines as prescribed",
+     "src": "Patient with a history of noncompliance with medical therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not meeting all the requirements above",
+     "src": "Patient does not meet all of the above listed inclusion criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy (all women of child bearing age",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": true,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "The study doctor thinks the study isn't in your best interest",
+     "src": "Patients for whom the investigator believes",
+     "test": null
+    }
+   ]
+  },
+  "NCT05434819": {
+   "groups": [
+    "af",
+    "heart_surgery"
+   ],
+   "short": "Adding AF ablation during planned heart surgery",
+   "summary": "For people with atrial fibrillation who are having heart surgery, like bypass or aortic valve replacement, tests whether also doing a surgical AF ablation during the operation helps. People are put in one group by chance.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Having heart surgery your doctor recommends: bypass (CABG), aortic valve replacement, ascending aorta replacement, or a mix of these",
+     "src": "Undergoing a clinically indicated cardiac surgical procedure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A recorded history of AF that comes and goes (paroxysmal) or is persistent",
+     "src": "Documented history of paroxysmal or persistent AF",
+     "test": [
+      "af_type",
+      "map",
+      {
+       "paroxysmal": true,
+       "persistent": true,
+       "permanent": false
+      }
+     ],
+     "say": "You need AF that comes and goes or is persistent, not permanent AF."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Atrial flutter is your main heart rhythm problem",
+     "src": "Dominant atrial arrhythmia is atrial flutter;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A left upper heart chamber 6 cm or wider on a scan",
+     "src": "Documented left atrial diameter ≥ 6 cm;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past heart surgery that opened the sac around the heart",
+     "src": "Previous cardiac surgery requiring opening of the pericardium;",
+     "test": [
+      "all",
+      [
+       [
+        "b07_aortic_valve",
+        "map",
+        {
+         "surgery": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had open-heart surgery before."
+    },
+    {
+     "kind": "cant",
+     "text": "Having a heart transplant, complex surgery for a heart problem from birth, a heart pump (VAD) only, or mitral or tricuspid valve repair or replacement",
+     "src": "Patients undergoing any of the following procedures:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Living in a long-term care home",
+     "src": "Patient resides in a long-term care facility",
+     "test": null
+    }
+   ]
+  },
+  "NCT05511389": {
+   "groups": [
+    "af"
+   ],
+   "short": "Front-and-back or front-and-side pad placement for shocking AF back to normal",
+   "summary": "For people having a planned electrical cardioversion (a shock to restore normal rhythm) for atrial fibrillation or flutter, compares two ways of placing the shock pads, and pressing on the pads. People are put in a group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult scheduled for a planned (not emergency) electrical cardioversion for AF or atrial flutter",
+     "src": "Consenting adult patients scheduled for non-emergent electrical cardioversion",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Not on a blood thinner long enough before the shock, and no swallowed heart ultrasound (TEE) to rule out a clot",
+     "src": "Insufficiently anticoagulation for cardioversion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A body or skin reason the pads can't go in either position, like skin conditions or wounds",
+     "src": "Anatomic contraindication to anterolateral or anteroposterior placement",
+     "test": null
+    }
+   ]
+  },
+  "NCT05723926": {
+   "groups": [
+    "af",
+    "stroke"
+   ],
+   "short": "Neck artery filters to prevent another stroke in people with AF",
+   "summary": "For people with atrial fibrillation who recently had a stroke from a clot, tests whether tiny filters placed in both main neck arteries, on top of a blood thinner, prevent another stroke. Others get the blood thinner alone. People are put in one group by chance.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Atrial fibrillation recorded by your doctors",
+     "src": "Documented history of clinical AF",
+     "test": [
+      "has_af",
+      "is",
+      "yes"
+     ],
+     "say": "You can only take part if you have atrial fibrillation."
+    },
+    {
+     "kind": "need",
+     "text": "A stroke from a blocked artery seen on a brain scan, in the last 6 weeks (or the last year if you were already on a blood thinner)",
+     "src": "History of ischemic (i.e. non-hemorrhagic) stroke",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        "<=",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had a stroke in the last year."
+    },
+    {
+     "kind": "need",
+     "text": "Plan to take a blood thinner pill (warfarin or a newer one like apixaban) for the whole study",
+     "src": "Planned use of a Vitamin K antagonist (VKA)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The study doctor thinks you can also take one platelet medicine, like aspirin, for 6 months",
+     "src": "Patient able to tolerate single antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An ultrasound or X-ray dye test showing your neck arteries are the right size and shape, with no major narrowing, tears or stents",
+     "src": "Bilateral ultrasound or angiogram demonstrating all of the following",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Provision of informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take a blood thinner, like past bleeding in the brain, a clotting disorder, or repeated major bleeding",
+     "src": "Contraindication to oral anticoagulation (e.g. history of intracranial hemorrhage",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't also take one platelet medicine for 6 months",
+     "src": "Contraindication to additional single antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Untreated narrowing of 50% or more, or risky plaque, in the arteries of the neck or brain",
+     "src": "Previously documented 50% or greater stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active blood clot in a neck or brain artery seen on a scan",
+     "src": "Visualized active (acute/subacute) cervical or intracranial arterial thrombus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bulge (aneurysm) 6 mm or larger in the inner neck artery or its branches",
+     "src": "Previously documented aneurysm of the internal carotid artery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery or radiation to the neck where the filter would go",
+     "src": "Prior surgery or radiation of the neck at the implantation segment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart device to close the left atrial appendage put in after your latest stroke",
+     "src": "Pre-existing percutaneous left atrial appendage occlusion device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A planned procedure to close the left atrial appendage",
+     "src": "Planned left atrial appendage occlusion procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or not willing to use birth control if you could get pregnant",
+     "src": "Female who is pregnant or non-postmenopausal female",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A clear infection in the body",
+     "src": "Overt systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sensitivity to nickel or titanium",
+     "src": "Known sensitivity to nickel or titanium metals",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study testing a drug or device",
+     "src": "Active participation in another investigational drug or device treatment trial",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor thinks makes it unsafe or would stop you finishing the study",
+     "src": "Any other condition that in the opinion of the investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT05900414": {
+   "groups": [
+    "af"
+   ],
+   "short": "Online decision aid for choosing stroke prevention with AF",
+   "summary": "For people recently diagnosed with atrial fibrillation, tests whether an online decision aid used before a specialist visit helps them decide with their doctor about blood thinners to prevent stroke. Others get standard information.",
+   "kind": "Tests a decision aid",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "AF not caused by valve disease, diagnosed in the last 12 months",
+     "src": "Non-valvular AF diagnosed within 12 months",
+     "test": [
+      "all",
+      [
+       [
+        "has_af",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have atrial fibrillation."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Not on a blood thinner, or on one for less than 90 days",
+     "src": "Either no OAC treatment or treated for less than 90 days.",
+     "test": [
+      "anticoag",
+      "is",
+      "no"
+     ],
+     "say": "You can only take part if you're not on a blood thinner, or started one less than 3 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "A first AF visit with a specialist booked in 7 to 30 days",
+     "src": "Initial specialist AF visit scheduled in 7-30 days.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "AF linked to valve disease: a mechanical heart valve or moderate to severe mitral valve narrowing",
+     "src": "Valvular AF, defined, per Canadian Cardiovascular Society",
+     "test": [
+      "all",
+      [
+       [
+        "b25_mech_valve",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking two platelet medicines (aspirin plus clopidogrel, ticagrelor or prasugrel) for a reason other than AF",
+     "src": "Currently prescribed dual antiplatelet therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another reason to need a blood thinner, apart from AF",
+     "src": "Has an independent, non-AF indication for oral anticoagulation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Something that stops you using online tools, like no internet access or limited English reading",
+     "src": "Has a non-modifiable impediment to effective use of web-based tools",
+     "test": [
+      "all",
+      [
+       [
+        "smartphone",
+        "is",
+        "yes"
+       ],
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't have internet access or can't read English well."
+    }
+   ]
+  },
+  "NCT06299514": {
+   "groups": [
+    "af",
+    "hf"
+   ],
+   "short": "Pacemaker plus AV node ablation, or medicines, for AF with heart failure",
+   "summary": "For people with lasting atrial fibrillation and heart failure, compares a pacemaker plus a procedure that blocks the AV node (so AF can't drive the heart rate) with medicines to control the heart rate. People are put in one group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Persistent or permanent AF, and in AF now",
+     "src": "Patients with permanent AF/persistent AF (in AF)",
+     "test": [
+      "all",
+      [
+       [
+        "af_type",
+        "map",
+        {
+         "paroxysmal": false,
+         "persistent": true,
+         "longstanding": true,
+         "permanent": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need persistent or permanent AF."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure symptoms with ordinary activity or worse (NYHA class II to IVa)",
+     "src": "Patients with NYHA Class II -IVa HF symptoms",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You need heart failure that makes you tired or breathless with ordinary activity or less."
+    },
+    {
+     "kind": "need",
+     "text": "On standard heart failure medicines for at least 3 months, with a high NT-proBNP blood test (a heart strain marker)",
+     "src": "Guideline driven medical therapy (GDMT) for HF for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In hospital needing intensive care or heart-strengthening drugs by drip in the last 4 days",
+     "src": "In hospital patients needing intensive care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live a year or less from a non-heart illness, or a transplant expected within a year",
+     "src": "Patients with a life expectancy of ≤ 1 year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina in the last 4 weeks, or a stent or bypass in the last 3 months",
+     "src": "Acute coronary syndrome \\<4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to give consent",
+     "src": "Unable or unwilling to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A valve problem that hasn't been fixed, or an artificial tricuspid valve",
+     "src": "Uncorrected primary valvular disease or prosthetic tricuspid valve",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stiff, thickened or permanently damaged heart muscle (restrictive, hypertrophic or irreversible cardiomyopathy)",
+     "src": "Restrictive, hypertrophic, or irreversible form of cardiomyopathy",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have ATTR amyloidosis affecting your heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe lung disease that needs oxygen",
+     "src": "Severe pulmonary diseases requiring oxygenation",
+     "test": [
+      "b15_oxygen",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have severe lung disease that needs oxygen."
+    },
+    {
+     "kind": "cant",
+     "text": "A known type of high blood pressure in the lungs (WHO group 1 pulmonary hypertension), or likely lasting lung pressure",
+     "src": "Patients with a known history of WHO Class I pulmonary hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study that would interfere with this one",
+     "src": "Patients enrolled in competitive clinical trials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already having a heart resynchronization device (CRT or biventricular pacemaker)",
+     "src": "Existing CRT/BiVP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Patients who are pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Already a clear medical reason to get a heart resynchronization device (CRT)",
+     "src": "Guideline indication for CRT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An existing pacemaker that paces your heart more than 20% of the time",
+     "src": "More than 20% pacing with an existing pacemaker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe trouble moving around, like using a wheelchair full time",
+     "src": "Severe mobility limitations",
+     "test": null
+    }
+   ]
+  },
+  "NCT06486636": {
+   "groups": [
+    "heart_surgery",
+    "af"
+   ],
+   "short": "A small cut in the heart sac during heart surgery to prevent AF afterwards",
+   "summary": "For people without a history of AF having heart surgery, tests whether making a small opening at the back of the sac around the heart (posterior pericardiotomy) lowers the chance of AF and other problems after surgery. People are put in one group by chance.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients greater than or equal to 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Needing surgery on the aorta near the heart, the heart valves, and/or the heart arteries",
+     "src": "Requiring surgical intervention on the proximal aorta",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having atrial fibrillation or atrial flutter",
+     "src": "History of atrial fibrillation or flutter",
+     "test": [
+      "all",
+      [
+       [
+        "has_af",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had atrial fibrillation."
+    },
+    {
+     "kind": "cant",
+     "text": "Other kinds of heart surgery, like a planned heart pump (VAD), aortic arch surgery or transplant",
+     "src": "Cardiac surgery procedures not included in the inclusion criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past heart surgery that opened the sac around the heart",
+     "src": "Prior cardiac surgery requiring opening of the pericardium",
+     "test": [
+      "all",
+      [
+       [
+        "b07_aortic_valve",
+        "map",
+        {
+         "surgery": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had open-heart surgery before."
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery or procedures in the space around the left lung",
+     "src": "Previous surgical instrumentation of the left pleural cavity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having minimally invasive heart surgery",
+     "src": "Patient undergoing minimally invasive cardiac surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT06519747": {
+   "groups": [
+    "af",
+    "surgery_anesthesia"
+   ],
+   "short": "Wearable heart monitor to catch AF after non-heart surgery",
+   "summary": "People wear a portable heart monitor for up to 14 days, starting within 72 hours after surgery that isn't on the heart, to find out how often atrial fibrillation starts after surgery.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had non-heart surgery in the last 72 hours, with an overnight stay or a major day surgery (not just local freezing or under 30 minutes)",
+     "src": "Had undergone noncardiac surgery within the past 72 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 75 or older, or 55 to 74 with heart or blood vessel disease, recent major vessel surgery, a high stroke risk score or a raised troponin",
+     "src": "Have one of the following high-risk criteria",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        75
+       ],
+       [
+        "all",
+        [
+         [
+          "age",
+          ">=",
+          55
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be at least 55, and if you're under 75, have other heart risks."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Provide written informed consent to participate.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lasting (not one-time) AF diagnosed before the surgery",
+     "src": "History of documented chronic (i.e., non-transient) AF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a blood thinner long term",
+     "src": "Need for long-term systemic anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing two platelet medicines long term",
+     "src": "Ongoing need for long-term dual antiplatelet treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take a blood thinner",
+     "src": "Contraindication to oral anticoagulation;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease",
+     "src": "Severe renal insufficiency;",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe cirrhosis (scarring of the liver)",
+     "src": "Severe liver cirrhosis;",
+     "test": [
+      "b75_child_pugh",
+      "<",
+      10
+     ],
+     "say": "You can't take part if your Child-Pugh class is C."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the last 14 days",
+     "src": "Acute stroke in the past 14 days;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart surgery in the last 35 days",
+     "src": "Underwent cardiac surgery in the past 35 days;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having bleeding inside the head, eye or spine that wasn't caused by an injury",
+     "src": "History of nontraumatic intracranial, intraocular, or spinal bleeding;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding disorder",
+     "src": "Hemorrhagic disorder or bleeding diathesis;",
+     "test": [
+      "b18_bleeding",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than a year because of another illness",
+     "src": "Known life expectancy \\<1 year due to concomitant disease;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or not using effective birth control if you could get pregnant",
+     "src": "Women who are pregnant, breastfeeding, or of childbearing potential",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to keep up with follow-up or wearing the monitor",
+     "src": "Expected to be non-compliant with follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known skin allergy to the monitor or its parts",
+     "src": "Known contact allergy to monitoring device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in DETECT-POAF before",
+     "src": "Previously enrolled in DETECT-POAF.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06716021": {
+   "groups": [
+    "af"
+   ],
+   "short": "Etripamil nasal spray to slow a racing heart during AF episodes",
+   "summary": "Tests whether etripamil, a nasal spray people use themselves during an episode of fast atrial fibrillation, slows the heart rate. Some people get a placebo (a dummy spray).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years and over.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Provision of written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "AF with symptoms (any type) and a heart rate of 110 or more, recorded on a heart tracing (ECG); if you've had an ablation, it must be after that",
+     "src": "Documented history of symptomatic AF (paroxysmal, persistent, or permanent)",
+     "test": [
+      "all",
+      [
+       [
+        "has_af",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have atrial fibrillation."
+    },
+    {
+     "kind": "need",
+     "text": "At least 2 episodes in the past 12 months with a fast heart rate and symptoms lasting 20 minutes or more",
+     "src": "Documented history of repeated (at least 2 within the prior 12 months)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On the right blood thinner or clot-prevention treatment for your AF, as guidelines advise",
+     "src": "Receiving appropriate antithrombotic/anticoagulation therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you could get pregnant: a negative pregnancy test and using highly effective birth control until 7 days after the last dose",
+     "src": "Women of childbearing potential must have a negative pregnancy test",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Atrial flutter or atrial tachycardia as your main rhythm problem (AF mixed with flutter in the same episode is OK)",
+     "src": "Patients with a primary diagnosis of atrial flutter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In the last 6 months: severe angina, chest pain during AF, a heart attack not treated with a stent or bypass, or bypass or open valve surgery",
+     "src": "History of any of the following within the last 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure that limited you with light activity or at rest (NYHA class III or IV) in the last 3 months",
+     "src": "History of heart failure (HF) New York Heart Association (NYHA) classification",
+     "test": [
+      "nyha",
+      "<",
+      3
+     ],
+     "say": "You can't take part if heart failure leaves you breathless with light activity or at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Very low blood pressure during AF, or fainting from a pause when AF stops",
+     "src": "History of hemodynamic instability during AF",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fainting without a known cause",
+     "src": "History of unexplained syncope.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sick sinus syndrome, serious heart block, a very slow heart rate or long pauses, without a pacemaker",
+     "src": "sick sinus syndrome, Mobitz II second- or third-degree",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dangerous fast rhythms from the lower heart, Brugada syndrome, an extra electrical pathway (like WPW), or long QT syndrome",
+     "src": "torsades de pointes, ventricular fibrillation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke, mini-stroke (TIA) or a clot blocking an artery elsewhere in the last 3 months",
+     "src": "History of stroke, transient ischemic attack or peripheral embolism",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke risk score (CHA2DS2-VASc) over 5",
+     "src": "CHA2DS2-VASc score of \\>5.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An AF or AV node ablation planned in the next 3 months",
+     "src": "Planned AF or AV node ablation within the next 3 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe narrowing of the aortic or mitral valve that hasn't been fixed",
+     "src": "Uncorrected, severe aortic or mitral stenosis.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thickened heart muscle that blocks blood flow (obstructive hypertrophic cardiomyopathy)",
+     "src": "Hypertrophic cardiomyopathy with outflow tract obstruction.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past reaction to verapamil or to anything in the study spray",
+     "src": "History of sensitivity to verapamil",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent or current long-term alcohol or drug misuse that the study doctor thinks could affect results",
+     "src": "History of recent or current chronic alcohol or drug abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another drug or device study now, or had a study drug or device in the last 30 days",
+     "src": "Currently participating in another drug or device study",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other serious health condition that could get in the way of taking part",
+     "src": "Any other significant co-morbid condition",
+     "test": null
+    }
+   ]
+  },
+  "NCT06505798": {
+   "groups": [
+    "af",
+    "hf"
+   ],
+   "short": "Catheter ablation plus medicines, or medicines alone, for AF with heart failure",
+   "summary": "For people with atrial fibrillation and heart failure with lower pumping strength, compares catheter ablation (cryoballoon, radiofrequency or pulsed field) plus the best medicines with the best medicines alone, to see if ablation cuts unplanned hospital stays and deaths. People are put in one group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients aged ≥18 years.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Patient is willing and able to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study for 12 months",
+     "src": "Able and willing to comply with all study requirements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to have your family doctor told you're in the study",
+     "src": "Willing to allow their General Practitioner (GP) to be notified",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Recorded AF that comes and goes (episodes over 6 hours but under 7 days), or persistent AF that started no more than 3 years ago",
+     "src": "Patient with one of the following AF categories",
+     "test": [
+      "af_type",
+      "map",
+      {
+       "persistent": true,
+       "permanent": false
+      }
+     ],
+     "say": "You need AF that comes and goes or is persistent, not permanent AF."
+    },
+    {
+     "kind": "need",
+     "text": "On the best heart failure medicines you can take for at least 6 weeks, and a CRT device if you need one",
+     "src": "Optimal tolerated medical therapy for HF",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure that tires you with ordinary or light activity (NYHA class II or III)",
+     "src": "New York Heart Association Classification (NYHA) class II to III",
+     "test": [
+      "nyha",
+      "between",
+      [
+       2,
+       3
+      ]
+     ],
+     "say": "You need heart failure that makes you tired or breathless with ordinary or light activity, but not at rest."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction (pumping strength) under 50% on a scan after your medicines were adjusted; if 41 to 49%, also a raised NT-proBNP blood test",
+     "src": "LVEF \\<50% (Cardiac imaging report",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        "<",
+        50
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need an ejection fraction under 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "AF that has been persistent for over 3 years, or permanent AF",
+     "src": "Long standing (\\>3 year) persistent or permanent AF.",
+     "test": [
+      "af_type",
+      "map",
+      {
+       "paroxysmal": true,
+       "persistent": true,
+       "permanent": false
+      }
+     ],
+     "say": "You can't take part if your AF is permanent."
+    },
+    {
+     "kind": "cant",
+     "text": "A past ablation of the AV node",
+     "src": "Previous atrioventricular (AV) nodal ablation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past catheter ablation to isolate the lung veins (PVI), or surgical ablation",
+     "src": "Previous pulmonary vein isolation (PVI) or surgical ablation.",
+     "test": [
+      "all",
+      [
+       [
+        "prior_ablation",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an ablation for AF."
+    },
+    {
+     "kind": "cant",
+     "text": "In the last 90 days: a heart attack, a stent, bypass surgery, a CRT device or a stroke",
+     "src": "Recent (\\<90 days) (type 1 spontaneous) myocardial infarction",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe aortic or pulmonary valve disease",
+     "src": "Severe aortic or pulmonary valve disease.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe leaking of the mitral valve",
+     "src": "Severe primary or secondary mitral valve regurgitation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another active illness (not heart failure) likely to cause death within 2 years",
+     "src": "Active illness (other than HF) likely to result in death",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or planning a pregnancy during the study",
+     "src": "People who are pregnant or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "planning": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "People who are breastfeeding.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": true,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A known allergy to X-ray dye (contrast)",
+     "src": "Known allergy to contrast.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have a lung vein isolation ablation",
+     "src": "Contraindication for PVI.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions that the study doctor thinks would stop you following the study",
+     "src": "Other conditions that may prevent subjects from adhering",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another randomized trial of a drug or medical device",
+     "src": "Currently participating in another randomised controlled trial",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT06844227": {
+   "groups": [
+    "af"
+   ],
+   "short": "Phone or video visits to plan stopping a blood thinner before surgery",
+   "summary": "For people with AF who take a blood thinner and need a planned surgery or procedure, checks whether planning the pause in the blood thinner by phone or video call is as safe as an in-person visit.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, with AF or atrial flutter that needs a blood thinner",
+     "src": "Age 18 years of age or older with AF/flutter",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Taking warfarin, or a standard dose of apixaban, edoxaban, dabigatran or rivaroxaban",
+     "src": "Receiving warfarin, with a target international normalized ratio",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "heparin": false,
+       "no": false
+      }
+     ],
+     "say": "You need to take warfarin, apixaban, edoxaban, dabigatran or rivaroxaban."
+    },
+    {
+     "kind": "need",
+     "text": "A planned (not urgent) surgery or procedure",
+     "src": "Require an elective (planned, non-urgent) surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking the blood thinner for a reason other than AF or flutter, like a mechanical heart valve or a blood clot",
+     "src": "Indication for anticoagulation is not AF/flutter",
+     "test": [
+      "all",
+      [
+       [
+        "b25_mech_valve",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner for a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "An unusual blood thinner dose (like a higher warfarin target, or low-dose rivaroxaban)",
+     "src": "Non-standard anticoagulant regimen used",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "For apixaban, edoxaban, dabigatran or rivaroxaban users: kidney function (creatinine clearance) under 25",
+     "src": "In DOAC users only: creatinine clearance",
+     "test": [
+      "any",
+      [
+       [
+        "b25_anticoag",
+        "is",
+        "warfarin"
+       ],
+       [
+        "egfr",
+        ">=",
+        25
+       ]
+      ]
+     ],
+     "say": "You can't take part if your kidney function number is under 25 and you take one of the newer blood thinners."
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or mental health problems that would make follow-up contact unreliable",
+     "src": "Cognitive impairment or psychiatric illness (that precludes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to consent to virtual care (you'd get in-person care instead)",
+     "src": "Unable or unwilling to provide consent for virtual care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in this study for an earlier surgery or procedure",
+     "src": "Previous participation in this study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06957366": {
+   "groups": [
+    "af",
+    "vascular"
+   ],
+   "short": "Two ways to pause a newer blood thinner before high-bleeding-risk surgery",
+   "summary": "For people on apixaban, dabigatran, edoxaban or rivaroxaban for AF or a blood clot who need a planned high-bleeding-risk surgery or a spinal or epidural anesthetic, compares two plans for how long to stop the blood thinner beforehand. People are put in one group by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult with AF, atrial flutter or a past leg or lung blood clot, on a full dose of apixaban, dabigatran, edoxaban or rivaroxaban",
+     "src": "Adults, age 18 years of age or greater, with AF/flutter",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "warfarin": false,
+       "heparin": false,
+       "no": false
+      }
+     ],
+     "say": "You need to take apixaban, dabigatran, edoxaban or rivaroxaban."
+    },
+    {
+     "kind": "need",
+     "text": "A planned high-bleeding-risk surgery, or any planned surgery with a spinal, epidural or deep nerve block",
+     "src": "High-risk patient having an elective high-bleed-risk surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking the blood thinner for a clot in an unusual place, like the belly, brain or arm",
+     "src": "Indication for anticoagulation is unusual site thrombosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A low dose to prevent clots coming back (like rivaroxaban 10 mg daily or apixaban 2.5 mg twice daily) or another low-dose plan",
+     "src": "Receiving a low-dose DOAC regimen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (creatinine clearance) under 25, or under 30 if on dabigatran",
+     "src": "CrCL\\<25mL/min",
+     "test": [
+      "egfr",
+      ">=",
+      25
+     ],
+     "say": "You can't take part if your kidney function number is under 25."
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or mental health problems that would make follow-up contact unreliable",
+     "src": "cognitive impairment or psychiatric illness that precludes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able or willing to give consent",
+     "src": "Unable or unwilling to provide consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in PAUSE 2",
+     "src": "Previous participation in PAUSE 2",
+     "test": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5181 @@
+{
+ "batch": "b59",
+ "facts": {
+  "b59_wl_med": {
+   "ask": "In the last 6 months, have you taken a medicine or product to lose weight?",
+   "type": "choice",
+   "label": "Weight-loss medicine",
+   "options": [
+    {
+     "label": "Yes, I take one now",
+     "value": "now"
+    },
+    {
+     "label": "Yes, but I stopped less than 3 months ago",
+     "value": "m3"
+    },
+    {
+     "label": "Yes, I stopped 3 to 6 months ago",
+     "value": "m6"
+    },
+    {
+     "label": "No, not in the last 6 months",
+     "value": "no"
+    }
+   ],
+   "help": "Count prescription shots or pills like Wegovy, Ozempic, Zepbound, Mounjaro, Saxenda, Rybelsus, Contrave, orlistat (Xenical) or phentermine, even if you took them for diabetes. Also count weight-loss products from a store, pharmacy or naturopath.",
+   "phrases": {
+    "topic": "whether you've taken a weight-loss medicine lately",
+    "now": "you take a weight-loss medicine now",
+    "m3": "you stopped a weight-loss medicine less than 3 months ago",
+    "m6": "you stopped a weight-loss medicine 3 to 6 months ago",
+    "no": "you haven't taken a weight-loss medicine in the last 6 months"
+   }
+  }
+ },
+ "trials": {
+  "NCT01515904": {
+   "groups": [
+    "obesity",
+    "child_health"
+   ],
+   "short": "Following teens in the SickKids severe obesity program (STOMP)",
+   "summary": "Collects health information on children and teens with severe obesity cared for in the SickKids STOMP program, some of whom have weight-loss surgery. Teens not in the program are compared with them.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A patient in the SickKids STOMP obesity program (or a comparison teen, below)",
+     "src": "All patients enrolled in the STOMP program are eligible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison teens only: age 12 to 18 with a BMI above the 95th percentile for age",
+     "src": "Control participants must be between 12-18 years of age",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Comparison teens only: being in the STOMP program",
+     "src": "Control participants cannot be enrolled in the STOMP program",
+     "test": null
+    }
+   ]
+  },
+  "NCT05242835": {
+   "groups": [
+    "obesity",
+    "surgery_anesthesia"
+   ],
+   "short": "Two kinds of duodenal switch surgery after a sleeve gastrectomy that didn't work",
+   "summary": "Compares the standard duodenal switch with a simpler single-connection version in people whose sleeve gastrectomy didn't lead to enough weight loss, or who regained weight.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had a sleeve gastrectomy at least 18 months ago",
+     "src": "had sleeve gastrectomy a minimum of 18 months before",
+     "test": [
+      "all",
+      [
+       [
+        "obesity_surgery",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had a sleeve gastrectomy at least 18 months ago."
+    },
+    {
+     "kind": "need",
+     "text": "Still qualify for weight-loss surgery (BMI 40+, or 35+ with major health problems), or lost under half your extra weight, or regained a lot",
+     "src": "still meet the NIH criteria for bariatric surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A general reason you can't have weight-loss surgery",
+     "src": "general contra-indication for bariatric surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 35",
+     "src": "BMI\\<35kg/m2",
+     "test": [
+      "bmi",
+      ">=",
+      35
+     ],
+     "say": "You can't take part if your BMI is under 35."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis (scarring of the liver)",
+     "src": "cirrhosis",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Bowel problems, including irritable bowel syndrome (IBS) or inflammatory bowel disease (Crohn's or colitis)",
+     "src": "abnormal bowel habits including irritable bowel syndrome",
+     "test": [
+      "all",
+      [
+       [
+        "b20_ibs",
+        "is",
+        "no"
+       ],
+       [
+        "b13_ibd_type",
+        "is",
+        "none"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have IBS, Crohn's disease or colitis."
+    }
+   ]
+  },
+  "NCT06305273": {
+   "groups": [
+    "obesity",
+    "surgery_anesthesia"
+   ],
+   "short": "Head-up or flat position for face-mask breathing during anesthesia in obesity",
+   "summary": "Compares lying flat with having the head and upper body raised while the anesthesia team breathes for you through a face mask as you go to sleep for surgery, in people with a BMI over 40.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI over 40",
+     "src": "BMI \\> 40 kg/m2",
+     "test": [
+      "bmi",
+      ">",
+      40
+     ],
+     "say": "You need a BMI over 40."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "age \\> 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Booked for planned surgery under general anesthesia (asleep)",
+     "src": "scheduled for elective surgery under general anesthesia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand the study and give consent",
+     "src": "have the ability to comprehend the rationale for the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "pregnancy,",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A risk of stomach contents getting into the lungs during anesthesia",
+     "src": "risk of aspiration of gastric content",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a GLP-1 medicine, like Ozempic, Wegovy or Mounjaro",
+     "src": "patients using glucagon-like peptide(GLP)-1 agonists",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a GLP-1 medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Emergency surgery",
+     "src": "emergency cases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A disease of the upper airway or an unusual airway shape",
+     "src": "upper airway disease or airway anatomical abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major heart, lung or brain blood vessel disease",
+     "src": "presence of major cardiovascular, respiratory, or cerebral vascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your anesthesiologist plans to secure your airway while you're awake",
+     "src": "if the provider anesthesiologist indicates an awake technique",
+     "test": null
+    }
+   ]
+  },
+  "NCT06396416": {
+   "groups": [
+    "ckd",
+    "obesity",
+    "transplant"
+   ],
+   "short": "Semaglutide and online coaching to lose weight for a kidney transplant",
+   "summary": "Tests whether semaglutide (Wegovy) plus online weight-management coaching helps people with obesity and serious kidney disease lose enough weight to get a kidney transplant. For comparison, some people continue their usual care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 35 or higher",
+     "src": "BMI; 35 kg/m\\^2",
+     "test": [
+      "bmi",
+      ">=",
+      35
+     ],
+     "say": "You need a BMI of 35 or more."
+    },
+    {
+     "kind": "need",
+     "text": "On dialysis, or at least a 10% chance of needing dialysis or a transplant in the next 2 years",
+     "src": "10% risk of ESKD requiring renal replacement therapy",
+     "test": [
+      "any",
+      [
+       [
+        "dialysis",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be on dialysis, or at high risk of needing it in the next 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take a GLP-1 medicine: past pancreatitis, you or a relative had medullary thyroid cancer, or an allergy to it",
+     "src": "Known contraindication to a GLP-1RA",
+     "test": [
+      "all",
+      [
+       [
+        "pancreatitis",
+        "is",
+        "no"
+       ],
+       [
+        "mtc_men2",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had pancreatitis, or you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type 1 diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "No drug coverage that would pay for semaglutide",
+     "src": "No access to semaglutide via drug coverage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Pregnant, breastfeeding or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "In another study of a GLP-1 medicine now, or planning to join one",
+     "src": "Currently in a GLP-1RA or GLP-1RA/GIP study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06439277": {
+   "groups": [
+    "obesity",
+    "child_health"
+   ],
+   "short": "Tirzepatide for teens with obesity and weight-related health problems",
+   "summary": "Tests whether tirzepatide (Mounjaro, Zepbound), along with healthy eating and activity, lowers weight and heart risk factors in teens 12 to 17 with obesity and at least 2 weight-related health problems. Some teens get a placebo (a dummy shot) at first.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI at or above the 95th percentile for age and sex, plus at least 2 of: high blood pressure, prediabetes, high triglycerides",
+     "src": "Have body mass index (BMI) equal to or above the 95th percentile",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Tried at least once to lose weight by changing your diet, and it didn't work",
+     "src": "Have history of at least 1 self-reported unsuccessful dietary effort",
+     "test": [
+      "weight_attempt",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have tried at least once to lose weight with diet, without success."
+    },
+    {
+     "kind": "need",
+     "text": "A parent or guardian signs consent, and the teen agrees",
+     "src": "Are capable of giving signed informed consent by a legal representative",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had, or planning, weight-loss surgery or another weight-loss procedure, like a gastric bypass, sleeve or band",
+     "src": "Have undergone or plan to undergo a weight reduction procedure",
+     "test": [
+      "obesity_surgery",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had or plan weight-loss surgery or a band or balloon."
+    },
+    {
+     "kind": "cant",
+     "text": "Lost more than 5 kg (11 lb) in the 90 days before screening",
+     "src": "decrease in body weight greater than 5 kg (11 lbs) within 90 days",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true,
+       "3to5": true
+      }
+     ],
+     "say": "You can't take part if you lost more than 5 kg in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, or ever had diabetic ketoacidosis (DKA) or a hyperosmolar state",
+     "src": "Have type 1 diabetes or history of ketoacidosis",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": false,
+         "type2": true,
+         "no": true
+        }
+       ],
+       [
+        "b56_dka_months",
+        ">=",
+        999
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 1 diabetes or have ever had DKA."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes, or an A1C above 6.4% at screening",
+     "src": "Have type 2 diabetes or have a HbA1c \\> 6.4% at screening",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type2": false,
+         "type1": true,
+         "no": true
+        }
+       ],
+       [
+        "hba1c",
+        "<",
+        6.5
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 2 diabetes or an A1C above 6.4%."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had pancreatitis (an inflamed pancreas)",
+     "src": "Have a history of chronic or acute pancreatitis",
+     "test": [
+      "pancreatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had pancreatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a family member had medullary thyroid cancer or MEN2",
+     "src": "Have a family or personal history of medullary thyroid carcinoma",
+     "test": [
+      "mtc_men2",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    }
+   ]
+  },
+  "NCT07153172": {
+   "groups": [
+    "obesity",
+    "healthy"
+   ],
+   "short": "Safety follow-up after getting INV-347 in an earlier study",
+   "summary": "Follows the safety and blood levels of the study medicine INV-347 in people who got it in study INV-CL-108. No study medicine is given in this study.",
+   "kind": "Follow-up only: checks safety after an earlier study, no new treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Give consent before any study steps",
+     "src": "Informed consent obtained before any study-related activities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Male or female (sex at birth)",
+     "src": "Male or female (sex at birth).",
+     "test": [
+      "sex",
+      "map",
+      {
+       "male": true,
+       "female": true
+      }
+     ],
+     "say": "Anyone, male or female, can take part."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or above at the time of signing",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Got INV-347 in study INV-CL-108, and it can still be measured in your blood",
+     "src": "Previously dosed with INV-347 in study INV-CL-108",
+     "test": null
+    }
+   ]
+  },
+  "NCT07321886": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "Eloralintide for weight loss in adults without type 2 diabetes",
+   "summary": "Tests whether eloralintide, a new weekly shot, helps adults with obesity, or overweight plus a weight-related health problem, lose weight. Some people get a placebo (a dummy shot). People with prediabetes continue for 2 more years.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 30 or more, or BMI 27 or more with high blood pressure, high cholesterol, sleep apnea or heart disease",
+     "src": "27 kg/m2 with at least one of the following weight-related health conditions",
+     "test": [
+      "any",
+      [
+       [
+        "bmi",
+        ">=",
+        30
+       ],
+       [
+        "all",
+        [
+         [
+          "bmi",
+          ">=",
+          27
+         ],
+         [
+          "b12_weight_condition",
+          "is",
+          "yes"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need a BMI of at least 30, or at least 27 with a weight-related health problem."
+    },
+    {
+     "kind": "need",
+     "text": "Steady weight (changed less than 5%) for the 90 days before screening",
+     "src": "Have a stable body weight (\\<5% body weight change) for 90 days",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true
+      }
+     ],
+     "say": "You need your weight to have stayed about the same for the last 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Tried at least once to lose weight by changing your diet, and it didn't work",
+     "src": "Have a history of at least one self-reported unsuccessful dietary effort",
+     "test": [
+      "weight_attempt",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have tried at least once to lose weight with diet, without success."
+    },
+    {
+     "kind": "cant",
+     "text": "Had or planning weight-loss surgery (liposuction or a tummy tuck more than a year ago is OK)",
+     "src": "Have a prior or planned surgical treatment for obesity",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had or plan weight-loss surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Had or planning a weight-loss procedure through the mouth or a weight-loss device, like a balloon (OK if a device was removed more than 6 months ago)",
+     "src": "Have a prior or planned endoscopic procedure and/or device-based therapy",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had or plan a weight-loss procedure or device."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes",
+     "src": "Have type 1 diabetes or type 2 diabetes",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack in the 90 days before screening",
+     "src": "heart attack",
+     "test": [
+      "mi_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the 90 days before screening",
+     "src": "stroke",
+     "test": [
+      "any",
+      [
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to open or bypass heart arteries (stent or bypass) in the 90 days before screening",
+     "src": "coronary artery revascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina (chest pain that is new, getting worse or happens at rest) in the 90 days before screening",
+     "src": "unstable angina, or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay for heart failure in the 90 days before screening",
+     "src": "hospitalization due to congestive heart failure",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": false,
+       "1-3m": false,
+       "3-12m": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you were in hospital for heart failure in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart failure: breathless even at rest (NYHA class IV)",
+     "src": "New York Heart Association Functional Classification Class IV",
+     "test": [
+      "any",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "nyha",
+        "<=",
+        3
+       ]
+      ]
+     ],
+     "say": "You can't take part if heart failure makes you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines or remedies meant for weight loss in the last 90 days",
+     "src": "Have taken medications or alternative remedies intended for weight loss",
+     "test": [
+      "b59_wl_med",
+      "map",
+      {
+       "now": false,
+       "m3": false,
+       "m6": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken a weight-loss medicine or product in the last 3 months."
+    }
+   ]
+  },
+  "NCT07463846": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "ALN-2232 for obesity, alone or with tirzepatide",
+   "summary": "An early study of ALN-2232, a new medicine given as a shot, in adults with obesity. It checks safety, how the body handles it and its effect on weight, given alone or started together with tirzepatide. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 30 to under 40",
+     "src": "Has a body mass index (BMI) of ≥30 kg/m\\^2 and \\<40 kg/m\\^2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       30,
+       39.99
+      ]
+     ],
+     "say": "You need a BMI of at least 30 and under 40."
+    },
+    {
+     "kind": "need",
+     "text": "A1C under 6.5%",
+     "src": "Has a hemoglobin A1c (HbA1c) \\<6.5%",
+     "test": [
+      "hba1c",
+      "<",
+      6.5
+     ],
+     "say": "You need an A1C under 6.5%."
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness, health problem or abnormal lab result that could make the study unsafe",
+     "src": "Has any clinically significant concomitant disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking weight-management medicines or diabetes medicines",
+     "src": "Receiving therapies for chronic weight management or antidiabetic medications",
+     "test": [
+      "all",
+      [
+       [
+        "b59_wl_med",
+        "map",
+        {
+         "now": false,
+         "m3": true,
+         "m6": true,
+         "no": true
+        }
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "recent": true,
+         "no": true
+        }
+       ],
+       [
+        "b57_noninsulin",
+        "map",
+        {
+         "metformin": false,
+         "other": false,
+         "stopped": true,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a weight-loss medicine, insulin or another medicine that lowers blood sugar."
+    },
+    {
+     "kind": "cant",
+     "text": "Other study rules the study team checks",
+     "src": "Note: other protocol defined inclusion/exclusion criteria apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT07624071": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "First study in people of ALN-6222 for obesity",
+   "summary": "The first study in people of ALN-6222, a new medicine given as one shot under the skin, in adults with obesity. It checks safety, how the body handles it and its effect on weight. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 30 to under 40",
+     "src": "Is an adult patient with a body mass index ≥30 kg/m\\^2 to \\<40 kg/m\\^2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       30,
+       39.99
+      ]
+     ],
+     "say": "You need a BMI of at least 30 and under 40."
+    },
+    {
+     "kind": "need",
+     "text": "A1C under 6.5%",
+     "src": "Has a hemoglobin A1c \\<6.5%",
+     "test": [
+      "hba1c",
+      "<",
+      6.5
+     ],
+     "say": "You need an A1C under 6.5%."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver blood tests (ALT or AST) more than 1.5 times the normal limit",
+     "src": "Has alanine aminotransferase (ALT) or aspartate aminotransferase (AST)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, or hepatitis B or C now or long-term",
+     "src": "Has known human immunodeficiency virus (HIV) infection",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 60 at screening",
+     "src": "Has an estimated glomerular filtration (eGFR) of \\<60",
+     "test": [
+      "egfr",
+      ">=",
+      60
+     ],
+     "say": "You can't take part if your eGFR is under 60."
+    },
+    {
+     "kind": "cant",
+     "text": "Other study rules the study team checks",
+     "src": "Note: other protocol defined inclusion / exclusion criteria apply",
+     "test": null
+    }
+   ]
+  },
+  "NCT07684235": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "Long-term maridebart cafraglutide for people from the MARITIME-1 study",
+   "summary": "Continues maridebart cafraglutide, a new monthly weight-loss shot, or a placebo for people who finished the 72-week MARITIME-1 study, to see how well it works and how safe it is over a longer time.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Give signed consent and follow the study's rules",
+     "src": "Signed informed consent form (ICF) which includes compliance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Finished the earlier MARITIME-1 study (20210181)",
+     "src": "Completed the parent trial (2010181)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Completed the week 72 visit in that study",
+     "src": "Completed week 72 visit in parent trial",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Did not stop the study treatment for good in that study",
+     "src": "Did not permanently discontinue trial intervention in parent trial",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 7 days of your week 72 visit",
+     "src": "Randomized within 7 Days of week 72 visit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Use the birth control the study asks for during treatment and for 16 weeks after",
+     "src": "Participants must use protocol-specified contraception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning weight-loss surgery, a procedure through the mouth, or a weight-loss device during the study",
+     "src": "Planned (during the trial) surgical, endoscopic, or device-based treatment",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you plan weight-loss surgery or a weight-loss device during the study."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI 18.5 or lower",
+     "src": "Body mass index ≤ 18.5 kilograms per meter square",
+     "test": [
+      "bmi",
+      ">",
+      18.5
+     ],
+     "say": "You can't take part if your BMI is 18.5 or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to anything in the study medicine",
+     "src": "Participant has known sensitivity to any of the products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had ischemic optic neuropathy (sudden vision loss from poor blood flow to the eye's nerve)",
+     "src": "History of ischemic optic neuropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cancer found during the earlier study, except some skin cancers and early, non-spreading cancers treated to cure them",
+     "src": "Any malignancy diagnosed during parent trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MEN2 found during the earlier study, or a parent, brother, sister or child with medullary thyroid cancer",
+     "src": "Newly identified (i.e., identified during 20210181) multiple endocrine neoplasia",
+     "test": [
+      "mtc_men2",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if MEN2 was found during the earlier study or a close relative had medullary thyroid cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "A high depression score (PHQ-9 of 15 or more) at the week 72 visit",
+     "src": "Patient Health Questionnaire-9 (PHQ-9) score of ≥ 15",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Certain answers on a mood safety questionnaire at the week 72 visit",
+     "src": "Any suicidal ideation of category 4 or 5",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unlikely to be able to do all the study steps",
+     "src": "Participant unlikely to be able to complete all protocol-required procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious health problem the study doctor thinks makes it unsafe, like drug or alcohol misuse or an eating disorder",
+     "src": "History or evidence of any other clinically significant disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding now",
+     "src": "Currently pregnant (confirmed with positive pregnancy test) or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to get pregnant or breastfeed during the study or for 16 weeks after",
+     "src": "Planning to become pregnant or breastfeed while on trial",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery planned during the study",
+     "src": "Major surgical procedures planned during the trial.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Minor surgery planned during the study (no general anesthesia or deep sedation): the study doctor decides",
+     "src": "Participants with minor surgical procedures (not requiring general anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Working at the study site on this study, or being a close family member of someone who does",
+     "src": "Investigative site personnel directly affiliated with the trial",
+     "test": null
+    }
+   ]
+  },
+  "NCT07515547": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "Obesity that began in childhood vs adulthood: fat, muscle and weight loss",
+   "summary": "Compares fat, muscle and metabolism in adults whose obesity started in childhood with those whose obesity started in adulthood, before and after a supervised diet and exercise plan to lose 10% of their weight. It includes fat and muscle samples (biopsies), scans and exercise tests.",
+   "kind": "Observational: studies people before and after a diet and exercise weight-loss plan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Not physically active now (no regular exercise training)",
+     "src": "We are recruiting two groups of sedentary or untrained males",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A man, or a woman who hasn't gone through menopause",
+     "src": "pre-menopausal females",
+     "test": [
+      "any",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "b01_menopause",
+        "map",
+        {
+         "pre": true,
+         "post": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to be a man, or a woman who hasn't gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "Age 25 to 40",
+     "src": "(age 25-40 years)",
+     "test": [
+      "age",
+      "between",
+      [
+       25,
+       40
+      ]
+     ],
+     "say": "You need to be 25 to 40."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 30 to 39.9 (40 to 41.9 may be OK for shorter people; checked again after a body scan)",
+     "src": "with body mass indices (BMI) between 30.0-39.9 kg/m\\^2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       30,
+       41.9
+      ]
+     ],
+     "say": "You need a BMI of 30 to 39.9 (up to 41.9 in some cases)."
+    },
+    {
+     "kind": "need",
+     "text": "A medical record or photo showing your weight as a child or teen (around age 10 to 17)",
+     "src": "All participants will be required to provide a medical record",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "excluded if they are pregnant or planning to become pregnant, breast-feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Using nicotine now (cigarettes, chewing tobacco, nicotine gum and so on)",
+     "src": "presently using nicotine containing products",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke or vape nicotine."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain antidepressants or blood pressure medicines (medicines that don't affect weight are OK)",
+     "src": "taking certain anti-depressants and anti-hypertensives",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery that could affect the results, like a gastric bypass or magnetic implants",
+     "src": "if they have had any surgery (e.g. gastric bypass, magnetic implants)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that affects the immune system, like iron-deficiency anemia, diabetes, cancer, IBD, or a past eating disorder or mental illness",
+     "src": "diseases (e.g. diabetes, cancer, IBD, history of eating disorders or mental illness)",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b13_ibd_type",
+        "is",
+        "none"
+       ],
+       [
+        "b11_eating_disorder",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes, Crohn's or colitis, or have had an eating disorder."
+    },
+    {
+     "kind": "need",
+     "text": "Weight steady for at least 2 months",
+     "src": "Participants must also have been weight stable for at least 2 months",
+     "test": null
+    }
+   ]
+  },
+  "NCT07437430": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "Does a food preservative (potassium sorbate) change how much people eat?",
+   "summary": "A small early study in adults with obesity. Each person gets one dose of potassium sorbate, a common food preservative, and one dose of a placebo on different days, after cutting back on similar additives, and the team measures how much they eat over the next 24 hours.",
+   "kind": "Tests a food additive against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 20 to 80",
+     "src": "Males and females age 20-80",
+     "test": [
+      "age",
+      "between",
+      [
+       20,
+       80
+      ]
+     ],
+     "say": "You need to be 20 to 80."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 30 to 39",
+     "src": "BMI 30-39 kg/m2 inclusive",
+     "test": [
+      "bmi",
+      "between",
+      [
+       30,
+       39.99
+      ]
+     ],
+     "say": "You need a BMI of 30 to 39."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow the study steps, and give consent",
+     "src": "willingness and ability to follow the proposed study interventions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lost 3% or more of your weight in the last 3 months",
+     "src": "Weight loss of ≥3% in the last 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had weight-loss surgery, or planning it in the next year",
+     "src": "previous or planned bariatric surgery in the next 1 year",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had or plan weight-loss surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "In a structured weight-loss program now, or planning to join one",
+     "src": "current or planned participation in any structured weight-loss programs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking weight-loss medicines now or in the last 6 months, including GLP-1 medicines like Ozempic or Wegovy",
+     "src": "current or recent (within the last 6 months) use of weight-loss-inducing drugs",
+     "test": [
+      "all",
+      [
+       [
+        "b59_wl_med",
+        "map",
+        {
+         "now": false,
+         "m3": false,
+         "m6": false,
+         "no": true
+        }
+       ],
+       [
+        "glp1",
+        "map",
+        {
+         "now": false,
+         "recent": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken a weight-loss or GLP-1 medicine in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Frequent or ongoing use of steroid pills or shots (like prednisone), now or in the past",
+     "src": "history of frequent intermittent or continuous use of systemic steroids",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Drinking too much alcohol",
+     "src": "excessive alcohol consumption",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A recent or planned change to mood, anxiety or antipsychotic medicines",
+     "src": "recent or anticipated adjustments to mood, anxiety or anti-psychotic medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder or ADHD that isn't treated",
+     "src": "untreated bipolar disorder or attention deficit hyperactivity disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "no": true
+        }
+       ],
+       [
+        "b47_adhd",
+        "map",
+        {
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have bipolar disorder or ADHD that isn't treated."
+    },
+    {
+     "kind": "cant",
+     "text": "An eating disorder, or another condition that can cause big weight changes",
+     "src": "eating disorder or any other disorder that may lead to significant weight changes",
+     "test": [
+      "all",
+      [
+       [
+        "b11_eating_disorder",
+        "map",
+        {
+         "current": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an eating disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding, pregnant, or planning a pregnancy or to father a child in the next 6 months",
+     "src": "breastfeeding, pregnancy, planned pregnancy or planned fatherhood",
+     "test": [
+      "any",
+      [
+       [
+        "all",
+        [
+         [
+          "sex",
+          "is",
+          "female"
+         ],
+         [
+          "pregnant",
+          "map",
+          {
+           "pregnant": false,
+           "breastfeeding": false,
+           "planning": false,
+           "no": true
+          }
+         ]
+        ]
+       ],
+       [
+        "all",
+        [
+         [
+          "sex",
+          "is",
+          "male"
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "type 1 diabetes;",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that isn't under control (A1C 9% or higher)",
+     "src": "uncontrolled diabetes mellitus (HbA1C≥9%)",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "hba1c",
+        "<",
+        9
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes with an A1C of 9% or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes treated with insulin",
+     "src": "diabetes requiring treatment with insulin",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use insulin for diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Disliking foods that will be served at the test sessions",
+     "src": "aversion to foods that will be served during testing sessions",
+     "test": null
+    }
+   ]
+  },
+  "NCT07900074": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "Tirzepatide or semaglutide: how each one leads to weight loss",
+   "summary": "Compares 12 weeks of tirzepatide (Zepbound) with semaglutide (Wegovy) in adults with obesity and no diabetes, to see how each affects the calories the body burns and absorbs. Tests include a 24-hour stay in a sealed room that measures energy use, an MRI and stool samples.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 60",
+     "src": "Age 18-60 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       60
+      ]
+     ],
+     "say": "You need to be 18 to 60."
+    },
+    {
+     "kind": "need",
+     "text": "BMI over 30",
+     "src": "Body mass index (BMI) \\>30 kg/m2",
+     "test": [
+      "bmi",
+      ">",
+      30
+     ],
+     "say": "You need a BMI over 30."
+    },
+    {
+     "kind": "need",
+     "text": "Weight steady: changed less than 5 kg in the 3 months before screening",
+     "src": "Stable body weight (\\<5kg change in the 3 months",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true,
+       "over5": false
+      }
+     ],
+     "say": "You need your weight to have changed by less than 5 kg in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes, now or in the past",
+     "src": "History of type 1 or type 2 diabetes or current diagnosis",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood sugar or weight-loss medicines in the last 3 months, or planned in the next 3 months",
+     "src": "Glucose-lowering or weight loss drugs in the last 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "b59_wl_med",
+        "map",
+        {
+         "now": false,
+         "m3": false,
+         "m6": true,
+         "no": true
+        }
+       ],
+       [
+        "b57_noninsulin",
+        "map",
+        {
+         "metformin": false,
+         "other": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken a weight-loss or blood sugar medicine in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Had or planning weight-loss surgery, or planning a low-calorie meal program in the next 3 months",
+     "src": "Prior or planned bariatric surgery or planned low calorie meal program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach-emptying problem (like gastroparesis), long-term gut symptoms (nausea, diarrhea, constipation, bloating), or regular gut-motility medicines",
+     "src": "Known clinically significant gastric emptying abnormality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease other than fatty liver, or a liver test (ALT) over 3 times normal",
+     "src": "Known liver disease other than non-alcoholic fatty liver disease",
+     "test": [
+      "all",
+      [
+       [
+        "b58_liver",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a liver disease other than fatty liver."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 21 alcoholic drinks a week for men, or more than 14 for women",
+     "src": "Intake of standard alcoholic drinks more than 21/week for men",
+     "test": [
+      "any",
+      [
+       [
+        "all",
+        [
+         [
+          "sex",
+          "is",
+          "male"
+         ],
+         [
+          "b91_alcohol_week",
+          "<=",
+          21
+         ]
+        ]
+       ],
+       [
+        "all",
+        [
+         [
+          "sex",
+          "is",
+          "female"
+         ],
+         [
+          "b91_alcohol_week",
+          "<=",
+          14
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have more than 21 drinks a week (men) or more than 14 (women)."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 30",
+     "src": "Estimated glomerular filtration rate (eGFR) \\<30",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had pancreatitis (an inflamed pancreas)",
+     "src": "History of pancreatitis",
+     "test": [
+      "pancreatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had pancreatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a family member had medullary thyroid cancer or MEN2",
+     "src": "Personal or family history of medullary thyroid cancer",
+     "test": [
+      "mtc_men2",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant or breastfeeding now, or pregnant in the last 6 months (and you must be willing to use birth control for 3 months)",
+     "src": "Currently pregnant/breastfeeding, previous pregnancy within the last 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": false,
+         "no": true
+        }
+       ],
+       [
+        "b24_preg_end_months",
+        ">=",
+        6
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding, or were pregnant in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Other medicines, allergies or health problems that could interfere, or medicines changed in the last 8 weeks or expected to change soon",
+     "src": "Other medications, allergies or comorbidities that, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fear of small closed spaces that would stop a 24-hour stay in a sealed room or an MRI",
+     "src": "Claustrophobia precluding a 24 hour stay",
+     "test": [
+      "b48_claustro",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if fear of small spaces would stop you staying in a sealed room or having an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have an MRI (weight over 250 kg, or an implant like a pacemaker that isn't MRI-safe)",
+     "src": "Inability to undergo MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Used cannabis or CBD products in the past 3 months",
+     "src": "Use of cannabis or its related products",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've used cannabis or CBD in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Nicotine or tobacco use that changed in the last 8 weeks or will change soon (rules out the MRI visit only)",
+     "src": "Use of nicotine/tobacco that has been unstable in the past 8 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known genetic or brain (hypothalamus) cause of your obesity",
+     "src": "Known monogenic, syndromic hypothalamic causes of obesity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to communicate in English",
+     "src": "Not able to communicate in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't communicate in English."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart condition that makes exercise unsafe",
+     "src": "History of cardiac conditions that precludes exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another treatment study in the 90 days before screening",
+     "src": "Participation in any intervention clinical study within 90 days",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "An eating disorder in the last year",
+     "src": "History of eating disorder within the last year",
+     "test": [
+      "b11_eating_disorder",
+      "map",
+      {
+       "current": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an eating disorder."
+    }
+   ]
+  },
+  "NCT06687122": {
+   "groups": [
+    "obesity",
+    "healthy"
+   ],
+   "short": "Eating 3 eggs a day: effects on metabolism in people with obesity",
+   "summary": "Tests how eating 3 extra whole eggs a day for 4 weeks affects metabolism and choline levels in adults with obesity. Everyone eats the eggs during one period of the study.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 30 to 65",
+     "src": "between 30-65 (inclusive) years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       30,
+       65
+      ]
+     ],
+     "say": "You need to be 30 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "BMI over 30",
+     "src": "BMI \\> 30 kg/m2",
+     "test": [
+      "bmi",
+      ">",
+      30
+     ],
+     "say": "You need a BMI over 30."
+    },
+    {
+     "kind": "need",
+     "text": "Not a smoker",
+     "src": "Non-smoker",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You need to be a non-smoker."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to eat 3 eggs a day for 4 weeks",
+     "src": "Willing to consume 3 eggs per day",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to eat no other eggs during the rest of the study",
+     "src": "Willing to avoid eggs during the rest of the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study steps and keep your usual lifestyle",
+     "src": "Willing to follow the study protocol including maintaining usual lifestyle",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Age under 30 or over 65",
+     "src": "Age \\< 30 or \\> 65 years",
+     "test": [
+      "age",
+      "between",
+      [
+       30,
+       65
+      ]
+     ],
+     "say": "You can't take part if you're under 30 or over 65."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 30",
+     "src": "BMI \\< 30 kg/m2",
+     "test": [
+      "bmi",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your BMI is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Being vegan, or not eating eggs",
+     "src": "Vegans or individuals who do not consume eggs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "currently pregnant or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking, or using recreational drugs",
+     "src": "Smokers, users of recreational drugs",
+     "test": [
+      "all",
+      [
+       [
+        "smoking",
+        "map",
+        {
+         "current": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking antibiotics or natural health products, including prebiotics or probiotics",
+     "src": "Individuals taking antibiotics or natural health products",
+     "test": null
+    }
+   ]
+  },
+  "NCT06620562": {
+   "groups": [
+    "obesity",
+    "surgery_anesthesia"
+   ],
+   "short": "Naltrexone-bupropion (Contrave) after sleeve gastrectomy",
+   "summary": "Tests whether naltrexone-bupropion (Contrave) pills, started a month after a sleeve gastrectomy, help people lose more weight and improve weight-related health problems. Some people get a placebo (dummy pills).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI over 30 with a weight-related health problem, or over 35 without one",
+     "src": "MBI above 30 kg/m2 with obesity-related comorbidity",
+     "test": [
+      "any",
+      [
+       [
+        "bmi",
+        ">",
+        35
+       ],
+       [
+        "all",
+        [
+         [
+          "bmi",
+          ">",
+          30
+         ],
+         [
+          "b12_weight_condition",
+          "is",
+          "yes"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need a BMI over 30 with a weight-related health problem, or over 35."
+    },
+    {
+     "kind": "cant",
+     "text": "A repeat or revision weight-loss surgery",
+     "src": "Revisional or reoperative surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or planning a pregnancy in the next 24 months",
+     "src": "Pregnancy or planned pregnancy in the next 24 months",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy in the next 2 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Using another weight-loss medicine at the same time",
+     "src": "Simultaneous use of other weight loss medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't under control",
+     "src": "Uncontrolled hypertension",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your high blood pressure isn't under control."
+    },
+    {
+     "kind": "cant",
+     "text": "Regular opioid use, methadone or buprenorphine (Suboxone), or opioid withdrawal now",
+     "src": "Chronic opioid use or opiate agonist",
+     "test": [
+      "all",
+      [
+       [
+        "b60_opioid",
+        "map",
+        {
+         "daily_long": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_oat",
+        "map",
+        {
+         "methadone": false,
+         "bup": false,
+         "other": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take opioids every day or are on methadone or buprenorphine."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking another product that contains bupropion (like Wellbutrin or Zyban)",
+     "src": "Use of other bupropion-containing products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an MAOI medicine (a type of antidepressant)",
+     "src": "Concomitant administration of monoamine oxidase inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage liver or kidney disease",
+     "src": "End-stage liver or kidney disease",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "egfr",
+        ">=",
+        15
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have end-stage kidney disease or are on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking ticlopidine or clopidogrel (Plavix)",
+     "src": "Concomitant use of CYP2B6 inhibitors",
+     "test": [
+      "b25_antiplatelet",
+      "map",
+      {
+       "aspirin": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take clopidogrel (Plavix) or ticlopidine."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking the antipsychotic thioridazine",
+     "src": "Concomitant administration of the antipsychotic thioridazine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures or epilepsy, now or in the past",
+     "src": "Seizure disorder or a history of seizures",
+     "test": [
+      "b10_seizures",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've ever had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker",
+     "src": "Cardiac pacemaker",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false,
+       "monitor": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Bulimia or anorexia, now or in the past",
+     "src": "Current or prior diagnosis of bulimia or anorexia nervosa",
+     "test": [
+      "b11_eating_disorder",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had bulimia or anorexia."
+    }
+   ]
+  },
+  "NCT07353931": {
+   "groups": [
+    "osteoarthritis",
+    "obesity"
+   ],
+   "short": "Eloralintide for knee osteoarthritis pain with obesity or overweight",
+   "summary": "Tests whether eloralintide, a new weekly shot for weight loss, eases knee pain from osteoarthritis in adults with obesity or overweight. Some people get a placebo (a dummy shot).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 27 or higher",
+     "src": "Have a body mass index (BMI) of 27 kilograms per square meter",
+     "test": [
+      "bmi",
+      ">=",
+      27
+     ],
+     "say": "You need a BMI of 27 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Steady weight (changed less than 5%) for the 90 days before screening",
+     "src": "Have a stable body weight (less than 5% body weight change)",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true
+      }
+     ],
+     "say": "You need your weight to have stayed about the same for the last 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Tried at least once to lose weight by changing your diet, and it didn't work",
+     "src": "Have tried at least once to lose weight through diet",
+     "test": [
+      "weight_attempt",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have tried at least once to lose weight with diet, without success."
+    },
+    {
+     "kind": "need",
+     "text": "Osteoarthritis of the knee, plus at least one of: over 50, morning knee stiffness of about 30 minutes, or crackling or grinding in the knee",
+     "src": "Have osteoarthritis of the knee and at least one of the following",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had or planning weight-loss surgery (liposuction or a tummy tuck more than a year ago is OK)",
+     "src": "Have a prior or planned surgical treatment for obesity",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had or plan weight-loss surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Had or planning a weight-loss procedure through the mouth or a weight-loss device, like a balloon (OK if a device was removed more than 6 months ago)",
+     "src": "Have a prior or planned endoscopic procedure and/or device-based therapy",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had or plan a weight-loss procedure or device."
+    },
+    {
+     "kind": "cant",
+     "text": "Any type of diabetes",
+     "src": "Have type 1 diabetes, type 2 diabetes, or any other type of diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "t1d_dka",
+        "map",
+        {
+         "yes": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have any type of diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the knee now",
+     "src": "Have an active knee infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack in the 90 days before screening",
+     "src": "heart attack",
+     "test": [
+      "mi_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the 90 days before screening",
+     "src": "stroke",
+     "test": [
+      "any",
+      [
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to open or bypass heart arteries (stent or bypass) in the 90 days before screening",
+     "src": "coronary artery revascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina (chest pain that is new, getting worse or happens at rest) in the 90 days before screening",
+     "src": "unstable angina, or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay for heart failure in the 90 days before screening",
+     "src": "hospitalization due to congestive heart failure",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": false,
+       "1-3m": false,
+       "3-12m": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you were in hospital for heart failure in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart failure: breathless even at rest (NYHA class IV)",
+     "src": "New York Heart Association Functional Classification Class IV",
+     "test": [
+      "any",
+      [
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "nyha",
+        "<=",
+        3
+       ]
+      ]
+     ],
+     "say": "You can't take part if heart failure makes you breathless even at rest."
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines or remedies meant for weight loss in the last 90 days",
+     "src": "Have taken medications or alternative remedies intended for weight loss",
+     "test": [
+      "b59_wl_med",
+      "map",
+      {
+       "now": false,
+       "m3": false,
+       "m6": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken a weight-loss medicine or product in the last 3 months."
+    }
+   ]
+  },
+  "NCT06265246": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Milk or yogurt for bone health and body fat in young adults",
+   "summary": "Tests whether adding milk or yogurt to the usual diet for 24 months changes bone health, fat and muscle in young adults who get little calcium. For comparison, some people keep their usual diet.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 to 30",
+     "src": "19-30 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       19,
+       30
+      ]
+     ],
+     "say": "You need to be 19 to 30."
+    },
+    {
+     "kind": "need",
+     "text": "Getting less than 1000 mg of calcium a day from food",
+     "src": "Dietary calcium intake below 1000mg/ day",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in the Saskatoon area",
+     "src": "living in the Saskatoon area",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting more than 800 mg of calcium a day from food and supplements together",
+     "src": "Calcium intake from both food and supplement above the estimated average requirement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 1 serving of dairy a day",
+     "src": "Total dairy intake of more than 1 serving per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 30",
+     "src": "Body mass index greater than to 30 kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      30
+     ],
+     "say": "You can't take part if your BMI is over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had a bone, liver, hormone, connective tissue, lung or thyroid disease, or cancer",
+     "src": "Medical history of metabolic bone, liver, endocrine",
+     "test": [
+      "all",
+      [
+       [
+        "b58_thyroid",
+        "is",
+        "no"
+       ],
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b58_liver",
+        "is",
+        "no"
+       ],
+       [
+        "b60_osteoporosis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a thyroid condition, diabetes, osteoporosis or liver disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Weak bones (secondary osteoporosis) caused by low parathyroid hormone",
+     "src": "Diagnosed cases with secondary osteoporosis due to hypoparathyroidism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hormone disorder",
+     "src": "Hormonal disorders or disturbances",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that affect bones, like steroids, water pills, heparin or cancer drugs",
+     "src": "Taking medications known to influence bone mass and density",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "loop_diuretic",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a daily steroid pill or a water pill."
+    },
+    {
+     "kind": "cant",
+     "text": "A cow's milk allergy",
+     "src": "Cow's milk allergy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Pregnant or lactating women, or those planning to conceive",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    }
+   ]
+  },
+  "NCT07395687": {
+   "groups": [
+    "obesity"
+   ],
+   "short": "Different doses of UBT251 for overweight or obesity",
+   "summary": "Tests how safe UBT251, a new weekly shot, is and how well different doses help adults with overweight or obesity lose weight. Some people get a placebo (a dummy shot).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Male or female (sex at birth)",
+     "src": "Male or female (sex at birth).",
+     "test": [
+      "sex",
+      "map",
+      {
+       "male": true,
+       "female": true
+      }
+     ],
+     "say": "Anyone, male or female, can take part."
+    },
+    {
+     "kind": "need",
+     "text": "Part C only: Japanese, Chinese or non-Asian, with both parents of the same background",
+     "src": "For Part C: Japanese, Chinese or non-Asian participants (all self-reported)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part A only: age 18 to 55",
+     "src": "For Part A: 18-55 years (both inclusive)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 65 (Part B allows the full range)",
+     "src": "For Part B: 18-65 years (both inclusive)",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be 18 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "Part C only: age 18 to 55",
+     "src": "For Part C: 18-55 years (both inclusive).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 24 to 50, depending on the study part (Part A 27 to 39.9, Part B 30 to 50, Part C 24 to 34.9)",
+     "src": "BMI at screening (overweight and obesity should be due to excess adipose tissue",
+     "test": [
+      "bmi",
+      "between",
+      [
+       24,
+       50
+      ]
+     ],
+     "say": "You need a BMI between 24 and 50."
+    },
+    {
+     "kind": "need",
+     "text": "Part A only: BMI 27 to 39.9",
+     "src": "For Part A: 27.0-39.9 kilogram per meter square",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B only: BMI 30 to 50",
+     "src": "For Part B: 30.0-50.0 kg/m\\^2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part C only: BMI 24 to 34.9",
+     "src": "For Part C: 24-34.9 kg/m\\^2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Health history, exam, ECG and blood tests at screening are OK",
+     "src": "Considered eligible based on the medical history, physical examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to the study medicine or similar products",
+     "src": "Known or suspected hypersensitivity to study intervention(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A GLP-1, GIP or glucagon medicine (like Ozempic, Wegovy, Mounjaro or Zepbound) in the 90 days before screening",
+     "src": "Treatment with any marketed product containing compounds with glucagon-like peptide 1",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken a GLP-1 medicine in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Any condition or reason that the study doctor thinks makes it unsafe or makes following the study hard",
+     "src": "Any condition, unwillingness or inability",
+     "test": null
+    }
+   ]
+  },
+  "NCT07710729": {
+   "groups": [
+    "obesity",
+    "healthy"
+   ],
+   "short": "UBT251 with birth control pills in women who can't get pregnant",
+   "summary": "Checks how UBT251, a new weekly weight-loss shot, affects birth control pills and how fast the stomach empties, in women with overweight or obesity who can't become pregnant. Everyone gets UBT251.",
+   "kind": "Tests how a new medicine works in the body",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A woman (sex at birth) who can't become pregnant",
+     "src": "Female (sex assigned at birth) of NCBP.",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "b91_can_conceive",
+        "map",
+        {
+         "yes": false,
+         "meno": true,
+         "male": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to be a woman who can't become pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Age 18-65 years (both inclusive)",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be 18 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 27 to 39.9",
+     "src": "Body mass index (BMI) between 27.0-39.9 kg/m\\^2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       27,
+       39.99
+      ]
+     ],
+     "say": "You need a BMI of 27 to 39.9."
+    },
+    {
+     "kind": "need",
+     "text": "Weight 60 kg (132 lb) or more",
+     "src": "Body weight \\>= 60.0 kg.",
+     "test": [
+      "b91_weight_kg",
+      ">=",
+      60
+     ],
+     "say": "You need to weigh at least 60 kg."
+    },
+    {
+     "kind": "need",
+     "text": "Generally healthy apart from your weight, based on screening tests",
+     "src": "Considered to be generally healthy, except for overweight or obesity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy to the study medicine or similar products",
+     "src": "Known or suspected hypersensitivity to study intervention(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A GLP-1, GIP or glucagon medicine (like Ozempic, Wegovy, Mounjaro or Zepbound) in the 90 days before screening",
+     "src": "Treatment with any compound containing glucagon-like peptide 1",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken a GLP-1 medicine in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take the study's birth control pill, like a past blood clot",
+     "src": "Any contraindications for the use of the oral contraception",
+     "test": [
+      "all",
+      [
+       [
+        "b29_vte",
+        "is",
+        "never"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a blood clot in a vein."
+    },
+    {
+     "kind": "cant",
+     "text": "Hormone replacement therapy (HRT) in the 28 days before screening, or planning to start it",
+     "src": "Use of hormone replacement therapy within 28 days",
+     "test": [
+      "b71_hrt",
+      "map",
+      {
+       "now": false,
+       "past": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you take HRT now."
+    },
+    {
+     "kind": "cant",
+     "text": "Recent medicines or herbals (like St. John's Wort) that change how drugs break down (vitamins and occasional painkillers are OK)",
+     "src": "Use of prescription medicinal products or non-prescription drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach or bowel disorder, or symptoms, that could affect how drugs or food are absorbed",
+     "src": "Presence of clinically significant gastrointestinal disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past major stomach surgery, like a gastrectomy, sleeve gastrectomy or gastric bypass, or a device in the stomach or bowel now",
+     "src": "History of major surgical procedures involving the stomach",
+     "test": null
+    }
+   ]
+  },
+  "NCT07359261": {
+   "groups": [
+    "critical_care",
+    "obesity"
+   ],
+   "short": "Personalized breathing machine settings in intensive care for obesity",
+   "summary": "Compares setting the breathing machine's pressure using a thin balloon tube in the food pipe with usual settings, in adults with a BMI of 30 or more who are on a breathing machine in intensive care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 30 or higher",
+     "src": "Body mass index ≥30 kg/m²",
+     "test": [
+      "bmi",
+      ">=",
+      30
+     ],
+     "say": "You need a BMI of 30 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Has a breathing tube and is fully on a breathing machine",
+     "src": "Intubated and receiving passive mechanical ventilation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Within 24 hours of getting the breathing tube",
+     "src": "Within 24 hours of intubation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to need the breathing machine for at least 48 hours",
+     "src": "Anticipated need for mechanical ventilation for at least 48 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Swollen veins in the food pipe (esophageal varices), known or suspected",
+     "src": "Known or suspected esophageal varices",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery on the food pipe in the last 3 months",
+     "src": "Esophageal surgery within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A narrowing or tear in the food pipe",
+     "src": "Known esophageal stricture or perforation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding from the upper gut now",
+     "src": "Active upper gastrointestinal bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood that clots very poorly (INR over 3 or very low platelets)",
+     "src": "Severe coagulopathy (INR \\>3.0 or platelet count",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High pressure inside the head that isn't monitored and controlled",
+     "src": "Known or suspected intracranial hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very unstable blood pressure or circulation, as judged by the treating doctor",
+     "src": "Severe hemodynamic instability at treating physician discretion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Known pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to survive 48 hours",
+     "src": "Moribund state with expected survival",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On ECMO (a heart-lung bypass machine)",
+     "src": "Receiving extracorporeal membrane oxygenation (ECMO)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Belly left open after surgery",
+     "src": "Open abdomen post-operatively",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in this study",
+     "src": "Previous enrollment in this study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other reason the care team says a balloon tube in the food pipe isn't safe",
+     "src": "Any other contraindication to esophageal balloon placement",
+     "test": null
+    }
+   ]
+  },
+  "NCT06547515": {
+   "groups": [
+    "obesity",
+    "fracture_ortho"
+   ],
+   "short": "Bone and muscle changes after sleeve gastrectomy",
+   "summary": "Follows bone strength and muscle in men and in women before and after menopause who have a sleeve gastrectomy, compared with people who qualify for the surgery but don't have it. It uses CT and bone density scans.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Men and women aged \\>18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Waiting for a sleeve gastrectomy, or qualifying for one but not having surgery (comparison group)",
+     "src": "Awaiting SG for the bariatric group",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "For the after-menopause group: no periods for a year and a high FSH hormone level on a blood test",
+     "src": "Menopause: defined as the absence of menses for a year",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women taking birth control pills or hormone replacement therapy can take part",
+     "src": "Women taking oral contraceptive pills or hormone replacement therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "People with type 2 diabetes can take part",
+     "src": "Patients with type 2 diabetes.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type 1 diabetes;",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A disease like thyroid disease that isn't under control, a disorder that stops food being absorbed, or a major inflammatory disease",
+     "src": "Disease (e.g., uncontrolled thyroid disease",
+     "test": [
+      "all",
+      [
+       [
+        "b58_thyroid",
+        "map",
+        {
+         "under_off": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your underactive thyroid isn't treated or your levels aren't normal."
+    },
+    {
+     "kind": "cant",
+     "text": "A bone disease other than osteoporosis or bone changes from type 2 diabetes",
+     "src": "Metabolic bone disease other than osteoporosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function under 30, or medicines that affect bones, like steroids, seizure medicines, osteoporosis medicines or pioglitazone",
+     "src": "Creatinine clearance \\<30 ml/min) or medication",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "b48_anticonvulsant",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 30, or you take a daily steroid pill or a seizure medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Weight over 204 kg or BMI over 60 (the scanners' limits)",
+     "src": "Weight \\>204 kg (DXA weight limit)",
+     "test": [
+      "bmi",
+      "<=",
+      60
+     ],
+     "say": "You can't take part if your BMI is over 60."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, planning a pregnancy during the study, or breastfeeding",
+     "src": "Current or planned pregnancy during follow-up",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    }
+   ]
+  },
+  "NCT05120492": {
+   "groups": [
+    "osteoarthritis",
+    "obesity"
+   ],
+   "short": "Weight-loss surgery before knee replacement for severe obesity",
+   "summary": "A small early study testing whether having weight-loss surgery first, then a knee replacement, works better than going straight to knee replacement in people with severe knee osteoarthritis and a BMI of 45 to 60.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Severe knee osteoarthritis",
+     "src": "severe knee osteoarthritis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 45 to 60",
+     "src": "body-mass index of 45 to 60",
+     "test": [
+      "bmi",
+      "between",
+      [
+       45,
+       60
+      ]
+     ],
+     "say": "You need a BMI of 45 to 60."
+    },
+    {
+     "kind": "cant",
+     "text": "A past full replacement of the same knee",
+     "src": "previous total replacement of the same knee",
+     "test": [
+      "b38_joint_surgery",
+      "map",
+      {
+       "hardware": true,
+       "scope": true,
+       "other": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had this knee fully replaced."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing both knees replaced",
+     "src": "a need for bilateral total knee replacement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Knee pain in the past week rated over 60 on a 0 to 100 scale",
+     "src": "knee pain during the previous week that the patient rated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past weight-loss surgery or complex surgery on the stomach or food pipe",
+     "src": "prior bariatric or complex foregut surgery",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had weight-loss surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious heart, lung, kidney, liver, gut or mental health disorder",
+     "src": "significant cardiovascular, pulmonary, renal, liver",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "psychiatric disorders, pregnancy, malignancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 5 years",
+     "src": "malignancy within last 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Anemia (low red blood cells)",
+     "src": "malignancy within last 5 years, anemia",
+     "test": [
+      "b58_anemia",
+      "map",
+      {
+       "now": false,
+       "past": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have anemia now."
+    },
+    {
+     "kind": "cant",
+     "text": "A clotting disorder that needs blood thinner treatment",
+     "src": "coagulopathy requiring anti-coagulation therapy",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you need a blood thinner for a clotting disorder."
+    }
+   ]
+  },
+  "NCT06946316": {
+   "groups": [
+    "healthy",
+    "fracture_ortho"
+   ],
+   "short": "Dairy milk or plant drinks after strength training for bone health",
+   "summary": "Compares drinking dairy milk with pea-based or almond-based drinks after strength-training sessions 3 times a week for 12 months, to see the effects on bone, body composition and strength in women after menopause and men 50 and older.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Women: after menopause (any age)",
+     "src": "Women need to be postmenopausal (no age limit)",
+     "test": [
+      "any",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "b01_menopause",
+        "map",
+        {
+         "post": true,
+         "pre": false
+        }
+       ]
+      ]
+     ],
+     "say": "If you're a woman, you need to have gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "Men: age 50 or older",
+     "src": "Men need to be 50y or older",
+     "test": [
+      "any",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "age",
+        ">=",
+        50
+       ]
+      ]
+     ],
+     "say": "If you're a man, you need to be at least 50."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that might affect bones",
+     "src": "Taking medications that might affect bone",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a daily steroid pill."
+    },
+    {
+     "kind": "cant",
+     "text": "A health condition that rules out a strength-training program (checked with the Get Active Questionnaire)",
+     "src": "Conditions that might preclude participating in a resistance-training program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning 6 weeks of travel during the 12 months",
+     "src": "Planning 6 weeks of travel during the 12 month intervention period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning major surgery during the 12 months",
+     "src": "Planning major surgery during the 12 month intervention period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already strength training more than 2 days a week, 30 minutes or more each time",
+     "src": "Already strength training greater than 2 days per week",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergies to ingredients in the drinks",
+     "src": "Allergies to ingredients in the beverages",
+     "test": null
+    }
+   ]
+  },
+  "NCT07067827": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "A family-history questionnaire for people with osteoporosis",
+   "summary": "Tests a questionnaire people fill in themselves about their own and their family's bone health, to help spot rare inherited bone diseases in people with osteoporosis.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult over 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A patient of the rheumatology or endocrinology clinics at the CHUL in Québec City",
+     "src": "Followed by the rheumatology or endocrinology clinics at the CHUL",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Osteoporosis",
+     "src": "Suffer from osteoporosis",
+     "test": [
+      "b60_osteoporosis",
+      "map",
+      {
+       "meds": true,
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to have osteoporosis."
+    },
+    {
+     "kind": "need",
+     "text": "Internet access",
+     "src": "Have internet access",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need internet access."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to consent or answer a questionnaire, or not knowing your family history (for example, if you were adopted)",
+     "src": "Unfit, unable to consent, unable to answer a questionnaire",
+     "test": null
+    }
+   ]
+  },
+  "NCT07288684": {
+   "groups": [
+    "fracture_ortho",
+    "spine_back",
+    "rehab"
+   ],
+   "short": "Online chiropractor-led rehab after a spine fracture from osteoporosis",
+   "summary": "Tests whether a 10-week online program led by a chiropractor, covering pain, safe movement, exercise and nutrition, is workable for people with a spine fracture from weak bones. Some people start right away and others after 10 weeks.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Over 50, and a man or a woman after menopause",
+     "src": "Over the age of 50 (men or post-menopausal women)",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        50
+       ],
+       [
+        "any",
+        [
+         [
+          "sex",
+          "is",
+          "male"
+         ],
+         [
+          "b01_menopause",
+          "map",
+          {
+           "post": true,
+           "pre": false
+          }
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be over 50, and if you're a woman, after menopause."
+    },
+    {
+     "kind": "need",
+     "text": "A spine (vertebral) fracture in the past 2 years",
+     "src": "Have had a vertebral fracture in the past two years",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to do 12 online rehab sessions over 10 weeks",
+     "src": "Willing to participate in twelve (12) virtual rehabilitation sessions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Internet and a smart device with a camera and microphone",
+     "src": "Have access to internet and a smart device",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need internet and a device with a camera and microphone."
+    },
+    {
+     "kind": "cant",
+     "text": "Cauda equina syndrome (pressure on the nerves at the bottom of the spine) or a spinal cord injury",
+     "src": "Cauda equina syndrome or spinal cord injury",
+     "test": [
+      "all",
+      [
+       [
+        "sci_level",
+        "is",
+        "none"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a spinal cord injury."
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture caused by an injury, like a car accident",
+     "src": "Had a traumatic fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now",
+     "src": "An active infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory arthritis that flared up in the past 2 years",
+     "src": "Active inflammatory arthritis with a flare up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble following two-step instructions, with no caregiver to help",
+     "src": "An inability to follow two-step commands",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a similar exercise rehab program for spine fractures with a physiotherapist or other exercise professional",
+     "src": "Been participating in a similar rehabilitation program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery planned, or health problems likely to change your health a lot, in the next 3 months",
+     "src": "Any surgeries planned or health problems",
+     "test": null
+    }
+   ]
+  },
+  "NCT07595991": {
+   "groups": [
+    "fracture_ortho",
+    "rehab"
+   ],
+   "short": "Group exercise classes after a fracture from osteoporosis",
+   "summary": "Tests whether group exercise classes designed for people with osteoporosis who recently broke a bone are workable and safe.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Osteoporosis",
+     "src": "Diagnosed with osteoporosis.",
+     "test": [
+      "b60_osteoporosis",
+      "map",
+      {
+       "meds": true,
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to have osteoporosis."
+    },
+    {
+     "kind": "need",
+     "text": "A bone broken from a minor fall or bump in the past year",
+     "src": "History of low trauma fracture within the past year",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cleared for exercise on a health questionnaire, with a resting heart rate of 100 or less and blood pressure within limits",
+     "src": "Cleared for physical activity using the get active questionnaire",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and give consent",
+     "src": "Able to understand and provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in the study area (around London, Ontario)",
+     "src": "Residing within the study's geographic area",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not understanding English",
+     "src": "Individuals who do not understand the English language",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "A health problem that makes exercise unsafe, like uncontrolled heart disease or severe lung disease",
+     "src": "Medical conditions contraindicating participation in exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems that prevent consent or taking part",
+     "src": "Cognitive impairments that prevent informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent major surgery or a health event that limits activity",
+     "src": "Recent major surgeries or medical events limiting physical activity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study or rehab program that would conflict",
+     "src": "Participation in conflicting clinical trials or rehabilitation programs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Living outside the study area",
+     "src": "Residents outside the designated study area.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07621679": {
+   "groups": [
+    "fracture_ortho",
+    "rehab"
+   ],
+   "short": "Walk-BEST: a sensor-guided walking program for older adults with osteoporosis",
+   "summary": "Tests whether a walking program guided by a shoe sensor (Heel2Toe) is workable and acceptable for adults 70 and older with osteoporosis or a high risk of fractures. For comparison, some people get a different walking program.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 70 or older",
+     "src": "men and women 70 years and older",
+     "test": [
+      "age",
+      ">=",
+      70
+     ],
+     "say": "You need to be 70 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk on your own, with or without a cane or walker",
+     "src": "able to walk independently with or without a walking aid",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk on your own, with or without a walking aid."
+    },
+    {
+     "kind": "need",
+     "text": "A broken bone after age 40, 2 falls in the past year, a T-score under -2.5, or on (or on a planned break from) an osteoporosis medicine",
+     "src": "experienced a prior fracture after the age of 40",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken bone in the past 12 months",
+     "src": "fracture sustained in the past 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't walk without supervision because of a health or memory problem",
+     "src": "unable to walk unsupervised because of active medical",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't walk without someone with you."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to consent, or can't communicate in English or French",
+     "src": "unable to provide informed consent, or cannot communicate in English or French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't communicate in English or French."
+    }
+   ]
+  },
+  "NCT06874400": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Dairy or plant-based drinks: blood sugar and nutrients in teens and older adults",
+   "summary": "Compares how dairy products and plant-based alternatives affect blood sugar, protein building blocks in the blood and appetite in healthy teens 14 to 18 and adults 60 to 75. Each person tries both on separate visits in Toronto.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 14 to 18, or 60 to 75",
+     "src": "Age 14-18 years old (adolescents) or 60-75 years old",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        "between",
+        [
+         14,
+         18
+        ]
+       ],
+       [
+        "age",
+        "between",
+        [
+         60,
+         75
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be 14 to 18, or 60 to 75."
+    },
+    {
+     "kind": "need",
+     "text": "Teens: BMI a little above average for age (z-score between +1 and +2). Adults 60 to 75: BMI 25 to 30",
+     "src": "BMI z-score \\>+1SD, \\<+2SD (adolescents)",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        "<",
+        19
+       ],
+       [
+        "bmi",
+        "between",
+        [
+         25,
+         30
+        ]
+       ]
+      ]
+     ],
+     "say": "If you're 60 to 75, you need a BMI of 25 to 30."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep your usual diet, activity and weight during the study",
+     "src": "Willing to maintain habitual diet, physical activity pattern",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep your usual supplements, and skip them on visit days until you leave",
+     "src": "Willing to maintain current dietary supplement use",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to have no alcohol for 24 hours before each visit",
+     "src": "Willing to abstain from alcohol consumption for 24hrs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid hard exercise for 24 hours before each visit",
+     "src": "Willing to avoid vigorous physical activity for 24hrs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use no cannabis during the study",
+     "src": "Willing to refrain from cannabis use",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use no protein supplements (like protein powder) during the study",
+     "src": "Willing to refrain from protein supplement use",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Understand the study, give consent and allow release of relevant health information",
+     "src": "Understands the study procedures, provides informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking",
+     "src": "Smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Thyroid problems",
+     "src": "Thyroid problems",
+     "test": [
+      "b58_thyroid",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a thyroid condition."
+    },
+    {
+     "kind": "cant",
+     "text": "Lactose intolerance, or an allergy, intolerance or sensitivity to the study foods",
+     "src": "Lactose intolerance and/or allergies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had heart or vessel disease, diabetes, liver or kidney disease, IBD, celiac, absorption problems, pancreatitis or gallbladder disease",
+     "src": "Previous history of cardiovascular disease, diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "b58_cvd",
+        "is",
+        "no"
+       ],
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b58_liver",
+        "map",
+        {
+         "now": false,
+         "past": false,
+         "no": true
+        }
+       ],
+       [
+        "b13_ibd_type",
+        "is",
+        "none"
+       ],
+       [
+        "pancreatitis",
+        "is",
+        "no"
+       ],
+       [
+        "b58_gallbladder",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had heart or blood vessel disease, diabetes, liver disease, IBD, pancreatitis or gallbladder problems."
+    },
+    {
+     "kind": "cant",
+     "text": "A gut disorder now, or gut surgery in the past year",
+     "src": "Presence of gastrointestinal disorder or surgeries within the past year.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to follow the study steps and safety rules",
+     "src": "Inability to comply with the experimental procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Often skipping breakfast (more than 3 days a week)",
+     "src": "Regular breakfast skipping",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On a special diet (like keto, Atkins or high protein), or strictly limiting what you eat",
+     "src": "On a special diet (e.g. ketogenic, Atkins, high protein)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble eating or swallowing",
+     "src": "Difficulties with eating or swallowing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fasting blood sugar over 5.6 mmol/L at screening",
+     "src": "Fasting blood glucose \\>5.6mmol/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure above 120/80 at screening",
+     "src": "Uncontrolled hypertension (systolic blood pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gained or lost more than 10 lb (4.5 kg) in the last 3 months",
+     "src": "Weight gain or loss of \\>10lbs in previous three months",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true,
+       "over5": false
+      }
+     ],
+     "say": "You can't take part if your weight changed by more than 10 lb in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines, herbals or supplements that could affect the results, as judged by the study doctor",
+     "src": "Consuming prescription or non-prescription drug, herbal or nutritional supplements",
+     "test": null
+    }
+   ]
+  },
+  "NCT07149064": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Nextida GC-B supplement for blood sugar in adults with or without prediabetes",
+   "summary": "Tests whether 90 days of Nextida GC-B, a supplement, changes blood sugar after meals in adults with normal blood sugar or prediabetes and a BMI of 25 to 34.9. Some people get a placebo. It uses a glucose sensor worn on the skin.",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Males and females 18 years and older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 25 to 34.9",
+     "src": "BMI of 25 to 34.9 kg/m2, inclusive",
+     "test": [
+      "bmi",
+      "between",
+      [
+       25,
+       34.99
+      ]
+     ],
+     "say": "You need a BMI of 25 to 34.9."
+    },
+    {
+     "kind": "need",
+     "text": "Women who could become pregnant need a negative pregnancy test and must use birth control (hormonal birth control for at least 3 months)",
+     "src": "Females not of child-bearing potential, defined as those",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Birth control options include hormonal methods, double barrier, an IUD, a partner's vasectomy or abstinence",
+     "src": "Individuals of child-bearing potential must have a negative baseline urine pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A1C of 6.4% or lower at screening (normal or prediabetes)",
+     "src": "Individuals with normoglycemia (HbA1c ≤5.9%) or prediabetes",
+     "test": [
+      "hba1c",
+      "<",
+      6.5
+     ],
+     "say": "You need an A1C of 6.4% or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Steady weight (changed less than 5%) in the 3 months before starting",
+     "src": "Stable body weight defined as a \\<5% change in body weight",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true
+      }
+     ],
+     "say": "You need your weight to have stayed about the same for the last 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep your usual habits (diet, activity, medicines, supplements, sleep) during the study",
+     "src": "Agrees to maintain current lifestyle habits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to fill in questionnaires and diaries, wear a glucose sensor (CGM) and come to all visits",
+     "src": "Willingness to complete questionnaires, records and diaries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Give written consent",
+     "src": "Provided voluntary, written, informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, based on your health history and lab tests",
+     "src": "Healthy as determined by medical history and laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Individuals who are pregnant, breast feeding, or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "An allergy, intolerance or diet rule that stops you eating the study product or meals",
+     "src": "Allergy, sensitivity, intolerance, or dietary restriction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Metal implants or other things that could affect a bone density (DEXA) scan",
+     "src": "Metal implants or other physical characteristics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Veins that are hard to take blood from",
+     "src": "Poor venous access as assessed by the QI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines, supplements, foods or drinks now that could affect the study product",
+     "src": "Current use of prescribed and/or over-the-counter (OTC) medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A metabolic or long-term disease that isn't stable",
+     "src": "Unstable metabolic disease or chronic diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant disease of the gut, now or in the past",
+     "src": "Current or history of any significant diseases of the gastrointestinal tract",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't stable (a steady dose of medicine for 3 months may be OK)",
+     "src": "Unstable hypertension. Treatment on a stable dose",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if your blood pressure isn't stable."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes",
+     "src": "Type I or Type II diabetes",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A significant heart or blood vessel event in the past 6 months",
+     "src": "Significant cardiovascular event in the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney or liver disease, now or in the past (the study doctor decides; past kidney stones with no symptoms for 6 months are OK)",
+     "src": "History of or current diagnosis with kidney and/or liver diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid condition, now or in the past (a steady dose of medicine for 3 months may be OK)",
+     "src": "Self-reported confirmation of current or pre-existing thyroid condition",
+     "test": [
+      "b58_thyroid",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a thyroid condition."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the past 3 months, or surgery planned during the study (minor surgery: the study doctor decides)",
+     "src": "Major surgery in the past 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer, unless it was a fully removed basal cell skin cancer, or you've been in full remission for more than 5 years",
+     "src": "Cancer, except skin basal cell carcinoma completely excised",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease, or a weak immune system",
+     "src": "Individuals with an autoimmune disease or are immune compromised",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B or hepatitis C",
+     "src": "Self-reported confirmation of a HIV-, Hepatitis B- and/or C-positive diagnosis",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood or bleeding disorder",
+     "src": "Self-reported confirmation of blood/bleeding disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Using medical cannabis products",
+     "src": "Use of medical cannabinoid products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis more than 2 times a week (occasional users must stop during the study)",
+     "src": "Chronic use of cannabinoid products",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis most days."
+    },
+    {
+     "kind": "cant",
+     "text": "Regular tobacco or nicotine use in the past 6 months (occasional users must stop during the study)",
+     "src": "Regular use of tobacco or nicotine products in the past six months",
+     "test": [
+      "b41_smoke_last",
+      "map",
+      {
+       "6to12m": true,
+       "over12m": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've regularly smoked or vaped in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day on average",
+     "src": "Alcohol intake average of \\>2 standard drinks per day",
+     "test": [
+      "b57_drinks_day",
+      "<=",
+      2
+     ],
+     "say": "You can't take part if you have more than 2 drinks a day."
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the last 12 months",
+     "src": "Alcohol or drug abuse within the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal lab results at screening that matter",
+     "src": "Clinically significant abnormal laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Giving blood in the 30 days before starting, during the study, or within 30 days after",
+     "src": "Blood donation 30 days prior to baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another research study in the 30 days before starting",
+     "src": "Participation in other clinical research studies 30 days prior",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another research study."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Individuals who are unable to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or lifestyle factor the study doctor thinks makes it unsafe or hard to finish",
+     "src": "Any other condition or lifestyle factor",
+     "test": null
+    }
+   ]
+  },
+  "NCT05123963": {
+   "groups": [
+    "t2d",
+    "obesity"
+   ],
+   "short": "Morning or afternoon interval exercise for prediabetes",
+   "summary": "Tests whether doing high-intensity interval training in the afternoon improves 24-hour blood sugar more than doing it in the morning, in adults 45 to 75 with prediabetes or insulin resistance and a BMI over 25.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Prediabetes on blood tests (fasting sugar, glucose drink test, A1C 6.0 to 6.4%), or insulin resistance",
+     "src": "HbA1c: 6.0 to 6.4%",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need prediabetes or insulin resistance, not diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Fasting blood sugar 6.1 to 6.9 mmol/L, or",
+     "src": "Fasting plasma glucose: 6.1 to 6.9 mmol/L or",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "2-hour sugar after a glucose drink of 7.8 to 11.0 mmol/L, and",
+     "src": "2-hour plasma glucose post 75g OGTT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or insulin resistance on a glucose drink test",
+     "src": "or Insulin resistant: glucose clearance rate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI over 25",
+     "src": "BMI \\> 25 kg/m2",
+     "test": [
+      "bmi",
+      ">",
+      25
+     ],
+     "say": "You need a BMI over 25."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow the study rules",
+     "src": "To be willing and able to adhere to the specifications",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Give signed consent",
+     "src": "To have signed an informed consent document",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart or blood vessel disease found on your history, exam or ECG",
+     "src": "overt cardiovascular disease as assessed by medical history",
+     "test": [
+      "all",
+      [
+       [
+        "b58_cvd",
+        "map",
+        {
+         "heart": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a heart condition."
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines that affect fat or sugar metabolism (statins, metformin or blood pressure pills are OK but must be paused before tests)",
+     "src": "Treatment with any drug known to affect lipid or carbohydrate metabolism",
+     "test": [
+      "all",
+      [
+       [
+        "insulin",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "glp1",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "b58_lipid_meds",
+        "map",
+        {
+         "other": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take insulin, a GLP-1 medicine or a non-statin cholesterol medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver or kidney disease (other than simple fatty liver or mild protein in the urine), or thyroid disease that isn't controlled",
+     "src": "presence of liver or renal disease other than uncomplicated NASH",
+     "test": [
+      "all",
+      [
+       [
+        "b58_liver",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "b58_thyroid",
+        "map",
+        {
+         "under_off": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have liver disease, are on dialysis, or your thyroid isn't under control."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe high blood pressure that isn't controlled (180/110 or higher)",
+     "src": "Uncontrolled severe hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had heart disease from blocked arteries, a fast heart rhythm problem, a long QT, or taking a medicine that lengthens QT",
+     "src": "History of ischemic heart disease, tachyarrhythmia",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "has_af",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack or have atrial fibrillation."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious gut disorder, like poor absorption, a stomach ulcer or reflux needing surgery",
+     "src": "History of serious gastrointestinal disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker",
+     "src": "Presence of a pacemaker",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false,
+       "monitor": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "A PET or CT scan in the past year",
+     "src": "Having undergone a PET study or CT scan in the past year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't pause statins for 3 months, or blood pressure pills and metformin for 7 days",
+     "src": "Any contraindication to stopping statins",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking more than 1 cigarette a day, or more than 2 alcoholic drinks a day",
+     "src": "smoking (\\>1 cigarette/day)",
+     "test": [
+      "all",
+      [
+       [
+        "smoking",
+        "map",
+        {
+         "former": true,
+         "never": true
+        }
+       ],
+       [
+        "b57_drinks_day",
+        "<=",
+        2
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have more than 2 drinks a day."
+    },
+    {
+     "kind": "cant",
+     "text": "Gave blood in the 2 months before the study",
+     "src": "No blood donation two month prior the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very high cholesterol (over 7 mmol/L) or triglycerides (over 6 mmol/L), now or in the past",
+     "src": "prior history or current fasting plasma cholesterol level",
+     "test": null
+    }
+   ]
+  },
+  "NCT03152058": {
+   "groups": [
+    "pregnancy",
+    "immune_other"
+   ],
+   "short": "Certolizumab in early pregnancy with antiphospholipid syndrome (APS)",
+   "summary": "Tests whether adding certolizumab (Cimzia) to usual heparin and low-dose aspirin improves pregnancy outcomes in women with APS and lupus anticoagulant. Everyone gets certolizumab, and results are compared with women from an earlier study.",
+   "kind": "Tests a medicine already in use for a new purpose",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant less than 8 weeks, with a healthy embryo on ultrasound",
+     "src": "Pregnant as defined by positive test for elevated ß-HCG",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": true,
+         "planning": false,
+         "no": false
+        }
+       ],
+       [
+        "b23_weeks_pregnant",
+        "<",
+        8
+       ]
+      ]
+     ],
+     "say": "You need to be less than 8 weeks pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Antiphospholipid syndrome (APS)",
+     "src": "Antiphospholipid syndrome (APS);",
+     "test": [
+      "b26_aps",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have antiphospholipid syndrome (APS)."
+    },
+    {
+     "kind": "need",
+     "text": "Lupus anticoagulant (LAC) test positive twice, over 12 weeks apart, in the last 18 months (if newly diagnosed, it can be checked in the study)",
+     "src": "Positive for LAC on two or more occasions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 40, and able to give consent",
+     "src": "Age 18-40 (+364 days) years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       40
+      ]
+     ],
+     "say": "You need to be 18 to 40."
+    },
+    {
+     "kind": "need",
+     "text": "A hematocrit (red blood cell level) over 26% at screening",
+     "src": "Laboratory hematocrit \\>26% at time of screening.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A study doctor confirms your APS and lupus anticoagulant from your records",
+     "src": "the diagnosis of APS and LAC will be confirmed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure over 140/90 at screening",
+     "src": "Hypertension (BP \\>140/90) present at screening;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant with twins or more",
+     "src": "Multifetal gestation;",
+     "test": [
+      "b23_babies",
+      "map",
+      {
+       "one": true,
+       "twins": false,
+       "more": false
+      }
+     ],
+     "say": "You can't take part if you're pregnant with more than one baby."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes from before the pregnancy",
+     "src": "Type 1 or Type 2 diabetes antedating pregnancy;",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you had diabetes before this pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Lupus (SLE) needing more than 10 mg of prednisone a day",
+     "src": "SLE patients requiring prednisone \\>10 mg/day;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count under 100,000",
+     "src": "Platelet count \\<100,000 per microliter;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 10 mg of prednisone a day for an autoimmune disorder (higher doses for immune thrombocytopenia have their own limits)",
+     "src": "Women currently taking prednisone greater than 10 mg daily",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Immune thrombocytopenia: more than 60 mg a day while tapering, or more than 20 mg a day to maintain",
+     "src": "More than 60 mg once daily in a tapering regimen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Too much protein in the urine (over 0.5 g a day)",
+     "src": "Women with urinary excretion with greater than 500 mg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood creatinine over 1.2 mg/dL",
+     "src": "Serum creatinine \\>1.2 mg/dL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had TB, or a positive TB skin test that wasn't treated",
+     "src": "History of tuberculosis or untreated positive PPD;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive TB skin test (5 mm or more) or QuantiFERON blood test",
+     "src": "Women with a tuberculin skin test induration of 5 mm or greater",
+     "test": [
+      "b16_tb_test",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a positive TB test."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B or hepatitis C",
+     "src": "Women with HIV, Hepatitis B or Hepatitis C positive status;",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Another known reason certolizumab may not be safe for you",
+     "src": "Known contraindications or relative contraindications to certolizumab:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now, like long-term hepatitis B",
+     "src": "Active infection, e.g., chronic hepatitis B",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Repeated infections (like cellulitis) or unusual (opportunistic) infections",
+     "src": "History of recurrent infection, e.g., recurrent cellulitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fungal infection like histoplasmosis, blastomycosis or valley fever in the last 2 years",
+     "src": "History of prior active/treated endemic mycoses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had heart failure",
+     "src": "History of heart failure",
+     "test": [
+      "hf_dx",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve-coating disease of the arms and legs, or Guillain-Barré syndrome",
+     "src": "History of peripheral demyelinating disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had a blood cancer",
+     "src": "History of hematologic malignancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bad reaction to certolizumab or another anti-TNF medicine before",
+     "src": "Prior adverse reaction to certolizumab",
+     "test": null
+    }
+   ]
+  },
+  "NCT07916740": {
+   "groups": [
+    "fertility",
+    "repro_other"
+   ],
+   "short": "Hair follicle cell product with PRP for early ovarian failure",
+   "summary": "A small early study of a product made from a woman's own hair follicle cells combined with her own platelet-rich plasma (PRP), placed near the ovaries with ultrasound guidance, to see if ovarian function improves in women with premature ovarian insufficiency.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A woman aged 25 to 40",
+     "src": "Women aged 25-40 years.",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "age",
+        "between",
+        [
+         25,
+         40
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be a woman aged 25 to 40."
+    },
+    {
+     "kind": "need",
+     "text": "Premature ovarian insufficiency, with fewer than 5 egg follicles on ultrasound",
+     "src": "Diagnosis of premature ovarian insufficiency (POI)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "AMH hormone level below 3 pmol/L",
+     "src": "Serum anti-Müllerian hormone (AMH) level below 3 pmol/L.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "FSH hormone level above 30 IU/L on two tests at least a month apart",
+     "src": "Serum follicle-stimulating hormone (FSH) level above 30 IU/L",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not getting other medical or fertility treatments (natural estrogen for menopause symptoms is OK)",
+     "src": "Not receiving other medical or fertility treatments",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to give consent",
+     "src": "Able and willing to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Older than 40",
+     "src": "Women older than 40 years.",
+     "test": [
+      "age",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if you're over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had an autoimmune disorder",
+     "src": "History of autoimmune disorders.",
+     "test": [
+      "all",
+      [
+       [
+        "autoimmune",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had a blood cancer",
+     "src": "History of hematopoietic cell malignancies.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that rules out fertility treatment or pregnancy, like HIV, hepatitis B or C, or breast cancer",
+     "src": "Medical conditions that would preclude infertility treatment or pregnancy",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "Body mass index (BMI) greater than 40 kg/m²",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    }
+   ]
+  },
+  "NCT07202884": {
+   "groups": [
+    "urology",
+    "obesity"
+   ],
+   "short": "Orforglipron for stress urinary incontinence in women with obesity or overweight",
+   "summary": "Tests whether orforglipron, a daily weight-loss pill, helps women with overweight or obesity who leak urine when they cough, laugh or exercise (stress urinary incontinence). Some people get a placebo (dummy pill).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 27 or higher",
+     "src": "Have a body mass index (BMI) of 27 kilograms per square meter",
+     "test": [
+      "bmi",
+      ">=",
+      27
+     ],
+     "say": "You need a BMI of 27 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with stress urinary incontinence (leaking urine when you cough, sneeze, laugh or exercise)",
+     "src": "Have a diagnosis of stress urinary incontinence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had surgery for urine leakage",
+     "src": "Have had urinary incontinence surgery",
+     "test": [
+      "b24_pelvic_surgery",
+      "map",
+      {
+       "hyst": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you've had surgery for urine leakage."
+    },
+    {
+     "kind": "cant",
+     "text": "Recent Botox injections in the bladder, or taking medicines for urine leakage now",
+     "src": "Have recently received onabotulinumtoxin A (Botox) bladder injections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gave birth in the year before screening",
+     "src": "Have given birth within one year of screening",
+     "test": [
+      "any",
+      [
+       [
+        "b24_preg_end_months",
+        ">=",
+        12
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you gave birth in the last year."
+    },
+    {
+     "kind": "cant",
+     "text": "Weight changed by more than 11 lb (5 kg) in the 90 days before screening",
+     "src": "Have had a change in body weight of more than 11 pounds",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "under3": true,
+       "over5": false
+      }
+     ],
+     "say": "You can't take part if your weight changed by more than 5 kg in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Any weight-loss medicine or remedy in the 180 days before screening",
+     "src": "Have used any anti-obesity medication or alternative weight loss remedies",
+     "test": [
+      "b59_wl_med",
+      "map",
+      {
+       "now": false,
+       "m3": false,
+       "m6": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken a weight-loss medicine or product in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Any type of diabetes",
+     "src": "Have type 1 diabetes, type 2 diabetes, or any other type of diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "t1d_dka",
+        "map",
+        {
+         "yes": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have any type of diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart or blood vessel problem in the 90 days before screening",
+     "src": "Have had a cardiovascular health condition within 90 days",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false,
+         "1-3m": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or a hospital stay for heart failure in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or planning either during the study",
+     "src": "Are pregnant, intending to be pregnant, breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    }
+   ]
+  }
+ }
+}

@@ -89,10 +89,26 @@ export function trialsFor(data, condition) {
   return data.trials.filter(t => t.groups.includes(condition));
 }
 
+// How far the person said they could travel, in km. null means no limit (or not asked yet).
+export function reachKm(data, facts) {
+  const v = facts.travel?.value;
+  return v && data.travel ? data.travel[v] ?? null : null;
+}
+
+// Trials with a recruiting site within the person's travel distance. A trial whose
+// listing has no site coordinates stays in, since we can't tell.
+export function trialsInReach(data, facts, condition) {
+  const area = data.areas.find(a => a.id === facts.area?.value);
+  const reach = reachKm(data, facts);
+  const all = trialsFor(data, condition);
+  if (reach == null || !area?.at) return all;
+  return all.filter(t => { const { km } = nearestSite(t, area.at); return km == null || km <= reach; });
+}
+
 // The unanswered question that would settle lines in the most trials that are
 // still possible. Ties go to the order in data.priority.
 export function nextQuestion(data, facts, condition, skip = []) {
-  const live = trialsFor(data, condition).filter(t => assess(t, facts).notmet === 0);
+  const live = trialsInReach(data, facts, condition).filter(t => assess(t, facts).notmet === 0);
   const score = new Map();
   for (const trial of live) {
     const touched = new Set();
@@ -118,8 +134,6 @@ export function distanceKm(a, b) {
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
-// Matches first (best fit, then most of the trial we could check, then
-// closest), and trials that are not a fit right now last.
 // The trial's nearest recruiting site to where the person lives. Older data
 // has a single trial.at instead of a site list.
 export function nearestSite(trial, at) {
@@ -132,8 +146,12 @@ export function nearestSite(trial, at) {
   return best || { site: sites[0] || null, km: null };
 }
 
+// Matches first (best fit, then most of the trial we could check, then
+// closest), and trials that are not a fit right now last. Trials that could fit
+// but are farther than the person can travel are kept apart in `far`, closest first.
 export function rank(data, facts, condition, sort = 'fit') {
   const area = data.areas.find(a => a.id === facts.area?.value);
+  const reach = reachKm(data, facts);
   const list = trialsFor(data, condition).map(trial => {
     const near = nearestSite(trial, area?.at);
     return { trial, result: assess(trial, facts), km: near.km, site: near.site };
@@ -142,7 +160,9 @@ export function rank(data, facts, condition, sort = 'fit') {
   const dist = x => (x.km == null ? Number.MAX_VALUE : x.km);
   const byFit = (a, b) => b.result.percent - a.result.percent || a.result.ask - b.result.ask || dist(a) - dist(b);
   const byDistance = (a, b) => dist(a) - dist(b) || byFit(a, b);
-  const fits = list.filter(x => x.result.fit !== 'notfit').sort(sort === 'distance' ? byDistance : byFit);
+  const tooFar = x => reach != null && x.km != null && x.km > reach;
+  const fits = list.filter(x => x.result.fit !== 'notfit' && !tooFar(x)).sort(sort === 'distance' ? byDistance : byFit);
+  const far = list.filter(x => x.result.fit !== 'notfit' && tooFar(x)).sort(byDistance);
   const notFits = list.filter(x => x.result.fit === 'notfit').sort(byFit);
-  return { fits, notFits };
+  return { fits, notFits, far };
 }

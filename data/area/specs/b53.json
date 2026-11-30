@@ -1,0 +1,5674 @@
+{
+ "batch": "b53",
+ "facts": {
+  "b53_cannabis_freq": {
+   "ask": "In the past 3 months, how often have you used cannabis (marijuana, weed) that contains THC?",
+   "type": "choice",
+   "label": "Cannabis use",
+   "options": [
+    {
+     "label": "I've never used cannabis",
+     "value": "never"
+    },
+    {
+     "label": "I have, but not in the past 3 months",
+     "value": "not_recent"
+    },
+    {
+     "label": "Less than once a week (up to 3 days a month)",
+     "value": "monthly"
+    },
+    {
+     "label": "About once a week",
+     "value": "weekly"
+    },
+    {
+     "label": "2 to 4 days a week",
+     "value": "w2to4"
+    },
+    {
+     "label": "5 days a week",
+     "value": "w5"
+    },
+    {
+     "label": "6 or 7 days a week",
+     "value": "w6to7"
+    }
+   ],
+   "help": "Count smoking, vaping, edibles, drinks and oils that contain THC, whether for fun or as medicine. Don't count products with CBD only. Think of a usual week in the past 3 months.",
+   "phrases": {
+    "topic": "how often you've used cannabis in the past 3 months",
+    "never": "you've never used cannabis",
+    "not_recent": "you haven't used cannabis in the past 3 months",
+    "monthly": "you've used cannabis less than once a week in the past 3 months",
+    "weekly": "you use cannabis about once a week",
+    "w2to4": "you use cannabis 2 to 4 days a week",
+    "w5": "you use cannabis 5 days a week",
+    "w6to7": "you use cannabis 6 or 7 days a week"
+   }
+  },
+  "b53_keto": {
+   "ask": "Do you follow a keto (ketogenic) diet, or take ketone supplements, ketone salts or MCT oil?",
+   "type": "choice",
+   "label": "Keto diet or ketone supplements",
+   "options": [
+    {
+     "label": "Yes, now",
+     "value": "now"
+    },
+    {
+     "label": "Not now, but I did in the past year",
+     "value": "past_year"
+    },
+    {
+     "label": "No, not in the past year",
+     "value": "no"
+    }
+   ],
+   "help": "A keto diet is very low in carbohydrates (sugar and starch) and high in fat. MCT oil is a supplement often added to coffee or shakes.",
+   "phrases": {
+    "topic": "whether you follow a keto diet or take ketone supplements or MCT oil",
+    "now": "you follow a keto diet or take ketone supplements or MCT oil now",
+    "past_year": "you followed a keto diet or took ketone supplements or MCT oil in the past year",
+    "no": "you haven't followed a keto diet or taken ketone supplements or MCT oil in the past year"
+   }
+  },
+  "b53_antipsychotic": {
+   "ask": "Do you take an antipsychotic medicine, like risperidone (Risperdal), olanzapine (Zyprexa), quetiapine (Seroquel), aripiprazole (Abilify), paliperidone (Invega), lurasidone (Latuda) or clozapine (Clozaril)?",
+   "type": "choice",
+   "label": "Antipsychotic medicine",
+   "options": [
+    {
+     "label": "Yes, for 4 weeks or more",
+     "value": "now_4w"
+    },
+    {
+     "label": "Yes, for less than 4 weeks",
+     "value": "now_new"
+    },
+    {
+     "label": "No, I don't take one now",
+     "value": "no"
+    }
+   ],
+   "help": "Count pills and long-acting shots, like Invega Sustenna or Abilify Maintena, and older ones like haloperidol. Count it even if you take it for sleep, mood or another reason.",
+   "phrases": {
+    "topic": "whether you take an antipsychotic medicine",
+    "now_4w": "you've taken an antipsychotic medicine for 4 weeks or more",
+    "now_new": "you started an antipsychotic medicine less than 4 weeks ago",
+    "no": "you don't take an antipsychotic medicine now"
+   }
+  }
+ },
+ "trials": {
+  "NCT07122531": {
+   "groups": [
+    "psychosis"
+   ],
+   "short": "MCT oil (a ketone supplement) with antipsychotics for first-episode psychosis",
+   "summary": "Tests whether adding MCT oil, which the body turns into ketones, to antipsychotic medicine helps young adults with a first episode of psychosis. Everyone in the study gets the MCT oil; there is no placebo.",
+   "kind": "Tests a supplement added to usual treatment",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A patient of the early psychosis (PEP) clinic in the Estrie region of Quebec",
+     "src": "Referred or self-referred to the PEP Clinic of the Estrie region",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Taking a newer (second- or third-generation) antipsychotic at the same dose for at least 4 weeks",
+     "src": "Currently receiving a second- or third-generation antipsychotic at a stable dose",
+     "test": [
+      "all",
+      [
+       [
+        "b53_antipsychotic",
+        "map",
+        {
+         "now_4w": true,
+         "now_new": null,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be taking a newer antipsychotic medicine at a steady dose for at least 4 weeks."
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and speak French or English",
+     "src": "Able to read and communicate in French or English.",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to read and speak French or English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and sign the consent form",
+     "src": "Capable of understanding and signing the informed consent form.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or having given birth in the past 6 months",
+     "src": "Pregnancy, childbirth within the past 6 months, or breastfeeding.",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": false,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b24_preg_end_months",
+          ">=",
+          6
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding, or gave birth in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Using MCT oil, ketone salts or a keto diet at any time in the past year",
+     "src": "any use of MCT oil, ketone salts, or a ketogenic diet within the past year.",
+     "test": [
+      "b53_keto",
+      "map",
+      {
+       "now": false,
+       "past_year": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've used MCT oil, ketone salts or a keto diet in the past year."
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes (type 1 or type 2)",
+     "src": "Previous diagnosis of type I or type II diabetes.",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have type 1 or type 2 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Strong suicidal thoughts that aren't under control",
+     "src": "Uncontrolled acute suicidal ideation at the time of inclusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions the study doctor thinks could get in the way",
+     "src": "Other conditions that may interfere with participation, as determined by the qualified physician.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pancreatitis (an inflamed pancreas) or liver failure",
+     "src": "Pancreatitis (inflammation of the pancreas) or liver failure.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that affects how the body handles fat, or an inherited carnitine deficiency",
+     "src": "Metabolic condition affecting fat metabolism or inherited carnitine deficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Porphyria (a rare blood condition)",
+     "src": "Porphyria.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pyruvate kinase deficiency (a rare inherited blood condition)",
+     "src": "Pyruvate kinase deficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A developmental disorder with no known cause, or a rare genetic disease",
+     "src": "Neurodevelopmental disorder of unknown etiology or rare genetic disease.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06651112": {
+   "groups": [
+    "psychosis"
+   ],
+   "short": "Brain scans when starting antipsychotics for first-episode psychosis",
+   "summary": "Uses PET and MRI brain scans to see how a first episode of psychosis, and the first 4 to 6 weeks of antipsychotic medicine, change how the brain uses energy. The medicine is part of usual care; the study adds scans and tests.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Admitted to the early psychosis (PEP) clinic in the Estrie region of Quebec",
+     "src": "Admission to the PEP clinic in Estrie",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to start an antipsychotic medicine (any kind or dose)",
+     "src": "Willingness to begin taking an AP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and speak French or English",
+     "src": "Ability to read and express themselves in French or English.",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to read and speak French or English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and sign the consent form",
+     "src": "Capable of understanding and signing consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or having given birth in the past 6 months",
+     "src": "Pregnancy, childbirth in the last 6 months, or breastfeeding.",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": false,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b24_preg_end_months",
+          ">=",
+          6
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding, or gave birth in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Metal in your body that isn't safe for MRI",
+     "src": "Presence of a metallic object in the body that is incompatible with MRI.",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you have metal in your body that isn't safe for MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking antipsychotics for over 2 weeks in a row in the past year, or over 6 weeks in total (low-dose aripiprazole or quetiapine is OK)",
+     "src": "Any use of APs for more than 2 continuous weeks in the past year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis with intellectual disability (or borderline), autism, out-of-control substance use, or psychosis caused by drugs or a medical condition",
+     "src": "The following comorbidities: psychosis + borderline or intellectual disability",
+     "test": [
+      "all",
+      [
+       [
+        "b47_intellectual",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b47_autism",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an intellectual disability or autism."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type 1 diabetes.",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Strong suicidal thoughts that aren't under control",
+     "src": "Uncontrolled acute suicidal ideation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions the study doctor thinks could get in the way",
+     "src": "Other conditions that could interfere with participation according to the judgment of the qualified physician.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06590623": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "One ketone drink and immune cells in healthy adults",
+   "summary": "Tests how a single drink of a ketone supplement changes immune cells in the blood of healthy adults. Everyone gets the ketone drink; there is no placebo.",
+   "kind": "Tests a supplement in healthy people",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 or older",
+     "src": "Over the age of 19",
+     "test": [
+      "age",
+      ">=",
+      19
+     ],
+     "say": "You need to be at least 19."
+    },
+    {
+     "kind": "need",
+     "text": "Able to fast overnight",
+     "src": "Able to fast overnight",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being a competitive endurance athlete",
+     "src": "Being a competitive endurance athlete.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Following a keto, low-calorie or fasting diet, or regularly taking ketone supplements",
+     "src": "Following a ketogenic diet, low-calorie diet, periodic fasting regimen",
+     "test": [
+      "all",
+      [
+       [
+        "b53_keto",
+        "map",
+        {
+         "now": false,
+         "past_year": true,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you follow a keto diet or regularly take ketone supplements."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to travel to and from the university",
+     "src": "Being unable to travel to and from the university",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Being pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term problem with how the body handles sugar or fat, like type 2 diabetes, chronic pancreatitis or gallbladder disease",
+     "src": "Having been diagnosed with a chronic disorder of glucose or fat metabolism",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to read or speak English",
+     "src": "Being unable to read or communicate in English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't read and speak English."
+    }
+   ]
+  },
+  "NCT07506720": {
+   "groups": [
+    "spine_back",
+    "surgery_anesthesia"
+   ],
+   "short": "In-bed cycling the day after spine surgery",
+   "summary": "Tests whether a session on an in-bed cycling machine the day after planned spine surgery helps people spend less time in bed and recover faster. Some people get usual care only.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Male or female ≥ 18 years old.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Just had planned spine surgery (decompression, fusion, or both)",
+     "src": "Postoperative #0 following elective spinal surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk on your own before surgery (no help from another person and no wheelchair)",
+     "src": "Patient able to walk independently before surgery",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk without another person's help before surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Went straight from the operating room to the ward",
+     "src": "Patient admitted directly from the operating room to the ward.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stable blood pressure, oxygen and heart rate after surgery (top blood pressure number 90 to 139, oxygen over 94%, heart rate 50 to 100)",
+     "src": "Systolic blood pressure (SBP): ≥ 90 mmHg",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cleared for surgery by an internal medicine doctor beforehand",
+     "src": "Patient approved for surgery after preoperative internal medicine evaluation.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Alert and awake",
+     "src": "Patient alert and conscious.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gave informed consent",
+     "src": "Valid informed consent obtained.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to walk before surgery",
+     "src": "Non-ambulatory preoperatively.",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": null,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you couldn't walk before surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "Body Mass Index (BMI) \\> 40 kg/m²",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "A sudden spinal cord injury from an accident or trauma",
+     "src": "Acute neurological spinal trauma.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Leg or hip problems, not caused by nerves, that would stop you pedalling (like severe arthritis, a broken hip or an amputation)",
+     "src": "Non-neurological musculoskeletal impairment of the lower limbs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart, lung, diabetes or other conditions not under control that rule out surgery or the cycling",
+     "src": "Uncontrolled comorbidities preventing surgery or intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to stay in hospital less than 2 days after surgery",
+     "src": "Expected hospital stay of less than 2 days after surgery.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems from the surgery, like new nerve damage, a tear in the spinal cord's covering, a spinal fluid leak or an unstable spine",
+     "src": "Surgery-related complications: acute neurological deficit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moved to intensive care, or unstable blood pressure or heart rate",
+     "src": "Transfer to intensive care unit or hemodynamic instability.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vital signs that stay unstable (very low or high blood pressure, low oxygen, a heart rate that's too slow or fast, or a fever)",
+     "src": "Persistent hemodynamic instability: SBP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood sugar outside the target range",
+     "src": "Capillary blood glucose outside target values",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being confused, disoriented or agitated",
+     "src": "Patient confused, disoriented, or agitated.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already seen by physiotherapy for discharge planning or intensive rehab",
+     "src": "Patient already evaluated by physiotherapy for discharge planning",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being kept in isolation",
+     "src": "Patient in isolation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already sent home from hospital",
+     "src": "Patient already discharged.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06156865": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "Brain scans and a speech program for toddlers who are late talkers",
+   "summary": "Uses MRI brain scans and play-based tests to learn how memory and language work in toddlers aged 18 to 30 months who are late to talk, and how they respond to a speech program. Toddlers who are talking on time take part for comparison.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Child and parent speak mainly English, as their first language",
+     "src": "child and parent are monolingual/native",
+     "test": [
+      "all",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child and you need to speak mainly English."
+    },
+    {
+     "kind": "need",
+     "text": "Child goes to one of the study's centres (Grandview Kids or Speech Specialists), or the family heard about the study by word of mouth or social media",
+     "src": "child is enrolled at one of the participating facilities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Child is 18 to 30 months old",
+     "src": "child is between 18 and 30 months of age",
+     "test": [
+      "age",
+      "between",
+      [
+       1.5,
+       2.5
+      ]
+     ],
+     "say": "Your child needs to be 18 to 30 months old."
+    },
+    {
+     "kind": "need",
+     "text": "Child can safely have an MRI (no metal implants in the head, not afraid of tight spaces)",
+     "src": "child does not have any contraindications to magnetic resonance imaging",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "Your child needs to be able to have an MRI scan."
+    },
+    {
+     "kind": "need",
+     "text": "Child has no vision problems that aren't corrected",
+     "src": "child does not have any uncorrected vision challenges",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Child is neither a late talker nor developing typically",
+     "src": "Child does not meet criteria for LT or typical development",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any of the usual reasons someone can't have an MRI",
+     "src": "Standard magnetic resonance imaging exclusion criteria",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "Your child can't take part if they can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Child was born before 37 weeks or after 42 weeks of pregnancy",
+     "src": "Gestational age less than 37 weeks or greater than 42 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Child is in a special education placement because of ability or behaviour",
+     "src": "Special education placement of child based on ability or behavior",
+     "test": null
+    }
+   ]
+  },
+  "NCT07791043": {
+   "groups": [
+    "liver",
+    "substance_use"
+   ],
+   "short": "Efimosfermin alfa for alcohol-related liver disease",
+   "summary": "Tests different doses of efimosfermin alfa, a new injected medicine, in adults with liver disease caused by alcohol. Some people get a placebo (a dummy treatment).",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "Participant must be 18 to 75 years of age inclusive",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be 18 to 75."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent",
+     "src": "Capable of giving signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study's tests and visit schedule",
+     "src": "Able and willing to comply with all study assessments",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Drank heavily for more than 6 months at some point in your life",
+     "src": "History of heavy alcohol consumption for greater than 6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant or breastfeeding; if you could become pregnant, using highly effective birth control",
+     "src": "A female participant is eligible to participate if they are not pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease mainly caused by something other than alcohol, like viral hepatitis, PBC, PSC, autoimmune hepatitis, a medicine or Wilson disease",
+     "src": "Other primary causes of liver disease",
+     "test": [
+      "all",
+      [
+       [
+        "b23_liver_ai",
+        "map",
+        {
+         "pbc": false,
+         "aih": false,
+         "overlap": false,
+         "psc": false,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have another liver disease, like PBC, PSC or autoimmune hepatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B, hepatitis C or HIV",
+     "src": "Co-infection with Hepatitis B virus (HBV), Hepatitis C virus (HCV), or Human immunodeficiency virus (HIV)",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "hiv",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hepatitis B, hepatitis C or HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, or type 2 diabetes that isn't under control or has caused major problems",
+     "src": "History of diabetes mellitus (DM), either",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the past 3 years (basal cell skin cancer or cervical cancer in situ is OK)",
+     "src": "History of malignancy of any organ system",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had cancer in the past 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver cancer (hepatocellular carcinoma), now or in the past",
+     "src": "Current, or history of known hepatocellular carcinoma (HCC).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the past 3 months, or planned during the study",
+     "src": "Any major surgery within 3 months prior to Screening 1 or planned during the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any condition the study doctor thinks could make the study unsafe for you",
+     "src": "Any surgical or medical condition that might jeopardize",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having had an organ transplant (a cornea transplant is OK), or being listed or considered for a liver transplant",
+     "src": "All organ transplant recipients, except for history of corneal transplants",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't well controlled",
+     "src": "Poorly controlled hypertension.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Wernicke-Korsakoff syndrome or dementia caused by alcohol",
+     "src": "Evidence of Wernicke-Korsakoff syndrome or alcohol-related dementia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took an FGF21-type medicine (including efimosfermin) in the past 6 months",
+     "src": "Prior use of a Fibroblast growth factor 21 (FGF21) analogue",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took resmetirom (Rezdiffra) in the past 3 months",
+     "src": "history of resmetirom use within 3 months prior to Day 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a study medicine for fatty liver disease (MASH) or alcohol-related liver disease",
+     "src": "Concomitant use of investigational drugs for Metabolic dysfunction-associated steatohepatitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in, or planning to join, another trial of a treatment or device",
+     "src": "Current or planned participation in any clinical trial of investigational therapies or medical devices.",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood or urine test results outside the study's limits (checked at screening)",
+     "src": "Exceeding pre-defined laboratory parameters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drug misuse in the past 12 months, or signs of it on screening tests",
+     "src": "History of drug abuse within the 12 months prior to Day 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious allergy or reaction to the study medicine or similar protein medicines",
+     "src": "History of hypersensitivity (such as anaphylaxis or hepatotoxicity)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Clear confusion from liver disease (hepatic encephalopathy, grade 2 or higher)",
+     "src": "Overt hepatic encephalopathy (West Haven grade",
+     "test": null
+    }
+   ]
+  },
+  "NCT04762368": {
+   "groups": [
+    "eye_ear"
+   ],
+   "short": "Brain stimulation with vision training for macular degeneration",
+   "summary": "Tests whether mild electrical brain stimulation (tDCS) added to computer vision training helps people with macular degeneration read better than training alone. Some people get a sham (inactive) stimulation.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age-related macular degeneration (and age 60 or older), or juvenile macular degeneration (and age 18 or older)",
+     "src": "Diagnosis of AMD (age 60+) or JMD (current age 18+).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Vision between 6/9 and 6/96 in your better eye",
+     "src": "Visual acuity (VA); between 6/9-6/96 in the better eye",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Near vision of 4.0M at 40 cm or better in your better eye, with glasses",
+     "src": "Best-corrected near visual acuity of 4.0M at 40 cm or better",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Vision has been stable for the past 3 months",
+     "src": "Stable vision in previous 3 months (patient report)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Loss of central vision",
+     "src": "Central vision loss",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dementia",
+     "src": "Diagnosed dementia.",
+     "test": [
+      "b09_dementia",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to read English fluently",
+     "src": "Not fluent in reading English (Waterloo)",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't read English well."
+    },
+    {
+     "kind": "cant",
+     "text": "Eye surgery or injections during the study, unless injections are long-term (a year or more), stopped 2+ months ago, or only in the untested eye",
+     "src": "Any ocular surgery (including anti-vegF injections) within the duration of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another eye condition that badly reduces central vision (a mild cataract is OK)",
+     "src": "Ocular pathology other than JMD or AMD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe hearing loss",
+     "src": "Severe hearing impairment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have brain stimulation",
+     "src": "Contraindications for brain stimulation",
+     "test": null
+    }
+   ]
+  },
+  "NCT04325958": {
+   "groups": [
+    "substance_use",
+    "healthy"
+   ],
+   "short": "How cannabis affects simulated driving in younger and middle-aged adults",
+   "summary": "Studies how smoking cannabis affects driving in a driving simulator, comparing people aged 19 to 25 with people aged 35 to 45, and occasional with frequent users. Some sessions use placebo (dummy) cannabis.",
+   "kind": "Tests the effects of cannabis against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 to 25, or 35 to 45",
+     "src": "19-25 or 35-45 years of age;",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        "between",
+        [
+         19,
+         25
+        ]
+       ],
+       [
+        "age",
+        "between",
+        [
+         35,
+         45
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be 19 to 25, or 35 to 45."
+    },
+    {
+     "kind": "need",
+     "text": "Smoked cannabis at least once in the past 6 months",
+     "src": "Use of smoked cannabis at least once in the past 6 months.",
+     "test": [
+      "b53_cannabis_freq",
+      "map",
+      {
+       "never": false
+      }
+     ],
+     "say": "You need to have smoked cannabis in the past 6 months."
+    },
+    {
+     "kind": "need",
+     "text": "In the past 3 months, smoked or vaped cannabis mainly for fun, either up to 1 day a week or on 6 or more days a week",
+     "src": "Use of smoked or vaped cannabis primarily for recreational purposes",
+     "test": [
+      "b53_cannabis_freq",
+      "map",
+      {
+       "never": false,
+       "monthly": true,
+       "weekly": true,
+       "w2to4": false,
+       "w5": false,
+       "w6to7": true
+      }
+     ],
+     "say": "You need to have used cannabis either up to 1 day a week or on at least 6 days a week in the past 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Had an Ontario G or G2 driver's licence (or the same from elsewhere) for at least 12 months",
+     "src": "Holds a class G or G2 Ontario driver's licence",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid alcohol for 24 hours and cannabis for 72 hours before sessions",
+     "src": "Willing to abstain from using alcohol for 24 hours and cannabis for 72 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid any drugs not prescribed to you for 48 hours before sessions",
+     "src": "Willing to abstain from all other drugs not prescribed for medical purposes",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Live in Toronto, or can stay with friends or family in Toronto after a test session",
+     "src": "Resides within Toronto (study site)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use birth control until the study ends",
+     "src": "Participant willing to use appropriate contraception",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gave written informed consent",
+     "src": "Provides written and informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis mainly as medicine, or equally as medicine and for fun",
+     "src": "Use of cannabis primarily for therapeutic purposes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes cannabis unsafe: lung disease, a bleeding disorder, cannabis allergy, or serious heart, kidney, liver or brain vessel disease",
+     "src": "Diagnosis of medical condition that contraindicates use of cannabis",
+     "test": [
+      "all",
+      [
+       [
+        "b16_lung_other",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b16_asthma",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "b18_bleeding",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have asthma, another lung disease or a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition that makes cannabis unsafe",
+     "src": "Diagnosis of psychiatric condition that contraindicates use of cannabis",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Participants of childbearing potential: Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A current or past alcohol or drug use disorder (tobacco and caffeine don't count)",
+     "src": "Meets criteria for current or lifetime alcohol or other substance use disorder",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had an alcohol or drug use disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Regularly taking medicines that affect the brain, like sedatives, sleeping pills or other mind-altering medicines",
+     "src": "Is a regular user of medications that affect brain function",
+     "test": [
+      "all",
+      [
+       [
+        "b47_benzo",
+        "map",
+        {
+         "daily": false
+        }
+       ],
+       [
+        "b53_antipsychotic",
+        "map",
+        {
+         "now_4w": false,
+         "now_new": false
+        }
+       ],
+       [
+        "b11_antidep",
+        "map",
+        {
+         "long": false,
+         "short": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you regularly take a benzodiazepine, an antidepressant or an antipsychotic."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking blood pressure medicine",
+     "src": "Use of anti-hypertensives;",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "treated": false,
+       "untreated": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take blood pressure medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "A parent, brother, sister or child with schizophrenia or another psychotic disorder",
+     "src": "First-degree relative diagnosed with schizophrenia or another psychotic disorder.",
+     "test": [
+      "b84_family_psych",
+      "map",
+      {
+       "scz": false,
+       "other_psych": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if a parent, brother, sister or child of yours has schizophrenia or another psychotic disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in an earlier CAMH driving study",
+     "src": "Participation in a past driving study at CAMH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study at the same time",
+     "src": "Participation in a clinical study concurrent with their participation in this study.",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study."
+    }
+   ]
+  },
+  "NCT06099379": {
+   "groups": [
+    "substance_use",
+    "healthy"
+   ],
+   "short": "Does CBD change the effects of THC? A dose study in adults",
+   "summary": "Tests whether different amounts of CBD change the high and other effects of THC in adults who rarely use cannabis. Each person gets THC with different amounts of CBD, including none.",
+   "kind": "Compares different doses of a medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 21 to 49",
+     "src": "Between 21 and 49 years of age, inclusively;",
+     "test": [
+      "age",
+      "between",
+      [
+       21,
+       49
+      ]
+     ],
+     "say": "You need to be 21 to 49."
+    },
+    {
+     "kind": "need",
+     "text": "Used cannabis at least once in your life, and on 3 days or fewer in the past 30 days",
+     "src": "Have used cannabis at least once in their lifetime",
+     "test": [
+      "b53_cannabis_freq",
+      "map",
+      {
+       "never": false,
+       "not_recent": true,
+       "monthly": true,
+       "weekly": null,
+       "w2to4": false,
+       "w5": false,
+       "w6to7": false
+      }
+     ],
+     "say": "You need to have used cannabis before, but on no more than 3 days in the past month."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent",
+     "src": "Be able to provide a signed informed consent;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study's procedures",
+     "src": "Willing to comply with study procedures and requirements as per protocol;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A breathing test (FEV1) result within the study's limit",
+     "src": "Have a forced expiratory volume in first second",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and speak English or French",
+     "src": "Able to communicate and understand English or French language;",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to understand and speak English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Women: can't become pregnant (past menopause or sterilized), or have negative pregnancy tests, no plan to get pregnant, and use birth control",
+     "src": "No childbearing potential, defined as",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant and not planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A disabling health condition that the study doctor thinks makes the study unsafe",
+     "src": "Any disabling medical condition, as assessed by medical history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having schizophrenia, schizoaffective disorder or bipolar disorder; or current psychosis, mania or suicidal thoughts",
+     "src": "Severe psychiatric condition (history of schizophrenia",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had schizophrenia, schizoaffective disorder or bipolar disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Another disabling, unstable or sudden mental health condition",
+     "src": "Any other disabling, unstable or acute mental condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term liver disease, or liver blood tests more than twice the normal level",
+     "src": "Known chronic liver disease or aspartate transaminase",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cirrhosis or another long-term liver disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure higher than 130/80",
+     "src": "Blood pressure higher than 130/80 mmHg;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney disorders",
+     "src": "Kidney disorders;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding disorders",
+     "src": "Bleeding disorders;",
+     "test": [
+      "b18_bleeding",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A current moderate or severe substance use disorder (nicotine doesn't count)",
+     "src": "Current moderate or severe DSM-5 substance use disorder",
+     "test": [
+      "any",
+      [
+       [
+        "b11_sud_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a substance use disorder now."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Currently pregnant, breastfeeding or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Pending legal action, or another reason you might not finish the study",
+     "src": "Pending legal action or other reason",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine in the week before sessions that could interact with cannabis",
+     "src": "Use of medication within 7 days of experimental sessions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took part in a study giving cannabis or cannabinoids in the past 30 days",
+     "src": "Participation in clinical studies or undergoing other investigational procedure involving cannabis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Resting heart rate over 100",
+     "src": "Resting heart rate over 100 beats per minute.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 29.9",
+     "src": "Current body mass index (BMI) over 29.9 kg/m2.",
+     "test": [
+      "bmi",
+      "<",
+      30
+     ],
+     "say": "You can't take part if your BMI is 30 or more."
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal ECG (heart tracing) at screening",
+     "src": "Any clinically significant electrocardiogram abnormalities",
+     "test": null
+    }
+   ]
+  },
+  "NCT05859347": {
+   "groups": [
+    "substance_use"
+   ],
+   "short": "Magnetic brain stimulation (rTMS) for cannabis use disorder",
+   "summary": "Tests whether a 4-week course of rTMS, which uses magnetic pulses on the head, is practical and well tolerated for people with cannabis use disorder, and whether it helps them use less. Two stimulation settings are compared.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Must be deemed to have capacity to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Age between 18 to 65",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be 18 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "Cannabis use disorder, confirmed by a study interview",
+     "src": "Diagnosis of cannabis use disorder according to the DSM-5",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cannabis is your main drug of concern, you use it at least 5 days a week, and you want to cut down or stop",
+     "src": "Report cannabis as the primary drug of concern",
+     "test": [
+      "all",
+      [
+       [
+        "b53_cannabis_freq",
+        "map",
+        {
+         "never": false,
+         "not_recent": false,
+         "monthly": false,
+         "weekly": false,
+         "w2to4": false,
+         "w5": true,
+         "w6to7": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to use cannabis at least 5 days a week."
+    },
+    {
+     "kind": "need",
+     "text": "A score of 12 or more on a cannabis use questionnaire (CUDIT-R)",
+     "src": "CUDIT-R score ≥12",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A score of 7 or more on a readiness-to-change scale",
+     "src": "Marijuana Contemplation Ladder ≥7",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A urine test positive for cannabis above the study's level",
+     "src": "Cannabis positive urine drug screen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mental health medicines unchanged for 14 days before joining",
+     "src": "On a stable regimen of their psychotropic medications for 14 days before enrolment.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or planning a pregnancy during the study",
+     "src": "Pregnant or intending to be pregnant during the study",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Bipolar disorder, a schizophrenia-spectrum disorder, or another mental health condition too unstable for the trial",
+     "src": "Diagnosis of bipolar disorder, schizophrenia spectrum disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have bipolar disorder, schizophrenia or schizoaffective disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A moderate or worse substance use disorder other than cannabis or nicotine, or one that is your main concern",
+     "src": "Substance use disorder other than cannabis or nicotine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active seizure disorder, or a serious head injury seen on a brain scan",
+     "src": "Known active seizure disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable medical illness",
+     "src": "Unstable medical illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart pacemaker, an implant in the head, or metal in the skull",
+     "src": "Presence of cardiac pacemaker, intracranial implant, or metal in the cranium",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than 2 mg of lorazepam (or the same amount of another benzodiazepine), or any anti-seizure medicine",
+     "src": "mg lorazepam (or a benzodiazepine at an equivalent dose)",
+     "test": [
+      "b48_anticonvulsant",
+      "map",
+      {
+       "now": false,
+       "stopped": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take an anti-seizure medicine, for any reason."
+    }
+   ]
+  },
+  "NCT05337033": {
+   "groups": [
+    "headache",
+    "child_health"
+   ],
+   "short": "CBD-rich cannabis extract for chronic migraine in teens",
+   "summary": "Tests how well teens aged 14 to 17 with chronic migraine tolerate a cannabis extract high in CBD, with the dose slowly raised over 4 months. Everyone gets the extract; there is no placebo.",
+   "kind": "Tests a new medicine; everyone gets it",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 14 to 17",
+     "src": "Adolescents aged between 14-17 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       14,
+       17
+      ]
+     ],
+     "say": "You need to be 14 to 17."
+    },
+    {
+     "kind": "need",
+     "text": "Chronic migraine: headaches on 15 or more days a month for over 3 months, with migraine on at least 8 of those days",
+     "src": "Diagnosed with Chronic Migraine according to ICHD-3",
+     "test": [
+      "b62_migraine",
+      "map",
+      {
+       "chronic": true,
+       "episodic": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have chronic migraine (headaches on 15 or more days a month)."
+    },
+    {
+     "kind": "need",
+     "text": "Tried at least 2 treatments that didn't work or caused side effects (like amitriptyline, magnesium, gabapentin, topiramate or non-drug therapies)",
+     "src": "Failed at least two treatment options",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If periods have started, a negative pregnancy test at screening",
+     "src": "Females who have reached menarche should have a negative pregnancy test",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to work with psychology and physiotherapy during the trial",
+     "src": "Must be willing to engage with psychology and physiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A personal or health issue the study doctor thinks would get in the way",
+     "src": "As per the investigator judgement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Headaches after a concussion, or new daily persistent headache",
+     "src": "Participants with a history of post-concussion headache",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medication overuse headache",
+     "src": "Participants with a diagnosis of medication overuse headache",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart, kidney or liver disease",
+     "src": "Participants with cardiac, renal or hepatic disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Complex regional pain syndrome type II",
+     "src": "Participants with complex regional pain syndrome-II",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An abnormal ECG (heart tracing) at the start",
+     "src": "Participants with abnormal ECG findings at baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking opioids, antipsychotics, mania medicines, barbiturates, benzodiazepines, muscle relaxants, sedatives or tramadol",
+     "src": "Participants who are on the following medications: opioids",
+     "test": [
+      "all",
+      [
+       [
+        "b60_opioid",
+        "map",
+        {
+         "daily_long": false,
+         "daily_short": false
+        }
+       ],
+       [
+        "b53_antipsychotic",
+        "map",
+        {
+         "now_4w": false,
+         "now_new": false
+        }
+       ],
+       [
+        "b47_benzo",
+        "map",
+        {
+         "daily": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take opioids, antipsychotics or benzodiazepines."
+    },
+    {
+     "kind": "cant",
+     "text": "Developmental delay or conditions like autism, cerebral palsy or intellectual disability",
+     "src": "Participants with developmental delay or impairments including autism",
+     "test": [
+      "all",
+      [
+       [
+        "b47_autism",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b47_intellectual",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have autism or an intellectual disability."
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia or a psychotic disorder, in you or your family",
+     "src": "Participants with a personal or family history of schizophrenia",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "b84_family_psych",
+        "map",
+        {
+         "scz": false,
+         "other_psych": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you or a close family member has schizophrenia or another psychotic disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or planning a pregnancy during the study or for 3 months after",
+     "src": "Participants who are pregnant or breast/chest-feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't commit to birth control, and to no recreational cannabis or driving, during the study",
+     "src": "Participants who cannot commit to using contraception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to cannabinoids, palm oil or coconut oil",
+     "src": "Participants with known allergy to cannabinoids",
+     "test": null
+    }
+   ]
+  },
+  "NCT06261489": {
+   "groups": [
+    "ms",
+    "urology"
+   ],
+   "short": "THC or CBD oil for thinking and bladder symptoms in MS",
+   "summary": "Compares THC oil with CBD oil, taken for 15 weeks, to see how each affects thinking and bladder symptoms in adults with multiple sclerosis. People are assigned one oil by chance.",
+   "kind": "Compares two treatments",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 26 to 59",
+     "src": "Age between 26 and 59 years inclusive.",
+     "test": [
+      "age",
+      "between",
+      [
+       26,
+       59
+      ]
+     ],
+     "say": "You need to be 26 to 59."
+    },
+    {
+     "kind": "need",
+     "text": "Confirmed multiple sclerosis (any type)",
+     "src": "Confirmed diagnosis of Multiple Sclerosis as per McDonald criteria",
+     "test": [
+      "b09_ms_type",
+      "map",
+      {
+       "rrms": true,
+       "spms": true,
+       "ppms": true,
+       "early": false
+      }
+     ],
+     "say": "You need to have a confirmed diagnosis of MS."
+    },
+    {
+     "kind": "need",
+     "text": "Bladder symptoms from MS (a score of 7 or more on a bladder symptom questionnaire)",
+     "src": "Symptoms of neurogenic lower urinary tract dysfunction (NLUTD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take a bladder medicine, on the same one for at least 4 weeks",
+     "src": "If already on a medication for NLUTD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use birth control if you're sexually active and could have a child",
+     "src": "Sexually active men and women of child-bearing potential",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gave written informed consent",
+     "src": "Written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Schizophrenia, bipolar disorder or another major mental illness",
+     "src": "Major psychiatric disorder such as schizophrenia or bipolar disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have schizophrenia or bipolar disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Another brain condition that affects thinking, like dementia or a traumatic brain injury",
+     "src": "Major neurological disorder which could affect cognition",
+     "test": [
+      "all",
+      [
+       [
+        "b09_dementia",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder",
+     "src": "Seizure disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an antipsychotic medicine",
+     "src": "Use of antipsychotic medication",
+     "test": [
+      "b53_antipsychotic",
+      "map",
+      {
+       "now_4w": false,
+       "now_new": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take an antipsychotic medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking benzodiazepines other than only at bedtime",
+     "src": "Use of benzodiazepines other than exclusively at night/bedtime",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An MS relapse in the past 90 days",
+     "src": "Experienced a MS relapse in the last ninety (90) days.",
+     "test": [
+      "b65_ms_relapse_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had an MS relapse in the past 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis or cannabis-based medicine more than 3 times a week",
+     "src": "Current use of cannabis or CBM greater than 3x/week.",
+     "test": [
+      "b53_cannabis_freq",
+      "map",
+      {
+       "never": true,
+       "not_recent": true,
+       "monthly": true,
+       "weekly": true,
+       "w5": false,
+       "w6to7": false
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than 3 times a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis less than 3 times a week and not willing to stop during the study",
+     "src": "Currently using cannabis/CBM less than 3x/week and being unwilling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vision worse than 20/70 using both eyes",
+     "src": "Visual acuity (binocular) worse than 20/70",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arm or hand disability that would get in the way of the thinking tests",
+     "src": "Significant upper extremity disability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A catheter that stays in your bladder, or surgery that reroutes your urine",
+     "src": "Indwelling catheter use/urinary diversion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or Breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT05704582": {
+   "groups": [
+    "psychosis",
+    "substance_use"
+   ],
+   "short": "Avatar therapy to cut cannabis use in people with psychosis",
+   "summary": "Compares avatar therapy, where a person talks with a computer character, with supportive counselling for cutting down cannabis use in people with schizophrenia, schizoaffective disorder or bipolar disorder with psychosis. People are assigned one by chance.",
+   "kind": "Compares two support programs",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, with cannabis use disorder (4 or more signs)",
+     "src": "Males or females over 18 years of age who meet the DSM-5 criteria for CUD",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "b53_cannabis_freq",
+        "map",
+        {
+         "never": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older and use cannabis."
+    },
+    {
+     "kind": "need",
+     "text": "Schizophrenia, schizoaffective disorder, or bipolar disorder with psychotic symptoms",
+     "src": "Patients will meet the DSM-5 criteria for schizophrenia",
+     "test": [
+      "any",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": true,
+         "no": false
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to have schizophrenia, schizoaffective disorder or bipolar disorder with psychosis."
+    },
+    {
+     "kind": "cant",
+     "text": "A current substance use disorder for a drug other than cannabis",
+     "src": "Current SUD for a substance other than cannabis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting medicine or therapy for cannabis use disorder now",
+     "src": "Ongoing pharmacological or psychological treatment for CUD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Going through detox for cannabis withdrawal now",
+     "src": "Ongoing detoxification for cannabis withdrawal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A neurological (brain or nerve) disorder",
+     "src": "Presence of neurological disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe, unstable physical illness",
+     "src": "Presence of a severe and unstable physical illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Inability to provide consent.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07105449": {
+   "groups": [
+    "substance_use",
+    "healthy"
+   ],
+   "short": "How people dose high-strength THC vape concentrates",
+   "summary": "Studies whether people who vape cannabis take less when the THC strength goes up, using 30%, 60% and 90% THC concentrates. Each person tries all three strengths in random order.",
+   "kind": "Compares different strengths of cannabis",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 to 55",
+     "src": "Age 19-55 years.",
+     "test": [
+      "age",
+      "between",
+      [
+       19,
+       55
+      ]
+     ],
+     "say": "You need to be 19 to 55."
+    },
+    {
+     "kind": "need",
+     "text": "Used cannabis 1 to 4 times a week in the past 3 months, have vaped 90% THC concentrates more than 3 times, and are willing to in the study",
+     "src": "Frequency of primary exposure to cannabis 1-4 occasions per week",
+     "test": [
+      "all",
+      [
+       [
+        "b53_cannabis_freq",
+        "map",
+        {
+         "never": false,
+         "not_recent": false,
+         "monthly": false,
+         "weekly": true,
+         "w2to4": true,
+         "w5": false,
+         "w6to7": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have used cannabis 1 to 4 times a week in the past 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid cannabis for 48 hours and alcohol for 12 hours before visits",
+     "src": "Refrain from cannabis for 48 hours and from alcohol for 12 hours before visits.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree not to drive for 24 hours after each visit",
+     "src": "Agree not to drive a car for 24 hours after each visit.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid recreational drugs for at least 48 hours before each visit",
+     "src": "Abstain from recreational drugs for at least 48 hours prior to each visit.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid any drugs you don't medically need",
+     "src": "Abstain from any drugs not medically required.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you have high blood pressure, it's well controlled",
+     "src": "Well-controlled blood pressure for participants with hypertension.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant/breastfeeding (women of childbearing potential",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart rhythm problems, heart failure, or heart disease from narrowed arteries",
+     "src": "Evidence of cardiac arrhythmias/failure, ischaemic heart disease.",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure or have had a heart attack."
+    },
+    {
+     "kind": "cant",
+     "text": "Recent open-heart or open-chest surgery, or cataract surgery",
+     "src": "Recent open heart/open chest surgery or cataract surgery.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Psychosis or bipolar disorder (ever), a close relative with psychosis, depression, anxiety or suicide attempt in the past year, or current addiction",
+     "src": "Evidence from Structured Clinical Interview for DSM-5",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false
+        }
+       ],
+       [
+        "b84_family_psych",
+        "map",
+        {
+         "scz": false,
+         "other_psych": false
+        }
+       ],
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had schizophrenia or bipolar disorder, are depressed now, or a close relative has a psychotic disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A neurological illness, like stroke, epilepsy or a traumatic brain injury",
+     "src": "Evidence of neurological illness (e.g., stroke, epilepsy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney or liver problems (from what you report or blood tests)",
+     "src": "Renal or hepatic abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung disease, including asthma",
+     "src": "Respiratory diseases, including asthma and physician-diagnosed lung disease.",
+     "test": [
+      "all",
+      [
+       [
+        "b16_asthma",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ],
+       [
+        "b16_lung_other",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have asthma or another lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a prescribed medicine that contains THC or CBD (like Sativex or Epidiolex)",
+     "src": "Taking prescribed medications that contain either THC or cannabidiol (CBD).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study in the past 3 months",
+     "src": "Participation in another clinical or non-therapeutic study in the last three months.",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study now or were in the past 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding disorders",
+     "src": "Bleeding disorders.",
+     "test": [
+      "b18_bleeding",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    }
+   ]
+  },
+  "NCT03909477": {
+   "groups": [
+    "lung_other",
+    "substance_use",
+    "healthy"
+   ],
+   "short": "Lung MRI scans over 3 years in people who smoke cannabis",
+   "summary": "Follows people who smoke, or used to smoke, cannabis for 3 years, using a special lung MRI with xenon gas, breathing tests and CT scans to see how cannabis smoking affects the lungs. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Understands the study and is willing to sign up",
+     "src": "Patient understands study procedures and is willing to participate",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gave written informed consent",
+     "src": "Provision of written, informed consent prior to any study specific procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 85",
+     "src": "Males and females aged 18-85",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       85
+      ]
+     ],
+     "say": "You need to be 18 to 85."
+    },
+    {
+     "kind": "need",
+     "text": "Smoke cannabis now or did in the past (for medical or recreational use), with or without tobacco",
+     "src": "Current or former cannabis smoker",
+     "test": [
+      "b53_cannabis_freq",
+      "map",
+      {
+       "never": false
+      }
+     ],
+     "say": "You need to smoke cannabis now or have smoked it before."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do breathing tests that give steady results",
+     "src": "Participant is able to perform reproducible pulmonary function testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to hold your breath for 16 seconds",
+     "src": "Participant is able to perform a breathhold for 16s",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breathing test: FEV1 over 25% of expected",
+     "src": "FEV1 \\> 25% predicted",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breathing test: FVC over 25% of expected and over half a litre",
+     "src": "Forced Vital Capacity (FVC) \\> 25% predicted",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent, or to read and understand written material, in the study doctor's opinion",
+     "src": "Participant is, in the opinion of the investigator, mentally or legally incapacitated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being medically unstable",
+     "src": "Participant is medically unstable in the opinion of the Principal Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Oxygen level under 90% at rest while lying down, without extra oxygen",
+     "src": "Participant has a daytime room air oxygen saturation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do breathing tests",
+     "src": "Participant is unable to perform spirometry or plethysmography maneuvers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Patient is pregnant at time of enrolment",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A physical or mental condition that would stop you having an MRI, like severe claustrophobia",
+     "src": "patient suffers from any physical, psychological or other condition(s)",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if something stops you having an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "An implanted device or metal in your body that can't be removed, like a pacemaker, nerve stimulator, insulin pump, aneurysm clips or metal fragments",
+     "src": "Patient has implanted mechanically, electrically or magnetically activated device",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you have metal or an implant in your body that isn't safe for MRI."
+    }
+   ]
+  },
+  "NCT05371548": {
+   "groups": [
+    "coronary",
+    "heart_surgery",
+    "surgery_anesthesia"
+   ],
+   "short": "Smart About Meds: a medication app after leaving hospital",
+   "summary": "Tests whether a medication app (Smart About Meds) with pharmacist follow-up helps people take their medicines correctly after leaving hospital, and cuts emergency visits and readmissions. Some people get usual care only.",
+   "kind": "Tests an app with pharmacist support",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Covered by Quebec health insurance (RAMQ)",
+     "src": "Covered by provincial (RAMQ) health insurance plan",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Covered by the Quebec public drug insurance plan (RAMQ)",
+     "src": "Covered by provincial (RAMQ) prescription drug insurance plan",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Own a smartphone or tablet with internet",
+     "src": "Owns a smartphone or tablet with internet connection",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a smartphone or tablet with internet."
+    },
+    {
+     "kind": "need",
+     "text": "At least one medicine prescribed when you leave hospital",
+     "src": "At least one medication prescribed at discharge",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speak and read English or French",
+     "src": "Speak and read English or French",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be able to speak and read English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18+",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Being discharged to a rehab centre or long-term care",
+     "src": "Discharged to rehabilitation center or to long-term care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being moved to a hospital unit that isn't part of the study",
+     "src": "Transferred to a non-study unit",
+     "test": null
+    }
+   ]
+  },
+  "NCT07034794": {
+   "groups": [
+    "dementia",
+    "healthy"
+   ],
+   "short": "Krill oil supplement (Lysoveta) for memory in healthy adults 50 to 75",
+   "summary": "Tests whether Lysoveta, a krill oil supplement, improves memory in healthy adults aged 50 to 75 who feel their memory has slipped. Some people get a placebo (a dummy capsule).",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 to 75",
+     "src": "Males and females between 50 and 75 years, inclusive",
+     "test": [
+      "age",
+      "between",
+      [
+       50,
+       75
+      ]
+     ],
+     "say": "You need to be 50 to 75."
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: a negative pregnancy test and an approved birth control method (hormonal birth control for at least 3 months)",
+     "src": "Females not of child-bearing potential, defined as",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Memory problems you've noticed yourself (a score of 6 or more on a memory questionnaire)",
+     "src": "Self-reported memory problems as assessed by a combined score",
+     "test": [
+      "all",
+      [
+       [
+        "b45_cog_status",
+        "map",
+        {
+         "normal": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have noticed problems with your memory."
+    },
+    {
+     "kind": "need",
+     "text": "Agree to avoid moderate or hard exercise for 12 hours before clinic visits",
+     "src": "Agrees to avoid moderate-vigorous exercise 12 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree to avoid caffeine, anti-inflammatory painkillers (NSAIDs) and alcohol for 24 hours before clinic visits",
+     "src": "Agrees to avoid high sources of caffeine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree to avoid older allergy medicines (like Benadryl) for 48 hours before clinic visits",
+     "src": "Agrees to avoid first generation anti-allergy medication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree to keep your usual diet, activity, medicines, supplements and sleep during the study",
+     "src": "Agrees to maintain current lifestyle habits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agree not to travel across time zones within a week of clinic visits",
+     "src": "Agrees to avoid travelling between two or more time zones",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to fill in questionnaires and diaries and come to all visits",
+     "src": "Willingness to complete questionnaires, records and diaries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gave written informed consent",
+     "src": "Provided voluntary, written, informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, based on your medical history and lab tests",
+     "src": "Healthy as determined by medical history and laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Individuals who are pregnant, breast feeding, or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or intolerance to the study product's ingredients, including seafood or shellfish",
+     "src": "Allergy, sensitivity, or intolerance preventing consumption",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Dementia or other significant memory problems (a score under 24 on a memory test)",
+     "src": "Dementia or other significant cognitive impairment",
+     "test": [
+      "b45_cog_status",
+      "map",
+      {
+       "normal": true,
+       "scd": true,
+       "mild": false,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A brain or mental health condition that could interfere, like schizophrenia, bipolar disorder, PTSD, brain injury, insomnia, depression or epilepsy",
+     "src": "Self-reported confirmation of any significant neuropsychological condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Eating 2 or more servings of fatty fish a week",
+     "src": "Regularly consumes two or more servings of fatty fish per week",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Colour blindness or colour weakness",
+     "src": "Self-reported color blindness/weakness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A job with overnight shifts",
+     "src": "Current employment that calls for overnight shiftwork",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Confusion linked to menopause",
+     "src": "Postmenopausal confusion, as assessed by the QI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable metabolic or long-term disease",
+     "src": "Unstable metabolic disease or chronic diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant stomach or bowel disease, now or in the past",
+     "src": "Current or history of any significant diseases of the gastrointestinal tract",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't stable (steady treatment for 3+ months may be OK)",
+     "src": "Unstable hypertension.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type I diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes treated with insulin (steady other medicines for 3+ months and A1C under 8% may be OK)",
+     "src": "Type II diabetes if on insulin treatment.",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "no": true,
+         "type1": true
+        }
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 2 diabetes and use insulin."
+    },
+    {
+     "kind": "cant",
+     "text": "A significant heart or blood vessel event in the past 6 months",
+     "src": "Significant cardiovascular event in the past 6 months",
+     "test": [
+      "mi_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you've had a heart attack in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney or liver disease, now or in the past (kidney stones with no symptoms for 6 months are OK)",
+     "src": "History of or current diagnosis with kidney and/or liver diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid condition, now or in the past (steady treatment for 3+ months may be OK)",
+     "src": "Self-reported confirmation of current or pre-existing thyroid condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the past 3 months, or surgery planned during the study",
+     "src": "Major surgery in the past 3 months or individuals who have planned surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer (fully removed basal cell skin cancer, or cancer in remission for more than 5 years, is OK)",
+     "src": "Cancer, except skin basal cell carcinoma completely excised",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease or a weak immune system",
+     "src": "Individuals with an autoimmune disease or are immune compromised",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B or hepatitis C",
+     "src": "Self-reported confirmation of a HIV-, Hepatitis B- and/or C-positive diagnosis",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV, hepatitis B or hepatitis C."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood or bleeding disorder",
+     "src": "Self-reported confirmation of blood/bleeding disorders",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Using medical cannabis products",
+     "src": "Use of medical cannabinoid products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis products more than 2 times a week (occasional users must stop during the study)",
+     "src": "Chronic use of cannabinoid products",
+     "test": [
+      "b53_cannabis_freq",
+      "map",
+      {
+       "never": true,
+       "not_recent": true,
+       "monthly": true,
+       "weekly": true,
+       "w5": false,
+       "w6to7": false
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than 2 times a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Using tobacco or nicotine on and off in the past month",
+     "src": "Irregular use of tobacco or nicotine products in the past one month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day on average",
+     "src": "Alcohol intake average of",
+     "test": [
+      "b57_drinks_day",
+      "<=",
+      2
+     ],
+     "say": "You can't take part if you have more than 2 drinks a day on average."
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the past 12 months",
+     "src": "Alcohol or drug abuse within the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines, supplements, foods or drinks that could affect the study product",
+     "src": "Current use of prescribed and/or over-the-counter (OTC) medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Abnormal lab test results at screening",
+     "src": "Clinically significant abnormal laboratory results at screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Giving blood in the 30 days before, during, or within 30 days after the study",
+     "src": "Blood donation 30 days prior to baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another research study in the past 30 days",
+     "src": "Participation in other clinical research studies 30 days prior to baseline",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Individuals who are unable to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or habit the study doctor thinks could affect the study or put you at risk",
+     "src": "Any other condition or lifestyle factor",
+     "test": null
+    }
+   ]
+  },
+  "NCT07087730": {
+   "groups": [
+    "mental_other"
+   ],
+   "short": "Online training for therapists to improve their patients' results",
+   "summary": "Tests whether an online training program that helps therapists notice and repair strains in the therapist-patient relationship improves mental health for their adult patients. Therapists are assigned by chance to different training groups.",
+   "kind": "Tests a training program for therapists",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Therapists only: licensed therapists in North America who treat adults one-on-one and can take 3 new study patients for 6 online sessions",
+     "src": "Therapist participants: The investigators will recruit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patients: adults in Canada or the U.S. who have had fewer than 3 sessions with a study therapist and can attend 6 sessions in 6 months",
+     "src": "Patient Participants: Adults",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be an adult."
+    },
+    {
+     "kind": "cant",
+     "text": "Therapists only: their employer won't approve the study, or they've done this group's training since 2017",
+     "src": "Therapist participants: The investigators will exclude",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Patients: psychosis or dementia that would make therapy hard, therapy with someone else too, high suicide risk, or the therapist thinks it could harm",
+     "src": "Patient participants: The investigators will exclude",
+     "test": null
+    }
+   ]
+  },
+  "NCT06534047": {
+   "groups": [
+    "substance_use",
+    "mental_other"
+   ],
+   "short": "rTMS or usual treatment to quit smoking for people with mental illness",
+   "summary": "Compares rTMS, which uses magnetic pulses on the head, with usual quit-smoking treatment like the nicotine patch, for people with a mental health or substance use condition who smoke. People are assigned one by chance.",
+   "kind": "Compares a device treatment with usual care",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Able to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 70",
+     "src": "Age 18-70.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       70
+      ]
+     ],
+     "say": "You need to be 18 to 70."
+    },
+    {
+     "kind": "need",
+     "text": "Smoke tobacco cigarettes every day",
+     "src": "Self-reported daily tobacco cigarette consumption.",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "former": false,
+       "never": false
+      }
+     ],
+     "say": "You need to smoke cigarettes every day."
+    },
+    {
+     "kind": "need",
+     "text": "A mental health or substance use condition, like depression, bipolar disorder, anxiety, schizophrenia, PTSD, OCD or alcohol use disorder",
+     "src": "Meet DSM-5 criteria for a psychiatric disorder",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Interested in rTMS or nicotine replacement therapy to quit",
+     "src": "Interested in using either Repetitive Transcranial Magnetic Stimulation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Plan to quit smoking within the next 30 days",
+     "src": "Intending on quitting smoking within the next 30 days.",
+     "test": [
+      "b48_quit_30d",
+      "is",
+      "yes"
+     ],
+     "say": "You need to plan to quit smoking in the next 30 days."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason rTMS isn't safe for you (checked with a safety screen)",
+     "src": "Contraindication to rTMS according to the TMS Adult Safety Screen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An implant in the head (like aneurysm clips) or other metal in or near the head that can't be removed (the mouth doesn't count)",
+     "src": "Have any intracranial implant (e.g., aneurysm clips)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or planning a pregnancy during the study",
+     "src": "Pregnant or intending to be pregnant during the study.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A seizure disorder, a seizure from a brain lesion, repeated seizures from drugs or withdrawal, or any seizure in the past 6 months",
+     "src": "A history of a primary seizure disorder",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a seizure disorder or had a recent seizure."
+    },
+    {
+     "kind": "cant",
+     "text": "A growth or lesion taking up space in the brain",
+     "src": "Space occupying intracranial lesion.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A skin condition over large areas that rules out the nicotine patch",
+     "src": "Any generalized skin disorders precluding the use of the nicotine patch.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the nicotine patch",
+     "src": "Any known hypersensitivity or allergies to the nicotine patch.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Life-threatening heart rhythm problems, or severe or worsening angina",
+     "src": "Any known life-threatening arrhythmias",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or stroke in the past 2 weeks",
+     "src": "Within two weeks of experiencing a myocardial infarction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using nicotine replacement (like the patch or gum) now or in the past 2 weeks",
+     "src": "Currently using or has used nicotine replacement therapy within the past two weeks.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A terminal illness",
+     "src": "Diagnosed with a terminal illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Vaping nicotine regularly and not willing to stop during the study",
+     "src": "Current regular use of e-cigarettes",
+     "test": [
+      "b48_vape",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you vape nicotine regularly and won't stop during the study."
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable medical, mental health or substance use condition that raises safety concerns",
+     "src": "Acutely unstable medical, psychiatric, or substance use disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had rTMS before to quit smoking",
+     "src": "Previous treatment with rTMS for smoking cessation",
+     "test": [
+      "b47_rtms",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had rTMS to quit smoking before."
+    },
+    {
+     "kind": "cant",
+     "text": "Used nicotine replacement therapy in the past month",
+     "src": "Treatment with nicotine replacement therapy anytime within the last 1 month",
+     "test": null
+    }
+   ]
+  },
+  "NCT06695910": {
+   "groups": [
+    "neuro_other",
+    "healthy"
+   ],
+   "short": "Omega-3 supplement (MAG-EPA) for brain fog",
+   "summary": "Tests whether MAG-EPA, an omega-3 supplement made from fish oil, eases brain fog (trouble focusing, remembering or thinking clearly) in adults aged 19 to 55. Some people get a placebo (a dummy capsule).",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 to 55",
+     "src": "Participant between 19 and 55 years of age.",
+     "test": [
+      "age",
+      "between",
+      [
+       19,
+       55
+      ]
+     ],
+     "say": "You need to be 19 to 55."
+    },
+    {
+     "kind": "need",
+     "text": "Mental tiredness, memory slips, trouble focusing, confusion or slower thinking for at least 28 days",
+     "src": "Participant who reports having mental fatigue",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A high enough score on the brain fog questionnaires",
+     "src": "Participant who obtains a mean score on the BFS screening questionnaires",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Available for the whole study and willing to take part",
+     "src": "Available for the entire duration of the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand and follow the study's instructions",
+     "src": "Absence of intellectual problems likely to limit the validity of consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No trouble swallowing tablets or capsules",
+     "src": "Participant having no difficulty in swallowing tablets",
+     "test": [
+      "b89_swallow",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to swallow pills or capsules."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or intolerance to fish or fish oil",
+     "src": "Known allergy or intolerance to fish",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Took omega-3 supplements in the past 30 days",
+     "src": "Participant who has used omega-3 supplements in the 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding woman as declared by the latter.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Dependence on drugs or alcohol (like more than 3 drinks a day)",
+     "src": "Presence of dependence on drugs of abuse or alcohol",
+     "test": [
+      "all",
+      [
+       [
+        "any",
+        [
+         [
+          "b11_sud_months",
+          ">=",
+          3
+         ],
+         [
+          "team"
+         ]
+        ]
+       ],
+       [
+        "any",
+        [
+         [
+          "b57_drinks_day",
+          "<=",
+          2
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an alcohol or drug dependence."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study and getting a study product or research treatment",
+     "src": "Participant included in another clinical study",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT04078334": {
+   "groups": [
+    "rehab"
+   ],
+   "short": "Personalized exercise during a hospital stay for adults 65 and older",
+   "summary": "Tests whether a personalized exercise program during a hospital stay helps adults aged 65 and older keep their strength and independence. Some people get usual care only.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 or older",
+     "src": "be aged 65 and over,",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be at least 65."
+    },
+    {
+     "kind": "need",
+     "text": "Planned to go home after the hospital stay",
+     "src": "planned discharge to home",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Aware of your own health and abilities (good self-insight)",
+     "src": "Presence of self-criticism",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No medical reason to avoid physical activity",
+     "src": "No PA contraindication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speak and understand French or English",
+     "src": "ability to speak and understand French and/or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to speak and understand French or English."
+    }
+   ]
+  },
+  "NCT07897253": {
+   "groups": [
+    "repro_other",
+    "pregnancy"
+   ],
+   "short": "Scar massage and exercise rehab after a C-section",
+   "summary": "Compares two physiotherapy programs, including scar massage and exercise, for people with pain or discomfort around their C-section scar within 6 months of giving birth. People are assigned one by chance.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had at least one C-section",
+     "src": "Have had 1 or more cesarean births.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your most recent C-section was in the past 6 months",
+     "src": "Have had a cesarean birth, and within the past 6 months.",
+     "test": [
+      "b24_preg_end_months",
+      "<",
+      6
+     ],
+     "say": "Your C-section needs to have been in the past 6 months."
+    },
+    {
+     "kind": "need",
+     "text": "At least 5 weeks since giving birth, with a fully healed incision",
+     "src": "Minimum 5-weeks postpartum",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No wound problems while healing (like the wound opening, fluid build-up or infection)",
+     "src": "No history of wound complications during initial healing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scar pain or uncomfortable feelings that started after surgery, at least 3 out of 10 at worst in the past month",
+     "src": "Presence of pain or unpleasant sensations associated with the cesarean scar",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No scar therapy since your most recent C-section",
+     "src": "No previous or current scar therapy following the most current cesarean birth.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer, ever",
+     "src": "History of cancer.",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection",
+     "src": "Presence of an active infection.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regularly taking pain medicine for scar pain",
+     "src": "Regular use of analgesic medication specifically for cesarean scar-related pain.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, getting fertility treatment, or planning a pregnancy during the study",
+     "src": "Currently pregnant, actively undergoing fertility treatment",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Radiation treatment to the belly area, ever",
+     "src": "History of radiation therapy to the abdominal area.",
+     "test": [
+      "b01_pelvic_rt",
+      "map",
+      {
+       "abdomen": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had radiation to your belly."
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue disorder that affects healing, like Ehlers-Danlos syndrome",
+     "src": "Known connective tissue disorders affecting tissue healing",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes or another hormone condition that isn't under control",
+     "src": "Uncontrolled diabetes or other endocrine disorders.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve condition that affects feeling, like peripheral neuropathy or a brain or spinal cord disorder",
+     "src": "Neurological conditions affecting sensation",
+     "test": [
+      "b69_neuropathy",
+      "map",
+      {
+       "mild": false,
+       "moderate": false,
+       "severe": false
+      }
+     ],
+     "say": "You can't take part if you have nerve damage that affects feeling."
+    }
+   ]
+  },
+  "NCT03862417": {
+   "groups": [
+    "spine_back"
+   ],
+   "short": "Schroth exercises for degenerative scoliosis in adults over 50",
+   "summary": "Tests whether scoliosis-specific Schroth exercises ease pain and improve daily function in adults over 50 with degenerative scoliosis. Some people get no exercise program, for comparison.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Over 50, with degenerative scoliosis and pain above 2 out of 10",
+     "src": "Adults over 50 years old with degenerative scoliosis",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        50
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be over 50."
+    },
+    {
+     "kind": "need",
+     "text": "A spine curve of 15 to 45 degrees",
+     "src": "curves 15°-45°",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A curve over 50 degrees (a candidate for surgery)",
+     "src": "Curves over 50° are surgical candidates",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cortisone or numbing injection in the past 3 months",
+     "src": "Patients who have had cortisone or anesthetic injections within the last 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery",
+     "src": "surgery or presenting contra-indications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't exercise, like a fracture, cancer, severe heart or blood vessel disease, or thin bones (osteopenia)",
+     "src": "contra-indications to exercises (fractures, cancer",
+     "test": [
+      "b60_osteoporosis",
+      "map",
+      {
+       "meds": false,
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have osteoporosis."
+    }
+   ]
+  },
+  "NCT07912307": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Brain chemical (BDNF) response to exercise in women and men",
+   "summary": "Studies whether BDNF, a brain-health chemical in the blood, rises differently in women and men after one bout of exercise. Healthy adults aged 18 to 35 do an exercise session with blood tests.",
+   "kind": "Tests how the body responds to exercise",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 35",
+     "src": "Between the ages of 18 and 35",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       35
+      ]
+     ],
+     "say": "You need to be 18 to 35."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes",
+     "src": "presence of type 2 diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": false,
+       "type1": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 2 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having low blood sugar (hypoglycemia)",
+     "src": "history of hypoglycaemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Concussion with symptoms that lasted",
+     "src": "history of concussion(s) with persistent symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major depression now",
+     "src": "presence of major depressive disorder",
+     "test": [
+      "b11_mdd",
+      "map",
+      {
+       "current": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have major depression now."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, stroke or other heart or blood vessel event that needed a hospital stay",
+     "src": "history of cardiovascular events requiring hospitalization",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack."
+    },
+    {
+     "kind": "cant",
+     "text": "Lung disease, like asthma",
+     "src": "presence of respiratory disease (e.g. asthma)",
+     "test": [
+      "all",
+      [
+       [
+        "b16_asthma",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ],
+       [
+        "b16_lung_other",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have asthma or another lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "An injury that stops you doing aerobic exercise",
+     "src": "pre-existing injuries that prevent aerobic exercise participation.",
+     "test": null
+    }
+   ]
+  },
+  "NCT07829237": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Pre-exercise drinks and fuel use in active women and men",
+   "summary": "Tests whether a carbohydrate drink, a protein drink or a flavoured drink with no calories before 90 minutes of cycling changes how active women and men burn fuel. Each person tries all three drinks.",
+   "kind": "Tests different drinks against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "At least 150 minutes of moderate or hard exercise a week",
+     "src": "Participating in ≥150 minutes of moderate-to-vigorous physical activity per week",
+     "test": [
+      "b58_exercise_min",
+      ">=",
+      150
+     ],
+     "say": "You need to get at least 150 minutes of moderate or hard exercise a week."
+    },
+    {
+     "kind": "need",
+     "text": "Good fitness or better on a VO2 peak test (over 35 for women, over 39 for men)",
+     "src": "based on American College of Sports Medicine normative values",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 18 to 27",
+     "src": "Body mass index (BMI) between 18 and 27",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18,
+       27
+      ]
+     ],
+     "say": "Your BMI needs to be 18 to 27."
+    },
+    {
+     "kind": "need",
+     "text": "3 to 5 planned exercise sessions a week",
+     "src": "Participating in 3-5 structured exercise sessions per week",
+     "test": [
+      "b58_exercise_times",
+      "map",
+      {
+       "none": false,
+       "one": false
+      }
+     ],
+     "say": "You need to do 3 to 5 planned exercise sessions a week."
+    },
+    {
+     "kind": "need",
+     "text": "Stable weight (within 2 kg for at least 6 months)",
+     "src": "Weight stable, defined as within ±2 kg",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Non-smoker",
+     "src": "Non-smoker",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You need to be a non-smoker."
+    },
+    {
+     "kind": "need",
+     "text": "Women: regular monthly periods",
+     "src": "Females must be eumenorrheic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "PCOS or endometriosis",
+     "src": "Polycystic ovarian syndrome (PCOS) or endometriosis",
+     "test": [
+      "all",
+      [
+       [
+        "b27_pcos",
+        "is",
+        "no"
+       ],
+       [
+        "b22_endometriosis",
+        "map",
+        {
+         "confirmed": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have PCOS or endometriosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking birth control pills now or in the past 3 months",
+     "src": "Current use of oral contraceptives",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed heart, blood vessel or metabolic disease",
+     "src": "Diagnosed cardiovascular or metabolic disease",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Hormone problems with the testes or ovaries (hypergonadism or hypogonadism)",
+     "src": "Hypergonadism or hypogonadism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicine for blood sugar or cholesterol",
+     "src": "Use of medications for management of blood glucose or lipid metabolism",
+     "test": [
+      "all",
+      [
+       [
+        "b58_lipid_meds",
+        "map",
+        {
+         "statin": false,
+         "other": false,
+         "stopped": true,
+         "no": true
+        }
+       ],
+       [
+        "b57_noninsulin",
+        "map",
+        {
+         "metformin": false,
+         "other": false,
+         "stopped": true,
+         "no": true
+        }
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "recent": true,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take medicine for blood sugar or cholesterol."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or having given birth in the past 12 months",
+     "src": "Pregnant or \\<12 months postpartum",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": true,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b24_preg_end_months",
+          ">=",
+          12
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant or gave birth in the past 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding now or in the past 3 months",
+     "src": "Lactating or breastfeeding within 3 months",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Being through menopause",
+     "src": "Menopausal Recreational tobacco",
+     "test": [
+      "b01_menopause",
+      "map",
+      {
+       "post": false
+      }
+     ],
+     "say": "You can't take part if you've gone through menopause."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking tobacco",
+     "src": "Recreational tobacco smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the exercise tests, or follow the diet and activity rules before tests",
+     "src": "Inability to complete the study exercise protocols",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that affect metabolism, like steroids or anti-inflammatory painkillers (NSAIDs)",
+     "src": "Use of medications that may affect substrate metabolism",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Following a low-carb diet, like keto or Atkins",
+     "src": "Currently following a low-carbohydrate diet",
+     "test": null
+    }
+   ]
+  },
+  "NCT07063732": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Ketone drink, high altitude and brain blood flow during exercise",
+   "summary": "Tests how a ketone supplement drink changes breathing and blood flow to the brain during hard exercise at low and high altitude. Only members of a research expedition to the Barcroft station in California can join.",
+   "kind": "Tests a supplement in healthy people",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A member of the research expedition team going to the Barcroft Research Station in California",
+     "src": "Must be a member of the research expedition team",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 30",
+     "src": "BMI \\> 30",
+     "test": [
+      "bmi",
+      "<=",
+      30
+     ],
+     "say": "You can't take part if your BMI is over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking any prescribed medicine (birth control pills are OK)",
+     "src": "No prescribed medications (oral contraceptives excluded)",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take prescription medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having smoked",
+     "src": "History of smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've ever smoked."
+    },
+    {
+     "kind": "cant",
+     "text": "Following a keto diet or taking ketone supplements now",
+     "src": "Currently following a ketogenic diet or consuming exogenous ketogenic supplements",
+     "test": [
+      "b53_keto",
+      "map",
+      {
+       "now": false,
+       "past_year": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you follow a keto diet or take ketone supplements."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart, lung, blood vessel or kidney disease, now or in the past",
+     "src": "History of heart, lung, blood vessel, or kidney disease",
+     "test": [
+      "all",
+      [
+       [
+        "b16_lung_other",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "hf_dx",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure or a long-term lung disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Currently pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT07285031": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Antihistamines and lung blood flow after exercise",
+   "summary": "Tests how blocking histamine with antihistamine pills changes blood flow in the lungs' blood vessels after exercise in healthy adults aged 19 to 39. On one visit people get a placebo (a dummy pill).",
+   "kind": "Tests a medicine against a placebo in healthy people",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 19 to 39",
+     "src": "Age: 19 - 39.",
+     "test": [
+      "age",
+      "between",
+      [
+       19,
+       39
+      ]
+     ],
+     "say": "You need to be 19 to 39."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to visit the lab 3 times",
+     "src": "Willing to visit the lab on 3 separate occasions.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed heart condition",
+     "src": "Previously diagnosed heart condition,",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed lung condition, including asthma",
+     "src": "Previously diagnosed lung condition (including asthma),",
+     "test": [
+      "all",
+      [
+       [
+        "b16_asthma",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ],
+       [
+        "b16_lung_other",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have asthma or another lung condition."
+    },
+    {
+     "kind": "cant",
+     "text": "A diagnosed metabolic condition, like diabetes",
+     "src": "Previously diagnosed metabolic condition,",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking or vaping cigarettes, e-cigarettes or cannabis now or in the past 3 months",
+     "src": "Currently smokers (cigarettes, electronic cigarettes, cannabis)",
+     "test": [
+      "all",
+      [
+       [
+        "b41_smoke_last",
+        "map",
+        {
+         "now": false,
+         "6to12m": true,
+         "over12m": true,
+         "never": true
+        }
+       ],
+       [
+        "b53_cannabis_freq",
+        "map",
+        {
+         "never": true,
+         "not_recent": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've smoked or vaped in the past 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Resting blood pressure over 140/90",
+     "src": "Resting blood pressure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart ultrasound pictures that aren't clear enough",
+     "src": "Unable to obtain appropriate quality ultrasound images of the heart.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No small backward leak at the tricuspid heart valve at rest, which the study needs to measure",
+     "src": "Individuals without tricuspid regurgitation at rest",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or trying to become pregnant",
+     "src": "Pregnant or trying to become pregnant,",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or trying to get pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding,",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking antihistamines every day",
+     "src": "Chronically take antihistamines (i.e. daily),",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bad reaction to antihistamines in the past",
+     "src": "History of adverse reactions to antihistamines,",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Never having taken an antihistamine",
+     "src": "Never taken antihistamines previously,",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking any medicine now, including birth control pills",
+     "src": "Currently taking any medications (including oral contraceptives).",
+     "test": null
+    }
+   ]
+  },
+  "NCT06807541": {
+   "groups": [
+    "osteoarthritis"
+   ],
+   "short": "Group exercise classes for balance in knee osteoarthritis",
+   "summary": "Tests whether 12 weeks of twice-weekly exercise classes, in person or at home, improve balance in people with knee osteoarthritis. Everyone takes the classes.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Osteoarthritis on the inner side of the knee, diagnosed by a doctor or meeting standard criteria",
+     "src": "Medial compartment knee osteoarthritis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pass a safety questionnaire for starting exercise (the Get Active Questionnaire)",
+     "src": "Pass the Get Active Questionnaire",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe knee injury, knee surgery or a knee injection in the past 6 months",
+     "src": "severe knee trauma, knee surgery, or intraarticular knee joint injections",
+     "test": [
+      "all",
+      [
+       [
+        "b38_steroid_inj",
+        ">=",
+        6
+       ],
+       [
+        "b38_gel_prp_inj",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a knee injection in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Active swelling inside the joint (synovitis)",
+     "src": "active synovitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain, nerve, hormone or inner-ear condition that affects balance, like Parkinson's, Alzheimer's, nerve damage or diabetes",
+     "src": "concurrent neurological",
+     "test": [
+      "all",
+      [
+       [
+        "b09_parkinsons",
+        "map",
+        {
+         "pd": false
+        }
+       ],
+       [
+        "b09_dementia",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Parkinson's disease or dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term disease that makes exercise classes risky, like heart failure, past stroke or COPD",
+     "src": "chronic disease that may put them at risk",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Vision problems that aren't corrected and affect balance",
+     "src": "uncorrected visual impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory arthritis, like rheumatoid arthritis, ankylosing spondylitis, psoriatic arthritis or reactive arthritis",
+     "src": "an inflammatory rheumatic disease",
+     "test": [
+      "b36_arthritis_type",
+      "map",
+      {
+       "ra": false,
+       "psa": false,
+       "axspa": false,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you have rheumatoid arthritis, psoriatic arthritis or ankylosing spondylitis."
+    }
+   ]
+  },
+  "NCT06316778": {
+   "groups": [
+    "neuromuscular",
+    "urology"
+   ],
+   "short": "Pelvic floor training for bladder leaks in women with myotonic dystrophy",
+   "summary": "Tests whether a pelvic floor muscle training program reduces urine leakage in women with myotonic dystrophy type 1. Everyone does the training.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Myotonic dystrophy type 1 (DM1), adult type, confirmed by a doctor",
+     "src": "confirmed medical diagnosis of myotonic dystrophy type 1",
+     "test": [
+      "b65_muscle_dx",
+      "map",
+      {
+       "dm1_later": true,
+       "dm1_cong": false,
+       "dm1_child": false,
+       "dmd": false,
+       "xlmtm": false,
+       "other": false
+      }
+     ],
+     "say": "You need to have adult-type myotonic dystrophy type 1."
+    },
+    {
+     "kind": "need",
+     "text": "Urine leaks when coughing or straining, with sudden urges, or both",
+     "src": "symptoms of stress, urge or mixed urinary incontinence",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "able to give a free and informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, a vaginal birth in the past year, or planning a pregnancy in the next 6 months",
+     "src": "being pregnant, have given birth by vaginal delivery",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": true,
+         "planning": false,
+         "no": true
+        }
+       ],
+       [
+        "any",
+        [
+         [
+          "b24_preg_end_months",
+          ">=",
+          12
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant, planning a pregnancy, or gave birth in the past year."
+    },
+    {
+     "kind": "cant",
+     "text": "Urine left in the bladder after peeing (150 mL or more)",
+     "src": "present post-void residual urine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions that could affect bladder leakage or its treatment",
+     "src": "have medical conditions that may have an impact",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bowel leakage at least once a week, or a significant prolapse (bulging past the vaginal opening)",
+     "src": "present fecal incontinence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past pelvic floor physiotherapy, or surgery on the perineum",
+     "src": "have already received physiotherapy treatments in pelvic floor rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A defibrillator, pacemaker or bladder stimulator",
+     "src": "have a defibrillator, pacemaker or bladder stimulator",
+     "test": [
+      "b10_implant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a defibrillator, pacemaker or bladder stimulator."
+    }
+   ]
+  },
+  "NCT03055871": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "Building family activity habits for preschoolers aged 3 to 5",
+   "summary": "Tests whether helping parents build physical activity habits makes their 3- to 5-year-old children more active over 6 months, compared with education alone or education plus planning. Families are assigned by chance.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A parent and a child aged 3 to 5, living in greater Victoria, BC, where the child gets less than 60 minutes of active play a day",
+     "src": "Participants will be at least one parent with at least one child between the ages of 3 and 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Child already gets 60 minutes or more of moderate to vigorous activity a day",
+     "src": "If child is meeting the current physical activity guidelines",
+     "test": null
+    }
+   ]
+  },
+  "NCT03145688": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "Building family activity habits for children aged 6 to 12",
+   "summary": "Tests whether helping parents build physical activity habits makes their 6- to 12-year-old children more active over 6 months, compared with education alone or education plus planning. Families are assigned by chance.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A parent with a child aged 6 to 12",
+     "src": "parents with children between the ages of 6 and 12 years",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Family says it isn't very physically active",
+     "src": "self-report low family physical activity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Child doesn't meet Canada's physical activity guidelines",
+     "src": "target child is not meeting Canada's Physical Activity guidelines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not safe to be physically active, based on a readiness questionnaire (PAR-Q)",
+     "src": "participant is unsafe to participate in physical activity",
+     "test": null
+    }
+   ]
+  },
+  "NCT06098716": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "Online family program to boost activity for children aged 6 to 12",
+   "summary": "Tests whether adding identity-building and self-management skills to healthy-living education helps families with inactive children aged 6 to 12 become closer and more active. Families are assigned by chance to one of three programs.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A parent with a child aged 6 to 12",
+     "src": "Participants will be at least one parent with at least one child between the ages of 6 and 12 years.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Family lives in Canada, and the child gets less than 60 minutes of moderate to vigorous activity a day",
+     "src": "Families (parents and/or guardians and children) residing in Canada.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Child already gets 60 minutes or more of moderate to vigorous activity a day",
+     "src": "If child is meeting the current physical activity guidelines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not passing a physical activity readiness questionnaire (PAR-Q), or a child outside ages 6 to 12",
+     "src": "If the participant does not pass the Physical Activity Readiness Questionnaire",
+     "test": null
+    }
+   ]
+  },
+  "NCT07446231": {
+   "groups": [
+    "rehab",
+    "healthy"
+   ],
+   "short": "Online program to boost physical activity after retirement",
+   "summary": "Tests whether an online and app-based program focused on habits, identity and self-management raises physical activity over 12 months in recently retired adults aged 60 to 70 who aren't very active. People are assigned by chance to different versions.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 to 70",
+     "src": "Adults aged 60-70 years",
+     "test": [
+      "age",
+      "between",
+      [
+       60,
+       70
+      ]
+     ],
+     "say": "You need to be 60 to 70."
+    },
+    {
+     "kind": "need",
+     "text": "Retired from work in the past 1.5 to 2 years",
+     "src": "Recently retired (within the past 1.5 to 2 years)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Internet access by computer or smartphone",
+     "src": "Access to the internet via computer or smartphone",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need internet access by computer or smartphone."
+    },
+    {
+     "kind": "need",
+     "text": "Able to do moderate to vigorous activity on your own",
+     "src": "Able to engage in moderate-to-vigorous physical activity (MVPA) independently",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Less than 150 minutes of moderate to vigorous activity a week (checked by questionnaire and an activity tracker)",
+     "src": "Participating in less than 150 minutes of MVPA per week",
+     "test": [
+      "b58_exercise_min",
+      "<",
+      150
+     ],
+     "say": "You need to get less than 150 minutes of moderate or hard exercise a week."
+    },
+    {
+     "kind": "cant",
+     "text": "150 minutes or more of moderate to vigorous activity a week",
+     "src": "Participation in 150 minutes or more of MVPA per week",
+     "test": [
+      "b58_exercise_min",
+      "<",
+      150
+     ],
+     "say": "You can't take part if you get 150 minutes or more of moderate or hard exercise a week."
+    }
+   ]
+  },
+  "NCT06978803": {
+   "groups": [
+    "psychosis",
+    "healthy"
+   ],
+   "short": "Brain waves during conversation in early schizophrenia",
+   "summary": "Records brain activity (EEG) in pairs of people while they talk and interact, to understand communication and social difficulties in people within 5 years of a schizophrenia diagnosis. Healthy people also take part. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Speak English or French",
+     "src": "English or French-speaking participants",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to speak English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 60",
+     "src": "Ages 18-60 years.",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       60
+      ]
+     ],
+     "say": "You need to be 18 to 60."
+    },
+    {
+     "kind": "need",
+     "text": "Patients only: schizophrenia or schizoaffective disorder, diagnosed by your psychiatrist",
+     "src": "Patients meeting the operational criteria for schizophrenia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patients only: illness started less than 5 years ago (counting from when antipsychotic treatment began)",
+     "src": "Patients with less than 5 years of illness onset",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug addiction as your main diagnosis (substance use alongside psychosis is OK)",
+     "src": "Participants should not have a primary diagnosis of Alcohol or Drug abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical condition that could explain psychotic symptoms",
+     "src": "Participants should not have a severe medical disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain or nerve condition, past or present, that affects speech",
+     "src": "Participants should not have a past or current history of a primary neurological disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IQ below 70, or autism or another pervasive developmental disorder",
+     "src": "Participants with IQ below 70",
+     "test": [
+      "all",
+      [
+       [
+        "b47_intellectual",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "b47_autism",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have an intellectual disability or autism."
+    }
+   ]
+  },
+  "NCT07472985": {
+   "groups": [
+    "spinal_cord"
+   ],
+   "short": "Early in-bed cycling after a traumatic spinal cord injury",
+   "summary": "Tests whether starting in-bed leg cycling early, within days of surgery for a traumatic spinal cord injury, is safe and practical. Everyone gets the early cycling.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, with a spinal cord injury from trauma that didn't pierce the body",
+     "src": "adults 18 years or older with non-penetrating traumatic SCI",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "b10_sci_traumatic",
+        "map",
+        {
+         "trauma": true,
+         "other": false
+        }
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older with a spinal cord injury from an accident or fall."
+    },
+    {
+     "kind": "need",
+     "text": "Injury grade AIS A, B or C (no movement, or weak movement, below the injury)",
+     "src": "SCI severity AIS grade A",
+     "test": [
+      "b09_sci_ais",
+      "map",
+      {
+       "A": true,
+       "B": true,
+       "C": true,
+       "D": false,
+       "E": false
+      }
+     ],
+     "say": "Your injury needs to be AIS grade A, B or C."
+    },
+    {
+     "kind": "need",
+     "text": "Injury level between the top of the neck and L2, with spine surgery within 48 hours of the injury",
+     "src": "NLI between C0 and L2",
+     "test": [
+      "all",
+      [
+       [
+        "sci_level",
+        "map",
+        {
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have a spinal cord injury between the neck and L2."
+    },
+    {
+     "kind": "cant",
+     "text": "On a breathing machine through a tube",
+     "src": "intubated and mechanically ventilated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Conditions that make cycling unsafe or impossible",
+     "src": "conditions interfering with patient safety",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A BMI outside the study's limit of 40 (to avoid an unsafe leg position while cycling)",
+     "src": "body mass index 40 kg/m2 or less",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe traumatic brain injury",
+     "src": "moderate or severe traumatic brain injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable blood pressure or heart rate",
+     "src": "hemodynamic instability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pelvis or leg injury with limits on weight-bearing or movement",
+     "src": "pelvic or lower extremity",
+     "test": null
+    }
+   ]
+  },
+  "NCT06367244": {
+   "groups": [
+    "transplant",
+    "liver",
+    "ckd"
+   ],
+   "short": "Online wellness and exercise program before a kidney or liver transplant",
+   "summary": "Tests a virtual wellness program with exercise, stress management and sleep support for adults being assessed for, or waiting for, a kidney or liver transplant. Everyone gets the program.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Being assessed for, or on the waiting list for, a kidney or liver transplant",
+     "src": "In evaluation or listed (active or temporarily inactive)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent and understand study information in English",
+     "src": "Able to provide written informed consent and understand study information in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to understand English."
+    },
+    {
+     "kind": "need",
+     "text": "Cleared to exercise by a clinical exercise physiologist",
+     "src": "Approval to exercise from Canadian Society for Exercise Physiology",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An internet-connected device",
+     "src": "Have access to an internet connected device",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a device with internet."
+    },
+    {
+     "kind": "cant",
+     "text": "Not cleared by your doctor to take part",
+     "src": "Not cleared for participation in the TWP by attending physician",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to give consent",
+     "src": "Unable to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that makes the program unsafe or impractical, like confusion from liver disease that doesn't respond to treatment",
+     "src": "Clinical condition that makes the intervention unsafe or infeasible",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A home setting that isn't safe for online exercise",
+     "src": "Unsafe environment for virtual participation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent bleeding from swollen veins in the gullet or stomach, and can't take beta-blocker medicine to prevent it",
+     "src": "Recent variceal bleeding and cannot tolerate prophylaxis",
+     "test": null
+    }
+   ]
+  },
+  "NCT06287840": {
+   "groups": [
+    "t1d",
+    "child_health",
+    "healthy"
+   ],
+   "short": "Bone growth in children with and without type 1 diabetes",
+   "summary": "Follows bone growth through puberty in children aged 10 to 12 with type 1 diabetes and in children without diabetes, using bone scans and muscle and activity tests. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Girls aged 10 to 11, or boys aged 11 to 12 (both groups)",
+     "src": "Females: 10-11 years old.",
+     "test": [
+      "any",
+      [
+       [
+        "all",
+        [
+         [
+          "sex",
+          "is",
+          "female"
+         ],
+         [
+          "age",
+          "between",
+          [
+           10,
+           11
+          ]
+         ]
+        ]
+       ],
+       [
+        "all",
+        [
+         [
+          "sex",
+          "is",
+          "male"
+         ],
+         [
+          "age",
+          "between",
+          [
+           11,
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "Your child needs to be a girl aged 10 to 11 or a boy aged 11 to 12."
+    },
+    {
+     "kind": "need",
+     "text": "Type 1 diabetes group only: diagnosed at least 6 months ago",
+     "src": "Diagnosed with type-1 diabetes for at least 6 months.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parent can give consent, and the child agrees to take part",
+     "src": "Capacity to give informed consent (patient and parent/guardian).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes group: medicines or other illnesses that affect bones or growth, like kidney or celiac disease, overactive thyroid or early puberty",
+     "src": "Consuming any medications or have additional illnesses associated with bone health",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already had the teen growth spurt",
+     "src": "Have gone through adolescent growth spurt at study entry.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Comparison group: an illness or medicine that affects bone health or growth",
+     "src": "Have an illness or are taking medications influencing bone health",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Comparison group: a bone broken in a minor fall, or a broken bone in the spine",
+     "src": "Evidence of pathologic low trauma or vertebral fracture(s).",
+     "test": null
+    }
+   ]
+  },
+  "NCT05258292": {
+   "groups": [
+    "t1d"
+   ],
+   "short": "Blood sugar changes across the menstrual cycle in women with type 1 diabetes",
+   "summary": "Uses data from glucose sensors and insulin pumps to study how blood sugar and insulin needs change across the menstrual cycle in women with type 1 diabetes. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Women aged 18 to 50 living in Canada",
+     "src": "Females aged 18 to 50 living in Canada.",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         50
+        ]
+       ],
+       [
+        "sex",
+        "is",
+        "female"
+       ]
+      ]
+     ],
+     "say": "You need to be a woman aged 18 to 50."
+    },
+    {
+     "kind": "need",
+     "text": "Type 1 diabetes or LADA, diagnosed at least a year ago",
+     "src": "Clinical diagnosis of type 1 diabetes or latent autoimmune diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": true,
+         "no": false
+        }
+       ],
+       [
+        "b56_diabetes_years",
+        ">=",
+        1
+       ]
+      ]
+     ],
+     "say": "You need to have had type 1 diabetes for at least a year."
+    },
+    {
+     "kind": "need",
+     "text": "Using an insulin pump, daily injections or automated insulin delivery for at least 3 months",
+     "src": "Using insulin pump therapy, multiple daily injections",
+     "test": [
+      "insulin",
+      "map",
+      {
+       "recent": false,
+       "no": false
+      }
+     ],
+     "say": "You need to use insulin."
+    },
+    {
+     "kind": "need",
+     "text": "Using a continuous glucose monitor (CGM)",
+     "src": "Using a continuous glucose monitoring (CGM) system.",
+     "test": [
+      "b57_cgm",
+      "map",
+      {
+       "dexcom": true,
+       "libre": true,
+       "other": true,
+       "no": false
+      }
+     ],
+     "say": "You need to use a continuous glucose monitor (CGM)."
+    },
+    {
+     "kind": "need",
+     "text": "At least one period in the past 40 days",
+     "src": "Having at least one menses in the last 40 days.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to share CGM (and pump) data during the study",
+     "src": "Accepting to share CGM data with the research team",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A smartphone or tablet to track your periods",
+     "src": "Having a smartphone or tablet to follow menstrual cycles.",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a smartphone or tablet."
+    },
+    {
+     "kind": "need",
+     "text": "Stable weight (less than 5% change in the past 3 months)",
+     "src": "Stable weight (less than 5% variation in the last 3 months).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hormonal birth control that stops periods (like Depo-Provera, a hormonal IUD or extended-cycle pills)",
+     "src": "Using a hormonal contraception method that eliminates menses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using regular (human) insulin, like Entuzity U500, Novolin ge Toronto or Humulin R",
+     "src": "Using regular insulin (Entuzity U500",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious kidney disease (eGFR under 30, or on or planned for dialysis), or nerve damage like uncontrolled gastroparesis",
+     "src": "Clinically significant nephropathy",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 30 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, other sudden heart event or heart surgery in the past 6 months",
+     "src": "acute macrovascular event (e.g., acute coronary syndrome or cardiac surgery)",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Planned changes to your insulin, CGM, pump or AID system during the study",
+     "src": "Anticipated therapeutic change",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to start, stop or change birth control",
+     "src": "Anticipated change in contraception method",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing more than 1 g of acetaminophen (Tylenol) every 6 hours",
+     "src": "Anticipated need to use acetaminophen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or trying to get pregnant",
+     "src": "Pregnancy (ongoing or current attempt to become pregnant)",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or trying to get pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Thyroid disease that isn't under control (TSH in range and steady treatment for 6 weeks are needed)",
+     "src": "Uncontrolled thyroid disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe low blood sugar in the 2 weeks before screening",
+     "src": "Severe hypoglycemic episode within two weeks of screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay for very high blood sugar in the past 3 months",
+     "src": "Severe hyperglycemic episodes requiring hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking steroid medicine (low steady doses, inhaled steroids and adrenal replacement like Cortef are OK)",
+     "src": "Current use of glucocorticoid medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that slow stomach emptying (like Ozempic or Victoza) or diabetes pills, unless at a steady dose for 3 months with no planned change",
+     "src": "Agents affecting gastric emptying",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an SGLT2 pill, unless at a steady dose for 3 months with no planned change and with ketone testing",
+     "src": "Current use of SGLT-2 inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness that could get in the way",
+     "src": "Other serious medical illnesses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning a big change in exercise or diet during the study",
+     "src": "Anticipation of a significant change in exercise or diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned scans, like repeated MRIs, that would stop you wearing a CGM for more than 10 days",
+     "src": "Anticipated radiologic examination incompatible with CGM wear",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to complete the study, in the study doctor's opinion",
+     "src": "In the opinion of the investigator, a participant who is unable or unwilling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A change in thyroid pill (levothyroxine) dose in the past 6 weeks",
+     "src": "If taking medication for hypothyroidism, no change of dose",
+     "test": null
+    }
+   ]
+  }
+ }
+}

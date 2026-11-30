@@ -1,0 +1,5477 @@
+{
+ "batch": "b56",
+ "facts": {
+  "b56_diabetes_years": {
+   "ask": "How long ago were you diagnosed with diabetes?",
+   "type": "range",
+   "label": "Years with diabetes",
+   "options": [
+    {
+     "label": "Less than 1 year ago",
+     "lo": 0,
+     "hi": 0.99
+    },
+    {
+     "label": "1 to 4 years ago",
+     "lo": 1,
+     "hi": 4.99
+    },
+    {
+     "label": "5 to 9 years ago",
+     "lo": 5,
+     "hi": 9.99
+    },
+    {
+     "label": "10 or more years ago",
+     "lo": 10,
+     "hi": 120
+    }
+   ],
+   "help": "Count from when a doctor first told you that you have diabetes.",
+   "phrases": {
+    "topic": "how long you've had diabetes",
+    "v": {
+     "0": "you've had diabetes for less than a year",
+     "1": "you've had diabetes for 1 to 4 years",
+     "5": "you've had diabetes for 5 to 9 years",
+     "10": "you've had diabetes for 10 years or more"
+    }
+   }
+  },
+  "b56_aid": {
+   "ask": "Do you use an automated insulin delivery system? That's an insulin pump that adjusts your insulin by itself using your glucose sensor (CGM).",
+   "type": "choice",
+   "label": "Automated insulin delivery",
+   "options": [
+    {
+     "label": "Yes, for 3 months or more",
+     "value": "long"
+    },
+    {
+     "label": "Yes, for less than 3 months",
+     "value": "new"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Examples are t:slim X2 with Control-IQ, Omnipod 5, MiniMed 780G and CamAPS FX. A pump that doesn't adjust itself, or insulin shots, count as No.",
+   "phrases": {
+    "topic": "whether you use an automated insulin delivery system",
+    "long": "you've used an automated insulin delivery system for at least 3 months",
+    "new": "you've used an automated insulin delivery system for less than 3 months",
+    "no": "you don't use an automated insulin delivery system"
+   }
+  },
+  "b56_severe_low_months": {
+   "ask": "When did you last have a low blood sugar so bad that you had a seizure, passed out, or had to go to the emergency department?",
+   "type": "range",
+   "label": "Last severe low",
+   "options": [
+    {
+     "label": "Never",
+     "lo": 999,
+     "hi": 999
+    },
+    {
+     "label": "More than a year ago",
+     "lo": 12.01,
+     "hi": 998
+    },
+    {
+     "label": "6 to 12 months ago",
+     "lo": 6,
+     "hi": 12
+    },
+    {
+     "label": "3 to 6 months ago",
+     "lo": 3,
+     "hi": 5.99
+    },
+    {
+     "label": "In the last 3 months",
+     "lo": 0,
+     "hi": 2.99
+    }
+   ],
+   "phrases": {
+    "topic": "when you last had a severe low blood sugar",
+    "v": {
+     "999": "you've never had a low blood sugar that bad",
+     "12.01": "your last severe low blood sugar was more than a year ago",
+     "6": "your last severe low blood sugar was 6 to 12 months ago",
+     "3": "your last severe low blood sugar was 3 to 6 months ago",
+     "0": "you had a severe low blood sugar in the last 3 months"
+    }
+   }
+  },
+  "b56_dka_months": {
+   "ask": "When did you last have diabetic ketoacidosis (DKA) that needed emergency or hospital care?",
+   "type": "range",
+   "label": "Last DKA",
+   "options": [
+    {
+     "label": "Never",
+     "lo": 999,
+     "hi": 999
+    },
+    {
+     "label": "More than a year ago",
+     "lo": 12.01,
+     "hi": 998
+    },
+    {
+     "label": "6 to 12 months ago",
+     "lo": 6,
+     "hi": 12
+    },
+    {
+     "label": "3 to 6 months ago",
+     "lo": 3,
+     "hi": 5.99
+    },
+    {
+     "label": "In the last 3 months",
+     "lo": 0,
+     "hi": 2.99
+    }
+   ],
+   "help": "DKA is a dangerous build-up of ketones in the blood when the body doesn't have enough insulin.",
+   "phrases": {
+    "topic": "when you last had diabetic ketoacidosis (DKA)",
+    "v": {
+     "999": "you've never had DKA that needed emergency or hospital care",
+     "12.01": "your last DKA was more than a year ago",
+     "6": "your last DKA was 6 to 12 months ago",
+     "3": "your last DKA was 3 to 6 months ago",
+     "0": "you had DKA in the last 3 months"
+    }
+   }
+  },
+  "b56_t1d_family": {
+   "ask": "Does anyone in your family have type 1 diabetes? Count only blood relatives.",
+   "type": "choice",
+   "label": "Type 1 diabetes in family",
+   "options": [
+    {
+     "label": "Yes, a parent, child, brother or sister",
+     "value": "close"
+    },
+    {
+     "label": "Yes, but only a more distant relative (like a grandparent, aunt, uncle, cousin or half-sibling)",
+     "value": "distant"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "If you're answering for a child, answer about the child's family.",
+   "phrases": {
+    "topic": "whether anyone in your family has type 1 diabetes",
+    "close": "a parent, child, brother or sister has type 1 diabetes",
+    "distant": "a more distant relative has type 1 diabetes",
+    "no": "no one in your family has type 1 diabetes"
+   }
+  }
+ },
+ "trials": {
+  "NCT06877975": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "Testing a new glucose and ketone sensor in healthy adults",
+   "summary": "Healthy adults wear a new sensor that tracks both blood sugar and ketones, so researchers can check how accurate it is. The device is being built for people with type 1 diabetes.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 45, with no parent, brother or sister who has diabetes",
+     "src": "with no family history of Diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         45
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 18 to 45."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking any medicine (birth control is OK)",
+     "src": "currently taking any medications (except for birth control for females)",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take any medicine now, apart from birth control."
+    },
+    {
+     "kind": "cant",
+     "text": "Following a low-carb diet or taking ketone supplements",
+     "src": "following a low-carbohydrate diet or consuming nutritional ketone supplements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being a competitive athlete who is competing or training hard",
+     "src": "considered competitive athlete engaged in competition or intensive training",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes, high blood pressure, heart disease, kidney disease or a thyroid disorder",
+     "src": "have been diagnosed with Diabetes (T1D or T2D), hypertension, cardiovascular disease, kidney disease, and thyroid disorder",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b08_htn",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes or high blood pressure."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in the study products",
+     "src": "Having an allergy to any of the ingredients in the products used in the study",
+     "test": null
+    }
+   ]
+  },
+  "NCT06975241": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "How the body uses an omega-3 (EPA) supplement, in healthy young adults",
+   "summary": "Healthy adults take an EPA (omega-3 fish oil) supplement for 12 weeks and give blood samples, so researchers can see how fast the body changes it into other omega-3 fats, and how sex and genes affect this. Everyone gets the supplement.",
+   "kind": "Tests a supplement in healthy volunteers",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 18.5 to 30",
+     "src": "BMI between 18.5- 30 kg/m2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       30
+      ]
+     ],
+     "say": "You need a BMI between 18.5 and 30."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy",
+     "src": "healthy",
+     "test": [
+      "healthy",
+      "is",
+      "no"
+     ],
+     "say": "You need to be healthy, with no long-term conditions or daily prescription medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Eating fish, seafood or omega-3-enriched foods now or in the last 6 months",
+     "src": "Consumption of fish/seafood or EPA/DHA-enriched foods",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking omega-3 supplements (ALA, EPA or DHA) now or in the last 6 months",
+     "src": "Consumption of any supplements containing ALA/EPA/DHA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in the supplement, like fish or gelatin",
+     "src": "Allergies to any component of the study supplement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 18.5 or over 30",
+     "src": "BMI <18.5 kg/m² or >30 kg/m²",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       30
+      ]
+     ],
+     "say": "You can't take part if your BMI is under 18.5 or over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Women who are pregnant, breastfeeding or planning on becoming pregnant",
+     "test": [
+      "pregnant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term disease, or an infection that can spread",
+     "src": "Diagnosis with chronic or communicable diseases",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a long-term disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking prescription medicine long-term (birth control pills are OK)",
+     "src": "Prescription of chronic pharmacological medications",
+     "test": [
+      "healthy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take prescription medicine long-term, apart from birth control pills."
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure (above 130/80)",
+     "src": "High blood pressure (systolic or diastolic blood pressure above 130 or 80mmHg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High triglycerides (1.69 mmol/L or more)",
+     "src": "Hypertriglyceridemia (serum > or = 1.69 mmol/l)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High LDL cholesterol (5 mmol/L or more)",
+     "src": "Hypercholesterolemia (serum LDL-C > or =5 mmol/l)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expecting big lifestyle changes in the next 4 months",
+     "src": "Anticipated changes in lifestyle within the next 4 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking",
+     "src": "Smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Heavy drinking (more than 3 drinks a day)",
+     "src": "Heavy alcohol use (>3 drinks/day)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 6 months",
+     "src": "Major surgery in the last six months",
+     "test": null
+    }
+   ]
+  },
+  "NCT05332301": {
+   "groups": [
+    "healthy"
+   ],
+   "short": "How men and women process a high-fat meal",
+   "summary": "Healthy young men and women eat one high-fat test meal so researchers can compare how their bodies handle fat and sugar afterward. No medicine is given.",
+   "kind": "Tests a test meal in healthy volunteers",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 18.5 to 30",
+     "src": "BMI between 18.5 and 30.0 kg/m2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       30
+      ]
+     ],
+     "say": "You need a BMI between 18.5 and 30."
+    },
+    {
+     "kind": "need",
+     "text": "Weight steady (within 2 kg) for the past 6 months",
+     "src": "Weight stable for the past 6 months",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "3to5": false,
+       "over5": false
+      }
+     ],
+     "say": "You need your weight to have stayed within about 2 kg over the past 6 months."
+    },
+    {
+     "kind": "need",
+     "text": "Not very active: exercise at or below Canada's physical activity guidelines",
+     "src": "Exercise at or below the Canadian Physical Activity Guidelines",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fasting blood sugar under 6.0 mmol/L",
+     "src": "Fasting blood glucose <6.0 mM",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Resting blood pressure under 140/90",
+     "src": "Resting blood pressure <140/90 mmHg",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not using hormonal birth control (pill, patch, ring or shot)",
+     "src": "No hormone-altering contraceptive use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking",
+     "src": "Smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes, cancer or another metabolic disorder",
+     "src": "Diabetes, cancer, or other metabolic disorders",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart or digestive problems",
+     "src": "Cardiac or gastrointestinal problems",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infectious disease",
+     "src": "Infectious disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A barium swallow or nuclear medicine scan in the last 3 weeks",
+     "src": "Barium swallow or nuclear medicine scan in the previous 3 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Polycystic ovary syndrome (PCOS)",
+     "src": "Diagnosis of polycystic ovary syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Following a vegan or vegetarian diet",
+     "src": "Follow a vegan or vegetarian diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fully vaccinated against COVID-19",
+     "src": "Not fully vaccinated against COVID19",
+     "test": null
+    }
+   ]
+  },
+  "NCT06499246": {
+   "groups": [
+    "thyroid_hormone",
+    "transplant"
+   ],
+   "short": "Donor parathyroid transplant for severe low parathyroid after thyroid surgery",
+   "summary": "Tests transplanting parathyroid tissue from a deceased donor, with anti-rejection medicine, in people whose parathyroid glands stopped working after thyroid surgery and whose symptoms aren't controlled by medicine. Everyone gets the transplant.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Had your whole thyroid removed (total thyroidectomy)",
+     "src": "Prior total thyroidectomy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low calcium with symptoms like numbness or tingling, needing high-dose calcium and vitamin D every day or calcium by IV",
+     "src": "Symptomatic hypocalcemia (numbness, tingling, or other neurologic symptoms)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Blood tests that show hypoparathyroidism",
+     "src": "Biochemical blood test consistent with hypoparathyroidism",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "More than 1 year of treatment with medicine that hasn't fixed it",
+     "src": "Failed medical management",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Meets the usual standards for an organ transplant (like no active infection or cancer, and able to have surgery and anti-rejection medicine)",
+     "src": "Patient meets current standards for receiving an organ transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "<18 years old male or female",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "Current pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced (stage 3 or 4) thyroid cancer",
+     "src": "Advanced stage 3-4 thyroid cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have surgery or anti-rejection medicine",
+     "src": "Contraindication to surgery or immunosuppression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A cancer that rules out a transplant (some cancers that are in remission or were treated long ago are OK)",
+     "src": "Malignancy with contraindication to transplant",
+     "test": null
+    }
+   ]
+  },
+  "NCT06889753": {
+   "groups": [
+    "repro_other",
+    "healthy"
+   ],
+   "short": "Pollen extract supplements for menopause symptoms",
+   "summary": "Compares two pollen extract supplements with a placebo for hot flushes and other menopause symptoms in healthy women after menopause. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Woman aged 45 to 60",
+     "src": "Females between 45-60 years of age, inclusive",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "age",
+        "between",
+        [
+         45,
+         60
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be a woman aged 45 to 60."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 18.5 to 34.9",
+     "src": "BMI 18.5 kg/m2 - 34.9 kg/m2 inclusive",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       34.99
+      ]
+     ],
+     "say": "You need a BMI between 18.5 and 34.9."
+    },
+    {
+     "kind": "need",
+     "text": "No period for more than 12 months, and at least moderate menopause symptoms (score of 9 or more on a symptom scale)",
+     "src": "Self-reported menopausal women who have not had a menstrual period",
+     "test": [
+      "all",
+      [
+       [
+        "b01_menopause",
+        "map",
+        {
+         "pre": false,
+         "peri": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have gone through menopause, with no period for more than a year."
+    },
+    {
+     "kind": "need",
+     "text": "Menopause symptoms for at least 6 months: hot flushes or sweating, plus at least two others like poor sleep, joint pain or mood changes",
+     "src": "Presence of menopausal symptoms for at least six months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep your diet, exercise, medicines, supplements and sleep the same",
+     "src": "Agrees to maintain current lifestyle as much as possible",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to do all the study tests",
+     "src": "Able and willing to complete all study assessments",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gives written consent",
+     "src": "Provided voluntary, written, informed consent to participate in the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, with no unstable medical conditions (the study doctor checks)",
+     "src": "Healthy as determined by medical history with no unstable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had one ovary removed, a hysterectomy, or uterine ablation",
+     "src": "Females who have had unilateral oophorectomy or hysterectomy or uterine ablation",
+     "test": [
+      "b01_uterus",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you've had a hysterectomy."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to bee products, pollen or the study products",
+     "src": "Allergy (including bee products or pollen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An ongoing anxiety disorder, sleep disorder or major depression (the study doctor decides)",
+     "src": "Ongoing diagnosis with anxiety disorder, sleep disorder, or major depression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable bone, joint or muscle disorder",
+     "src": "Ongoing unstable diagnosis of musculoskeletal disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An untreated urinary or genital condition",
+     "src": "Current untreated urogenital diagnosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable metabolic or long-term disease",
+     "src": "Unstable metabolic disease or chronic diseases as assessed by the QI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant stomach or bowel disease, now or in the past",
+     "src": "Current or history of any significant diseases of the gastrointestinal tract",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable high blood pressure (steady medicine for 3 months may be OK)",
+     "src": "Unstable hypertension. Treatment on a stable dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable type 1 or type 2 diabetes",
+     "src": "Current unstable Type I or Type II diabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major heart or blood vessel event in the last 6 months",
+     "src": "Significant cardiovascular event in the past six months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney or liver disease, now or in the past (kidney stones with no symptoms for 6 months are OK)",
+     "src": "History of or current diagnosis with kidney and/or liver diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid condition, now or in the past (steady treatment for 3 months may be OK)",
+     "src": "Self-reported confirmation of current or pre-existing thyroid condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 3 months, or surgery planned during the study",
+     "src": "Major surgery in the past three months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer, unless it was a fully removed basal cell skin cancer or has been in full remission for more than 5 years",
+     "src": "Cancer, except skin basal cell carcinoma completely excised",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable autoimmune disease or a weak immune system",
+     "src": "Individuals with unstable autoimmune disease or are immune compromised",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using medical cannabis products",
+     "src": "Use of medical cannabinoid products",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use medical cannabis."
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis products more than twice a week",
+     "src": "Chronic use of cannabinoid products (>2 times/week)",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than twice a week."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day on average",
+     "src": "Alcohol intake average of >2 standard drinks per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the last 12 months",
+     "src": "Alcohol or drug abuse within the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines, supplements, foods or drinks that could affect the study product",
+     "src": "Current use of prescribed and/or over-the-counter (OTC) medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another research study in the 30 days before starting",
+     "src": "Participation in other clinical research studies 30 days prior to baseline",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "Individuals who are unable to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or lifestyle factor that the study doctor thinks makes it unsafe or hard to finish",
+     "src": "Any other condition or lifestyle factor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Asthma",
+     "src": "Asthmatic, as assessed by the QI",
+     "test": [
+      "b16_asthma",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have asthma."
+    }
+   ]
+  },
+  "NCT07711288": {
+   "groups": [
+    "obesity",
+    "healthy"
+   ],
+   "short": "Lembas Edge supplement: tolerability and after-meal blood sugar",
+   "summary": "Part 1 checks how well healthy adults tolerate Lembas Edge, a protein-based supplement. Part 2 tests whether it lowers blood sugar after meals in adults with prediabetes and overweight. Some people get a placebo.",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Males & females 18 years and older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "If you could become pregnant: a negative pregnancy test and an approved birth control method (hormonal birth control used for at least 3 months)",
+     "src": "Females not of child-bearing potential, defined as those",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to keep your diet, activity, medicines, supplements and sleep the same",
+     "src": "Agrees to maintain current lifestyle habits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gives written consent",
+     "src": "Provided voluntary, written, informed consent to participate in the study",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy, based on your medical history (the study doctor checks)",
+     "src": "Healthy as determined by medical history as assessed by the Qualified Investigator",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: BMI 25 to 34.9",
+     "src": "Body Mass Index (BMI) between 25.0 and 34.9 kg/m2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: HbA1c (A1C) of 5.7 to 6.4%, the prediabetes range",
+     "src": "Hemoglobin A1c (HbA1c) of 5.7-6.4% at screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: willing to fill in questionnaires, records and diaries and come to clinic visits",
+     "src": "Willingness to complete questionnaires, records and diaries",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Individuals who are pregnant, breast feeding, or planning to become pregnant during the study",
+     "test": [
+      "pregnant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy (including alpha-gal syndrome) or a diet that stops you eating the study product",
+     "src": "Allergy (including alpha-gal syndrome), sensitivity, intolerance, or dietary restriction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable metabolic or long-term disease (Part 2 also names pancreatitis)",
+     "src": "Unstable metabolic disease or chronic diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant stomach or bowel disease, now or in the past",
+     "src": "Current or history of any significant diseases of the gastrointestinal tract",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable high blood pressure (steady medicine for 3 months may be OK)",
+     "src": "Unstable hypertension. Treatment on a stable dose of medication for at least 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes",
+     "src": "Type I or Type II diabetes",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A major heart or blood vessel event in the last 6 months",
+     "src": "Significant cardiovascular event in the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney or liver disease, now or in the past (kidney stones with no symptoms for 6 months are OK)",
+     "src": "History of or current diagnosis with kidney and/or liver diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A thyroid condition, now or in the past (steady treatment for 3 months may be OK)",
+     "src": "Self-reported confirmation of current or pre-existing thyroid condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 3 months, or surgery planned during the study",
+     "src": "Major surgery in the past 3 months or individuals who have planned surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer, unless it was a fully removed basal cell skin cancer or has been in full remission for more than 5 years",
+     "src": "Cancer, except skin basal cell carcinoma completely excised",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune disease or a weak immune system (the study doctor decides)",
+     "src": "Individuals with an autoimmune disease or are immune compromised",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, hepatitis B or hepatitis C",
+     "src": "Hepatitis B- and/or C-positive diagnosis as assessed by the QI",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV, hepatitis B or hepatitis C."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood or bleeding disorder",
+     "src": "Self-reported confirmation of blood/bleeding disorders",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Using prescribed medical cannabis products",
+     "src": "Use of prescribed medical cannabinoid products",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use medical cannabis."
+    },
+    {
+     "kind": "cant",
+     "text": "Using cannabis products more than twice a week (occasional users must stop for the study)",
+     "src": "Chronic use of cannabinoid products (>2 times/week). Occasional users",
+     "test": [
+      "b11_cannabis",
+      "map",
+      {
+       "daily": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you use cannabis more than twice a week."
+    },
+    {
+     "kind": "cant",
+     "text": "Regular tobacco or nicotine use in the last 6 months (occasional users must stop for the study)",
+     "src": "Regular use of tobacco or nicotine products in the past six months",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you've regularly used tobacco or nicotine in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day on average",
+     "src": "Alcohol intake average of >2 standard drinks per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the last 12 months",
+     "src": "Alcohol or drug abuse within the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines, supplements, foods or drinks that could affect the study product or blood sugar",
+     "src": "Current use of prescribed and/or over-the-counter (OTC) medications, supplements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Giving blood in the 30 days before, during, or within 30 days after the study",
+     "src": "Blood donation 30 days prior to baseline",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another research study in the 30 days before starting",
+     "src": "Participation in other clinical research studies 30 days prior to baseline",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "Individuals who are unable to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or lifestyle factor that the study doctor thinks makes it unsafe or hard to finish",
+     "src": "Any other condition or lifestyle factor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: veins that are hard to draw blood from",
+     "src": "Poor venous access as assessed by the QI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: weight change of more than 5 kg in the last 3 months",
+     "src": "Change in body weight greater than 5 kg within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: on a weight-loss diet now or planning one",
+     "src": "Currently on or planning to initiate a body weight reduction diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: hard exercise more than 120 minutes a week",
+     "src": "Self reported vigorous exercise >120 minutes/week",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: obesity caused by a hormone or genetic condition",
+     "src": "Obesity induced by endocrinologic or genetic disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: you or a family member had medullary thyroid cancer or MEN2",
+     "src": "Family or personal history of medullary thyroid carcinoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: acid reflux disease (GERD) or a hiatal hernia",
+     "src": "Current diagnosis with gastroesophageal reflux disease (GERD) or hiatal hernia",
+     "test": null
+    }
+   ]
+  },
+  "NCT05756829": {
+   "groups": [
+    "t1d"
+   ],
+   "short": "Frequent virtual check-ins for adults with type 1 diabetes",
+   "summary": "Compares frequent short virtual visits with a diabetes educator against usual care for adults with type 1 diabetes whose A1C is above target. Half the people keep their usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Outpatients ≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Type 1 diabetes, diagnosed by a doctor",
+     "src": "Physician diagnosis of type 1 diabetes",
+     "test": [
+      "diabetes",
+      "is",
+      "type1"
+     ],
+     "say": "You need to have type 1 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Using an insulin pump or several insulin shots a day",
+     "src": "Currently on an insulin pump or using multiple daily insulin injections",
+     "test": [
+      "insulin",
+      "map",
+      {
+       "now": true,
+       "recent": false,
+       "no": false
+      }
+     ],
+     "say": "You need to use insulin now, by pump or by several shots a day."
+    },
+    {
+     "kind": "need",
+     "text": "A1C of 7.5% or higher in the last 4 months (from a lab test or your sensor report)",
+     "src": "HbA1c ≥ 7.5% on most recent laboratory report",
+     "test": [
+      "hba1c",
+      ">=",
+      7.5
+     ],
+     "say": "You need your most recent A1C to be 7.5% or higher."
+    },
+    {
+     "kind": "need",
+     "text": "A phone, tablet or computer with a video camera",
+     "src": "Has access to a mobile device or computer/tablet with a video camera",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a phone, tablet or computer with a camera."
+    },
+    {
+     "kind": "need",
+     "text": "Seen by a diabetes educator at one of the study's clinics in the last 6 months",
+     "src": "Seen for at least one visit in the previous 6 months",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Covered by OHIP (Ontario health insurance)",
+     "src": "OHIP coverage",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An email address you use, or willing to get one",
+     "src": "Currently using an active email address",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Steady, reliable internet access",
+     "src": "Has consistent and reliable access to internet",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need reliable internet access."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to come to in-person and virtual visits for 6 months",
+     "src": "Willing and able to comply with scheduled in-person and virtual visits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A type of diabetes other than type 1",
+     "src": "Diagnosed with non-Type 1 diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": true,
+       "type2": false
+      }
+     ],
+     "say": "You can't take part if you have a type of diabetes other than type 1."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to use a computer, tablet or phone",
+     "src": "Unable to use a computer/tablet or mobile phone",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You can't take part if you can't use a computer, tablet or phone."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being on dialysis",
+     "src": "On dialysis",
+     "test": [
+      "dialysis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to speak or read English fluently",
+     "src": "Unable to fluently speak or read English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't speak and read English well."
+    }
+   ]
+  },
+  "NCT07169279": {
+   "groups": [
+    "child_health",
+    "rare_metabolic"
+   ],
+   "short": "Infigratinib for babies and toddlers with achondroplasia",
+   "summary": "Tests infigratinib, a daily medicine by mouth, in children under 3 with achondroplasia, a genetic cause of short stature. In the last part, some children get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Achondroplasia confirmed by a genetic test",
+     "src": "Diagnosis of ACH confirmed by genetic testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age from birth to 32 months (2 years and 8 months)",
+     "src": "Age 0 to 32 months (2 years and 8 months) at screening",
+     "test": [
+      "age",
+      "<",
+      3
+     ],
+     "say": "Your child needs to be 32 months old or younger."
+    },
+    {
+     "kind": "need",
+     "text": "A parent or legal guardian gives written consent",
+     "src": "Signed informed consent, which must be obtained from each participant's parent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parents or guardians willing and able to come to all study visits",
+     "src": "willing and able to attend all study visits and comply with all study requirements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Parents or guardians willing to follow the usual care for young children with achondroplasia",
+     "src": "willing and able to comply with the routine care of the study participants",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to swallow medicine made for their age",
+     "src": "Able to swallow age-appropriate oral medication",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Under 1 year old: getting the recommended vitamin D drops",
+     "src": "be compliant with recommended vitamin D supplementation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hypochondroplasia, another genetic condition, or anything else that affects growth",
+     "src": "Participants who have hypochondroplasia or diagnosis of genetic condition other than ACH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born before 37 weeks or weighing under 2,500 g at birth",
+     "src": "Gestational age at birth <37 weeks and/or birth weight <2500 grams",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Acid reflux needing more than 1 week of certain medicines the study doesn't allow",
+     "src": "Gastroesophageal reflux disease requiring prolonged treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pressure on the spinal cord at the base of the skull (cervicomedullary compression) seen on MRI, unless it was treated with surgery",
+     "src": "Evidence of cervicomedullary compression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken long bone or spine in the last 6 months",
+     "src": "History of fracture of a long bone or spine within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other significant condition that the study doctor thinks would affect the results or safety",
+     "src": "Any other significant concurrent disease or condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any past or planned treatment for achondroplasia or short stature, like growth hormone or vosoritide",
+     "src": "Having received or planning to receive treatment with any other investigational or approved product for the treatment of ACH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term high-dose steroid medicine (steroid creams, inhalers or nose sprays at low doses are OK)",
+     "src": "Regular long-term (>3 weeks; more than twice/year) treatment with supraphysiologic doses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant problems on screening blood tests",
+     "src": "Significant abnormality in screening laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in the study medicine",
+     "src": "Allergy or hypersensitivity to any components of the study drug",
+     "test": null
+    }
+   ]
+  },
+  "NCT04159103": {
+   "groups": [
+    "rare_metabolic",
+    "child_health"
+   ],
+   "short": "mRNA-3927 for propionic acidemia",
+   "summary": "Tests mRNA-3927, a new medicine given into a vein, in babies, children and adults with propionic acidemia, a rare inherited condition where the body can't break down some proteins. Everyone gets the medicine; there is no placebo.",
+   "kind": "Tests a new medicine (no placebo)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Part 1, first 2 people only: age 8 or older",
+     "src": "≥ 8 years of age at the time of consent/assent if enrolled as 1 of the first 2 participants",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 1 or older (for everyone after the first 2 people; Part 3 is for babies under 1)",
+     "src": "≥1 year of age at the time of consent/assent if enrolled after the first 2 participants",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Propionic acidemia confirmed by a genetic test (PCCA or PCCB gene)",
+     "src": "Confirmed diagnosis of PA based on diagnosis by molecular genetic testing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: at least one metabolic crisis (decompensation) in the last 12 months",
+     "src": "Part 2 only: At least one documented MDE",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Babies under 1: found by newborn screening, or suspected propionic acidemia with a brother or sister who has it",
+     "src": "Identification by newborn screening shortly after birth",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Babies in intensive care (NICU) only: born at 37 weeks or later, with no other conditions that could affect the results",
+     "src": "For infants in the neonatal intensive care unit (NICU) only",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Babies under 1: weigh at least 3 kg",
+     "src": "Body weight ≥3 kilograms (kg) at Screening",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Babies under 1: at least 1 event from propionic acidemia, like signs of a metabolic crisis or certain abnormal blood tests",
+     "src": "At least 1 documented PA-related event prior to Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood test problems that the study doctor thinks are significant",
+     "src": "Any individual with laboratory abnormalities considered to be clinically significant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low kidney function (eGFR under 30) with long-term dialysis, as the trial words it",
+     "src": "Estimated glomerular filtration rate (eGFR) <30",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An organ transplant in the past, or one planned during the study",
+     "src": "History of organ transplantation or planned organ transplantation",
+     "test": [
+      "b12_kidney_tx",
+      "map",
+      {
+       "one": false,
+       "more": false
+      }
+     ],
+     "say": "You can't take part if you've had a kidney transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval on a heart tracing (QTc over 480 ms)",
+     "src": "Corrected QT interval (QTc) >480 milliseconds",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart failure (grade 3 or 4)",
+     "src": "Grade 3 or 4 heart failure according to the Modified Ross",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Other significant conditions that the study doctor thinks could affect safety or the results",
+     "src": "Other clinically significant conditions that in the Investigator's opinion",
+     "test": null
+    }
+   ]
+  },
+  "NCT05130437": {
+   "groups": [
+    "rare_metabolic",
+    "child_health"
+   ],
+   "short": "Long-term mRNA-3927 for propionic acidemia, after the first study",
+   "summary": "Lets people with propionic acidemia who took part in the earlier mRNA-3927 study keep getting the medicine, to check its long-term safety. Everyone gets the medicine.",
+   "kind": "Tests a new medicine (no placebo)",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Took part in the earlier mRNA-3927 study (P101)",
+     "src": "Participated in Study mRNA-3927-P101",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Finished the last visit of that study and starts this one within about 2 weeks of the last dose",
+     "src": "Completed the EOT/ET visit in Study mRNA-3927-P101",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not expected to benefit from more mRNA-3927 (the study doctor decides)",
+     "src": "Not expected to receive clinical benefit from continued mRNA-3927 administration",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any condition or test result that the study doctor thinks makes it riskier to take part",
+     "src": "Any clinical or laboratory abnormality or medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A liver or kidney transplant",
+     "src": "History of liver and/or kidney transplant",
+     "test": [
+      "b12_kidney_tx",
+      "map",
+      {
+       "one": false,
+       "more": false
+      }
+     ],
+     "say": "You can't take part if you've had a kidney transplant."
+    }
+   ]
+  },
+  "NCT07099963": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "Breathing-machine settings during one-lung ventilation in chest surgery",
+   "summary": "Looks back at records from chest surgeries where only one lung was ventilated, comparing the breathing-machine settings doctors used with those a phone app suggests. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults (≥ 18 years old)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Had chest surgery with a breathing tube and only one lung ventilated",
+     "src": "Patients intubated and undergoing one-lung ventilation during thoracic surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The breathing machine was set to volume-controlled mode during surgery",
+     "src": "Volume-controlled ventilation mode used intraoperatively",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No blood gas results recorded during one-lung ventilation",
+     "src": "Arterial blood gas data unavailable during one-lung ventilation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Missing basic details (sex, height or weight) in the records",
+     "src": "Missing demographic data (sex, height, actual weight)",
+     "test": null
+    }
+   ]
+  },
+  "NCT07144163": {
+   "groups": [
+    "thyroid_hormone",
+    "rare_metabolic"
+   ],
+   "short": "Atumelnant for adults with classic congenital adrenal hyperplasia",
+   "summary": "Tests atumelnant, a new daily pill, in adults with classic congenital adrenal hyperplasia (CAH) caused by 21-hydroxylase deficiency. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 74",
+     "src": "Male or female, between ≥18 to <75 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       74
+      ]
+     ],
+     "say": "You need to be 18 to 74."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to follow the study steps and take the study medicine",
+     "src": "Willing and able to understand and adhere to the study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Classic CAH due to 21-hydroxylase deficiency, confirmed by the study doctor",
+     "src": "Have classic CAH due to 21-OHD confirmed by the Investigator",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Androgen (A4) blood levels and steroid doses that fit the study's limits (checked at a study visit)",
+     "src": "Participants with Visit 2 levels of morning serum A4 as follows",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On steady steroid replacement (like hydrocortisone or prednisone), with no big dose change in the last 2 months",
+     "src": "On a stable (defined as no dose change of >5 mg/day hydrocortisone equivalent",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "map",
+        {
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be taking steroid replacement pills, like hydrocortisone, every day."
+    },
+    {
+     "kind": "need",
+     "text": "If you take fludrocortisone: a steady dose for at least 1 month, without dizziness on standing, and normal sodium and potassium",
+     "src": "If treated with mineralocorticoids (fludrocortisone)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take estrogen: a steady dose for at least 3 months",
+     "src": "If on estrogen therapy (any route), the dose must be stable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A form of CAH other than classic 21-hydroxylase deficiency",
+     "src": "Diagnosis of any form of CAH other than classic 21-OHD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both adrenal glands removed, a pituitary problem (hypopituitarism), or another condition needing long-term steroid medicine",
+     "src": "History of bilateral adrenalectomy, hypopituitarism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another significant medical condition or abnormal blood test, as judged by the study doctor",
+     "src": "Clinically significant medical condition or abnormal laboratory tests",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition that makes it hard to understand the study, or trouble following medical instructions",
+     "src": "Concomitant mental condition rendering him/her unable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer in the past (some cured skin cancers and early cervical cell changes are OK)",
+     "src": "History of cancer excluding cured/treated dermal squamous or basal cell carcinoma",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had cancer, apart from some skin cancers."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding, or unwilling to use highly effective birth control",
+     "src": "Women who are pregnant or lactating",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A past or likely allergic reaction to atumelnant",
+     "src": "Known history of, or concern for, risk of hypersensitivity reaction to atumelnant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A higher risk of adrenal crisis (adrenal insufficiency), as judged by the study doctor",
+     "src": "Participants with an increased risk of developing adrenal insufficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Far too many red blood cells (severe erythrocytosis)",
+     "src": "Severe erythrocytosis as judged by the Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking atumelnant before",
+     "src": "Use of atumelnant prior to screening",
+     "test": null
+    }
+   ]
+  },
+  "NCT00198068": {
+   "groups": [
+    "pregnancy",
+    "lupus",
+    "healthy"
+   ],
+   "short": "Predicting pregnancy problems in lupus and antiphospholipid syndrome",
+   "summary": "Follows pregnant women with lupus or antiphospholipid antibodies, and healthy pregnant women for comparison, to find blood markers that predict pregnancy problems. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant, no more than 12 weeks along (or 18 weeks if you have antiphospholipid antibodies)",
+     "src": "Patient pregnant with live intrauterine pregnancy",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": true,
+         "planning": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 45 and able to give consent (under 18 with a parent's consent)",
+     "src": "Patient between the ages of 18-45 and able to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hematocrit (share of blood that is red cells) above 26%",
+     "src": "Hematocrit > 26%",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Antiphospholipid group only: positive antiphospholipid antibody tests (anticardiolipin, lupus anticoagulant or anti-beta-2 glycoprotein I)",
+     "src": "aCL: IgG >= 40 GPL units",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: at least one past successful pregnancy",
+     "src": "At least one successful pregnancy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: no past pregnancy loss at 10 weeks or later",
+     "src": "No history of fetal death",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: no more than 1 miscarriage before 10 weeks",
+     "src": "No more than 1 miscarriage",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: never tested positive for antiphospholipid antibodies",
+     "src": "No history of positive aPL in local lab",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: not smoking now",
+     "src": "Not currently a smoker",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Comparison group only: no medical problems that need long-term treatment",
+     "src": "No medical problems requiring chronic treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes (type 1 or type 2) that started before the pregnancy",
+     "src": "Diabetes mellitus (Type I and Type II) antedating pregnancy",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you had diabetes before this pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A known or suspected inherited complement deficiency (an immune system condition)",
+     "src": "Known or suspected hereditary complement deficiency",
+     "test": null
+    }
+   ]
+  },
+  "NCT06069583": {
+   "groups": [
+    "t1d"
+   ],
+   "short": "Online training and support platform for adults with type 1 diabetes",
+   "summary": "Tests an online training and support platform for managing type 1 diabetes. One group gets it through their Quebec diabetes clinic; the other signs up on their own from anywhere in Canada.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Type 1 diabetes (including LADA, a slow-onset type 1 in adults)",
+     "src": "Diagnosis of T1D (including LADA",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": true,
+       "no": false
+      }
+     ],
+     "say": "You need to have type 1 diabetes (LADA counts)."
+    },
+    {
+     "kind": "need",
+     "text": "Internet access",
+     "src": "Have access to Internet",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need internet access."
+    },
+    {
+     "kind": "need",
+     "text": "An email address you use",
+     "src": "Use of an active email address",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Understands English or French",
+     "src": "Comprehension of English or French",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to understand English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Lives in Canada",
+     "src": "Live in Canada",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to use the Support platform",
+     "src": "Unable to use the Support platform",
+     "test": null
+    }
+   ]
+  },
+  "NCT07578103": {
+   "groups": [
+    "obesity",
+    "repro_other",
+    "healthy"
+   ],
+   "short": "Dairy or plant-based yogourt for weight, bones and gut health after menopause",
+   "summary": "Compares eating dairy yogourt, plant-based yogourt or no yogourt for effects on weight, body fat, bone health and gut bacteria in women past menopause who have overweight. One group eats no yogourt.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Past menopause: no period for at least 1 year (checked with a blood test)",
+     "src": "Postmenopausal women (absence of menstruation",
+     "test": [
+      "all",
+      [
+       [
+        "sex",
+        "is",
+        "female"
+       ],
+       [
+        "b01_menopause",
+        "map",
+        {
+         "pre": false,
+         "peri": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be a woman who has gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 27 to 39.9",
+     "src": "BMI between 27.0 and 39.9 kg/m²",
+     "test": [
+      "bmi",
+      "between",
+      [
+       27,
+       39.99
+      ]
+     ],
+     "say": "You need a BMI between 27 and 39.9."
+    },
+    {
+     "kind": "need",
+     "text": "Not active, or only moderately active",
+     "src": "Sedentary or moderately active",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weight change of more than 5 kg in the last 3 months",
+     "src": "Body weight change greater than 5 kg in the 3 months",
+     "test": [
+      "weight_stable",
+      "map",
+      {
+       "over5": false,
+       "under3": true,
+       "3to5": true
+      }
+     ],
+     "say": "You can't take part if your weight changed by more than 5 kg in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Dieting now or following a special way of eating",
+     "src": "Currently dieting or following specific dietary patterns",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past or planned weight-loss (bariatric) surgery",
+     "src": "Previous or planned bariatric surgery",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had or plan weight-loss surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Food allergies or intolerances, especially to dairy protein or lactose",
+     "src": "Food allergies or intolerances (particularly dairy proteins and lactose)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious health condition, like kidney failure, diabetes, Cushing's, Paget's disease, a parathyroid problem, IBD or uncontrolled thyroid disease",
+     "src": "Serious or problematic health conditions",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes or inflammatory bowel disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A broken bone in the past year",
+     "src": "Fracture within the past year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking hormone therapy",
+     "src": "Hormone therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines that affect bones, like osteoporosis treatment, anti-estrogen breast cancer pills or epilepsy medicine",
+     "src": "Medications affecting bone metabolism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antibiotics in the last 6 months",
+     "src": "Antibiotic use within the 6 months",
+     "test": [
+      "b09_antibiotics",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you've taken antibiotics in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking probiotic capsules",
+     "src": "Use of probiotic supplements (capsules)",
+     "test": [
+      "b09_probiotic",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take probiotic supplements."
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 alcoholic drinks a day",
+     "src": "More than two alcoholic drinks per day",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking",
+     "src": "Smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Drug misuse",
+     "src": "Drug abuse",
+     "test": null
+    }
+   ]
+  },
+  "NCT06410976": {
+   "groups": [
+    "child_health",
+    "rare_metabolic"
+   ],
+   "short": "Tracking growth in children with hypochondroplasia",
+   "summary": "Follows the growth and health of children aged 2½ to 16 with hypochondroplasia, a genetic cause of short stature, to prepare for future treatment studies. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "Signed informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 2½ to under 17",
+     "src": "Aged 2.5 to <17 years at study entry",
+     "test": [
+      "age",
+      "<",
+      17
+     ],
+     "say": "Your child needs to be under 17."
+    },
+    {
+     "kind": "need",
+     "text": "Hypochondroplasia, with short arms and legs compared with the body, confirmed by a genetic test",
+     "src": "Diagnosis of HCH documented clinically",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk and stand without help",
+     "src": "Participants are ambulatory and able to stand without assistance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Child and parent or caregiver willing and able to come to study visits",
+     "src": "Study participants and parent(s), guardian(s), or caregiver(s) are willing and able",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Achondroplasia or a short-stature condition other than hypochondroplasia",
+     "src": "Have ACH or short stature condition other than HCH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Girls who have started their periods, or growth of 1.5 cm a year or less over at least 6 months",
+     "src": "In females, having had their menarche",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A significant disease or condition that would affect growth or study visits, as the study doctor decides",
+     "src": "Having a clinically significant disease or condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant problems on screening lab tests",
+     "src": "Clinically significant abnormality in any laboratory test result",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A current eye problem of the cornea or retina",
+     "src": "Current evidence of corneal or retinal disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treatment for hypochondroplasia or short stature (medicine or device) for 30 days or more, or within the last 6 months",
+     "src": "Have used any other investigational or approved product or medical device for the treatment of HCH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid pills taken regularly for more than 1 month (low-dose inhaled steroids for asthma are OK)",
+     "src": "Have had regular long-term treatment (>1 month) with oral corticosteroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past limb-lengthening surgery, or growth-guiding plates still in place or removed in the last 6 months",
+     "src": "Previous limb-lengthening surgery or guided growth surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken long bone or spine in the last 12 months",
+     "src": "Having had a fracture of the long bones or spine within 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Widespread calcium deposits in body tissues",
+     "src": "History and/or current evidence of extensive ectopic tissue calcification",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any cancer in the past",
+     "src": "History of malignancy.",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if your child has ever had cancer."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other situation or condition that the study doctor thinks would make taking part hard",
+     "src": "Concurrent circumstance, disease, or condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part now in another clinical study with a different sponsor",
+     "src": "Current participation in any other ongoing clinical study with another sponsor",
+     "test": null
+    }
+   ]
+  },
+  "NCT06525636": {
+   "groups": [
+    "rare_metabolic"
+   ],
+   "short": "KK8123 for adults with X-linked hypophosphatemia (first study in people)",
+   "summary": "First study of KK8123, a new antibody medicine, in adults with X-linked hypophosphatemia (XLH), a genetic condition with low phosphate that weakens bones. Everyone gets KK8123; there is no placebo.",
+   "kind": "Tests a new medicine (no placebo)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Male or female patients aged 18 to 65 years inclusive",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be 18 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "Weigh at least 40 kg",
+     "src": "Body weight is at least 40 kg.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with XLH",
+     "src": "Diagnosed with XLH (as documented by the investigator)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low fasting phosphate in the blood (checked at screening)",
+     "src": "Have a value of fasting serum phosphorus",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidneys losing phosphate, shown by a low TmP/GFR test (checked at screening)",
+     "src": "Have a value of renal TmP/GFR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney function (eGFR) of 60 or more",
+     "src": "eGFR ≥ 60 mL/min (using the Chronic Kidney Disease",
+     "test": [
+      "egfr",
+      ">=",
+      60
+     ],
+     "say": "You need an eGFR of 60 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Blood calcium below 2.7 mmol/L (checked at screening)",
+     "src": "Have a corrected serum calcium level",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "Provide a signed ICF.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing not to change your diet or exercise from 1 week before the first dose to the end",
+     "src": "Agree not to change diet and exercise regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant, with a negative pregnancy test and more tests during the study",
+     "src": "Have a negative pregnancy test at Screening",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "If you take long-term pain medicine (including opioids): a steady dose for at least 21 days, no more than 60 mg morphine equivalent a day",
+     "src": "If taking chronic pain medications (including narcotic pain medications/opioids), must be on a stable regimen",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use birth control during the study and for 30 weeks after the last dose, if you could have a child",
+     "src": "Be willing to use a method of contraception following local country guidelines",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to do everything the study asks",
+     "src": "Must, in the opinion of the investigator, be willing and able to complete all aspects of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treated before for XLH (for example with burosumab) and not stopped for long enough before starting",
+     "src": "For XLH participants previously treated with the applicable prior therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever tested positive for HIV, hepatitis B or hepatitis C",
+     "src": "Prior history of positive test for human immunodeficiency virus antibody",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've tested positive for HIV, hepatitis B or hepatitis C."
+    },
+    {
+     "kind": "cant",
+     "text": "A past allergic reaction to an antibody medicine",
+     "src": "History of hypersensitivity to any ingredient of any therapeutic monoclonal antibody",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection",
+     "src": "Have an active infection.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe calcium deposits in the kidneys (grade 3 or higher nephrocalcinosis on ultrasound)",
+     "src": "Grade 3 or greater nephrocalcinosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled diabetes",
+     "src": "Uncontrolled diabetes mellitus at Screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known weak immune system (immunodeficiency)",
+     "src": "History of known immunodeficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past alcohol or drug use problem",
+     "src": "History of alcoholism or drug abuse.",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had an alcohol or drug use problem."
+    },
+    {
+     "kind": "cant",
+     "text": "Giving blood in the last 60 days",
+     "src": "onation of blood within 60 days prior to",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any study drug or study device in the last 30 days",
+     "src": "Use of any IP or investigational medical device within 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any antibody medicine (like burosumab) in the last 90 days",
+     "src": "Use of any therapeutic mAb",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active vitamin D (like calcitriol), phosphate pills, some antacids or water pills, or steroid pills in the last 14 days (you can stop them to join)",
+     "src": "Use of pharmacologically active vitamin D, its metabolites or analogs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medicine to lower parathyroid hormone (like cinacalcet) in the last 2 months",
+     "src": "Use of medication to suppress PTH (e.g., calcimimetics) within 2 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Denosumab (Prolia) in the last 6 months",
+     "src": "Use of denosumab within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bisphosphonate pills (like alendronate) in the last 2 years",
+     "src": "Use of oral bisphosphonates in the 2 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Teriparatide or abaloparatide in the last 2 months",
+     "src": "Use of teriparatide or abaloparatide in the 2 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High parathyroid hormone (2.5 times normal or more)",
+     "src": "Plasma iPTH ≥ 2.5 × ULN at Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone or joint surgery planned or recommended during the study",
+     "src": "Planned or recommended orthopedic surgery during the study.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken bone from an injury, or bone or joint surgery, in the last 6 months",
+     "src": "History of traumatic fracture or orthopedic surgery within 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Participants who are lactating.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": true,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Active COVID-19 with symptoms (Part 2 also excludes long-term COVID effects)",
+     "src": "Current active and symptomatic COVID-19 infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any condition that the study doctor thinks makes it hard to follow the study or affects the results",
+     "src": "Presence or history of any condition that, in the view of the investigator, places the participant at high risk",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: finished your group in Part 1",
+     "src": "Completion of relevant cohort in Part 1 of the study.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: signs a new consent form",
+     "src": "Provide a signed informed consent after the nature of Part 2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only: negative pregnancy test",
+     "src": "Negative pregnancy test at Screening of Part 2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part 2 only, if starting more than 30 days after Part 1: eGFR of 60 or more",
+     "src": "For participants who complete the Part 1 EoS visit more than 30 days before starting Part 2 Week 0, eGFR",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: took the earlier XLH treatment after finishing Part 1",
+     "src": "Use of the applicable prior therapy following completion of Part 1",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: a study drug or device other than KK8123 in the last 30 days",
+     "src": "Use of any investigational product other than KK8123",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part 2 only: bisphosphonate pills after finishing Part 1",
+     "src": "Use of oral bisphosphonates following completion of Part 1",
+     "test": null
+    }
+   ]
+  },
+  "NCT05658289": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Two bone-graft surgeries for shoulder dislocation with bone loss",
+   "summary": "Compares two surgeries that rebuild the front of the shoulder socket with bone (the Latarjet and a donor-bone graft) in people whose shoulder has dislocated forward and who have lost socket bone.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "At least one forward (anterior) shoulder dislocation, with more than 20% of the socket bone lost on a CT scan",
+     "src": "Patients with one or more instances of anterior shoulder dislocation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shoulder instability toward the back or in several directions",
+     "src": "posterior shoulder instability; multidirectional shoulder instability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A massive rotator cuff tear seen on MRI",
+     "src": "massive rotator cuff teats (MRI proven)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of substance misuse",
+     "src": "history of substance abuse",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      999
+     ],
+     "say": "You can't take part if you've ever had an alcohol or drug use problem."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent, or unwilling to have the surgery chosen by chance",
+     "src": "patients unable to provide informed consent, patients refusing randomization",
+     "test": null
+    }
+   ]
+  },
+  "NCT05576038": {
+   "groups": [
+    "gut_other"
+   ],
+   "short": "Tryptophan supplement for ongoing celiac symptoms on a gluten-free diet",
+   "summary": "Tests whether L-tryptophan, an amino acid supplement, eases celiac disease symptoms that continue despite a gluten-free diet. Some people get a placebo for 3 weeks.",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 75",
+     "src": "18 and 75 years of age",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       75
+      ]
+     ],
+     "say": "You need to be 18 to 75."
+    },
+    {
+     "kind": "need",
+     "text": "Celiac disease confirmed by a biopsy and a blood test (anti-tTG IgA)",
+     "src": "Celiac disease (CeD) diagnosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ongoing celiac symptoms (score over 40 on a symptom scale) despite more than 1 year on a gluten-free diet",
+     "src": "Persistent CeD related symptoms",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking acid-blocking medicines or antacids",
+     "src": "Acid anti-secretory and antacid medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antibiotics or probiotics now or in the last 8 weeks",
+     "src": "Antibiotics, antibacterial agents or probiotics, currently, or within the last 8 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "b13_antibiotics",
+        "map",
+        {
+         "no": true
+        }
+       ],
+       [
+        "b09_probiotic",
+        "map",
+        {
+         "4w": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken antibiotics or probiotics in the last 8 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "Another bowel disease or autoimmune disease, like inflammatory bowel disease or type 1 diabetes",
+     "src": "Current organic gastrointestinal or other autoimmune diseases",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": false
+        }
+       ],
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 1 diabetes or inflammatory bowel disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Lactose or fructose intolerance",
+     "src": "Lactose and/or fructose intolerance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past weight-loss surgery, anti-reflux surgery (fundoplication) or stomach removal",
+     "src": "History of bariatric surgery, fundoplication or gastrectomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue disease",
+     "src": "Connective tissue disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another bowel problem, apart from minor ones like benign polyps, hemorrhoids, H. pylori or diverticulosis",
+     "src": "Concurrent organic GI pathology other than benign polyps",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking high-dose opioids long-term",
+     "src": "Chronic treatment with high dose opioids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse",
+     "src": "Alcohol or drug abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another body-wide disease or abnormal lab result that the study team thinks is a risk",
+     "src": "Concurrent systemic disease and/or laboratory abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in the study product or placebo",
+     "src": "Allergy or sensitivity to any component of the study medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking lithium or an MAOI antidepressant",
+     "src": "Use of lithium and monoamine oxidase inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another diet treatment study in the last 4 weeks",
+     "src": "Participation in another dietary treatment study within the last 4 weeks",
+     "test": null
+    }
+   ]
+  },
+  "NCT01633489": {
+   "groups": [
+    "rare_metabolic",
+    "liver"
+   ],
+   "short": "Registry for people with lysosomal acid lipase deficiency",
+   "summary": "Collects long-term health information from people with lysosomal acid lipase (LAL) deficiency, a rare inherited condition that affects the liver and cholesterol, to improve care. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A confirmed diagnosis of LAL deficiency",
+     "src": "Patients must have a confirmed diagnosis of LAL Deficiency",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent given (where required)",
+     "src": "An Informed Consent and Authorization must be obtained",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part now in a trial sponsored by Alexion (people who finished an Alexion sebelipase alfa trial can join)",
+     "src": "Patients cannot be currently participating in an Alexion-sponsored clinical trial",
+     "test": null
+    }
+   ]
+  },
+  "NCT06844786": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "Help joining sports and activities for newcomer children in Hamilton",
+   "summary": "Helps newcomer families in Hamilton find and join physical activity programs for their children aged 5 to 11, and checks whether the children become more active. Everyone gets the program.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A newcomer family (in Canada 10 years or less) with a child aged 5 to 11, living in Hamilton, Ontario",
+     "src": "Newcomer families (those who have been in Canada for 10 years or less)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one parent or guardian born outside Canada and living in Canada 10 years or less",
+     "src": "At least one parent/guardian born outside of Canada",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living in one of the study's chosen neighbourhoods",
+     "src": "Families must be living in one of the designated neighbourhood clusters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Child already in organized physical activity 3 or more times a week",
+     "src": "Children participating in organized physical activity programs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Family involved with child protection services or foster care",
+     "src": "Families with involvement with child protection services",
+     "test": null
+    }
+   ]
+  },
+  "NCT06683105": {
+   "groups": [
+    "ibd"
+   ],
+   "short": "Diet education app for people with IBD",
+   "summary": "Compares a diet education app with the usual diet information for adults with Crohn's disease or ulcerative colitis, used for one month. Half the people get the usual information.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Inflammatory bowel disease (IBD) diagnosed by your doctor",
+     "src": "Established diagnosis of IBD determined by treating physician",
+     "test": [
+      "b13_ibd_type",
+      "map",
+      {
+       "crohns": true,
+       "uc": true,
+       "ibdu": true,
+       "none": false
+      }
+     ],
+     "say": "You need to have Crohn's disease, ulcerative colitis or another kind of IBD."
+    },
+    {
+     "kind": "need",
+     "text": "Not having a flare right now",
+     "src": "Not in acute flare",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant",
+     "src": "Not pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to do the study steps",
+     "src": "Willing and able to comply with all required study procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Short bowel syndrome",
+     "src": "Short bowel syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stoma with high output",
+     "src": "High ostomy output",
+     "test": [
+      "ostomy",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a stoma with high output."
+    },
+    {
+     "kind": "cant",
+     "text": "Narrowed parts of the bowel (strictures)",
+     "src": "Intestinal strictures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Malnutrition",
+     "src": "Malnutrition (evaluated by Canadian Nutrition Screening Tool",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that needs a special diet, like celiac disease, kidney disease, diabetes or eosinophilic esophagitis",
+     "src": "Conditions requiring dietary restrictions",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes, or another condition that needs a special diet, like kidney disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that may need a low-fibre diet, like irritable bowel syndrome or gastroparesis",
+     "src": "Have other conditions that may require low fibre diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On a medical (therapeutic) diet now",
+     "src": "Currently on a therapeutic diet",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already on a diet or using a diet tool for IBD (like a Mediterranean or anti-inflammatory diet)",
+     "src": "Already on a diet for IBD or using diet tool for IBD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer",
+     "src": "Active malignancy",
+     "test": null
+    }
+   ]
+  },
+  "NCT05099939": {
+   "groups": [
+    "bronchiectasis_cf"
+   ],
+   "short": "Glucose sensor to spot early blood sugar problems in cystic fibrosis",
+   "summary": "Adults with cystic fibrosis wear a continuous glucose monitor, to see whether it can spot early blood sugar problems and how these relate to their health over time. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Cystic fibrosis",
+     "src": "Have cystic fibrosis",
+     "test": [
+      "b18_cf",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have cystic fibrosis."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Be 18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Gives consent",
+     "src": "Have given clear and informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicine for diabetes",
+     "src": "Receive pharmaceutical treatment for diabetes",
+     "test": [
+      "insulin",
+      "map",
+      {
+       "now": false
+      }
+     ],
+     "say": "You can't take part if you take insulin or other medicine for diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A lung or liver transplant",
+     "src": "Have had a lung or liver transplant",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a lung or liver transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in a randomized trial for more than 3 months at the same time",
+     "src": "Participate in a randomized controlled trial for more than 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "Currently pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Under legal protection (centres in France only)",
+     "src": "Patients under legal protection",
+     "test": null
+    }
+   ]
+  },
+  "NCT02390973": {
+   "groups": [
+    "t2d",
+    "obesity"
+   ],
+   "short": "Weight-loss surgery or medical care for type 2 diabetes remission",
+   "summary": "Follows people with type 2 diabetes and severe obesity who have one of three weight-loss surgeries, or the best medical care, to compare long-term effects on diabetes, kidneys and heart. Treatment isn't assigned by chance.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 35 or higher",
+     "src": "BMI ≥ 35",
+     "test": [
+      "bmi",
+      ">=",
+      35
+     ],
+     "say": "You need a BMI of 35 or higher."
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes",
+     "src": "type 2 diabetes",
+     "test": [
+      "diabetes",
+      "is",
+      "type2"
+     ],
+     "say": "You need to have type 2 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "A1C 6.5% or higher, or high fasting or random blood sugar",
+     "src": "HbA1c ≥ 6,5 %",
+     "test": [
+      "any",
+      [
+       [
+        "hba1c",
+        ">=",
+        6.5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need an A1C of 6.5% or higher, or high blood sugar on another test."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "able to consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery on the esophagus (gullet) or stomach, or past weight-loss surgery",
+     "src": "past esophageal, gastric or bariatric surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Irritable bowel, unexplained vomiting that comes and goes, severe belly pain, or long-term diarrhea or constipation",
+     "src": "irritable bowel, unexplained intermittent vomiting",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past stomach or duodenal ulcers",
+     "src": "history of gastric or duodenal ulcers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low albumin (a blood protein) before surgery",
+     "src": "pre-operatory hypoalbuminemy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past severe kidney, liver, heart or lung disease",
+     "src": "history of renal, hepatic, cardiac or pulmonary severe disease",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking steroid medicine (corticosteroids) in the last month",
+     "src": "taken of corticosteroid in the last month",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you've taken steroid pills in the last month."
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health problem that could make it hard to understand the study or follow medical advice",
+     "src": "evidence of psycological problem",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drug or alcohol misuse in the last 12 months",
+     "src": "history of drug use or alcool abuse in the last 12 months",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      12
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use problem in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A past inflammatory bowel disease, like Crohn's or colitis",
+     "src": "history of gastro-intestinal inflammatory diseases",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had Crohn's disease or ulcerative colitis."
+    }
+   ]
+  },
+  "NCT07682077": {
+   "groups": [
+    "pregnancy",
+    "healthy"
+   ],
+   "short": "Daily kefir in pregnancy to help blood sugar and gut health",
+   "summary": "Tests whether drinking kefir (a fermented milk drink) every day from early pregnancy until the routine pregnancy diabetes test improves blood sugar and insulin. Half the people don't drink kefir.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant with one baby",
+     "src": "Pregnant individual with a singleton pregnancy",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": true,
+         "planning": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Age 19 or older",
+     "src": "19 years and older of age",
+     "test": [
+      "age",
+      ">=",
+      19
+     ],
+     "say": "You need to be 19 or older."
+    },
+    {
+     "kind": "need",
+     "text": "No more than 14 weeks and 3 days pregnant when you join",
+     "src": "Gestational age 14,3 weeks or less at enrolment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to come to 4 in-person visits, up to 1 month after the birth",
+     "src": "Able and willing to attend four in-person study visits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow your assigned group, including drinking 250 mL of kefir a day if assigned",
+     "src": "Willing and able to comply with study group assignment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid kefir until the 26–28 week visit if you're in the comparison group",
+     "src": "Willing to avoid kefir consumption until completion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to give samples, including stool samples and blood sugar results",
+     "src": "Willing to provide required biological and clinical samples",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No probiotics, prebiotics or antibiotics in the first trimester or now",
+     "src": "No probiotic, prebiotic, synbiotic, or antibiotic use during the first trimester",
+     "test": [
+      "all",
+      [
+       [
+        "b09_probiotic",
+        "map",
+        {
+         "4w": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you haven't taken probiotics or antibiotics during this pregnancy."
+    },
+    {
+     "kind": "need",
+     "text": "Not taking probiotic, prebiotic or antibiotic supplements now",
+     "src": "Not currently consuming probiotic",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to avoid probiotic and prebiotic supplements until the 26–28 week visit",
+     "src": "Willing to avoid probiotic, prebiotic, and synbiotic supplements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not doing regular moderate or hard exercise",
+     "src": "Does not engage in regular moderate-to-vigorous physical activity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No recent infection, and no major gut symptoms like diarrhea or constipation in the first trimester",
+     "src": "No recent or active infectious illness",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No past weight-loss surgery",
+     "src": "No history of bariatric surgery",
+     "test": [
+      "obesity_surgery",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you haven't had weight-loss surgery."
+    },
+    {
+     "kind": "need",
+     "text": "Able to communicate in English or French",
+     "src": "Able to communicate in English or French",
+     "test": [
+      "english",
+      "map",
+      {
+       "yes": true
+      }
+     ],
+     "say": "You need to speak English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Living in Fredericton, New Brunswick, with no plans to move before 1 month after the birth",
+     "src": "Currently living in Fredericton, New Brunswick",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes or another blood sugar condition from before the pregnancy",
+     "src": "Pre-existing metabolic disease affecting glucose regulation",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had diabetes before this pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicine that changes blood sugar, like metformin or semaglutide, now or in the first trimester",
+     "src": "Current use or first trimester use of medications known to alter glucose metabolism",
+     "test": [
+      "all",
+      [
+       [
+        "glp1",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "metformin_1500",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take metformin or semaglutide."
+    },
+    {
+     "kind": "cant",
+     "text": "A bowel or inflammatory disease, like Crohn's, ulcerative colitis, celiac disease or irritable bowel syndrome",
+     "src": "Gastrointestinal or inflammatory disease, including Crohn's disease",
+     "test": [
+      "all",
+      [
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Crohn's disease or ulcerative colitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or intolerance to dairy or kefir",
+     "src": "Allergy, intolerance, or other contraindication to dairy",
+     "test": null
+    }
+   ]
+  },
+  "NCT07017270": {
+   "groups": [
+    "ckd",
+    "t2d"
+   ],
+   "short": "Semaglutide for people with type 2 diabetes on dialysis",
+   "summary": "Tests whether weekly semaglutide (Ozempic) shots are safe and well tolerated in people with type 2 diabetes on long-term dialysis, for 26 weeks. Half the people get usual care without semaglutide.",
+   "kind": "Compares a new use of a medicine with usual care",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "On hemodialysis or peritoneal dialysis for at least 90 days",
+     "src": "Receiving chronic maintenance hemodialysis or peritoneal dialysis",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be on dialysis."
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes, treated now or before with diabetes pills or insulin",
+     "src": "confirmed DM2 based on medical history",
+     "test": [
+      "diabetes",
+      "is",
+      "type2"
+     ],
+     "say": "You need to have type 2 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent, or a substitute decision maker can",
+     "src": "Ability to provided informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type 1 DM",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Using a GLP-1 medicine in the last 30 days",
+     "src": "Use of a GLP-1-RA within 30 days",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've used a GLP-1 medicine like Ozempic in the last 30 days."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a parent, child or sibling had MEN2 or medullary thyroid cancer, or you had acute pancreatitis in the last 6 months",
+     "src": "Personal or first-degree relative(s) with a history of type 2 multiple endocrine neoplasia",
+     "test": [
+      "mtc_men2",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant (the trial also lists people who could become pregnant)",
+     "src": "Confirmed pregnancy, women of childbearing potential",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A known allergy to GLP-1 medicines",
+     "src": "Known hypersensitivity to GLP-1-RA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to get kidney function back, stop dialysis, start palliative care or get a transplant in the next 6 months",
+     "src": "Expected to recover kidney function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another trial that the study doctor thinks could interact with semaglutide",
+     "src": "Enrolment in another clinical trial judged by the investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT05702463": {
+   "groups": [
+    "t2d"
+   ],
+   "short": "Aspirin doses and schedules for people with type 2 diabetes",
+   "summary": "Checks how well a daily low-dose aspirin calms platelets (blood clotting cells) in people with type 2 diabetes. People it doesn't fully work for then try three other aspirin schedules for a week each.",
+   "kind": "Compares ways of taking a medicine already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Not taking aspirin: no regular use in the last 3 months and none at all in the last 2 weeks",
+     "src": "Participant must be naïve to ASA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes (treated with medicine, or shown by blood sugar or A1C tests)",
+     "src": "Type 2 diabetes, based on at least one of the following criteria",
+     "test": [
+      "diabetes",
+      "is",
+      "type2"
+     ],
+     "say": "You need to have type 2 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to come to all study visits",
+     "src": "Willing to attend all study visits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A clear medical reason to take aspirin, like disease from clogged arteries (now or in the past)",
+     "src": "Definitive indication for ASA",
+     "test": [
+      "all",
+      [
+       [
+        "b07_ascvd",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart or blood vessel disease from clogged arteries."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to aspirin",
+     "src": "Known hypersensitivity to ASA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing dialysis",
+     "src": "Patient requiring dialysis",
+     "test": [
+      "dialysis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe liver problems or high liver enzymes",
+     "src": "Severe hepatic insufficiency or ALT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of stomach or bowel bleeding, like H. pylori infection, an ulcer now or before, or past bleeding from the gut",
+     "src": "High-risk GI bleeding features",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding disorder",
+     "src": "Bleeding diathesis",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count or hemoglobin outside the normal range",
+     "src": "Platelet count or hemoglobin levels outside",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery or dental surgery planned during the study",
+     "src": "Planned major surgical procedure or dental procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term inflammatory disease needing regular anti-inflammatory treatment",
+     "src": "Chronic inflammatory disease requiring regular anti-inflammatory treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner, another anti-platelet medicine, NSAIDs (like ibuprofen) or steroid pills long-term",
+     "src": "Chronic treatment with an oral anticoagulant",
+     "test": [
+      "all",
+      [
+       [
+        "anticoag",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "steroids",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner or a daily steroid pill."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer",
+     "src": "Active cancer;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past blood cancer or myelodysplasia",
+     "src": "History of hematological malignancy or myelodysplasia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or lactating women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT06387199": {
+   "groups": [
+    "t1d"
+   ],
+   "short": "Semaglutide with automated insulin to ease carb counting in type 1 diabetes",
+   "summary": "Tests whether weekly semaglutide shots, added to an automated insulin delivery system, let adults with type 1 diabetes use simpler meal strategies instead of full carb counting. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "At least 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Type 1 diabetes for at least 1 year",
+     "src": "A clinical diagnosis of T1D for at least one year",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "type1"
+       ],
+       [
+        "b56_diabetes_years",
+        ">=",
+        1
+       ]
+      ]
+     ],
+     "say": "You need to have had type 1 diabetes for at least a year."
+    },
+    {
+     "kind": "need",
+     "text": "Using a commercial automated insulin delivery system for at least 3 months",
+     "src": "Minimum 3-month use of a commercial advanced automated insulin delivery system",
+     "test": [
+      "b56_aid",
+      "map",
+      {
+       "long": true,
+       "new": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have used an automated insulin delivery system for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to use effective birth control, if you could become pregnant",
+     "src": "Agreement to use an effective method of birth control",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using a GLP-1 medicine in the last 4 weeks",
+     "src": "Use of GLP1-RAs within the last 4 weeks.",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've used a GLP-1 medicine like Ozempic in the last 4 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "Any diabetes medicine other than insulin in the last 2 weeks",
+     "src": "Use of any anti-hyperglycemic agent other than insulin within the last 2 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "b07_sglt2",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "metformin_1500",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take diabetes medicine other than insulin, like an SGLT2 pill or metformin."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or planning a pregnancy",
+     "src": "Planned or ongoing pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": true,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe low blood sugar (with a seizure, passing out, or an emergency visit) in the last 3 months",
+     "src": "Severe hypoglycemic episode within the last 3 months",
+     "test": [
+      "b56_severe_low_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had a severe low blood sugar in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe DKA (needing medical care and insulin by IV) in the last 6 months",
+     "src": "Severe diabetic ketoacidosis (DKA) within the last 6 months",
+     "test": [
+      "any",
+      [
+       [
+        "b56_dka_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had severe DKA in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Past pancreatitis or gallbladder disease",
+     "src": "Prior history of acute pancreatitis, chronic pancreatitis, or gallbladder disease",
+     "test": [
+      "all",
+      [
+       [
+        "pancreatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had pancreatitis or gallbladder disease."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a family member had medullary thyroid cancer or MEN2",
+     "src": "Personal or family history of medullary thyroid cancer or multiple endocrine neoplasia type 2",
+     "test": [
+      "mtc_men2",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 30 in the last 12 months",
+     "src": "Severe impairment of renal function with eGFR",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Significant diabetic eye disease (retinopathy) or slow stomach emptying (gastroparesis), as the study doctor judges",
+     "src": "Clinically significant diabetic retinopathy or gastroparesis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weight-loss surgery in the last 6 months",
+     "src": "Bariatric surgery within the last 6 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical or mental health illness likely to get in the way, like cirrhosis or active cancer",
+     "src": "A serious medical or psychiatric illness that is likely to interfere",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI of 21 or lower",
+     "src": "Body mass index ≤ 21 kg/m2",
+     "test": [
+      "bmi",
+      ">",
+      21
+     ],
+     "say": "You can't take part if your BMI is 21 or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to manage diabetes safely, like treating lows properly",
+     "src": "Inability or unwillingness to comply to safe diabetes management",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any safety concern the main study doctor has",
+     "src": "Concern for safety of the participant",
+     "test": null
+    }
+   ]
+  },
+  "NCT07575438": {
+   "groups": [
+    "obesity",
+    "cv_risk",
+    "healthy"
+   ],
+   "short": "Two types of fish oil to lower type 2 diabetes risk in adults with overweight",
+   "summary": "Compares two types of fish oil with corn oil (the placebo) for effects on insulin, cholesterol particles and fat tissue in adults at high risk of type 2 diabetes. Some people get the placebo.",
+   "kind": "Tests a supplement against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A man, or a woman past menopause",
+     "src": "Males and post-menopausal females",
+     "test": [
+      "any",
+      [
+       [
+        "sex",
+        "is",
+        "male"
+       ],
+       [
+        "b01_menopause",
+        "is",
+        "post"
+       ]
+      ]
+     ],
+     "say": "You need to be a man, or a woman who has gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "BMI over 25, up to 40",
+     "src": "With a body mass index (BMI >25-40 kg/m2)",
+     "test": [
+      "bmi",
+      "between",
+      [
+       25.01,
+       40
+      ]
+     ],
+     "say": "You need a BMI over 25 and up to 40."
+    },
+    {
+     "kind": "need",
+     "text": "Women: menopause confirmed with a blood test (FSH)",
+     "src": "Having confirmed menopausal status (FSH ≥ 30 U/l)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not smoking tobacco, or quit more than a year ago",
+     "src": "Non-smokers (tobacco) or have quitted for over a year",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "never": true
+      }
+     ],
+     "say": "You can only take part if you don't smoke, or quit more than a year ago."
+    },
+    {
+     "kind": "need",
+     "text": "Fewer than 7 alcoholic drinks a week",
+     "src": "Low-moderate alcohol consumption",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "ApoB (a cholesterol particle blood test) of 1.05 g/L or higher",
+     "src": "Plasma apoB ≥1.05 g/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high 10-year risk of heart disease (20% or more on a risk score)",
+     "src": "Elevated risk of cardiovascular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past heart or blood vessel event, like a stroke, mini-stroke, heart attack, angina, heart failure or an irregular heartbeat",
+     "src": "Prior history of cardiovascular events",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        999
+       ],
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "hf_dx",
+        "is",
+        "no"
+       ],
+       [
+        "has_af",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart attack, stroke, mini-stroke, heart failure or AF."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure over 140/90",
+     "src": "Systolic blood pressure > 140 mmHg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes, or an A1C of 6.5% or higher",
+     "src": "Diabetes or HbA1c ≥ 6.5%",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "hba1c",
+        "<",
+        6.5
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes or an A1C of 6.5% or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood sugar after meals (reactive hypoglycemia)",
+     "src": "Reactive hypoglycaemia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 3 years, or lymph nodes removed",
+     "src": "Prior history of cancer within the last 3 years",
+     "test": [
+      "all",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 3 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Thyroid disease that's untreated, or a Synthroid dose that isn't steady",
+     "src": "Thyroid disease - untreated or unstable Synthroid dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 30",
+     "src": "Severe renal dysfunction - eGFR",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver enzymes more than 3 times normal",
+     "src": "Hepatic dysfunction - AST/ALT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Anemia (hemoglobin under 120 g/L for women or 130 for men)",
+     "src": "Anemia - Hb < 120 g/L in females",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding disorder",
+     "src": "Bleeding disorders",
+     "test": [
+      "b18_bleeding",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood clotting problems (bleeding easily)",
+     "src": "Blood coagulation problems",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A disease or surgery that stops your gut absorbing food well, like weight-loss surgery",
+     "src": "Malabsorptive disease or surgeries",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune or long-term inflammatory disease, like celiac, IBD, Graves', MS, psoriasis, rheumatoid arthritis or lupus",
+     "src": "Autoimmune and chronic inflammatory disease",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have an autoimmune or long-term inflammatory disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term diarrhea",
+     "src": "Chronic diarrhea",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gallbladder removed",
+     "src": "Cholecystectomy (e.g. removal of gall bladder)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sleep apnea",
+     "src": "Sleep apnea",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Seizures",
+     "src": "Seizures",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "Veins that are known to be hard to draw blood from",
+     "src": "Known history of difficulties accessing a vein",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fainting during blood draws",
+     "src": "Known history of vagal shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking steroid pills, blood pressure medicine, weight-gain mental health medicine, blood thinners, aspirin, GLP-1s or cholesterol medicine",
+     "src": "Concomitant medications (systemic corticosteroids",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b08_htn",
+        "map",
+        {
+         "treated": false
+        }
+       ],
+       [
+        "anticoag",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "glp1",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "b08_pcsk9",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take steroid pills, blood pressure medicine, blood thinners, a GLP-1 medicine or cholesterol medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to seafood, fish or corn oil",
+     "src": "Allergy to seafood/fish or corn oil",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to beef gelatin or glycerin",
+     "src": "Allergy to bovine gelatine or glycerine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to Xylocaine (the numbing medicine used for the fat sample)",
+     "src": "Allergy to Xylocaine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery or a blood transfusion expected",
+     "src": "Anticipated surgery or blood transfusion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known alcohol or drug use problem",
+     "src": "Known substance abuse",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you have an alcohol or drug use problem now."
+    },
+    {
+     "kind": "cant",
+     "text": "Very high activity (more than 5 hours of aerobic exercise a week)",
+     "src": "Very high physical activity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already taking more than 1 g of EPA or DHA (omega-3) supplements a day",
+     "src": "Already taking more than 1 gm of EPA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not following study rules, like fasting before visits",
+     "src": "Lack of compliance to the study requirements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancelling the same test visit more than once",
+     "src": "Cancellation of the same scheduled testing visit more than once",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not enough time for the full study (18 to 22 weeks)",
+     "src": "Lack of time to participate in the full length of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other conditions the study doctor thinks make it unsuitable, like trouble communicating in French or English",
+     "src": "Other conditions deemed inappropriate by the study physician",
+     "test": null
+    }
+   ]
+  },
+  "NCT00097292": {
+   "groups": [
+    "t1d",
+    "healthy",
+    "child_health"
+   ],
+   "short": "Screening relatives of people with type 1 diabetes for early signs",
+   "summary": "Offers blood tests to relatives of people with type 1 diabetes, and others known to have islet antibodies, to find early signs of the disease and follow those at risk. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 2–45 with a parent, child or sibling with type 1 diabetes; age 2–20 with another relative who has it; or age 2–45 with islet antibodies",
+     "src": "Individuals 2 to 45 years old who have an immediate family member with type 1 diabetes",
+     "test": [
+      "any",
+      [
+       [
+        "all",
+        [
+         [
+          "b56_t1d_family",
+          "is",
+          "close"
+         ],
+         [
+          "age",
+          "between",
+          [
+           2,
+           45
+          ]
+         ]
+        ]
+       ],
+       [
+        "all",
+        [
+         [
+          "b56_t1d_family",
+          "map",
+          {
+           "close": true,
+           "distant": true
+          }
+         ],
+         [
+          "age",
+          "between",
+          [
+           2,
+           20
+          ]
+         ]
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a relative with type 1 diabetes (or known islet antibodies), and to be in the right age range."
+    },
+    {
+     "kind": "cant",
+     "text": "Already having diabetes",
+     "src": "Have diabetes already",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you already have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking now or in the past any medicine to lower blood sugar",
+     "src": "Have previous or current use of medications for the control of hyperglycemia",
+     "test": [
+      "all",
+      [
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "recent": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken medicine for high blood sugar, like insulin."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicine now that weakens or changes the immune system (creams and inhalers are OK)",
+     "src": "Currently be using immunosuppressive or immunomodulatory agents",
+     "test": [
+      "all",
+      [
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "steroids",
+        "map",
+        {
+         "yes": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take medicine that weakens your immune system, like a daily steroid pill."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe active disease, or one likely to shorten life or need immune-weakening medicine",
+     "src": "Have known severe active diseases",
+     "test": null
+    }
+   ]
+  },
+  "NCT05740514": {
+   "groups": [
+    "t1d",
+    "healthy"
+   ],
+   "short": "Exercise training and muscle health in type 1 diabetes",
+   "summary": "Compares how muscles respond to an exercise program, and then to stopping it, in younger and older adults with type 1 diabetes and in people without diabetes. Everyone does the exercise program.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 30, or 45 to 65",
+     "src": "Age of 18-30 or 45-65",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         30
+        ]
+       ],
+       [
+        "age",
+        "between",
+        [
+         45,
+         65
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be 18 to 30, or 45 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "Not very active: less than 150 minutes of moderate or hard exercise a week",
+     "src": "Sedentary or recreationally active",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regular use of anti-inflammatory medicine, steroids or other pain medicine",
+     "src": "Chronic use of anti-inflammatory, glucocorticoid, or other pain-relief medication",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Daily cannabis, tobacco or nicotine use in the last 6 months",
+     "src": "History of daily cannabis, tobacco, or nicotine use within six months",
+     "test": [
+      "all",
+      [
+       [
+        "smoking",
+        "map",
+        {
+         "never": true
+        }
+       ],
+       [
+        "b11_cannabis",
+        "map",
+        {
+         "daily": false,
+         "sometimes": true,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've used cannabis, tobacco or nicotine every day in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 30",
+     "src": "BMI >30kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      30
+     ],
+     "say": "You can't take part if your BMI is over 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Prediabetes",
+     "src": "Prediabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes",
+     "src": "Type 2 diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": false,
+       "type1": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 2 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A health condition that makes the exercise unsafe",
+     "src": "Health conditions that put the subject at risk",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or unusual diabetic nerve damage in the feet and legs (neuropathy)",
+     "src": "Atypical or Grade 2b diabetic sensorimotor polyneuropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than one hospital stay for DKA in your life",
+     "src": "More than one lifetime event of hospitalization for diabetic ketoacidosis",
+     "test": null
+    }
+   ]
+  },
+  "NCT06894784": {
+   "groups": [
+    "t1d"
+   ],
+   "short": "Semaglutide and empagliflozin added to automated insulin for type 1 diabetes",
+   "summary": "Tests semaglutide (a weekly shot) and empagliflozin (a daily pill), alone and together, added to an automated insulin delivery system in adults with type 1 diabetes. Each person tries each combination in turn, including placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Males and females aged 18 or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Type 1 diabetes for at least 1 year",
+     "src": "Clinical diagnosis of T1D for at least one year.",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "is",
+        "type1"
+       ],
+       [
+        "b56_diabetes_years",
+        ">=",
+        1
+       ]
+      ]
+     ],
+     "say": "You need to have had type 1 diabetes for at least a year."
+    },
+    {
+     "kind": "need",
+     "text": "Using an automated insulin delivery system for at least 3 months",
+     "src": "Use of AID system for at least three months.",
+     "test": [
+      "b56_aid",
+      "map",
+      {
+       "long": true,
+       "new": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have used an automated insulin delivery system for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 23 or higher",
+     "src": "Body Mass Index (BMI) ≥ 23 kg/m2.",
+     "test": [
+      "bmi",
+      ">=",
+      23
+     ],
+     "say": "You need a BMI of 23 or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Using a GLP-1 medicine in the last month",
+     "src": "Use of GLP1-RA within one month of admission.",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've used a GLP-1 medicine like Ozempic in the last month."
+    },
+    {
+     "kind": "cant",
+     "text": "Using an SGLT2 pill in the last 2 weeks",
+     "src": "Use of SGLT2i within two weeks of admission.",
+     "test": [
+      "b07_sglt2",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken an SGLT2 pill like Jardiance in the last 2 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or planning a pregnancy",
+     "src": "Planned or ongoing pregnancy.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Breastfeeding.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": true,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe low blood sugar (with a seizure, passing out, or an emergency visit) in the last 3 months",
+     "src": "Severe hypoglycemic episode within three months of admission",
+     "test": [
+      "b56_severe_low_months",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you've had a severe low blood sugar in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "DKA in the last 6 months",
+     "src": "Diabetic ketoacidosis episode within six months of admission.",
+     "test": [
+      "b56_dka_months",
+      ">=",
+      6
+     ],
+     "say": "You can't take part if you've had DKA in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Past pancreatitis or gallbladder disease",
+     "src": "History of acute pancreatitis, chronic pancreatitis, or gallbladder disease.",
+     "test": [
+      "all",
+      [
+       [
+        "pancreatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had pancreatitis or gallbladder disease."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a family member had medullary thyroid cancer or MEN2",
+     "src": "Personal or family history of medullary thyroid cancer or multiple endocrine neoplasia type 2.",
+     "test": [
+      "mtc_men2",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 30 in the last 4 months",
+     "src": "Severe impairment of renal function with an eGFR",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Significant diabetic eye disease (retinopathy) or slow stomach emptying (gastroparesis), as the study doctor judges",
+     "src": "Clinically significant diabetic retinopathy or gastroparesis, as per the investigator's judgement.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weight-loss surgery in the last 6 months",
+     "src": "Bariatric surgery within six months of admission.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical or mental health illness likely to get in the way",
+     "src": "A serious medical or psychiatric illness that would likely interfere",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to manage diabetes safely",
+     "src": "Inability or unwillingness to comply with safe diabetes management practices",
+     "test": null
+    }
+   ]
+  },
+  "NCT05822609": {
+   "groups": [
+    "t1d",
+    "ckd"
+   ],
+   "short": "Semaglutide for kidney disease in type 1 diabetes",
+   "summary": "Tests whether weekly semaglutide shots lower protein in the urine and improve kidney measures in adults with type 1 diabetes and diabetic kidney disease. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult (18 or older) with type 1 diabetes",
+     "src": "Adults (≥18 years) with type 1 diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "diabetes",
+        "is",
+        "type1"
+       ]
+      ]
+     ],
+     "say": "You need to be an adult with type 1 diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "Diabetes for at least 5 years",
+     "src": "Diabetes duration of ≥5 years",
+     "test": [
+      "b56_diabetes_years",
+      ">=",
+      5
+     ],
+     "say": "You need to have had diabetes for at least 5 years."
+    },
+    {
+     "kind": "need",
+     "text": "Protein (albumin) in the urine, a urine albumin-to-creatinine ratio of 30 or more on the last two tests in 3 years",
+     "src": "Persistent urine albumin-to-creatinine ratio",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney function (eGFR) of 20 or more",
+     "src": "Estimated glomerular filtration rate ≥ 20",
+     "test": [
+      "egfr",
+      ">=",
+      20
+     ],
+     "say": "You need an eGFR of 20 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Steady doses of blood pressure medicines for at least 4 weeks",
+     "src": "Stable doses of drugs altering blood pressure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Steady doses of cholesterol medicines for at least 4 weeks",
+     "src": "Stable doses of lipid-lowering medications",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Using reliable birth control, if you could become pregnant",
+     "src": "Adequate contraceptive method for females of child-bearing potential",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A1C over 9%, recent DKA or very high blood sugar crisis, or a hospital stay for severe illness in the last 30 days",
+     "src": "HbA1c >9%, recent diabetic ketoacidosis",
+     "test": [
+      "all",
+      [
+       [
+        "hba1c",
+        "<=",
+        9
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your A1C is over 9%."
+    },
+    {
+     "kind": "cant",
+     "text": "Another type of diabetes, including type 2 or MODY",
+     "src": "Other causes of diabetes mellitus, including type 2 diabetes",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": false,
+       "type1": true
+      }
+     ],
+     "say": "You can't take part if you have type 2 or another type of diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney disease that isn't caused by diabetes",
+     "src": "Chronic kidney disease unrelated to diabetes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "You or a family member had medullary thyroid cancer or MEN2, or a thyroid lump found at screening",
+     "src": "Personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia",
+     "test": [
+      "all",
+      [
+       [
+        "mtc_men2",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Past pancreatitis",
+     "src": "Personal history of pancreatitis",
+     "test": [
+      "pancreatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had pancreatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, planning a pregnancy, or breastfeeding",
+     "src": "Current/planned pregnancy or nursing",
+     "test": [
+      "pregnant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled thyroid disease, or blood pressure of 160/100 or higher despite treatment",
+     "src": "Uncontrolled thyroid disease or hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced diabetic eye disease (proliferative retinopathy) treated in the last 6 months",
+     "src": "Proliferative retinopathy with treatment in the past 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetic eye disease that is uncontrolled or may get worse, checked with an eye exam",
+     "src": "Uncontrolled or potentially unstable diabetic retinopathy or maculopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 2 severe lows (needing glucagon or someone's help) in the last 6 months",
+     "src": "More than 2 severe hypoglycemic episodes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Frequent lows during the last 2 weeks of the study's lead-in period",
+     "src": "Frequent hypoglycemia during the last two weeks of the study run-in phase",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking pramlintide, or diabetes medicines not approved for type 1, like metformin, SGLT2 pills, GLP-1 medicines or unapproved closed-loop systems",
+     "src": "Pramlintide and the use of glycemia treatments not approved for type 1 diabetes",
+     "test": [
+      "all",
+      [
+       [
+        "metformin_1500",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b07_sglt2",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "glp1",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take metformin, an SGLT2 pill or a GLP-1 medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious body-wide condition or treatment, like cancer or immune-changing medicine",
+     "src": "Significant systemic conditions or treatment such as cancer or immunomodulators",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease other than fatty liver, high liver enzymes, severe gut disease (like gastroparesis) or gallstones",
+     "src": "Known liver disease other than non-alcoholic fatty liver disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 20",
+     "src": "Body mass index <20 kg/m2",
+     "test": [
+      "bmi",
+      ">=",
+      20
+     ],
+     "say": "You can't take part if your BMI is under 20."
+    },
+    {
+     "kind": "cant",
+     "text": "A known or suspected allergy to semaglutide",
+     "src": "Known or suspected allergy/sensitivity to semaglutide",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or intending to become pregnant",
+     "src": "Pregnant, breast feeding, or the intention of becoming pregnant",
+     "test": [
+      "pregnant",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Any study drug in the last 3 months",
+     "src": "The receipt of any investigational drug within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already randomized in this trial before",
+     "src": "Previously randomized in this trial",
+     "test": null
+    }
+   ]
+  }
+ }
+}

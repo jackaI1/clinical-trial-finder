@@ -1,0 +1,5358 @@
+{
+ "batch": "b23",
+ "facts": {
+  "b23_dialysis_type": {
+   "ask": "Are you on dialysis? If so, which kind?",
+   "type": "choice",
+   "label": "Kind of dialysis",
+   "options": [
+    {
+     "label": "Hemodialysis at a hospital or dialysis unit",
+     "value": "hd_centre"
+    },
+    {
+     "label": "Hemodialysis at home",
+     "value": "hd_home"
+    },
+    {
+     "label": "Peritoneal dialysis (fluid put into your belly through a tube)",
+     "value": "pd"
+    },
+    {
+     "label": "No, I'm not on dialysis",
+     "value": "no"
+    }
+   ],
+   "help": "Answer for the kind of dialysis you do now. If you switch between kinds, choose the one you do most.",
+   "phrases": {
+    "topic": "which kind of dialysis you're on",
+    "hd_centre": "you have hemodialysis at a hospital or dialysis unit",
+    "hd_home": "you have hemodialysis at home",
+    "pd": "you're on peritoneal dialysis",
+    "no": "you're not on dialysis"
+   }
+  },
+  "b23_dialysis_months": {
+   "ask": "How long have you been on dialysis?",
+   "type": "range",
+   "label": "Time on dialysis",
+   "options": [
+    {
+     "label": "I'm not on dialysis",
+     "lo": 0,
+     "hi": 0
+    },
+    {
+     "label": "Less than 3 months",
+     "lo": 0.01,
+     "hi": 2.99
+    },
+    {
+     "label": "3 to 6 months",
+     "lo": 3,
+     "hi": 5.99
+    },
+    {
+     "label": "6 to 12 months",
+     "lo": 6,
+     "hi": 12
+    },
+    {
+     "label": "More than a year",
+     "lo": 12.01,
+     "hi": 999
+    }
+   ],
+   "help": "Count from when you started regular dialysis, adding up time on any kind of dialysis.",
+   "phrases": {
+    "topic": "how long you've been on dialysis",
+    "v": {
+     "0": "you're not on dialysis",
+     "0.01": "you've been on dialysis for less than 3 months",
+     "3": "you've been on dialysis for 3 to 6 months",
+     "6": "you've been on dialysis for 6 to 12 months",
+     "12.01": "you've been on dialysis for more than a year"
+    }
+   }
+  },
+  "b23_liver_ai": {
+   "ask": "Has a doctor told you that you have an autoimmune liver disease? If so, which one?",
+   "type": "choice",
+   "label": "Autoimmune liver disease",
+   "options": [
+    {
+     "label": "Primary biliary cholangitis (PBC), once called primary biliary cirrhosis",
+     "value": "pbc"
+    },
+    {
+     "label": "Autoimmune hepatitis (AIH)",
+     "value": "aih"
+    },
+    {
+     "label": "Autoimmune hepatitis together with PBC or PSC (an overlap syndrome)",
+     "value": "overlap"
+    },
+    {
+     "label": "Primary sclerosing cholangitis (PSC)",
+     "value": "psc"
+    },
+    {
+     "label": "No",
+     "value": "none"
+    }
+   ],
+   "help": "These are long-term conditions where the immune system attacks the liver or its bile ducts. Your liver specialist can tell you which one you have.",
+   "phrases": {
+    "topic": "whether you have an autoimmune liver disease",
+    "pbc": "you have primary biliary cholangitis (PBC)",
+    "aih": "you have autoimmune hepatitis",
+    "overlap": "you have autoimmune hepatitis together with PBC or PSC",
+    "psc": "you have primary sclerosing cholangitis (PSC)",
+    "none": "you don't have an autoimmune liver disease"
+   }
+  },
+  "b23_weeks_pregnant": {
+   "ask": "If you're pregnant now, how many weeks pregnant are you?",
+   "type": "range",
+   "label": "Weeks pregnant",
+   "options": [
+    {
+     "label": "I'm not pregnant",
+     "lo": 0,
+     "hi": 0
+    },
+    {
+     "label": "Less than 13 weeks",
+     "lo": 0.01,
+     "hi": 12.99
+    },
+    {
+     "label": "13 to 21 weeks",
+     "lo": 13,
+     "hi": 21.99
+    },
+    {
+     "label": "22 to 27 weeks",
+     "lo": 22,
+     "hi": 27.99
+    },
+    {
+     "label": "28 to 34 weeks",
+     "lo": 28,
+     "hi": 34.99
+    },
+    {
+     "label": "35 or 36 weeks",
+     "lo": 35,
+     "hi": 36.99
+    },
+    {
+     "label": "37 weeks or more",
+     "lo": 37,
+     "hi": 45
+    }
+   ],
+   "help": "Count full weeks since the first day of your last period, or use the dates from your ultrasound.",
+   "phrases": {
+    "topic": "how many weeks pregnant you are",
+    "v": {
+     "0": "you're not pregnant",
+     "0.01": "you're less than 13 weeks pregnant",
+     "13": "you're 13 to 21 weeks pregnant",
+     "22": "you're 22 to 27 weeks pregnant",
+     "28": "you're 28 to 34 weeks pregnant",
+     "35": "you're 35 or 36 weeks pregnant",
+     "37": "you're 37 or more weeks pregnant"
+    }
+   }
+  },
+  "b23_babies": {
+   "ask": "How many babies are you pregnant with?",
+   "type": "choice",
+   "label": "Number of babies",
+   "options": [
+    {
+     "label": "One baby",
+     "value": "one"
+    },
+    {
+     "label": "Twins",
+     "value": "twins"
+    },
+    {
+     "label": "Three or more",
+     "value": "more"
+    }
+   ],
+   "help": "Answer for the pregnancy you have now.",
+   "phrases": {
+    "topic": "how many babies you're pregnant with",
+    "one": "you're pregnant with one baby",
+    "twins": "you're pregnant with twins",
+    "more": "you're pregnant with three or more babies"
+   }
+  },
+  "b23_given_birth": {
+   "ask": "Have you given birth before? Count any birth after 20 weeks of pregnancy, including by C-section.",
+   "type": "choice",
+   "label": "Given birth before",
+   "options": [
+    {
+     "label": "No, this will be my first birth",
+     "value": "no"
+    },
+    {
+     "label": "Yes",
+     "value": "yes"
+    }
+   ],
+   "help": "Count a baby born alive or stillborn after 20 weeks. Miscarriages before 20 weeks don't count.",
+   "phrases": {
+    "topic": "whether you've given birth before",
+    "no": "you haven't given birth before",
+    "yes": "you've given birth before"
+   }
+  },
+  "b23_adpkd": {
+   "ask": "Have you been diagnosed with autosomal dominant polycystic kidney disease (ADPKD)?",
+   "type": "choice",
+   "label": "ADPKD",
+   "options": [
+    {
+     "label": "Yes, and I've taken tolvaptan (Jinarc) in the last 6 months",
+     "value": "tolv"
+    },
+    {
+     "label": "Yes, and I haven't taken tolvaptan in the last 6 months",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "ADPKD is an inherited condition where many fluid-filled cysts grow in the kidneys. Tolvaptan (Jinarc) is a pill that can slow it down.",
+   "phrases": {
+    "topic": "whether you have ADPKD",
+    "tolv": "you have ADPKD and have taken tolvaptan in the last 6 months",
+    "yes": "you have ADPKD and haven't taken tolvaptan in the last 6 months",
+    "no": "you don't have ADPKD"
+   }
+  },
+  "b23_kidney_gn": {
+   "ask": "Has a kidney doctor told you that you have one of these kidney conditions?",
+   "type": "choice",
+   "label": "Kidney filter disease",
+   "options": [
+    {
+     "label": "IgA nephropathy (IgAN)",
+     "value": "iga"
+    },
+    {
+     "label": "Membranous nephropathy",
+     "value": "mn"
+    },
+    {
+     "label": "Another disease of the kidney filters, like FSGS, minimal change disease or lupus nephritis",
+     "value": "other"
+    },
+    {
+     "label": "None of these",
+     "value": "none"
+    }
+   ],
+   "help": "These diseases damage the kidney's tiny filters (glomeruli). They're usually found with a kidney biopsy. If you have more than one, choose the one your kidney doctor treats.",
+   "phrases": {
+    "topic": "which kidney filter disease you have",
+    "iga": "you have IgA nephropathy",
+    "mn": "you have membranous nephropathy",
+    "other": "you have another kidney filter disease",
+    "none": "you don't have one of these kidney filter diseases"
+   }
+  }
+ },
+ "trials": {
+  "NCT06089473": {
+   "groups": [
+    "transplant",
+    "ckd",
+    "rehab"
+   ],
+   "short": "Online exercise and education before a kidney transplant",
+   "summary": "Tests a 12-week online exercise and education program at home for people with kidney failure who are frail and waiting for a kidney transplant. Some people get usual care only, for comparison.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Kidney failure, and accepted or being assessed for the kidney transplant waiting list at the MUHC, CHUM or University of Alberta Hospital",
+     "src": "consecutive individuals with end stage kidney disease (ESKD)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Some frailty: pre-frail, frail or very frail on the study's frailty check (Fried score 1 to 5)",
+     "src": "classified as pre-frail (1-2 points), frail (3-4 points) or very frail (5 points)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks English or French",
+     "src": "English or French speakers",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to speak English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Able to join video calls from an email invitation, on your own or with help at home (a tablet can be lent)",
+     "src": "is technologically capable of connecting",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being robust (no signs of frailty, Fried score 0)",
+     "src": "are classified as robust (0 points)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a structured exercise program (at a hospital, at home or in another trial)",
+     "src": "are participating in a structured exercise program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Waiting for a kidney-pancreas or kidney-liver transplant",
+     "src": "are waiting for kidney-pancreas or kidney-liver transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in hospital for any reason while being checked for the study",
+     "src": "are hospitalized for any reason during the assessment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very highly sensitized to donors (cPRA over 95%) and in the highly sensitized program, with a long expected wait",
+     "src": "are on the highly sensitized exchange program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to get a transplant within the 12-week program (for example, from a living donor or with blood type A)",
+     "src": "are expected to have a transplant before the end of the 12 week-intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant memory or thinking problems",
+     "src": "have pre-existing or newly identified significant cognitive impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart, muscle, bone, nerve or brain condition that affects exercise or makes rehab unsafe",
+     "src": "have pre-existing or newly identified cardiac, musculoskeletal",
+     "test": null
+    }
+   ]
+  },
+  "NCT06343727": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Egg white protein pudding for people on hemodialysis with low albumin",
+   "summary": "Compares a high-protein egg white pudding with Ensure Plus, taken after dialysis, in people on hemodialysis whose blood albumin is low.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Participant is willing and able to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older, with chronic kidney disease",
+     "src": "Male or female aged ≥18 years with CKD",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "On hemodialysis at a hospital or dialysis unit for more than 3 months",
+     "src": "On chronic in-center hemodialysis for",
+     "test": [
+      "all",
+      [
+       [
+        "b23_dialysis_type",
+        "map",
+        {
+         "hd_centre": true,
+         "hd_home": false,
+         "pd": false,
+         "no": false
+        }
+       ],
+       [
+        "b23_dialysis_months",
+        ">=",
+        3
+       ]
+      ]
+     ],
+     "say": "You need to have been on hemodialysis at a hospital or dialysis unit for more than 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Albumin (a blood protein) under 35 g/L",
+     "src": "Serum albumin \\<35 g/L",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No plan to change your type of dialysis or move away from Winnipeg in the next 12 weeks",
+     "src": "No expected change in dialysis modality or relocation outside of Winnipeg",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An egg allergy",
+     "src": "Allergy to eggs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a kidney transplant",
+     "src": "History of renal transplant",
+     "test": [
+      "b12_kidney_tx",
+      "map",
+      {
+       "none": true,
+       "one": false,
+       "more": false
+      }
+     ],
+     "say": "You can't take part if you've had a kidney transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Albumin 35 g/L or higher",
+     "src": "Serum albumin ≥ 35 g/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bowel disease",
+     "src": "Bowel diseases",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having cancer",
+     "src": "Cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Getting chemotherapy",
+     "src": "Receiving chemotherapy treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to eat the study supplement",
+     "src": "Inability to consume treatment product",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in the study supplements",
+     "src": "Allergy to study treatment ingredients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to start an exercise program during the study",
+     "src": "Planning on starting an exercise program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give written consent",
+     "src": "Inability to obtain written informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT04259580": {
+   "groups": [
+    "gut_other",
+    "liver"
+   ],
+   "short": "Registry of people having an ERCP scope procedure in Calgary",
+   "summary": "Collects information about people having an ERCP, a scope procedure to treat problems in the bile ducts or pancreas, and how they do afterward. It doesn't change your care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having an ERCP (a scope procedure for the bile ducts or pancreas) for a usual reason, with no usual reason not to",
+     "src": "any standard indication for ERCP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "age 18 years or over",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to consent, or have someone with you who can consent for you",
+     "src": "ability and willingness to give informed consent to be included",
+     "test": null
+    }
+   ]
+  },
+  "NCT06541431": {
+   "groups": [
+    "surgery_anesthesia",
+    "gut_other"
+   ],
+   "short": "Testing a sensor that checks drain fluid after belly surgery",
+   "summary": "Tests a new sensor attached to a surgical drain that measures the acidity (pH) of fluid draining from the belly after surgery, compared with standard lab tests.",
+   "kind": "Tests a new test or scan",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years - male or female",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Signed the consent form",
+     "src": "Subject understands and has voluntarily signed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study's requirements",
+     "src": "Subjects must be willing to comply with trial requirements",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Had open or keyhole surgery with a drain placed in the belly or pelvis",
+     "src": "Subject has performed an open or laparoscopic surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to go home less than 8 hours after surgery",
+     "src": "Subject is expected to be discharged less than 8 hours post-surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known infection like hepatitis B or C, HIV, TB, a drug-resistant germ, or a gut parasite",
+     "src": "has a known infectious disease such as Hepatitis B or C",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Helping plan or run this study",
+     "src": "Involvement in the planning and conduct",
+     "test": null
+    }
+   ]
+  },
+  "NCT05290857": {
+   "groups": [
+    "gut_other",
+    "af",
+    "vascular"
+   ],
+   "short": "When to restart a blood thinner after a major stomach or bowel bleed",
+   "summary": "Tests a set schedule for restarting a DOAC blood thinner (like apixaban or rivaroxaban) after a major stomach or bowel bleed, in people who still need one for atrial fibrillation or blood clots.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Male or female subjects aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "In hospital with a major stomach or bowel bleed that happened while taking a DOAC blood thinner (like apixaban, rivaroxaban, edoxaban or dabigatran)",
+     "src": "Hospitalized with acute major GI bleeding",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The blood thinner was stopped because of this bleed",
+     "src": "OAC therapy discontinued for current acute GI bleed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Still need a blood thinner long term, for atrial fibrillation with a moderate or high stroke risk, or for a past blood clot (VTE)",
+     "src": "Ongoing indication for long-term anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding from swollen veins in the gullet (esophageal varices)",
+     "src": "Bleeding from esophageal varices",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding from a low-risk stomach ulcer",
+     "src": "Low risk peptic ulcers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical heart valve",
+     "src": "Mechanical heart valve",
+     "test": [
+      "b25_mech_valve",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "The bleed was treated with surgery",
+     "src": "GI bleeding managed surgically",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer of the stomach or bowel",
+     "src": "Active gastrointestinal cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 3 months because of another illness",
+     "src": "Life expectancy from other causes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count under 50",
+     "src": "Platelet count \\< 50,000/µL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very low kidney function (creatinine clearance under 15)",
+     "src": "Renal dysfunction (Creatine Clearance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to consent or do the follow-up",
+     "src": "Unable or unwilling to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07189377": {
+   "groups": [
+    "transplant",
+    "lung_other",
+    "infection_other"
+   ],
+   "short": "Lung transplant from donors with hepatitis B, using UV light and antivirals",
+   "summary": "Tests whether lungs from donors with hepatitis B can be used safely by treating them with UV light outside the body before transplant, then giving the person antiviral medicine.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "The donor lungs are suitable for transplant and come from a donor with hepatitis B (the team checks this)",
+     "src": "HBV SAg positive and/or HBV NAT+ donor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The donor has HIV, HTLV or another problem that would normally rule out the donor (the team checks this)",
+     "src": "Any medical issues in the donor that would normally clinically exclude the donor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Approved and listed for a lung transplant",
+     "src": "Recipients eligible and listed for lung transplant",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No hepatitis B virus found in your blood (HBV NAT negative)",
+     "src": "HBV NAT negative",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Give written consent",
+     "src": "Provides written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 hepatitis B vaccine doses, or a blood test showing you're protected (anti-HBs 10 or more)",
+     "src": "Has received at least 3 prior doses of Hepatitis B vaccine",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Other conditions, like diabetes, autoimmune disease or kidney problems, are OK if you can otherwise have a transplant (not serious liver disease)",
+     "src": "Patients with other co-morbid conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term liver disease with more than stage 2 scarring",
+     "src": "Chronic liver disease with",
+     "test": [
+      "cirrhosis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another treatment study",
+     "src": "Participating in another interventional clinical trial",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Listed for a combined transplant, like heart-lung or lung-liver",
+     "src": "Recipient listed for combined transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or another reason you can't take the antiviral medicines",
+     "src": "Known allergy or contraindication to any of the antiviral medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already infected with hepatitis B before transplant (positive surface antigen or core antibody)",
+     "src": "Hepatitis B surface antigen (HBsAg) or Hepatitis B core Ab positive",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV",
+     "src": "HIV positive",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "A low level of IgA antibodies in your blood",
+     "src": "Patients with a low level of serum IgA",
+     "test": null
+    }
+   ]
+  },
+  "NCT06216470": {
+   "groups": [
+    "liver",
+    "infection_other"
+   ],
+   "short": "VIR-3434 antibody to clear long-term hepatitis B",
+   "summary": "Tests whether VIR-3434, a new antibody medicine, helps the body clear hepatitis B in people whose virus is controlled with antiviral pills. Everyone gets VIR-3434; there's no placebo.",
+   "kind": "Tests a new medicine; everyone gets it",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 65",
+     "src": "Age ≥ 18 to ≤65 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       65
+      ]
+     ],
+     "say": "You need to be 18 to 65."
+    },
+    {
+     "kind": "need",
+     "text": "Long-term hepatitis B infection (surface antigen positive for more than 6 months)",
+     "src": "Chronic HBV infection with evidence of HBsAg-positivity",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need to have hepatitis B."
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis B surface antigen level of 300 to 10,000 IU/mL",
+     "src": "Quantitative HBsAg 300 - 10,000 IU/mL",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On the same hepatitis B antiviral pills (like tenofovir or entecavir) for more than a year",
+     "src": "On stable nucleos(t)ide therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hepatitis B virus level under 60 IU/mL on 2 tests at least 12 weeks apart",
+     "src": "HBV DNA \\< 60 IU/mL on 2 occasions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Liver enzyme ALT 45 or lower on 2 tests at least 12 weeks apart",
+     "src": "ALT ≤ 45 U/L on 2 occasions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women: not pregnant or breastfeeding, and willing to use highly effective birth control and not donate eggs or have IVF during the study",
+     "src": "Female subjects must have a negative pregnancy test or confirmation of postmenopausal status",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant or breastfeeding."
+    },
+    {
+     "kind": "need",
+     "text": "Men with a partner who could get pregnant: use birth control and don't donate sperm during the study",
+     "src": "Male subjects with female partners of child-bearing potential",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to sign consent",
+     "src": "Able and willing to sign informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis (severe liver scarring), or liver disease that has caused fluid in the belly or confusion",
+     "src": "History of cirrhosis as evidenced by prior Liver Elastography",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been told you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver cancer (hepatocellular carcinoma), now or in the past",
+     "src": "History of or current hepatocellular carcinoma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis C or hepatitis D",
+     "src": "Hepatitis C Virus (HCV) RNA or anti-Hepatitis D Virus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV",
+     "src": "HIV co-infection",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or lactation",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Liver enzyme ALT over 45",
+     "src": "Alanine Aminotransferase (ALT) \\> 45 U/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another long-term liver disease besides hepatitis B (fatty liver seen only on ultrasound is OK)",
+     "src": "History of chronic liver disease other than HBV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Peginterferon for hepatitis B in the past 12 months",
+     "src": "Use of peginterferon therapy for HBV infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term immune-suppressing medicine at a dose like prednisone 10 mg a day or more in the past 6 months",
+     "src": "Use of chronic immunosuppressive medications at a dose equivalent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness: major lung problems in the last 6 months, cancer in the last 5 years (except non-melanoma skin cancer) or weak immunity",
+     "src": "Other significant medical illness that might interfere",
+     "test": [
+      "all",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the past 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug or study vaccine in the past 90 days, or being in another drug study now",
+     "src": "Subject has received any investigational drug",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Any condition that the study doctor thinks makes the study unsafe for you or would affect the tests",
+     "src": "Subject has any condition for which, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count under 120",
+     "src": "Platelet count \\< 120,000,000,000/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "INR (a blood clotting test) over 1.3",
+     "src": "The International Normalised Ratio (INR)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bilirubin over 40 µmol/L",
+     "src": "Bilirubin \\> 40 µmol/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low hemoglobin (under 110 for women or 120 for men)",
+     "src": "Hemoglobin \\< 110 g/dL for women",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "eGFR (kidney function) under 45",
+     "src": "estimated Glomerular Filtration Rate (eGFR) \\< 45",
+     "test": [
+      "egfr",
+      ">=",
+      45
+     ],
+     "say": "You can't take part if your eGFR is under 45."
+    },
+    {
+     "kind": "cant",
+     "text": "AFP blood test over 50",
+     "src": "Alpha Fetoprotein (AFP) \\> 50 ng/mL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past liver or other organ transplant",
+     "src": "Prior liver or other solid organ transplantation",
+     "test": [
+      "transplant",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had a liver or other organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner, or having a bleeding disorder",
+     "src": "Patients on anticoagulation therapy or with any bleeding diathesis",
+     "test": [
+      "all",
+      [
+       [
+        "b25_anticoag",
+        "map",
+        {
+         "no": true,
+         "xa": false,
+         "dabigatran": false,
+         "warfarin": false,
+         "heparin": false
+        }
+       ],
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner or have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A hemoglobin disorder, like thalassemia or sickle cell disease",
+     "src": "Patients with hemoglobinopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other liver disease: alcohol-related, autoimmune hepatitis, hemochromatosis, PBC, PSC, Wilson disease or alpha-1 antitrypsin deficiency",
+     "src": "Other significant liver disease: alcoholic liver disease",
+     "test": [
+      "b23_liver_ai",
+      "map",
+      {
+       "pbc": false,
+       "aih": false,
+       "overlap": false,
+       "psc": false
+      }
+     ],
+     "say": "You can't take part if you have autoimmune hepatitis, PBC or PSC."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "Unable to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07122219": {
+   "groups": [
+    "hiv",
+    "substance_use",
+    "infection_other"
+   ],
+   "short": "Improving needle exchange programs in Canadian federal prisons",
+   "summary": "Tests ways to help more people who inject drugs in federal prisons use the prison needle exchange program, to lower the spread of HIV and hepatitis C. It's run at the level of each prison.",
+   "kind": "Tests a new way of running a health program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Being in prison at one of the study's federal prisons during the study",
+     "src": "All people incarcerated at a study site",
+     "test": null
+    }
+   ]
+  },
+  "NCT03569826": {
+   "groups": [
+    "liver"
+   ],
+   "short": "Canadian registry for autoimmune liver disease (PBC and AIH)",
+   "summary": "Follows people with primary biliary cholangitis (PBC), autoimmune hepatitis or both over many years to learn how these diseases progress and respond to treatment. It doesn't change your care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed with primary biliary cholangitis (PBC), autoimmune hepatitis (AIH), or both",
+     "src": "Diagnosis of Primary Biliary Cholangitis and/or Autoimmune Hepatitis",
+     "test": [
+      "b23_liver_ai",
+      "map",
+      {
+       "pbc": true,
+       "aih": true,
+       "overlap": true,
+       "psc": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have PBC or autoimmune hepatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being under 18",
+     "src": "Less than 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    }
+   ]
+  },
+  "NCT07598825": {
+   "groups": [
+    "liver"
+   ],
+   "short": "Inebilizumab for autoimmune hepatitis not controlled by standard treatment",
+   "summary": "Tests whether inebilizumab, an antibody medicine given by IV, helps control autoimmune hepatitis and lowers steroid use, added to standard treatment. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "Signed informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 to 74",
+     "src": "Age ≥ 18 years or legal adult age within the country",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       74
+      ]
+     ],
+     "say": "You need to be 18 to 74."
+    },
+    {
+     "kind": "need",
+     "text": "Autoimmune hepatitis not controlled by 9+ months of standard treatment (a steroid plus azathioprine, 6-MP or mycophenolate), or you can't take it",
+     "src": "Participants must have either inadequate response to at least 9 months of SOC",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not tolerating standard treatment means side effects that made you stop it or kept the dose too low (the study doctor decides)",
+     "src": "Intolerance to SOC treatment is defined as",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Liver enzyme ALT 2 to 7 times the upper limit of normal at screening",
+     "src": "Participants with disease activity at screening as follows",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Autoimmune hepatitis confirmed by a liver biopsy taken within 90 days before joining",
+     "src": "Participant must have a biopsy proven definitive diagnosis of AIH",
+     "test": [
+      "all",
+      [
+       [
+        "b23_liver_ai",
+        "map",
+        {
+         "aih": true,
+         "pbc": false,
+         "psc": false,
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can only take part if you have autoimmune hepatitis."
+    },
+    {
+     "kind": "need",
+     "text": "Steroid dose not raised in the 28 days before the baseline biopsy, and kept the same until you join",
+     "src": "No increase in GC dose during the 28 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On a steady, highest-tolerated dose of azathioprine, 6-MP or mycophenolate for at least 12 weeks before the baseline biopsy",
+     "src": "Stable maximum tolerated doses of",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Use the study's birth control during treatment and for 6 months after",
+     "src": "Participants must use protocol-specified contraception",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An overlap of autoimmune hepatitis with another autoimmune liver or rheumatic disease (like PBC, PSC or lupus)",
+     "src": "Diagnosis of definitive overlap autoimmune liver or rheumatologic syndrome",
+     "test": [
+      "b23_liver_ai",
+      "map",
+      {
+       "overlap": false,
+       "pbc": false,
+       "psc": false
+      }
+     ],
+     "say": "You can't take part if you have autoimmune hepatitis together with PBC or PSC."
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden liver failure (acute liver failure) at screening",
+     "src": "Acute liver failure (ALF) at screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to anything in inebilizumab, or a severe allergic reaction (anaphylaxis) to gamma globulin treatment",
+     "src": "Allergy or reaction to any component of inebilizumab",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the medicines given to prevent infusion reactions (acetaminophen, diphenhydramine, methylprednisolone)",
+     "src": "Allergy to or intolerance of protocol-required treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer that was active in the last 10 years (some cured early cancers are allowed: the team checks)",
+     "src": "Active malignancy or history of malignancy that was active within the last 10 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV, or another immune deficiency",
+     "src": "Known positive test for human immunodeficiency virus",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B now or in the past (positive surface antigen or core antibody), or past treatment for it",
+     "src": "Positive test for, or prior treatment for, hepatitis B",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis C now or in the past, even if cured",
+     "src": "Participants with a history of or current hepatitis C virus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active TB, or hidden (latent) TB that wasn't fully treated",
+     "src": "Active tuberculosis (TB) or latent TB with no documented history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A positive TB blood test (QuantiFERON) at screening",
+     "src": "Positive test for TB during screening is defined as positive QuantiFERON",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shingles more than once, or another opportunistic infection, in the past 12 months",
+     "src": "History of \\> 1 episode of herpes zoster",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "eGFR (kidney function) under 45",
+     "src": "Estimated glomerular filtration rate \\< 45 mL/min/1.73 m",
+     "test": [
+      "egfr",
+      ">=",
+      45
+     ],
+     "say": "You can't take part if your eGFR is under 45."
+    },
+    {
+     "kind": "cant",
+     "text": "Blood tests outside the study's limits at screening (hemoglobin, white cells, platelets, INR, B cells, albumin, bilirubin, ALP or AST)",
+     "src": "Blood tests at screening that meet any of the following criteria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active, significant infection when you'd start",
+     "src": "Active, clinically significant infection at the time of randomization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncontrolled heavy drinking: more than 2 drinks a day for men or 1 for women, for 3 months or more",
+     "src": "History or evidence of uncontrolled alcohol use disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Repeated serious infections (needing hospital care or IV antibiotics) in the past 12 months",
+     "src": "History of recurrent significant infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the 8 weeks before screening",
+     "src": "Major surgery within 8 weeks before screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe heart, lung, hormone, gut, blood, nerve or mental health condition, or another condition the study doctor thinks is too risky",
+     "src": "Severe cardiovascular, respiratory, endocrine, gastrointestinal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known immune deficiency",
+     "src": "Known immunodeficiency disorder.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate to severe fatty liver inflammation (MASH) on the liver biopsy",
+     "src": "Participants with moderate-to-severe metabolic dysfunction-associated steatohepatitis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Decompensated cirrhosis: cirrhosis plus past liver complications or Child-Pugh B or C (Child-Pugh A with no past complications is OK)",
+     "src": "Participants with decompensated cirrhosis, either historical",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having liver injury caused by a drug",
+     "src": "Participant with a history of drug-induced liver injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A B-cell depleting medicine (like rituximab, ocrelizumab or obinutuzumab) in the past 6 months",
+     "src": "Receipt of any biologic B cell-depleting therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Belimumab, abatacept or another biologic immune medicine in the past 6 months",
+     "src": "Receipt of non-depleting B cell-directed therapy",
+     "test": [
+      "b17_biologic",
+      "map",
+      {
+       "now": false,
+       "recent": false
+      }
+     ],
+     "say": "You can't take part if you've taken a biologic medicine in the past 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A TNF blocker (like infliximab or adalimumab) in the past 6 months",
+     "src": "Receipt of tumor necrosis factor (TNF) inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Tacrolimus, cyclosporine (except eye drops), methotrexate or everolimus in the past 6 weeks",
+     "src": "Receipt of immunosuppressive agents such as calcineurin inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug in the past 12 weeks",
+     "src": "Receipt of any investigational agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to come off steroids because of adrenal problems, or needing steroids for another condition (like severe asthma)",
+     "src": "History of inability to be tapered off of GC therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any vaccine in the 4 weeks before the first dose",
+     "src": "All vaccines are prohibited within 4 weeks before the first dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Regularly needing medicines known to harm the liver",
+     "src": "Required regular use of medications with known hepatotoxicity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking more than the study's limits now: prednisone over 20 mg a day, azathioprine over 2 mg/kg, 6-MP over 1 mg/kg, or mycophenolate over 2 g a day",
+     "src": "GCs (prednisone \\> 20 mg/day, or equivalent dose of other GCs)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other immune-suppressing medicine besides azathioprine, 6-MP or mycophenolate (with or without steroids)",
+     "src": "Any concomitant immunosuppressive treatment, alone or in combination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Undetectable drug levels (6-TGN or MPA) at screening, unless you're not on those drugs",
+     "src": "Undetectable levels of 6-thioguanine nucleotides",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Starting a new herbal or dietary supplement in the 4 weeks before the first dose",
+     "src": "No new Herbal and Dietary Supplements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another drug or device study now, or in the past 30 days",
+     "src": "Currently receiving a trial intervention, or less than 30 days",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to safely have a liver biopsy",
+     "src": "Unable to safely undergo a liver biopsy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unlikely to complete all the study's procedures",
+     "src": "Participant unlikely to be able to complete all protocol-required procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other significant condition the study doctor thinks makes it unsafe",
+     "src": "History or evidence of any other clinically significant disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or planning a pregnancy, egg donation or breastfeeding during the study or for 6 months after",
+     "src": "Currently pregnant (confirmed with positive pregnancy test)",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A positive pregnancy test at screening or on day 1",
+     "src": "Participants of childbearing potential with a positive pregnancy test",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling to avoid donating blood or plasma during the study",
+     "src": "Participant unwilling to abstain from donating blood",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Open-label part only: finished the main 78-week part without stopping the study drug for safety reasons",
+     "src": "Have completed the randomized controlled treatment period Week 78",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Open-label part only: get the first open-label dose within 7 days after the week 78 visit and biopsy",
+     "src": "Receive dose 1 in the OLP within the window",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Open-label part only: people who left the main part early under its rescue rules can join, if not stopped for safety",
+     "src": "Participants who meet protocol-defined early escape criteria",
+     "test": null
+    }
+   ]
+  },
+  "NCT06525753": {
+   "groups": [
+    "gut_other",
+    "child_health"
+   ],
+   "short": "Health of children who came off IV nutrition after intestinal failure",
+   "summary": "Follows children who had intestinal failure and have been off IV nutrition (parenteral nutrition) for at least a year, to see how they grow and stay healthy. It doesn't change their care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A history of intestinal failure, and off IV nutrition (parenteral nutrition) for at least 1 year",
+     "src": "Parenteral Nutrition graduates for at least 1 year",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Under 18",
+     "src": "Age \\<18 years at time of inclusion.",
+     "test": [
+      "age",
+      "<",
+      18
+     ],
+     "say": "Your child needs to be under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "No consent given",
+     "src": "No consent provided.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06614829": {
+   "groups": [
+    "pregnancy",
+    "surgery_anesthesia"
+   ],
+   "short": "Two ways of closing the wound after a planned C-section",
+   "summary": "Compares standard wound closure after a planned C-section with a closure kit that uses a special stitch (Stratafix) and skin glue mesh (Dermabond Prineo), looking at healing and how patients feel.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patient must be 18 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Planning a C-section, and 13 to 36 weeks pregnant when you join",
+     "src": "Patients opting for a planned (elective) C-Section",
+     "test": [
+      "all",
+      [
+       [
+        "b23_weeks_pregnant",
+        "between",
+        [
+         13,
+         36.99
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 13 to 36 weeks pregnant and planning a C-section."
+    },
+    {
+     "kind": "need",
+     "text": "Internet access or a smartphone for the study questionnaires",
+     "src": "Patients must have internet access and/or a smartphone",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a smartphone or computer with internet."
+    },
+    {
+     "kind": "need",
+     "text": "Speak and write English",
+     "src": "Patients must speak and write in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and speak English."
+    },
+    {
+     "kind": "need",
+     "text": "OHIP coverage (Ontario health insurance)",
+     "src": "Patients must have coverage from the Ontario Health Insurance Plan",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The surgeon thinks you can't consent or use the online care platform (for example, because of an intellectual disability)",
+     "src": "Ability to consent or use the virtual care platform",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The surgeon expects major pregnancy complications that could affect the surgery",
+     "src": "Expectation of significant maternal complications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ending up with an unplanned emergency C-section after joining",
+     "src": "Patients who enroll in the study but have an unplanned emergency C-section",
+     "test": null
+    }
+   ]
+  },
+  "NCT07309536": {
+   "groups": [
+    "child_health",
+    "healthy"
+   ],
+   "short": "Mediterranean diet for toddlers and a nutrition program for parents",
+   "summary": "Tests whether 3 weeks of Mediterranean diet meal boxes, plus a nutrition program for parents, improves gut health and body make-up in toddlers aged 2 to 3. Other families keep their usual diet and get standard advice.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "The parent is 19 or older",
+     "src": "Parent is ≥19 years of age.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The toddler was from a pregnancy with one baby (not twins)",
+     "src": "Carried a singleton pregnancy.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The toddler was born at full term (37 weeks or later)",
+     "src": "Delivered at term (≥37 weeks gestation).",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Born vaginally or by C-section (either is fine)",
+     "src": "Delivered vaginally or by cesarean section.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Birth weight between 2,500 g and 4,500 g (about 5.5 to 10 lb)",
+     "src": "Infant was born with a birth weight between",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The toddler is 24 to 36 months old",
+     "src": "Toddler is between 24 and 36 months of age at enrollment.",
+     "test": [
+      "age",
+      "between",
+      [
+       2,
+       3
+      ]
+     ],
+     "say": "Your child needs to be 2 to 3 years old (24 to 36 months)."
+    },
+    {
+     "kind": "need",
+     "text": "The parent can communicate in English",
+     "src": "Parent is able to communicate in English.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "The parent is willing to feed the toddler a Mediterranean diet for 3 weeks",
+     "src": "Parent is willing to adhere to the Mediterranean diet",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The parent is willing to take part in a 3-month nutrition program",
+     "src": "Parent is willing to participate in a nutrition education program",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The parent is willing to do all measurements and collect a stool sample from the toddler",
+     "src": "Parent is willing to complete all measurements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Food allergies or diet limits (like gluten-free) that make the diet hard to follow",
+     "src": "Toddler has food allergies or dietary restrictions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of food allergies (like a strong family history of allergies to foods in the diet)",
+     "src": "Toddler is at high risk for food allergies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already eating a Mediterranean diet",
+     "src": "Toddler is already following a Mediterranean diet.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Recent or current antibiotics, probiotics or prebiotic drops",
+     "src": "Toddler has had recent or active consumption of antibiotics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A current short-term illness, like fever, diarrhea or constipation",
+     "src": "Toddler has an active acute illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born with an illness or malformation that could affect diet, inflammation, gut health or body size",
+     "src": "Toddler was born with a congenital illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Still breastfeeding or drinking formula",
+     "src": "Toddler is currently breastfeeding, formula-feeding",
+     "test": null
+    }
+   ]
+  },
+  "NCT01650311": {
+   "groups": [
+    "ibd",
+    "healthy"
+   ],
+   "short": "Serotonin signalling in the gut in Crohn's disease and colitis",
+   "summary": "Studies how serotonin, a signalling chemical in the gut, works differently in people with Crohn's disease or ulcerative colitis compared with healthy volunteers. It doesn't change your care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Patient group: diagnosed with Crohn's disease or ulcerative colitis",
+     "src": "Patient groups: Disease diagnosis (CD or UC)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no Crohn's disease, ulcerative colitis or irritable bowel syndrome (IBS)",
+     "src": "Healthy controls: No diagnosis of CD or UC and no diagnosis of IBS.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Patient group: medicines that directly affect serotonin signalling, or another condition that could interfere (the study doctor decides)",
+     "src": "Patient groups: Drugs that directly affect components of 5-HT signaling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers: regular anti-inflammatory medicines, medicines that affect serotonin, or another condition that could interfere",
+     "src": "Healthy controls:Chronic use of any anti-inflammatory drugs",
+     "test": null
+    }
+   ]
+  },
+  "NCT06660277": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Expanded hemodialysis filter compared with the usual filter",
+   "summary": "Compares hemodialysis with a newer filter that removes larger waste molecules (expanded hemodialysis) with the usual high-flux filter, to see if it lowers the risk of death. Everything else about your dialysis stays the same.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 or older, or age 45 to 59 with type 1 or type 2 diabetes",
+     "src": "Age 60 years or older; or",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        60
+       ],
+       [
+        "all",
+        [
+         [
+          "age",
+          "between",
+          [
+           45,
+           59.99
+          ]
+         ],
+         [
+          "diabetes",
+          "map",
+          {
+           "type1": true,
+           "type2": true,
+           "no": false
+          }
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to be 60 or older, or 45 to 59 with diabetes."
+    },
+    {
+     "kind": "need",
+     "text": "On regular dialysis of any kind for the last 90 days or more",
+     "src": "Receiving any form of dialysis regularly for the previous 90 days",
+     "test": [
+      "b23_dialysis_months",
+      ">=",
+      3
+     ],
+     "say": "You need to have been on dialysis for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Now getting hemodialysis at a hospital or satellite dialysis unit, 3 or more times a week",
+     "src": "Currently receiving HD in-centre (main or satellite unit) 3 or more times per week",
+     "test": [
+      "all",
+      [
+       [
+        "b23_dialysis_type",
+        "map",
+        {
+         "hd_centre": true,
+         "hd_home": false,
+         "pd": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be getting hemodialysis at a hospital or dialysis unit."
+    },
+    {
+     "kind": "need",
+     "text": "A valid provincial or territorial health card",
+     "src": "A valid provincial or territorial health insurance card number",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your kidney doctor or dialysis nurse practitioner thinks the study isn't right for you, for one of the reasons below",
+     "src": "Not appropriate for this study in the opinion of the treating nephrologist",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "You can't use, or are expected not to tolerate, the Elisio HX dialysis filter",
+     "src": "Known or anticipated intolerance to the Nipro Elisio HX dialyzer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned for hemodiafiltration (HDF)",
+     "src": "Planned to receive HDF; or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned for overnight (nocturnal) hemodialysis",
+     "src": "Planned to receive nocturnal HD; or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to stop in-centre hemodialysis in the next 3 months (for example, for a transplant, home dialysis, kidney recovery or palliative care)",
+     "src": "Anticipated to discontinue in-centre HD in the next 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to often miss or shorten dialysis sessions",
+     "src": "Anticipated severe non-adherence to the frequency or duration",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your care team strongly prefers expanded hemodialysis for you (like the Elisio HX or Theranova filter)",
+     "src": "An overriding clinical preference for expanded HD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another medical, personal or practical reason (the care team decides)",
+     "src": "Another medical, psychosocial, or logistical reason; or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another trial that doesn't allow joining other trials, or that would get in the way of this one (other trials are usually fine)",
+     "src": "Enrolled in another clinical trial that explicitly prohibits concurrent participation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having been in this trial before",
+     "src": "Previously enrolled in this trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having said no to taking part",
+     "src": "Declined participation.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06734234": {
+   "groups": [
+    "ckd",
+    "healthy"
+   ],
+   "short": "GSK4771261 single dose in healthy people and people with ADPKD",
+   "summary": "Tests the safety of single doses of GSK4771261, a new medicine, first in healthy volunteers (Part A) and then in people with polycystic kidney disease (ADPKD, Part B). Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Both parts: weight 45 kg or more, and BMI 19.5 to 32",
+     "src": "within the range 19.5 to 32 k",
+     "test": [
+      "all",
+      [
+       [
+        "bmi",
+        "between",
+        [
+         19.5,
+         32
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a BMI between 19.5 and 32."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent",
+     "src": "Capable of giving signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part A: healthy, based on the study doctor's check-up, tests and heart monitoring",
+     "src": "Participants who are overtly healthy as determined",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part A: women must be unable to become pregnant (for example, after menopause or sterilization)",
+     "src": "Women must be of non-childbearing potential",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: a confirmed diagnosis of ADPKD (Part A is for healthy volunteers)",
+     "src": "Confirmed diagnosis of Autosomal dominant polycystic kidney disease",
+     "test": [
+      "any",
+      [
+       [
+        "healthy",
+        "is",
+        "no"
+       ],
+       [
+        "b23_adpkd",
+        "map",
+        {
+         "yes": true,
+         "tolv": true,
+         "no": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you're healthy (Part A) or have ADPKD (Part B)."
+    },
+    {
+     "kind": "need",
+     "text": "Part B: apart from ADPKD and its complications, otherwise healthy (the study doctor checks)",
+     "src": "Participants diagnosed with ADPKD may have complications",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: a gene test confirming an ADPKD gene change (PKD1 or PKD2)",
+     "src": "Confirmation of known ADPKD causal genetic mutation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: kidney size class 1C, 1D or 1E on the Mayo imaging scale (checked at screening)",
+     "src": "Mayo imaging classification groups 1C, 1D or 1E",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: eGFR 45 or higher, and your kidney doctor doesn't expect it to drop by more than 10% in the next year",
+     "src": "Estimated glomerular filtration rate (eGFR) greater than or equal to",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: can't take, don't want, or aren't suitable for tolvaptan",
+     "src": "Intolerant of tolvaptan treatment, unwilling to initiate tolvaptan",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B women: not pregnant or breastfeeding, and use birth control as discussed with the study doctor",
+     "src": "A female participant is eligible to participate if she is not pregnant or breastfeeding",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: a negative pregnancy test before the screening MRI",
+     "src": "must have a negative highly sensitive pregnancy test prior to the Magnetic resonance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Part B: a negative pregnancy test within 24 hours before the first dose",
+     "src": "must have a negative highly sensitive pregnancy test (urine or serum",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Optional Part B groups 4 and 5: eGFR 30 or higher, kidneys stable for 24 months, and no expected big drop or need for dialysis in the next year",
+     "src": "eGFR \\>=30 mL/min/1.73m\\^2 (based on the CKD-EPI 2021 eGFR equation) and, in the clinical judgement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part A: a heart, lung, liver, kidney, gut, hormone, blood or nerve disorder that could affect the drug or the results",
+     "src": "History or presence of cardiovascular, respiratory, hepatic, renal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part A: any cancer ever",
+     "src": "History of malignancy of any type.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part A: any kidney disease or kidney abnormality, or eGFR under 90",
+     "src": "History of kidney disease or kidney abnormalities or eGFR less than",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: any medicine, vitamin or supplement in the 7 days before the first dose and during the study (Part B allows acetaminophen up to 4 g a day)",
+     "src": "non-prescription drugs, including vitamins",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a long QTc on the heart tracing (ECG)",
+     "src": "450 milliseconds (msec)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: losing more than 500 mL of blood within 56 days, counting the study's blood draws and donations",
+     "src": "loss of blood or blood products in excess of 500 mL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a study drug in another trial recently, or being in one now",
+     "src": "Current enrolment or past participation in an investigational clinical trial",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: more than 4 different study drugs in the past 12 months",
+     "src": "Exposure to more than 4 investigational medicinal products",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: significant allergy to antibody medicines (humanized monoclonal antibodies)",
+     "src": "Significant allergy to humanized monoclonal antibodies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: many or severe drug allergies, or a severe skin reaction to a medicine",
+     "src": "Clinically significant multiple or severe drug allergies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: being pregnant or breastfeeding",
+     "src": "Pregnant or lactating female",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: type 1 or type 2 diabetes, now or in the past",
+     "src": "Current or previous diagnosis of diabetes mellites",
+     "test": [
+      "diabetes",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: A1C 6.5% or higher at screening",
+     "src": "48 millimoles per mole (mmol/mol)",
+     "test": [
+      "hba1c",
+      "<",
+      6.5
+     ],
+     "say": "You can't take part if your A1C is 6.5% or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a broken bone in the past 6 months, or one that hasn't fully healed",
+     "src": "Bone fracture within 6 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a positive drug or alcohol test before the study, including cannabis (THC)",
+     "src": "Positive pre-clinical study drug/alcohol screen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: HIV",
+     "src": "Positive Human Immunodeficiency Virus (HIV) antibody test",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a current COVID-19 infection",
+     "src": "infection, as determined by local diagnostic procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a significant blood disorder or clotting problem at screening",
+     "src": "Evidence at screening of clinically significant hematological disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: regular use of recreational drugs, including cannabis with THC",
+     "src": "Regular use of recreational drugs, including substances containing tetrahydrocannabinol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: unable to stop smoking or vaping during study visits and overnight stays",
+     "src": "unable to refrain from smoking, vaping",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: veins that are hard to find for an IV (IV groups only)",
+     "src": "Poor peripheral venous access by visual inspection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: more than 14 UK units of alcohol a week (about 14 small glasses of wine)",
+     "src": "Average weekly intake of greater than",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: an allergy or sensitivity to the study medicine or its ingredients",
+     "src": "Sensitivity to any of the study interventions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: using products not approved by Health Canada to treat a condition, like herbal or traditional medicines",
+     "src": "Use of any products intended to treat medical conditions that are not approved",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: liver enzyme ALT over 1.5 times normal",
+     "src": "Alanine transaminase (ALT)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: bilirubin over 1.5 times normal (higher is OK with Gilbert's syndrome)",
+     "src": "Participants with Gilbert's syndrome can be included with total bilirubin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a current or long-term liver disease, or liver or bile duct problems (Gilbert's syndrome or gallstones without symptoms are OK)",
+     "src": "Current or chronic history of liver disease or known hepatic or biliary abnormalities",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "b23_liver_ai",
+        "map",
+        {
+         "pbc": false,
+         "aih": false,
+         "overlap": false,
+         "psc": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a long-term liver disease, like cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: hepatitis B (positive surface antigen or core antibody)",
+     "src": "Presence of hepatitis B surface antigen (HBsAg)",
+     "test": [
+      "hepatitis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Both parts: a positive hepatitis C test",
+     "src": "Positive hepatitis C antibody test result",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: an active, significant disorder other than ADPKD (like uncontrolled parathyroid problems, anemia needing transfusions, or osteoporosis)",
+     "src": "Presence of active, clinically significant cardiovascular, respiratory, hepatic, gastrointestinal, endocrine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: blood pressure 160/90 or higher, with or without medicine",
+     "src": "Clinically significant abnormal blood pressure (BP)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: lymphoma, leukemia or any cancer in the past 5 years (except removed skin cancers)",
+     "src": "Lymphoma, leukemia, or any malignancy within the past 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: breast cancer in the past 10 years",
+     "src": "Breast cancer within the past 10 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: can't or won't have an MRI (for example, a metal implant that isn't MRI-safe)",
+     "src": "Contraindication to, or unwillingness to undergo, MRI scanning",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: born with only one kidney",
+     "src": "Congenital absence of one kidney",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: a kidney cyst procedure (draining or opening a cyst) in the 12 weeks before screening, or one planned during the study",
+     "src": "Kidney cyst interventions such as cyst aspiration",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: kidney cyst bleeding or infection with symptoms in the past 12 weeks",
+     "src": "Acute symptomatic kidney cyst hemorrhage or infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: current, long-term or repeated kidney or liver cyst infections",
+     "src": "Evidence of current, chronic, or recurrent kidney or liver cyst infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: protein in the urine over 1 g a day",
+     "src": "Estimated proteinuria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: a urine test suggesting another kidney filter disease or a urinary tract infection",
+     "src": "Abnormal urinalysis suggestive of clinically significant glomerular disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: significant kidney or liver stones, or symptoms of them",
+     "src": "Presence of known clinically significant renal or hepatic calculi",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: tolvaptan in the 6 months before screening",
+     "src": "Treatment with tolvaptan within 6 months prior to screening",
+     "test": [
+      "b23_adpkd",
+      "map",
+      {
+       "tolv": false,
+       "yes": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've taken tolvaptan in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Part B: a wound that hasn't healed, or surgery planned during the study",
+     "src": "Presence of an incompletely healed wound at screening",
+     "test": null
+    }
+   ]
+  },
+  "NCT06963827": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Mezagitamab for IgA nephropathy",
+   "summary": "Tests whether mezagitamab, an antibody medicine given as a shot, lowers protein in the urine of adults with IgA nephropathy, a kidney filter disease. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Protein in the urine: UPCR 0.8 g/g or more, or 1 g a day or more on a 24-hour urine test (main trial)",
+     "src": "Either UPCR greater than or equal to",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "eGFR over 30 (main trial; 25 to 30 allowed only in the open-label group)",
+     "src": "eGFR greater than (\\>)30 milliliters",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        25
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 25."
+    },
+    {
+     "kind": "need",
+     "text": "No past anti-CD38 treatment (like daratumumab), except some people in the open-label group",
+     "src": "No prior exposure to anti- cluster of differentiation 38",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "The participant is aged ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "has provided informed consent (that is, in writing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Primary IgA nephropathy confirmed by a kidney biopsy from the last 10 years (or a new biopsy at screening)",
+     "src": "Diagnosis of primary immunoglobulin A nephropathy (IgAN)",
+     "test": [
+      "b23_kidney_gn",
+      "map",
+      {
+       "iga": true,
+       "mn": false,
+       "other": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have IgA nephropathy."
+    },
+    {
+     "kind": "need",
+     "text": "On a steady dose of a kidney-protecting medicine (ACE inhibitor, ARB, endothelin blocker or MRA) for at least 12 weeks, unless you can't tolerate them",
+     "src": "Participants must be on stable renin-angiotensin-aldosterone system",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Resting blood pressure 150/100 or lower",
+     "src": "Resting blood pressure less than or equal to",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant (for those who could become pregnant)",
+     "src": "Female participants of childbearing potential who are not pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Open-label group only: from the earlier TAK-079-1006 trial, or with specific urine protein and eGFR levels",
+     "src": "Any one of the following (only applicable for participants in the open-label cohort)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A kidney biopsy showing another significant kidney disease besides IgAN (like diabetic kidney disease, lupus nephritis or minimal change disease)",
+     "src": "Kidney biopsy exhibiting significant concomitant renal disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IgA nephropathy caused by another disease (like serious liver disease, IBD or spondyloarthritis), or IgA vasculitis",
+     "src": "Secondary IgAN (such as with significant liver disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Rapidly worsening kidney disease (eGFR fell by half or more in 3 months)",
+     "src": "Evidence of rapidly progressive glomerulonephritis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nephrotic syndrome (urine protein over 3.5 g a day with low albumin)",
+     "src": "Diagnosis of nephrotic syndrome defined as",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A kidney or other organ transplant, or one expected during the study",
+     "src": "Renal or other organ transplantation prior to or expected",
+     "test": [
+      "all",
+      [
+       [
+        "b12_kidney_tx",
+        "map",
+        {
+         "none": true,
+         "one": false,
+         "more": false
+        }
+       ],
+       [
+        "transplant",
+        "map",
+        {
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a kidney or other organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Immune-suppressing pills (like mycophenolate, cyclosporine, azathioprine or tacrolimus) or a biologic immune medicine in the past 6 months",
+     "src": "Treatment with oral immunosuppressive agents",
+     "test": [
+      "b14_immune_med",
+      "map",
+      {
+       "now": false,
+       "recent": false
+      }
+     ],
+     "say": "You can't take part if you've taken a medicine that weakens the immune system in the past 4 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Anti-CD20 treatment (like rituximab) in the past 6 months, or 6 to 12 months ago with a low B-cell count",
+     "src": "If the participant has received anti-CD20 treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In the past 4 months: high-dose steroids (prednisone 40 mg a day or more for over 14 days) or budesonide capsules (Tarpeyo)",
+     "src": "Within 4 months of the screening visit, use of either",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A live vaccine in the past 4 weeks, or one planned during the study",
+     "src": "The participant has received a live or live-attenuated vaccine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another drug or vaccine study, or a study drug in the past 4 weeks",
+     "src": "Participation in any other investigational drug trial",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B, hepatitis C or HIV",
+     "src": "The participant has active infection with hepatitis B virus",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection in the past 2 weeks (except a cold or nail fungus), or infection treatment not finished at least 2 weeks before the first visit",
+     "src": "Active bacterial, viral, or fungal infection (except for the common cold",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "COVID-19 in the past 4 weeks",
+     "src": "Severe Acute Respiratory Syndrome Coronavirus 2 (SARS CoV-2) infection within 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An opportunistic infection, or treatment for one, in the past 12 weeks",
+     "src": "Opportunistic infection or treatment for an opportunistic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active TB now or in the past, or signs of TB",
+     "src": "Active tuberculosis (TB), any history of prior active TB",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "European Union sites only: a positive TB blood test without treatment",
+     "src": "For participants in European Union (EU) member states",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical condition the study doctor thinks could interfere or add risk",
+     "src": "In the opinion of the investigator, the participant is currently experiencing any medical condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious medical or mental illness that could stop you finishing treatment",
+     "src": "In the opinion of the investigator, the participant has a serious medical or psychiatric illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the past 3 months, or a tonsillectomy in the past 6 months or planned",
+     "src": "The participant has a history of major surgery within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the past 5 years (except treated non-melanoma skin cancer, superficial bladder cancer or cervical carcinoma in situ)",
+     "src": "History of malignancy (including myelodysplastic syndrome) within 5 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergic reaction to proteins or ingredients in the study drug",
+     "src": "The participant has a history of a severe allergic or anaphylactic reaction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "COPD or asthma with very low lung function (FEV1 under 50%)",
+     "src": "been diagnosed with or has suspected chronic obstructive pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding and not willing to stop from the first dose until 30 days after the last",
+     "src": "The participant is capable of breastfeeding but does not agree",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Could become pregnant and won't use 2 forms of birth control",
+     "src": "The participant is an individual with potential for pregnancy but does not agree",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Produces sperm and won't use a condom plus another birth control method with a partner who could get pregnant",
+     "src": "The participant is a sexually active, non-sterilized individual who produces sperm",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling or unable to follow the study's procedures, including its apps",
+     "src": "In the investigator's opinion, the participant (and the participant's legally acceptable representative",
+     "test": null
+    }
+   ]
+  },
+  "NCT05696613": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "SNP-ACTH gel compared with rituximab for membranous nephropathy",
+   "summary": "Tests SNP-ACTH (1-39) gel, a hormone injection, against rituximab in people with primary membranous nephropathy, a kidney filter disease. The first part finds the best dose.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Membranous nephropathy, shown on a kidney biopsy, or with nephrotic syndrome and a positive anti-PLA2R antibody blood test",
+     "src": "Biopsy-proven membranous glomerulonephritis",
+     "test": [
+      "b23_kidney_gn",
+      "map",
+      {
+       "mn": true,
+       "iga": false,
+       "other": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have membranous nephropathy."
+    },
+    {
+     "kind": "need",
+     "text": "High risk of losing kidney function over time, by the KDIGO 2021 guideline (the study team checks)",
+     "src": "Patients classified to be at a High Risk for progressive loss of kidney function",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney function (eGFR) of 40 or higher",
+     "src": "eGFR by Chronic Kidney Disease Epidemiology Collaboration (CKD-EPI) formula ≥40",
+     "test": [
+      "egfr",
+      ">=",
+      40
+     ],
+     "say": "You need an eGFR of 40 or higher."
+    },
+    {
+     "kind": "need",
+     "text": "If the disease came back after earlier treatment: over 3 months since your last high-dose steroid, tacrolimus, cyclosporine or mycophenolate",
+     "src": "more than 3 months since their last dose of high dose glucocorticoids",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If the disease came back after earlier treatment: more than 6 months since your last chlorambucil or cyclophosphamide",
+     "src": "more than 6 months since their last dose of chlorambucil or cyclophosphamide",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If the disease came back after earlier treatment: more than 12 months since your last rituximab",
+     "src": "more than 12 months since their last dose of rituximab",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 2 years",
+     "src": "Life expectancy \\> 24 months.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Other requirements the study team will check",
+     "src": "Other inclusion criteria may apply.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Membranous nephropathy caused by another illness, medicine or infection (secondary)",
+     "src": "Secondary membranous nephropathy as defined by history",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your PLA2R antibody level already dropped by half or more in the year before screening",
+     "src": "reduction in serum titers of PLA2R auto-antibody",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 or type 2 diabetes",
+     "src": "Type 1 or 2 diabetes mellitus",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "no": true,
+       "type1": false,
+       "type2": false
+      }
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing to start a medicine that can harm the kidneys if not dosed carefully",
+     "src": "Patients who must be initiated on drugs likely to affect renal function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery in the month before joining",
+     "src": "Surgery within 1 month of study entry",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or sensitivity to pig proteins",
+     "src": "History of sensitivity to proteins of porcine origin.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other reasons the study team will check",
+     "src": "Other exclusion criteria may apply.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05726526": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Home telemonitoring app for advanced kidney disease",
+   "summary": "Tests whether adding the VIEWER app, where you record your weight, blood pressure and symptoms at home for your kidney team, lowers emergency visits and hospital stays in people with very advanced kidney disease. Others get usual care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "\\>18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "You or your main caregiver can read and speak English",
+     "src": "Patient or primary caregiver can read and speak English",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You, or someone who decides for you, can give consent",
+     "src": "Patient or patients substitute decision maker is able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You or your caregiver can and will use the VIEWER phone app and take home measurements like weight and blood pressure",
+     "src": "cognitively and physically capable and willing to use the VIEWER mobile application",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Stage 5 kidney disease (eGFR under 15 on 2 tests), or a more than 40% chance of needing dialysis in the next 2 years",
+     "src": "Have stage 5 CKD (2 measurements of eGFR",
+     "test": [
+      "any",
+      [
+       [
+        "egfr",
+        "<",
+        15
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need stage 5 kidney disease (eGFR under 15) or a high chance of needing dialysis soon."
+    },
+    {
+     "kind": "need",
+     "text": "Seen at a multidisciplinary kidney (CKD) clinic",
+     "src": "Followed in a multidisciplinary CKD clinic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do the home measurements with the app, even with a caregiver's help",
+     "src": "Inability of self or caregiver assisted self-monitoring using VIEWER",
+     "test": null
+    }
+   ]
+  },
+  "NCT06913647": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Canagliflozin to protect the belly lining in peritoneal dialysis",
+   "summary": "Tests whether canagliflozin (Invokana), a diabetes and kidney pill, reduces how much sugar the belly lining absorbs from peritoneal dialysis fluid, so more fluid is removed. Each person gets canagliflozin and a placebo at different times.",
+   "kind": "Tests a medicine already in use for a new purpose, against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult with kidney failure on peritoneal dialysis, on a steady dextrose (sugar) fluid prescription for at least 3 months",
+     "src": "Adult patients with kidney failure on PD",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "b23_dialysis_type",
+        "map",
+        {
+         "pd": true,
+         "hd_centre": false,
+         "hd_home": false,
+         "no": false
+        }
+       ],
+       [
+        "b23_dialysis_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be an adult on peritoneal dialysis for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Your belly lining moves waste and sugar quickly (high or high-average transporter on a PET test)",
+     "src": "Only high or high-average transporters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having euglycemic ketoacidosis (a dangerous acid build-up in the blood with normal sugar levels)",
+     "src": "History of euglycemic ketoacidosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to canagliflozin",
+     "src": "Known hypersensitivity to canagliflozin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection of the belly lining (peritonitis) or around the dialysis tube right now",
+     "src": "Active peritonitis or tunnel infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A kidney transplant scheduled in the next 6 months",
+     "src": "Kidney transplant scheduled in the next 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe cirrhosis of the liver (Child-Pugh class C)",
+     "src": "Severe liver cirrhosis (Child-Pugh class C stage)",
+     "test": [
+      "any",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "b75_child_pugh",
+        "<",
+        10
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have severe cirrhosis (Child-Pugh class C)."
+    },
+    {
+     "kind": "cant",
+     "text": "Repeated severe genital or urine infections",
+     "src": "Recurrent severe genital or urine infections",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking digoxin, phenobarbital, phenytoin, rifampin or ritonavir that can't be safely stopped",
+     "src": "Patients receiving digoxin, phenobarbital, phenytoin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  },
+  "NCT06032208": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Expanded hemodialysis filter and symptoms tracked in an app",
+   "summary": "Tests whether hemodialysis with the Theranova filter, which removes larger waste molecules, changes symptoms that people report in the LEVIL app over 28 weeks, compared with the usual filter.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Usual hemodialysis schedule of 3 times a week",
+     "src": "Conventional thrice weekly HD schedule",
+     "test": [
+      "all",
+      [
+       [
+        "b23_dialysis_type",
+        "map",
+        {
+         "hd_centre": true,
+         "pd": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be on hemodialysis 3 times a week."
+    },
+    {
+     "kind": "need",
+     "text": "On long-term hemodialysis for at least 3 months",
+     "src": "Must be on chronic hemodialysis for at least 3 months",
+     "test": [
+      "b23_dialysis_months",
+      ">=",
+      3
+     ],
+     "say": "You need to have been on dialysis for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Willing and able to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection right now (you can join once it clears)",
+     "src": "Active infection (may enroll once infection is cleared)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting hemodialysis every day",
+     "src": "Patients receiving daily hemodialysis treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting hemodiafiltration, hemofiltration or isolated ultrafiltration more than once in 3 months",
+     "src": "Patients currently receiving Hemodiafiltration (HDF)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems with your eyesight",
+     "src": "Visual impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems with memory or thinking (neurocognitive impairment)",
+     "src": "History of neurocognitive impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a stroke",
+     "src": "History of stroke (CVA)",
+     "test": [
+      "any",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a stroke."
+    }
+   ]
+  },
+  "NCT05715814": {
+   "groups": [
+    "ckd"
+   ],
+   "short": "Empagliflozin safety in peritoneal dialysis with some kidney function left",
+   "summary": "Tests the safety of empagliflozin (Jardiance), a diabetes, heart and kidney pill, and how it works, in people on peritoneal dialysis who still make some urine. Everyone gets empagliflozin.",
+   "kind": "Tests a medicine already in use for a new purpose",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Willing to sign a consent form",
+     "src": "Signed and dated written informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older, on peritoneal dialysis, and still making at least 250 mL (1 cup) of urine a day, with some kidney function left on testing",
+     "src": "Patients aged ≥18 years on PD with RKF",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "b23_dialysis_type",
+        "map",
+        {
+         "pd": true,
+         "hd_centre": false,
+         "hd_home": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older and on peritoneal dialysis."
+    },
+    {
+     "kind": "need",
+     "text": "A steady peritoneal dialysis prescription (the study team decides)",
+     "src": "Stable PD prescription, as determined by investigators.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "If you take an ACE inhibitor or ARB-type blood pressure pill, the same dose for the last 30 days",
+     "src": "Stable dose of RAAS blockade",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes",
+     "src": "Type 1 diabetes.",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, unstable angina or stroke in the last 30 days",
+     "src": "Recent (in the 30 days prior to screening) acute coronary syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Peritonitis (infection of the belly lining) in the last 30 days",
+     "src": "PD peritonitis within 30 days of screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having an organ transplant, like a kidney, pancreas or pancreatic islet cell transplant",
+     "src": "History of organ transplant, including pancreas",
+     "test": [
+      "all",
+      [
+       [
+        "transplant",
+        "map",
+        {
+         "no": true
+        }
+       ],
+       [
+        "b12_kidney_tx",
+        "map",
+        {
+         "none": true,
+         "one": false,
+         "more": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had an organ transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery, procedures or scans with contrast dye planned during the trial",
+     "src": "Planned surgery/procedures or radiologic investigations requiring contrast",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding, or planning a pregnancy during the study",
+     "src": "Pregnant, planning to become pregnant, or nursing an infant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having diabetic ketoacidosis (DKA)",
+     "src": "History of any DKA event",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood disorder or condition that breaks down red blood cells (like hemolytic anemia or malaria)",
+     "src": "Blood dyscrasias or any disorders causing hemolysis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Women: being pregnant, breastfeeding or planning a pregnancy during the trial",
+     "src": "Women who are pregnant, nursing, or who plan to become pregnant whilst in the trial.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the last 3 months that would get in the way (the study doctor decides)",
+     "src": "Alcohol or drug abuse within the 3 months prior to screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an SGLT2 medicine, like empagliflozin, dapagliflozin or canagliflozin, in the last 30 days",
+     "src": "Use of SGLT2 inhibitor within 30 days prior to screening.",
+     "test": [
+      "b07_sglt2",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take an SGLT2 medicine now."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a study drug in another trial in the last 30 days",
+     "src": "Intake of an investigational drug in another trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to understand and follow the study steps (the study doctor decides)",
+     "src": "Patient not able to understand and comply with study requirements",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that could make it unsafe or affect results, like weak immunity, active cancer, uncontrolled blood pressure or severe liver disease",
+     "src": "Any other clinical condition that, based on Investigator's judgement",
+     "test": null
+    }
+   ]
+  },
+  "NCT06572241": {
+   "groups": [
+    "pregnancy",
+    "surgery_anesthesia"
+   ],
+   "short": "Adding spinal morphine to a labour epidural for a first birth",
+   "summary": "Tests whether adding a small dose of morphine to the spinal part of a combined spinal-epidural improves pain relief in labour, compared with a salt-water placebo. It's for people giving birth for the first time.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, giving birth for the first time, at full term (37 weeks or more), with one live baby",
+     "src": "Adult (≥18 years) term primiparous",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "b23_weeks_pregnant",
+        ">",
+        0
+       ],
+       [
+        "b23_babies",
+        "map",
+        {
+         "one": true,
+         "twins": false,
+         "more": false
+        }
+       ],
+       [
+        "b23_given_birth",
+        "map",
+        {
+         "no": true,
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older, pregnant with one baby, and giving birth for the first time."
+    },
+    {
+     "kind": "need",
+     "text": "Asking for an epidural in labour, with no medical reason you can't have one",
+     "src": "Patients who request labour analgesia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Cervix open 6 cm or less at your last check",
+     "src": "Less than or equal to 6 cm cervical dilation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to go home within 24 hours of the birth",
+     "src": "Patients who are expected to be discharged within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic pain, opioid use disorder, diabetes from before pregnancy, sleep apnea, a BMI over 40, or a baby with a known abnormality",
+     "src": "Patients with chronic pain conditions, opioid use disorder",
+     "test": [
+      "all",
+      [
+       [
+        "bmi",
+        "<=",
+        40
+       ],
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your BMI is over 40 or you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Morphine injected into a muscle in the last 12 hours, or more than 200 mcg of fentanyl in the last 4 hours",
+     "src": "Patients who have intramuscular morphine within 12 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The spinal pain relief doesn't work (you're taken out of the results)",
+     "src": "in case of spinal analgesic failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Labour lasting less than 2 hours (you're taken out of the results)",
+     "src": "if labour lasts less than 2 hours",
+     "test": null
+    }
+   ]
+  },
+  "NCT07516171": {
+   "groups": [
+    "pregnancy"
+   ],
+   "short": "Online guide to help decide about pain relief in labour",
+   "summary": "Tests whether the Painless Push online guide helps people expecting their first baby feel more prepared to decide about pain relief, like an epidural, in labour. Some people get the guide and some don't, for comparison.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant and 18 or older",
+     "src": "Pregnant individuals ≥ 18 years",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "b23_weeks_pregnant",
+        ">",
+        0
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant and at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Seen at the Mount Sinai Hospital pregnancy (OB) clinic in your third trimester (28 weeks or later)",
+     "src": "Visiting OB clinic at Mount Sinai hospital",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant with one baby",
+     "src": "Singleton gestation",
+     "test": [
+      "b23_babies",
+      "map",
+      {
+       "one": true,
+       "twins": false,
+       "more": false
+      }
+     ],
+     "say": "You need to be pregnant with one baby."
+    },
+    {
+     "kind": "need",
+     "text": "Having your first baby (never given birth before)",
+     "src": "Nulliparous",
+     "test": [
+      "b23_given_birth",
+      "map",
+      {
+       "no": true,
+       "yes": false
+      }
+     ],
+     "say": "You can only take part if you haven't given birth before."
+    },
+    {
+     "kind": "need",
+     "text": "Thinking about an epidural for pain relief in labour",
+     "src": "Considering labour epidural analgesia for childbirth",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems with senses, thinking or language that would make taking part hard",
+     "src": "Sensory, cognitive, or language barriers precluding participation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Limited English",
+     "src": "Limited English proficiency",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't read and speak English well."
+    }
+   ]
+  },
+  "NCT04149223": {
+   "groups": [
+    "liver"
+   ],
+   "short": "Standard care plan for people in hospital with cirrhosis",
+   "summary": "Tests whether a standard set of hospital orders and follow-up support, based on best practice, improves care and lowers readmissions for people admitted to hospital with cirrhosis.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older with cirrhosis (liver scarring) confirmed by a scan, biopsy or FibroScan",
+     "src": "Adults (great than 18 years of age) with a clinical diagnosis of cirrhosis",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "cirrhosis",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to be 18 or older and have cirrhosis."
+    },
+    {
+     "kind": "need",
+     "text": "Admitted to one of the study hospitals",
+     "src": "Admitted to a study hospital site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not having cirrhosis",
+     "src": "Adult patients who do not have cirrhosis",
+     "test": [
+      "cirrhosis",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't have cirrhosis."
+    }
+   ]
+  },
+  "NCT06016842": {
+   "groups": [
+    "liver"
+   ],
+   "short": "Elafibranor for primary biliary cholangitis with cirrhosis",
+   "summary": "Tests whether elafibranor, a daily pill, slows liver disease over up to 3.5 years in people with primary biliary cholangitis (PBC) who also have cirrhosis. Some people get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "must be ≥18 years of age at the time of signing",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A definite or probable diagnosis of primary biliary cholangitis (PBC)",
+     "src": "Participants with a definite or probable diagnosis of primary biliary cholangitis",
+     "test": [
+      "b23_liver_ai",
+      "map",
+      {
+       "pbc": true,
+       "aih": false,
+       "psc": false,
+       "none": false
+      }
+     ],
+     "say": "You can only take part if you have primary biliary cholangitis (PBC)."
+    },
+    {
+     "kind": "need",
+     "text": "Cirrhosis (liver scarring), with the liver still working fairly well (Child-Pugh class A or B)",
+     "src": "Participants with cirrhosis at SV1.",
+     "test": [
+      "all",
+      [
+       [
+        "cirrhosis",
+        "is",
+        "yes"
+       ],
+       [
+        "b75_child_pugh",
+        "<",
+        10
+       ]
+      ]
+     ],
+     "say": "You need to have cirrhosis, rated Child-Pugh class A or B."
+    },
+    {
+     "kind": "need",
+     "text": "Use birth control as local rules for studies require",
+     "src": "Contraceptive use by men or women should be consistent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give signed consent and follow the study rules",
+     "src": "Capable of giving signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another liver disease now or in the past, as listed below",
+     "src": "History or presence of other concomitant liver disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Primary sclerosing cholangitis (PSC)",
+     "src": "Primary sclerosing cholangitis (PSC).",
+     "test": [
+      "b23_liver_ai",
+      "map",
+      {
+       "psc": false,
+       "pbc": true,
+       "aih": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you have primary sclerosing cholangitis (PSC)."
+    },
+    {
+     "kind": "cant",
+     "text": "Autoimmune hepatitis, or treatment for an overlap of PBC with autoimmune hepatitis",
+     "src": "Autoimmune hepatitis (AIH) by simplified Diagnostic Criteria",
+     "test": [
+      "b23_liver_ai",
+      "map",
+      {
+       "aih": false,
+       "pbc": true,
+       "psc": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you have autoimmune hepatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B or C right now (past hepatitis B with no virus in the blood, or cured hepatitis C, may be OK)",
+     "src": "Positive hepatitis B surface antigen (HBsAg)",
+     "test": [
+      "hepatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis C infection with the virus still in your blood (cured hepatitis C is OK)",
+     "src": "Hepatitis C virus (HCV) infection defined by positive anti-HCV antibody",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver disease from alcohol",
+     "src": "Alcohol-associated liver disease (ALD).",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fatty liver with inflammation (NASH, also called MASH)",
+     "src": "Nonalcoholic steatohepatitis (NASH).",
+     "test": [
+      "b12_mash",
+      "map",
+      {
+       "mash": false,
+       "fatty": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have MASH or NASH."
+    },
+    {
+     "kind": "cant",
+     "text": "Another long-term liver disease, like alpha-1 antitrypsin deficiency",
+     "src": "Other chronic liver diseases, such as alpha-1 antitrypsin deficiency.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A liver transplant, being on the transplant list, or a MELD 3.0 score over 12",
+     "src": "History of liver transplantation, current placement on a liver transplant list",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious cirrhosis problems: uncontrolled belly fluid, ever bleeding varices (swollen veins), liver confusion (grade 2+) or belly fluid infection",
+     "src": "Evidence of complications of cirrhosis, including hepatic decompensation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure caused by liver disease (hepatorenal syndrome), or a hospital stay for a liver problem in the 12 weeks before screening",
+     "src": "Hepatorenal syndrome (HRS) (type I or II )",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV",
+     "src": "Known history of human immunodeficiency virus (HIV) infection",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that raises ALP not because of the liver, like Paget's disease of bone",
+     "src": "Medical conditions that may cause non-hepatic increases in ALP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious condition that's unstable, untreated or not well controlled (the study doctor decides)",
+     "src": "Evidence of any other unstable or untreated clinically significant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition outside the liver, including known cancer, that may shorten life to under 2 years",
+     "src": "Non-hepatic medical conditions that may diminish life expectancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having liver cancer (hepatocellular carcinoma)",
+     "src": "History of hepatocellular carcinoma.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high AFP blood test with a liver scan that suggests liver cancer",
+     "src": "Alpha-fetoprotein (AFP) \\>20 ng/mL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 5 years (treated non-melanoma skin cancer or carcinoma in situ, like of the breast or cervix, is OK)",
+     "src": "Known malignancy or history of malignancy within the last 5 years",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Certain medicines in the 3 months before starting, like fibrates, obeticholic acid, methotrexate, mycophenolate, budesonide or regular steroid pills",
+     "src": "Administration of the following medications is prohibited during the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A study drug or drug-containing device in another trial in the last 30 days (longer for some PBC study drugs)",
+     "src": "Participants who are currently participating in, plan to participate in",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT interval on the heart tracing (ECG)",
+     "src": "Electrocardiogram (ECG) with QT interval corrected by Fridericia's formula",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bilirubin more than 5 times the upper normal limit",
+     "src": "Total bilirubin (TB) \\>5x ULN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ALT or AST liver enzymes more than 5 times the upper normal limit",
+     "src": "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "CPK (a muscle enzyme) more than 2 times the upper normal limit",
+     "src": "Creatinine phosphokinase (CPK) \\>2x ULN.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Platelet count under 50,000",
+     "src": "Platelet count \\<50,000/μL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "INR (a blood clotting test) over 1.8 when not on a blood thinner",
+     "src": "International normalised ratio (INR) \\>1.8",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function (eGFR) under 45",
+     "src": "Estimated glomerular filtration rate (eGFR) \\<45",
+     "test": [
+      "egfr",
+      ">=",
+      45
+     ],
+     "say": "You can't take part if your eGFR is under 45."
+    },
+    {
+     "kind": "cant",
+     "text": "Significant kidney disease, like nephritic syndrome or chronic kidney disease",
+     "src": "Significant renal disease, including nephritic syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "known current pregnancy, or has a positive serum pregnancy test, or is breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing or able to stop drinking alcohol during the study",
+     "src": "Participants unwilling or unable to be abstinent from alcohol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse in the year before screening",
+     "src": "History of alcohol abuse, or other substance abuse within 1 year",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to elafibranor or its ingredients",
+     "src": "Known hypersensitivity to elafibranor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health or thinking problem that makes consent or following the study uncertain",
+     "src": "Mental instability or incompetence",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that could interfere or add risk, including being likely to miss study steps (the study doctor decides)",
+     "src": "Any other condition that, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "ALP (a liver enzyme) 10 or more times the upper normal limit",
+     "src": "Alkaline phosphatase (ALP) ≥10x ULN.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low albumin (under 2.8 g/dL) because the liver isn't working well",
+     "src": "Albumin \\<2.8 g/dL due to impaired hepatic function.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06832852": {
+   "groups": [
+    "chronic_pain",
+    "spine_back",
+    "rehab"
+   ],
+   "short": "Stepped care for back, neck, knee or shoulder pain",
+   "summary": "Compares three ways of caring for low back, neck, front-of-knee or rotator cuff shoulder pain: education first with more care only if needed (stepped care), physiotherapy-type rehab care, or usual medical care. It looks at results and costs.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "One of these: low back pain, neck pain, pain at the front of the knee, or rotator cuff shoulder pain",
+     "src": "present with one of the four targeted MSKDs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pain for at least 6 weeks",
+     "src": "have had pain for at least 6 weeks.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low back pain group: back pain with no specific known cause (it may spread to the legs), and enough disability on a questionnaire (ODI 15 or more)",
+     "src": "For low back pain (LBP): 1) non-specific LBP",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Neck pain group: neck pain with no specific known cause (it may spread to the arms), and enough disability on a questionnaire (NDI score 21 or more)",
+     "src": "For neck pain : 1) non-specific neck pain",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Knee group: front-of-knee pain with activities like stairs, kneeling or squatting, and enough limits on a questionnaire (KOS-ADL 79 or less)",
+     "src": "For anterior knee pain : 1) anterior knee pain during walking",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Shoulder group: rotator cuff-related shoulder pain confirmed on exam, and enough disability on a questionnaire (QuickDASH 15 or more)",
+     "src": "For rotator cuff-related shoulder pain : 1) minimal score of 15 on the QuickDASH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not available to take part for the 24 weeks of the study",
+     "src": "Unavailable to participate during the 24 weeks of the study.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not understanding French or English",
+     "src": "Do not understand French or English.",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't understand French or English."
+    },
+    {
+     "kind": "cant",
+     "text": "Rheumatoid arthritis, another inflammatory disease, or a disease that damages the nerves or brain over time",
+     "src": "Diagnosis of rheumatoid, inflammatory or neurodegenerative diseases.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A steroid (cortisone) injection in the last 3 months",
+     "src": "Received a corticosteroid injection in the previous 3 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems that would get in the way",
+     "src": "Cognitive problems interfering",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Less than 6 weeks since starting a treatment for this pain, like prescribed exercises or medicine",
+     "src": "Less than 6 weeks since an intervention for their condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low back pain group: pain from a specific cause (like a broken vertebra, infection or nerve pain), past spine surgery, or signs of spinal cord damage",
+     "src": "For low back pain (LBP): 1) LBP related to specific conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Neck pain group: pain from a specific cause (like a broken vertebra, infection or nerve pain), past spine surgery, or signs of spinal cord problems",
+     "src": "For neck pain : 1) neck pain related to specific conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Knee group: past knee surgery or a dislocated kneecap, or pain thought to come from the meniscus or a knee ligament",
+     "src": "For anterior knee pain : 1) history of knee surgery or patellar dislocation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shoulder group: past shoulder surgery, dislocation, fracture or frozen shoulder, or a full-thickness rotator cuff tear",
+     "src": "For rotator cuff-related shoulder pain : 1) history of shoulder surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT06924671": {
+   "groups": [
+    "spine_back",
+    "chronic_pain"
+   ],
+   "short": "GLA:D Back exercise and education program for long-lasting low back pain",
+   "summary": "Follows people with ongoing low back pain who take part in GLA:D Back, a program of education and supervised exercise first made in Denmark, to adapt it for Canada.",
+   "kind": "Observational: follows people taking an exercise and education program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Low back pain that has lasted at least 1 month",
+     "src": "persistent low back pain of at least 1 month's duration",
+     "test": [
+      "b44_back_pain_months",
+      ">=",
+      1
+     ],
+     "say": "You need to have had low back pain for at least 1 month."
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a supervised exercise or rehab program, or in another trial that tests a treatment",
+     "src": "Participating currently in a supervised exercise or rehabilitation program",
+     "test": [
+      "all",
+      [
+       [
+        "other_trial",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "A pinched nerve, a possible serious cause of the pain, an unstable spine injury, pregnancy issues, or another condition that would stop you finishing",
+     "src": "Patients with nerve root involvement, suspected serious pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that needs (or may need) a specialist, or that the exercises could make worse",
+     "src": "Persons with conditions that require a specialist consult",
+     "test": null
+    }
+   ]
+  },
+  "NCT05543200": {
+   "groups": [
+    "urology"
+   ],
+   "short": "Registry of treatments for an enlarged prostate (BPH)",
+   "summary": "Collects information on people with an enlarged prostate (benign prostatic hyperplasia, or BPH) who are treated with medicine or surgery, to see how the newer surgeries work over time. It doesn't change your care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An enlarged prostate (BPH) causing urinary symptoms, with medicine or surgery prescribed for it",
+     "src": "Primary diagnosis of BPH with LUTS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An enlarged prostate that causes no symptoms",
+     "src": "Non-symptomatic BPH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No treatment prescribed for the enlarged prostate",
+     "src": "No treatment prescribed for BPH",
+     "test": null
+    }
+   ]
+  },
+  "NCT05039619": {
+   "groups": [
+    "lupus",
+    "ckd",
+    "child_health"
+   ],
+   "short": "Obinutuzumab for lupus nephritis in children and teens",
+   "summary": "Tests obinutuzumab (Gazyva), an antibody medicine given by IV, added to standard treatment for lupus affecting the kidneys (class III or IV lupus nephritis) in teens aged 12 to 17. Some teens get a placebo instead; children aged 5 to 11 all get obinutuzumab.",
+   "kind": "Tests a medicine already in use for a new purpose, against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 12 to 17 when joining, or 5 to 11 once the younger group opens",
+     "src": "Participants who are age 12 to \\<18 years at the time of randomization",
+     "test": [
+      "age",
+      "between",
+      [
+       5,
+       17.99
+      ]
+     ],
+     "say": "Your child needs to be 5 to 17 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Younger group (age 5 to 11): only once the sponsor opens it",
+     "src": "Participants who are age 5 to \\<12 years (younger participant cohort)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Active class III or IV lupus nephritis on a kidney biopsy done in the last 12 months or at screening",
+     "src": "Class III or IV active LN demonstrated on renal biopsy",
+     "test": [
+      "all",
+      [
+       [
+        "b21_lupus",
+        "map",
+        {
+         "nephritis": true,
+         "sle": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child can only take part if lupus has affected their kidneys (lupus nephritis)."
+    },
+    {
+     "kind": "need",
+     "text": "Class V lupus nephritis is OK only together with class III or IV, not on its own",
+     "src": "Class V disease may be present in addition to Class III or IV LN",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with systemic lupus (SLE)",
+     "src": "Diagnosis of SLE according to the Systemic Lupus International Collaborating Clinics",
+     "test": [
+      "b21_lupus",
+      "map",
+      {
+       "nephritis": true,
+       "sle": true,
+       "no": false
+      }
+     ],
+     "say": "Your child needs to have systemic lupus (SLE)."
+    },
+    {
+     "kind": "need",
+     "text": "A lot of protein in the urine (UPCR over 0.5 on a first-morning sample)",
+     "src": "Significant proteinuria defined by a UPCR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least one high-dose IV steroid (methylprednisolone) treatment for this flare of lupus nephritis in the last 12 months",
+     "src": "all participants must have received at least one dose of pulse-range IV methylprednisolone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe, active lupus in the brain or nerves (like seizures that aren't controlled, sudden confusion, stroke or eye inflammation)",
+     "src": "Severe, active central nervous system (CNS) SLE",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scarring in more than half of the kidney filters on the biopsy",
+     "src": "Sclerosis in \\>50% of glomeruli on renal biopsy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only long-standing (chronic) damage on the biopsy, with no active lupus nephritis",
+     "src": "Purely chronic Class III(c) or Class IV(c) disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Fast-worsening kidney inflammation (rapidly progressive glomerulonephritis)",
+     "src": "Presence of rapidly progressive glomerulonephritis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Class V lupus nephritis on its own",
+     "src": "Pure Class V LN",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't take the study medicines",
+     "src": "Intolerance or contraindication to study therapies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now (nail fungus is OK), a serious infection needing hospital or IV medicine in the last 4 weeks, or antibiotic pills in the last 2 weeks",
+     "src": "Active infection of any kind (excluding fungal infection of nail beds)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system now or in the past, including HIV",
+     "src": "History of or currently active primary or secondary immunodeficiency",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "Your child can't take part if they have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious infections that keep coming back or don't go away",
+     "src": "History of serious recurrent or chronic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 5 years, including carcinoma in situ (cured basal or squamous cell skin cancer is OK)",
+     "src": "History of or current cancer, including solid tumors",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "Your child can't take part if they've had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious or uncontrolled illness (the study doctor decides)",
+     "src": "Significant or uncontrolled concomitant medical disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse, now or in the past",
+     "src": "Currently active alcohol or drug abuse or history of alcohol or drug abuse",
+     "test": null
+    }
+   ]
+  },
+  "NCT06962475": {
+   "groups": [
+    "chronic_pain"
+   ],
+   "short": "Custom foot orthotics for long-lasting pain in the ball of the foot",
+   "summary": "Tests whether custom foot orthotics (shoe inserts) with a wedge and a pad under the ball of the foot ease long-lasting pain there (metatarsalgia). For comparison, some people get fake (sham) inserts.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "are aged 18 years or over",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Pain under the ball of one or both feet (not the big toe) for at least 3 months, at least 4 out of 10, that gets worse when standing or walking",
+     "src": "have bilateral or unilateral metatarsalgia",
+     "test": [
+      "all",
+      [
+       [
+        "b21_chronic_pain",
+        "map",
+        {
+         "short": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had this foot pain for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk without a cane, walker or other aid",
+     "src": "are able to walk without assistive devices",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk without a cane or walker."
+    },
+    {
+     "kind": "need",
+     "text": "Willing to wear shoes that fit the inserts every day",
+     "src": "are willing to wear shoes that will accommodate their FOs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to limit other treatments, like pain medicine or physiotherapy, during the trial",
+     "src": "are willing to minimize the use of other interventions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arthritis",
+     "src": "have arthritis,",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve problem in the foot (like Morton's neuroma), another mechanical cause of pain, or hard corns on the sole",
+     "src": "have neurological diseases (e.g., intermetatarsal neuroma)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past foot surgery on the bones or joints",
+     "src": "have a history of orthopedic foot surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having used custom foot orthotics before",
+     "src": "have prior use of customized FOs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems",
+     "src": "have cognitive impairments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "are pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT05358262": {
+   "groups": [
+    "lymphoma",
+    "myeloma"
+   ],
+   "short": "Warm, humid air through the nose to ease mouth sores after stem cell transplant",
+   "summary": "Tests whether breathing high-flow warm, humid air through the nose (Airvo) during an autologous stem cell transplant for lymphoma or myeloma lessens painful mouth and throat sores (mucositis), compared with usual care.",
+   "kind": "Tests a device or procedure",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Minimum 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "You, or someone allowed to decide for you, gives written consent",
+     "src": "Have given written consent prior to any study-specific procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lymphoma (Hodgkin or non-Hodgkin) or multiple myeloma, with high-dose melphalan and a transplant of your own stem cells planned as standard care",
+     "src": "Have one of non-Hodgkin lymphoma, Hodgkin lymphoma, or multiple myeloma",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Up and about at least half the day (ECOG 0 to 2)",
+     "src": "Performance status of ECOG 0-2",
+     "test": [
+      "ecog",
+      "<=",
+      2
+     ],
+     "say": "You need to be up and about more than half the day."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and available to follow the study for its whole length",
+     "src": "Are reliable and willing to make themselves available",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blocked nose, like nasal polyps, a deviated septum or nasal packing",
+     "src": "Nasal blockage such as nasal polyps",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A flu-like illness",
+     "src": "Those with influenza like illness.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A breathing tube in the neck (tracheostomy)",
+     "src": "Tracheostomy Tube Patients would require",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other serious health problems that would stop you using the equipment (your doctor decides)",
+     "src": "Patients with significant co-morbidities that would prevent compliance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sleep apnea treated with a CPAP machine at night",
+     "src": "Patients who have Obstructive Sleep Apnea who use a CPAP machine",
+     "test": null
+    }
+   ]
+  },
+  "NCT06731920": {
+   "groups": [
+    "chronic_pain",
+    "spine_back"
+   ],
+   "short": "Numbing medicine entering blood vessels in ultrasound neck nerve blocks",
+   "summary": "Uses contrast dye during ultrasound-guided neck nerve blocks (cervical medial branch blocks) to see how often the numbing medicine goes into a blood vessel. You get the block as part of your usual care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Over 19 and having an ultrasound-guided neck nerve block (cervical medial branch block) as part of your usual care",
+     "src": "Consenting patients over 19 years of age undergoing",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        19
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be over 19."
+    },
+    {
+     "kind": "cant",
+     "text": "A known bleeding or clotting disorder",
+     "src": "Known bleeding disorder or coagulopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner, or an antiplatelet medicine other than aspirin (like clopidogrel)",
+     "src": "Patients on antiplatelet medication other than aspirin",
+     "test": [
+      "all",
+      [
+       [
+        "b25_anticoag",
+        "map",
+        {
+         "no": true,
+         "xa": false,
+         "dabigatran": false,
+         "warfarin": false,
+         "heparin": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner."
+    },
+    {
+     "kind": "cant",
+     "text": "The doctor can't see the target nerves well on ultrasound",
+     "src": "Inability to visualize targeted structures on ultrasound",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known allergy to contrast dye",
+     "src": "Known allergy to contrast agents",
+     "test": null
+    }
+   ]
+  },
+  "NCT05818774": {
+   "groups": [
+    "chronic_pain",
+    "spine_back"
+   ],
+   "short": "Two ways of doing radiofrequency nerve treatment for neck arthritis pain",
+   "summary": "Compares two needle techniques (a standard straight needle laid alongside the nerve, or a three-pronged trident needle pointed at it) for radiofrequency treatment that heats the small nerves carrying pain from arthritic neck joints.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 85",
+     "src": "Adult patient of either gender aged 18-85 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       85
+      ]
+     ],
+     "say": "You need to be 18 to 85."
+    },
+    {
+     "kind": "need",
+     "text": "Neck pain mainly in the neck itself (not mostly down the arm) for at least 3 months",
+     "src": "Predominant axial (non-radicular) neck pain for at least 3 months",
+     "test": [
+      "all",
+      [
+       [
+        "b21_chronic_pain",
+        "map",
+        {
+         "short": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had neck pain for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Average neck pain over 7 days of at least 5 out of 10",
+     "src": "7-day average NRS score for neck pain",
+     "test": [
+      "b44_pain_score",
+      ">=",
+      5
+     ],
+     "say": "Your neck pain needs to be at least 5 out of 10 on an average day."
+    },
+    {
+     "kind": "need",
+     "text": "Pain that limits you at least moderately (NDI score 15 out of 50 or more), and no relief from at least 3 months of medicine or physiotherapy",
+     "src": "Moderate or greater functional impairment due to pain",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pain relief from two test nerve blocks with numbing medicine (done by the study team)",
+     "src": "Positive response to two consecutive diagnostic blocks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lawsuit or money claim tied to your ongoing pain",
+     "src": "Participants with financial incentives or litigation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to fill in the study questionnaires",
+     "src": "Inability to complete assessment instruments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Widespread pain all over the body",
+     "src": "Chronic widespread pain",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Radiofrequency treatment of these neck nerves before",
+     "src": "Prior RFN of the CMBN;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe mental health problems",
+     "src": "Severe mental health issues",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or another reason you can't have x-ray guidance",
+     "src": "Pregnancy or other reason that precludes the use of fluoroscopy",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "breastfeeding": true,
+         "planning": true,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding or clotting disorder that isn't treated",
+     "src": "Untreated coagulopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the body or at the treatment site when screened",
+     "src": "Systemic or local infection at the time of screening.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05014178": {
+   "groups": [
+    "ckd",
+    "healthy"
+   ],
+   "short": "Sodium MRI scans of the kidneys in kidney disease and healthy people",
+   "summary": "Uses a special sodium MRI scan to see whether the salt balance inside the kidneys, which helps them concentrate urine, is different in people with kidney disease, kidney stones or polycystic kidney disease compared with healthy volunteers. It doesn't change your care.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: no kidney disease, heart failure, cirrhosis or swelling in the legs",
+     "src": "For healthy controls: lack of kidney disease",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Kidney disease group: eGFR under 90",
+     "src": "For CKD stage 1-5: Estimated GFR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Dialysis group: on hemodialysis or peritoneal dialysis for more than 3 months",
+     "src": "For patients on maintenance hemodialysis or peritoneal dialysis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Pregnant, breastfeeding or intending pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have an MRI (for example, because of body size, fear of tight spaces, or a pacemaker, implant or metal in the body that can't be removed)",
+     "src": "Contraindication to MRI",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    }
+   ]
+  },
+  "NCT05986370": {
+   "groups": [
+    "spine_back",
+    "chronic_pain",
+    "healthy"
+   ],
+   "short": "Spinal manipulation for long-lasting low back pain, and how it eases pain",
+   "summary": "Tests spinal manipulation of the low back or the whole spine, for 1 or 3 months, against a fake (sham) treatment or no treatment in people with long-lasting low back pain, and studies how it changes pain signals. Healthy volunteers are also needed for comparison.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Back pain group: the current low back pain has lasted 6 months or longer",
+     "src": "Duration of current low back pain (LBP) episode ≥ 6 months",
+     "test": [
+      "any",
+      [
+       [
+        "b44_back_pain_months",
+        ">=",
+        6
+       ],
+       [
+        "b44_back_pain_months",
+        "<",
+        3
+       ]
+      ]
+     ],
+     "say": "You need to have had low back pain for at least 6 months (healthy volunteers excepted)."
+    },
+    {
+     "kind": "need",
+     "text": "Back pain group: average low back pain over the last 7 days of at least 3 out of 10",
+     "src": "Average LBP intensity during the last 7 days",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers only: same sex and age (within 1 year) as a person in the back pain group",
+     "src": "To be of the same sex and age",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A back problem with a known cause, like failed back surgery, spinal arthritis, spinal stenosis, a slipped vertebra, a herniated disc or infection",
+     "src": "Diagnosis of back conditions other than chronic primary LBP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pain somewhere else in the body that's worse than the low back pain",
+     "src": "Presence of pain in another body location",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve problems like loss of feeling, muscle weakness or weaker reflexes",
+     "src": "Presence of a neurological deficit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Reasons you can't have spinal manipulation, like a recent fracture, spine surgery, inflammatory arthritis, blood thinners, active cancer, osteoporosis",
+     "src": "Presence of contraindications to spinal manipulative therapy",
+     "test": [
+      "all",
+      [
+       [
+        "b25_anticoag",
+        "map",
+        {
+         "no": true,
+         "xa": false,
+         "dabigatran": false,
+         "warfarin": false,
+         "heparin": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery in the last 3 months",
+     "src": "Underwent surgery in the last 3 months;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, having given birth in the last 3 months, or planning a pregnancy in the next 12 months",
+     "src": "Pregnancy, ≤ 3 months post-partum",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": false,
+         "planning": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Spinal manipulation in the past 12 months",
+     "src": "History of spinal manipulative therapy in the past 12 months;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis (sideways curve of the spine) of 20 degrees or more",
+     "src": "Scoliosis ≥ 20°;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI of 40 or more",
+     "src": "BMI ≥ 40;",
+     "test": [
+      "bmi",
+      "<",
+      40
+     ],
+     "say": "You can't take part if your BMI is 40 or more."
+    },
+    {
+     "kind": "cant",
+     "text": "Not enough French to fill in the questionnaires",
+     "src": "Insufficient language skills in French",
+     "test": [
+      "b60_french",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't read and speak French."
+    },
+    {
+     "kind": "cant",
+     "text": "A lawsuit about your back pain, or seeking or getting disability payments",
+     "src": "Open or pending litigation for LBP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An illness that affects feeling or movement, like diabetes, multiple sclerosis or ALS",
+     "src": "Diagnosis of an illness affecting the sensorimotor functions",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "no": true,
+         "type1": false,
+         "type2": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A mental health condition other than anxiety or depression",
+     "src": "Diagnosis of mental health disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Drug or alcohol dependence now",
+     "src": "Current drug or alcohol dependence;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very fair skin that always burns and never tans (Fitzpatrick type I)",
+     "src": "Skin of type I on the Fitzpatrick scale;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers only: regular pain medicine, or any in the 48 hours before testing",
+     "src": "Regular use of pain medication or usage in the 48 h",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers only: long-lasting (chronic) pain now or in the past",
+     "src": "(For healthy volunteers only) History of chronic pain;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy volunteers only: short-term pain on the testing days",
+     "src": "(For healthy volunteers only) Acute pain on the days of data collection.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05114096": {
+   "groups": [
+    "pregnancy",
+    "newborn"
+   ],
+   "short": "One dose or two doses of Celestone steroid before an early birth",
+   "summary": "Tests whether one dose of the steroid Celestone (betamethasone), given to help the baby's lungs before a possible early birth, works as well as the usual two doses. People who already got one dose get either a second dose or a placebo.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant, age 18 to 55, at risk of early birth, with one baby or twins, 22 to 34 weeks along, and given one dose of Celestone in the last 24 hours",
+     "src": "Pregnant people, aged 18 to 55 years old, at risk of preterm birth",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         18,
+         55
+        ]
+       ],
+       [
+        "b23_weeks_pregnant",
+        "between",
+        [
+         0.01,
+         34.99
+        ]
+       ],
+       [
+        "b23_babies",
+        "map",
+        {
+         "one": true,
+         "twins": true,
+         "more": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant with one baby or twins, less than 35 weeks along."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Capable of giving informed, written consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have steroids",
+     "src": "Contraindication to corticosteroids",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid medicine taken by mouth or by needle for a health condition during this pregnancy (like lupus, severe asthma or COVID)",
+     "src": "Systemic corticosteroids for medical conditions during the pregnancy",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take steroid pills during the pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Having taken part in this trial in an earlier pregnancy",
+     "src": "Previous participation in this trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known severe or life-threatening condition in the baby or the pregnant person (like a chromosome abnormality in the baby)",
+     "src": "Known severe/life-threatening fetal or pregnant patient condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Loss of one or more babies after 14 weeks of this pregnancy",
+     "src": "Demise of one or more fetuses after 14 weeks",
+     "test": null
+    }
+   ]
+  },
+  "NCT07055113": {
+   "groups": [
+    "osteoarthritis",
+    "rehab"
+   ],
+   "short": "Online physiotherapy at home for hip or knee arthritis in rural Alberta",
+   "summary": "Compares physiotherapy by video call, one-on-one or in a group, with usual care for people with hip or knee arthritis who live outside Edmonton and aren't waiting for joint replacement.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Hip or knee osteoarthritis confirmed, and not needing a joint replacement (not on a surgery waiting list)",
+     "src": "Patient with confirmed hip or knee OA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not going to physiotherapy now",
+     "src": "Not currently be attending physiotherapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living outside Edmonton and nearby communities",
+     "src": "Reside outside of Edmonton or nearby communities",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks English",
+     "src": "English-speaking",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "A smartphone, tablet or laptop that can use Zoom",
+     "src": "with access to a Zoom-friendly device",
+     "test": [
+      "smartphone",
+      "is",
+      "yes"
+     ],
+     "say": "You need a smartphone, tablet or computer with internet."
+    },
+    {
+     "kind": "cant",
+     "text": "Not meeting the requirements above",
+     "src": "Patients who are not meeting the inclusion criteria are not eligible.",
+     "test": null
+    }
+   ]
+  }
+ }
+}

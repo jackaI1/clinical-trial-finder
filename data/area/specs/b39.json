@@ -1,0 +1,2218 @@
+{
+ "batch": "b39",
+ "facts": {
+  "b39_hiv_tx": {
+   "ask": "Have you ever taken medicine to treat HIV?",
+   "type": "choice",
+   "label": "HIV treatment before",
+   "options": [
+    {
+     "label": "No, never",
+     "value": "never"
+    },
+    {
+     "label": "Only pills to prevent HIV (PrEP or PEP), before I had HIV",
+     "value": "prep"
+    },
+    {
+     "label": "Yes",
+     "value": "yes"
+    }
+   ],
+   "help": "Count any HIV medicines (antiretrovirals) taken after you found out you have HIV, even for a short time. PrEP and PEP are pills some people take to avoid getting HIV.",
+   "phrases": {
+    "topic": "whether you've taken HIV treatment before",
+    "never": "you've never taken HIV medicines",
+    "prep": "you've only taken HIV medicines to prevent HIV (PrEP or PEP)",
+    "yes": "you've taken medicine to treat HIV"
+   }
+  },
+  "b39_cdiff_when": {
+   "ask": "Have you had a C. difficile (C. diff) bowel infection? If so, when?",
+   "type": "choice",
+   "label": "C. diff infection",
+   "options": [
+    {
+     "label": "Yes, in the last 4 months",
+     "value": "recent"
+    },
+    {
+     "label": "Yes, more than 4 months ago",
+     "value": "older"
+    },
+    {
+     "label": "No, never",
+     "value": "never"
+    }
+   ],
+   "help": "C. diff causes diarrhea, often after antibiotics. It's found with a stool test. Count the date of your most recent infection.",
+   "phrases": {
+    "topic": "whether you've had a C. diff infection",
+    "recent": "you had a C. diff infection in the last 4 months",
+    "older": "your last C. diff infection was more than 4 months ago",
+    "never": "you've never had a C. diff infection"
+   }
+  }
+ },
+ "trials": {
+  "NCT07460349": {
+   "groups": [
+    "newborn",
+    "serious_infection"
+   ],
+   "short": "Once-a-day gentamicin doses in newborn babies",
+   "summary": "Looks back at blood levels of the antibiotic gentamicin in newborn babies who already got it once a day as usual care, to check the dose is right. No extra treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Newborn baby up to 7 days old",
+     "src": "Neonates up to 7 days of age",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Baby is getting the antibiotic gentamicin",
+     "src": "Neonate must be on gentamicin",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Gentamicin blood levels were measured around the third dose",
+     "src": "Gentamicin trough and peak levels must be available for the third dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Gentamicin dose that didn't match the baby's weight (more than 10% off)",
+     "src": "Incorrect dose for weight (+/- 10% allowed",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than one set of levels from the same baby (only the first set is used)",
+     "src": "Multiple levels from the same patient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney problems from the start, like kidney disease present at birth",
+     "src": "Baseline renal dysfunction (e.g. congenital kidney disease)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting other medicines that can harm the kidneys or hearing during the first 3 days of gentamicin",
+     "src": "On other nephrotoxic or ototoxic drugs concurrently",
+     "test": null
+    }
+   ]
+  },
+  "NCT07850609": {
+   "groups": [
+    "hiv",
+    "healthy"
+   ],
+   "short": "Alimatravir pill to prevent HIV in trans and gender-diverse people",
+   "summary": "Tests the safety of alimatravir (MK-8527), a new medicine being studied to prevent HIV, in trans and gender-diverse people who take gender-affirming hormones. Everyone gets the study medicine.",
+   "kind": "Tests a new medicine",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Confirmed not to have HIV",
+     "src": "Is confirmed human immunodeficiency virus (HIV)-uninfected",
+     "test": [
+      "hiv",
+      "is",
+      "no"
+     ],
+     "say": "You need to not have HIV."
+    },
+    {
+     "kind": "need",
+     "text": "Transgender or gender-diverse (your gender differs from the sex you were assigned at birth)",
+     "src": "Is a transgender or gender diverse (TGD) person",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On steady gender-affirming hormone therapy, with no plan to change it until 2 months after the study medicine ends",
+     "src": "Is on stable gender-affirming hormone therapy (GAHT)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low chance of being exposed to HIV",
+     "src": "Has a low likelihood of HIV exposure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis B infection, recent or long-term",
+     "src": "Has evidence of acute or chronic hepatitis B infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the 5 years before screening (except treated basal or squamous cell skin cancer, or early anal or cervical changes)",
+     "src": "Has a history of malignancy within 5 years of Screening",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years (some skin cancers and early cell changes don't count)."
+    }
+   ]
+  },
+  "NCT07708727": {
+   "groups": [
+    "hiv"
+   ],
+   "short": "GS-3242 with lenacapavir shots or Biktarvy for newly found HIV",
+   "summary": "Compares a new HIV treatment, GS-3242 with lenacapavir (pills at first, then shots), with Biktarvy, a daily pill already in use, in people who haven't been treated for HIV yet.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "HIV with a viral load of 500 copies/mL or more at screening",
+     "src": "HIV-1 ribonucleic acid (RNA) ≥ 500 copies/mL at screening",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have HIV."
+    },
+    {
+     "kind": "need",
+     "text": "Never treated for HIV (HIV prevention pills, PrEP or PEP, are OK if stopped at least 1 month before screening)",
+     "src": "Antiretroviral (ARV) treatment-naive, except for prior use",
+     "test": [
+      "all",
+      [
+       [
+        "b39_hiv_tx",
+        "map",
+        {
+         "never": true,
+         "prep": null,
+         "yes": false
+        }
+       ],
+       [
+        "b15_hiv_meds",
+        "map",
+        {
+         "biktarvy_6m": false,
+         "biktarvy_new": false,
+         "other_pills": false,
+         "injections": false
+        }
+       ]
+      ]
+     ],
+     "say": "You can only take part if you've never taken HIV treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever taken lenacapavir (Sunlenca) or GS-3242",
+     "src": "Prior usage of, or exposure to LEN or GS-3242",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had long-acting HIV medicine by shot or drip, like cabotegravir, rilpivirine shots or HIV antibodies",
+     "src": "Prior use of any long-acting parenteral ARV therapy (ART) medications",
+     "test": [
+      "b15_hiv_meds",
+      "map",
+      {
+       "injections": false
+      }
+     ],
+     "say": "You can't take part if you get long-acting HIV shots."
+    }
+   ]
+  },
+  "NCT07160244": {
+   "groups": [
+    "pregnancy",
+    "healthy"
+   ],
+   "short": "Group B strep vaccine in pregnancy to protect babies",
+   "summary": "Tests a vaccine against group B strep (GBS) given during pregnancy to protect babies after birth. Some people get a placebo (a dummy shot). Babies are followed after birth.",
+   "kind": "Tests a new vaccine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy, age 49 or younger, and 24 to 36 weeks pregnant with one baby, with no known higher risk of problems",
+     "src": "Healthy pregnant women ≤49 years of age who are between 24 0/7 and 36 0/7 weeks",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": true,
+         "planning": false,
+         "no": false
+        }
+       ],
+       [
+        "age",
+        "<=",
+        49
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant and 49 or younger."
+    },
+    {
+     "kind": "need",
+     "text": "Had the detailed pregnancy ultrasound with no major problems found in the baby",
+     "src": "Had a fetal anomaly ultrasound examination",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Negative tests for HIV, syphilis and hepatitis B during this pregnancy",
+     "src": "Documented negative human immunodeficiency virus (HIV) antibody test",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to not have HIV."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give your own signed consent",
+     "src": "Capable of giving personal signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to consent for your baby to take part too",
+     "src": "Willing to give informed consent for her infant to participate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40 before pregnancy",
+     "src": "Prepregnancy body mass index (BMI) of \\>40 kg/m2",
+     "test": [
+      "any",
+      [
+       [
+        "bmi",
+        "<=",
+        40
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your BMI before pregnancy was over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Problems in this pregnancy that could make taking part riskier",
+     "src": "Current pregnancy complications or abnormalities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems in an earlier pregnancy that the study doctor thinks make taking part riskier",
+     "src": "Prior pregnancy complications or abnormalities that, based on the investigator's judgment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious group B strep infection, confirmed by lab tests, in this pregnancy",
+     "src": "History of microbiologically proven invasive disease caused by GBS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in this pregnancy that could raise the risk of problems, like active TB, syphilis, first genital herpes or malaria",
+     "src": "A known or suspected infection during the current pregnancy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Baby: a parent or guardian signs the consent form",
+     "src": "Evidence of a signed and dated ICD signed by the parent(s)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Baby: a child or grandchild of study site staff or sponsor staff working on the study",
+     "src": "Children or grandchildren who are direct descendants of investigator site staff",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Babies in the vaccine response group: a known or suspected reason they can't have one of the routine baby vaccines",
+     "src": "Children with a known or suspected contraindication to any vaccine",
+     "test": null
+    }
+   ]
+  },
+  "NCT04793152": {
+   "groups": [
+    "serious_infection"
+   ],
+   "short": "Two ways to set vancomycin doses for serious MRSA infections",
+   "summary": "Compares two ways of checking blood levels to adjust the antibiotic vancomycin in adults in hospital with a serious MRSA infection: the usual trough level, or a newer AUC method.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Adult with a serious MRSA infection found in lab cultures, like in the blood, lungs, brain, bones, joints or a deep abscess",
+     "src": "Adult patients with serious MRSA infections based on culture results",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Joining within 4 days of the MRSA culture being taken",
+     "src": "Enrolment within 4 days from date of MRSA culture collection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not on vancomycin yet, or on it for 4 days or less",
+     "src": "Patient either currently not on vancomycin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "MRSA that needs a high vancomycin level to stop it (MIC 2 or higher)",
+     "src": "Vancomycin minimum inhibitory concentration (MIC) ≥2ug/mL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Receiving palliative care, expected to die within 48 hours, or not receiving intensive care because of advance care wishes",
+     "src": "Patient is palliative or expected to die in the next 48 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past immediate allergic reaction to vancomycin",
+     "src": "History of type 1 hypersensitivity reaction to vancomycin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On regular hemodialysis or peritoneal dialysis",
+     "src": "Patients on intermittent hemodialysis or peritoneal dialysis",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're on regular hemodialysis or peritoneal dialysis."
+    }
+   ]
+  },
+  "NCT06660433": {
+   "groups": [
+    "viral_resp"
+   ],
+   "short": "Rapid on-site virus tests for outbreaks in long-term care homes",
+   "summary": "Compares rapid on-site testing for respiratory viruses with usual lab testing during outbreaks in long-term care homes. Whole care homes, not single people, take part.",
+   "kind": "Tests a new test or scan",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A long-term care home linked with an Ontario Health Team led by Sunnybrook, Michael Garron Hospital or Humber River Health",
+     "src": "Long-term care facility engaged with an Ontario Health Team",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Care home hasn't signed an agreement to take part",
+     "src": "No signed statement of agreement for study participation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Care home already uses rapid on-site testing",
+     "src": "Pre-existing use of a point-of-care testing platform",
+     "test": null
+    }
+   ]
+  },
+  "NCT06126614": {
+   "groups": [
+    "osteoarthritis",
+    "surgery_anesthesia"
+   ],
+   "short": "Antiseptic washes and vancomycin powder to prevent joint replacement infection",
+   "summary": "Tests whether washing the wound with antiseptics and putting vancomycin antibiotic powder in it during hip or knee replacement lowers infection. Some people get a plain salt-water wash instead.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients 18 years of age or older.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Having a first joint replacement, or a redo that isn't for infection",
+     "src": "Undergoing primary or aseptic revision TJR.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No medical reason you can't have the study treatments",
+     "src": "No contraindications to study interventions.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You or your substitute decision-maker give consent and agree to follow the study plan",
+     "src": "Informed consent (participant or substitute decision maker)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antibiotics for any reason in the 2 weeks before the joint replacement",
+     "src": "Received antibiotics for any reason in the two weeks prior",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection, long-term or new, at or near the joint being replaced",
+     "src": "Chronic or acute infection at or near the TJR site.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had an infection of a joint replacement, including any repeat surgery for infection",
+     "src": "Prior history of periprosthetic joint infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery because of a broken bone",
+     "src": "Undergoing surgery for a diagnosis of a fracture.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Open, infected wounds on that arm or leg",
+     "src": "Open infected wounds on affected limb.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having both joints replaced at once",
+     "src": "Undergoing bilateral TJR.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study that doesn't allow joining this one too",
+     "src": "Currently enrolled in a study that does not permit co-enrollment.",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that doesn't allow joining this one."
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in this trial or its pilot study",
+     "src": "Prior enrollment in the trial including the pilot study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Anything the study doctor thinks would get in the way of the study",
+     "src": "Any condition or circumstance, which in the opinion of the Investigator",
+     "test": null
+    }
+   ]
+  },
+  "NCT02996656": {
+   "groups": [
+    "surgery_anesthesia",
+    "fracture_ortho"
+   ],
+   "short": "Ceftriaxone or cefazolin before open shoulder surgery",
+   "summary": "Compares two antibiotics given before open shoulder surgery, ceftriaxone and the usual cefazolin, to see which better clears skin bacteria (C. acnes) that can cause infection.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "18 years and older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Any sex",
+     "src": "Male or female",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Normal skin around the shoulder",
+     "src": "Presenting normal skin on the shoulder aria",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In the last 3 months, used antibiotics, or put antibiotic gel, alcohol gel, cream or acne treatment on your skin",
+     "src": "Used antibiotics or treated their skin with antibiotic gel",
+     "test": [
+      "all",
+      [
+       [
+        "b09_antibiotics",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've taken antibiotics in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "An active infection at the surgery site or anywhere else",
+     "src": "Active infection at the surgical site or anywhere",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past radiation treatment to that shoulder",
+     "src": "Affected shoulder previously received radiotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to either study antibiotic (cefazolin or ceftriaxone)",
+     "src": "Allergic to one of the antimicrobial prophylaxis used",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A broken bone that breaks through the skin (open fracture)",
+     "src": "Open fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that threatens your life or your arm",
+     "src": "Life threatening or a limb threatening pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver failure or kidney failure",
+     "src": "Liver or kidney failure",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have kidney failure needing dialysis."
+    }
+   ]
+  },
+  "NCT07764237": {
+   "groups": [
+    "viral_resp",
+    "healthy"
+   ],
+   "short": "mRNA vaccine for RSV and hMPV in healthy adults 60 and older",
+   "summary": "Tests the safety of mRNA-1365, a new vaccine against two lung viruses (RSV and hMPV), and the immune response to it, in healthy adults 60 and older. Some people get other versions of mRNA RSV vaccines for comparison.",
+   "kind": "Compares a new vaccine with others",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "In good general health, or any long-term conditions are stable (checked by the study doctor)",
+     "src": "In good general health or with stable chronic medical conditions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI from 18.5 to 35",
+     "src": "Body mass index within the range 18.5 to 35 kg/m2",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       35
+      ]
+     ],
+     "say": "You need a BMI from 18.5 to 35."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe allergic reaction (like anaphylaxis) after any mRNA vaccine or medicine, or to any of their ingredients",
+     "src": "History of anaphylaxis or severe hypersensitivity reaction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood test results outside the study's limits (checked at screening)",
+     "src": "Abnormal screening clinical laboratory values",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition the study doctor thinks is unstable or could affect your safety or the results",
+     "src": "History of a diagnosis or condition that, in the judgment of the Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system (from birth or later, like HIV), no spleen, or repeated serious infections",
+     "src": "History of congenital or acquired immunodeficiency",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "An autoimmune condition (usually not allowed)",
+     "src": "Participants with immune-mediated (autoimmune) conditions are generally excluded",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever had an approved RSV vaccine, or been in a study of an RSV or hMPV vaccine",
+     "src": "Received a licensed RSV vaccine or participated in a study",
+     "test": null
+    }
+   ]
+  },
+  "NCT05967871": {
+   "groups": [
+    "gut_other",
+    "child_health"
+   ],
+   "short": "Stool transplant (FMT) for small bowel bacterial overgrowth in children",
+   "summary": "Tests whether a fecal microbiota transplant (healthy donor stool given as treatment) is practical and helps children and teens with small intestinal bacterial overgrowth (SIBO). Everyone gets the transplant.",
+   "kind": "Tests a new treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 3 to 18",
+     "src": "Patients 3-18 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       3,
+       18
+      ]
+     ],
+     "say": "You need to be 3 to 18."
+    },
+    {
+     "kind": "need",
+     "text": "Stop antibiotics at least 1 week before the transplant",
+     "src": "Patients will discontinue antibiotics for at least 1 week prior to FMT",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "SIBO found on a breath test, with symptoms of SIBO",
+     "src": "A diagnosis of SIBO established through lactose breath test",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Starting any new treatment (like antibiotics, probiotics, antacids or anti-diarrhea medicines) before week 8, unless medically needed",
+     "src": "Participants will not be permitted to start any new treatments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Younger than 3",
+     "src": "We will exclude participants \\<3yo",
+     "test": [
+      "age",
+      ">=",
+      3
+     ],
+     "say": "You can't take part if you're younger than 3."
+    },
+    {
+     "kind": "need",
+     "text": "A referral from your child's family doctor or specialist",
+     "src": "All potential participants should request a referral",
+     "test": null
+    }
+   ]
+  },
+  "NCT05923970": {
+   "groups": [
+    "pregnancy"
+   ],
+   "short": "Measles, mumps, rubella and chickenpox immunity and a third MMR dose",
+   "summary": "Checks immunity to measles, mumps, rubella and chickenpox in pregnant women in Alberta, using blood tests before and after a third dose of MMR vaccine. It doesn't test a new treatment.",
+   "kind": "Observational: measures immunity before and after a routine vaccine dose",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pregnant and had the routine prenatal blood test for rubella immunity",
+     "src": "Women who are pregnant and have undergone routine prenatal screening",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "map",
+        {
+         "pregnant": true,
+         "planning": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Younger than 18",
+     "src": "Women younger than 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're younger than 18."
+    }
+   ]
+  },
+  "NCT05994976": {
+   "groups": [
+    "skin_other",
+    "eczema",
+    "healthy"
+   ],
+   "short": "Skin, blood and other samples from people with skin conditions",
+   "summary": "Collects samples like blood, skin, hair and stool from people with acne, eczema, hand eczema, hidradenitis suppurativa, psoriasis or palmoplantar pustulosis, and from healthy people, to study these skin diseases. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Subject is willing to participate and is capable of giving informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to do all study steps and available for the whole study",
+     "src": "Subject must be willing to comply with all study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Male or female subject aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy volunteers: in good general health (study doctor decides)",
+     "src": "Subject is in good general health, according to the investigator's judgment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Acne group: age 18 to 45",
+     "src": "Male or female subject aged 18 to 45 years old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Eczema (atopic dermatitis) group: active eczema confirmed by a doctor",
+     "src": "Subject has clinically confirmed diagnosis of active AD",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hand eczema group: long-term hand eczema for at least 6 months",
+     "src": "Subject has at least a 6-month history of CHE",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Hidradenitis suppurativa group: active HS confirmed by a doctor, for at least 6 months",
+     "src": "Subject has a clinically confirmed diagnosis of active HS",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Palmoplantar pustulosis group: pus bumps on the palms or soles (not from infection) for at least 6 months",
+     "src": "Subject has at least a 6-month history of PPP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now or planning a pregnancy during the study",
+     "src": "Subject is a female who is pregnant or who is planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "planning": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Another skin condition the study doctor thinks would get in the way",
+     "src": "Subject has a history of skin disease or presence of skin condition",
+     "test": null
+    }
+   ]
+  },
+  "NCT06316297": {
+   "groups": [
+    "skin_other"
+   ],
+   "short": "mRNA vaccine for moderate to severe acne",
+   "summary": "Tests an mRNA vaccine against acne bacteria, given as 2 or 3 shots, in adults 18 to 45 with moderate to severe facial acne. Some people get a placebo (a dummy shot).",
+   "kind": "Tests a new vaccine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy, based on a check-up and blood tests by the study doctor",
+     "src": "Participants who are overtly healthy as determined by medical evaluation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Moderate or severe acne on the face, with enough spots of each type (counted by the study doctor)",
+     "src": "Clinical diagnosis of moderate or severe facial acne vulgaris",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system (like HIV), chemo or radiation in the last 6 months, or steroid pills over 2 weeks in a row in the last 3 months",
+     "src": "Known or suspected congenital or acquired immunodeficiency",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the vaccine's ingredients, or an allergic reaction after an mRNA COVID-19 vaccine",
+     "src": "Known systemic hypersensitivity to any of the study intervention components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe or unusual acne, like nodules and cysts, acne conglobata, acne fulminans, or acne caused by medicines or chemicals",
+     "src": "Active nodulocystic acne, acne conglobate, acne fulminans",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Using an acne treatment without stopping it long enough before the study",
+     "src": "Use of any acne-affecting treatment without an appropriate washout period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other vaccine in the 4 weeks before or after a study shot",
+     "src": "Receipt of any vaccine (other than the study vaccine) in the 4 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Had a test vaccine against acne bacteria (C. acnes) before",
+     "src": "Previous vaccination against C. acnes with an investigational vaccine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Immune globulin, blood or blood products in the last 3 months",
+     "src": "Receipt of immune globulins, blood or blood-derived products in the past 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Testing positive for HIV, hepatitis B or hepatitis C",
+     "src": "Self-reported or documented seropositivity for human immunodeficiency virus",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "no"
+       ],
+       [
+        "hepatitis",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV, hepatitis B or hepatitis C."
+    }
+   ]
+  },
+  "NCT06823596": {
+   "groups": [
+    "hiv"
+   ],
+   "short": "Adding efavirenz for low-level HIV that stays detectable on treatment",
+   "summary": "Tests whether adding efavirenz, an HIV medicine already in use, to current HIV treatment helps people whose viral load stays slightly detectable despite taking treatment well. Everyone gets efavirenz.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and able to give signed consent",
+     "src": "Ability to provide signed written informed consent; age \\>18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with HIV",
+     "src": "Documented HIV diagnosis",
+     "test": [
+      "hiv",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have HIV."
+    },
+    {
+     "kind": "need",
+     "text": "On HIV treatment without breaks for more than 4 years, taking it as prescribed",
+     "src": "Continuous antiretroviral therapy for \\> 4 years",
+     "test": [
+      "all",
+      [
+       [
+        "b15_hiv_meds",
+        "map",
+        {
+         "none": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be on HIV treatment."
+    },
+    {
+     "kind": "need",
+     "text": "On steady HIV treatment that doesn't include a protease inhibitor",
+     "src": "Taking a stable ART regimen, without the inclusion of a protease inhibitor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 4 viral loads between 20 and 400 copies/mL in the past 2 years",
+     "src": "At least 4 HIV viral loads \\>20 and \\< 400 copies/ml",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No past resistance to efavirenz, and no protease inhibitor (including ritonavir) now or during the study",
+     "src": "No documented resistance to EFV in history",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No efavirenz resistance on the screening blood test",
+     "src": "No evidence of EFV resistance by plasma virus sequencing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not pregnant during the study",
+     "src": "Non-pregnant throughout the study period",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can only take part if you're not pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "In good general health, with blood tests within the study's limits (checked at screening)",
+     "src": "Good general health as shown by medical history and screening laboratory tests",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to have leukapheresis (a machine collects white blood cells) or blood draws at 2 visits",
+     "src": "Willing to undergo either leukapheresis or blood draw",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Efavirenz can be safely added to your current HIV medicines",
+     "src": "Ability to add efavirenz to their current ART HIV medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Likely to have trouble following the study plan",
+     "src": "Participants who would have difficulty participating in a trial due to non-compliance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Medicines or drugs that could make it hard to follow the study plan",
+     "src": "No active medications / illicit drugs that could adversely affect study compliance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already taking efavirenz as part of your HIV treatment",
+     "src": "Currently prescribed and using EFV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "HIV treatment that includes a protease inhibitor or a booster (cobicistat)",
+     "src": "Currently prescribed a protease inhibitor or pharmacologic booster",
+     "test": [
+      "b15_hiv_meds",
+      "map",
+      {
+       "biktarvy_6m": true,
+       "biktarvy_new": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if your HIV treatment includes a protease inhibitor or a booster like cobicistat."
+    },
+    {
+     "kind": "cant",
+     "text": "A major mental health condition that efavirenz could make worse",
+     "src": "History of major psychiatric condition that would be adversely affected by efavirenz",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe memory or thinking problems, or study doctors worried efavirenz could harm you",
+     "src": "Diagnosed severe cognitive impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known or suspected resistance to efavirenz, nevirapine, rilpivirine or similar HIV medicines (NNRTIs)",
+     "src": "Documented or suspected history of resistance to any NNRTI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe side effects from, or allergy to, efavirenz",
+     "src": "History of severe intolerance or documented allergy to efavirenz",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood test results outside the study's limits at screening",
+     "src": "Participants with any of the following abnormal laboratory results",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having cancer now or getting chemotherapy",
+     "src": "Participants with a malignancy or undergoing chemotherapy",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have cancer now or are getting chemotherapy."
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious illness (not HIV) that could affect your health or survival",
+     "src": "Participants with other significant underlying disease (non-HIV-1)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing regular immune globulin, cancer drugs, steroid pills or other immune-changing medicines (steroid nose sprays and creams, and NSAIDs, are OK)",
+     "src": "Any concurrent condition requiring the continued use of immunoglobulin",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Drug or alcohol use that the study doctor thinks would get in the way",
+     "src": "Active drug or alcohol use/dependence that, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any illness, including a short-term one, that the study doctor thinks affects your safety or the results",
+     "src": "Any illness or conditions including acute illnesses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition the study doctor thinks would limit the study",
+     "src": "Any other conditions judged by the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A weak immune system apart from HIV, no spleen, repeated serious infections, or immune-weakening medicine over 14 days in the last 6 months",
+     "src": "Any confirmed or suspected immunosuppressive or immunodeficient state",
+     "test": [
+      "all",
+      [
+       [
+        "b14_immune_med",
+        "map",
+        {
+         "now": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a medicine that weakens your immune system."
+    }
+   ]
+  },
+  "NCT07266831": {
+   "groups": [
+    "hiv"
+   ],
+   "short": "Weekly islatravir and ulonivirine pills for HIV not yet treated",
+   "summary": "Compares a new once-a-week HIV pill combination (islatravir and ulonivirine) with Biktarvy, a daily pill already in use, in people who haven't been treated for HIV yet. Placebo pills keep people from knowing which they get.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Phase 2: HIV-1 with a viral load from 500 to 100,000 copies/mL",
+     "src": "Phase 2: Is human immunodeficiency virus type 1 (HIV-1) positive",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have HIV."
+    },
+    {
+     "kind": "need",
+     "text": "Phase 3: HIV-1 with a viral load from 500 to 1,000,000 copies/mL",
+     "src": "Phase 3: Is HIV-1 positive with Plasma HIV-1 RNA",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have HIV."
+    },
+    {
+     "kind": "need",
+     "text": "Phase 2: CD4 count of 200 or more",
+     "src": "Phase 2: Has cluster of differentiation 4-positive (CD4+) T-cell count",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Never treated for HIV since your diagnosis",
+     "src": "Is naïve to antiretroviral therapy (ART)",
+     "test": [
+      "b39_hiv_tx",
+      "map",
+      {
+       "never": true,
+       "prep": true,
+       "yes": false
+      }
+     ],
+     "say": "You can only take part if you've never taken HIV treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "HIV-2 infection",
+     "src": "Has human immunodeficiency virus type 2 (HIV-2) infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An active AIDS-defining infection (a serious infection linked to advanced HIV)",
+     "src": "Has a diagnosis of an active acquired immune deficiency syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Active hepatitis B or hepatitis C",
+     "src": "Has active hepatitis C virus (HCV) or active hepatitis B virus (HBV) infection",
+     "test": [
+      "hepatitis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 5 years (except treated basal or squamous cell skin cancer, early cervical or anal cancer, or Kaposi's sarcoma only on the skin)",
+     "src": "Has a history of malignancy ≤5 years prior",
+     "test": [
+      "any",
+      [
+       [
+        "other_cancer_years",
+        ">=",
+        5
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had cancer in the last 5 years (some skin cancers and early cell changes don't count)."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever taken islatravir or ulonivirine",
+     "src": "Has prior exposure to islatravir (ISL) or ulonivirine (ULO)",
+     "test": null
+    }
+   ]
+  },
+  "NCT07387367": {
+   "groups": [
+    "serious_infection",
+    "transplant"
+   ],
+   "short": "Brincidofovir or cidofovir for adenovirus after a donor stem cell transplant",
+   "summary": "Compares two antiviral drips, brincidofovir (new) and cidofovir (already in use), for adenovirus in the blood after a donor stem cell transplant, in children and adults.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A donor stem cell transplant in the last 180 days, age 2 months or older",
+     "src": "post-allo HCT within last 180 days",
+     "test": [
+      "b03_sct",
+      "map",
+      {
+       "allo_recent": true,
+       "allo_old": false,
+       "auto": false,
+       "none": false
+      }
+     ],
+     "say": "You need to have had a donor stem cell transplant in the last 6 months."
+    },
+    {
+     "kind": "need",
+     "text": "You or your guardian can understand and give written consent",
+     "src": "Subject/Guardian willing and able to understand and provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The study doctor thinks your condition needs IV treatment for adenovirus",
+     "src": "In the investigator's judgement, the subject's clinical condition justifies treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Adenovirus in the blood at the levels the study sets (shown by blood tests)",
+     "src": "Has adenoviremia, based on any of",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "For lower adenovirus levels: also a low lymphocyte count, a T-cell-depleted, cord blood or half-matched transplant, or past alemtuzumab or ATG",
+     "src": "Received T cell depletion, cord blood, or haploidentical transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A transplant from a matched brother or sister",
+     "src": "Subject received an allo-HCT with a matched sibling donor",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 5 mg/kg of cidofovir in the 21 days before the study drug",
+     "src": "Subject received more than 5 mg/kg of CDV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to brincidofovir, cidofovir or their ingredients",
+     "src": "Subject is allergic or hypersensitive to IV BCV or IV CDV",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Adenovirus-specific cell therapy in the last 3 weeks, or ever had an adenovirus vaccine",
+     "src": "Subject received anti-AdV-specific cell-based therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another study of an experimental treatment or device now, or in the last 30 days",
+     "src": "Subject has participated in any other investigational study within 30 days",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT07136467": {
+   "groups": [
+    "skin_other"
+   ],
+   "short": "How alopecia areata, vitiligo or hidradenitis suppurativa affect daily life",
+   "summary": "Collects information through questionnaires on how alopecia areata (patchy hair loss), vitiligo or hidradenitis suppurativa affect teens' and adults' lives. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed by a doctor with non-segmental vitiligo, moderate to severe alopecia areata, or moderate to severe hidradenitis suppurativa",
+     "src": "Participants with Physician-confirmed diagnosis of non-segmental vitiligo",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to understand the study questionnaires (teens can have a caregiver's help)",
+     "src": "Participants Ability to understand study questionnaires",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In a study that tests a treatment (other observational studies or registries are OK)",
+     "src": "Participating in interventional clinical trial(s) at time of study visit",
+     "test": [
+      "other_trial",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable or unwilling to follow the study steps and fill in questionnaires",
+     "src": "Unable or unwilling to comply with study requirements and PRO collection",
+     "test": null
+    }
+   ]
+  },
+  "NCT05471479": {
+   "groups": [
+    "critical_care"
+   ],
+   "short": "Activated charcoal for poisoning by swallowing (pilot)",
+   "summary": "Tests whether giving activated charcoal by mouth to children and adults who swallowed a possibly toxic amount of a substance, within 6 hours, can be studied in a larger trial. Some people don't get charcoal.",
+   "kind": "Compares a treatment already in use with no treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Came to hospital less than 6 hours after swallowing a possibly toxic amount of something charcoal can soak up",
+     "src": "Adult and pediatric patients who presented to the hospital less than 6h",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can get the charcoal within 6 hours of the known or suspected poisoning",
+     "src": "Patients who can receive the intervention within 6 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing, or likely to need, another way to clear the stomach or bowel",
+     "src": "Patients requiring or who will likely require another gastro-intestinal decontamination method",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have activated charcoal",
+     "src": "Patients who have contraindication to the use of activated charcoal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Swallowed a substance that needs repeated charcoal doses",
+     "src": "Patients who ingested a substance with an entero-hepatic circulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The treating doctor feels sure charcoal should or shouldn't be given",
+     "src": "Patients who have no clinical equipoise for the use of activated charcoal",
+     "test": null
+    }
+   ]
+  },
+  "NCT05603728": {
+   "groups": [
+    "fracture_ortho",
+    "osteoarthritis"
+   ],
+   "short": "Long-term follow-up after Exactech shoulder replacement",
+   "summary": "Follows people who get, or already have, an Exactech shoulder replacement for at least 10 years to check how well and how safely it works. No new treatment is tested.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Needing a shoulder replacement, or already had one",
+     "src": "Patient is indicated for shoulder arthroplasty",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Bones have finished growing",
+     "src": "Patient is skeletelly mature",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 2 years after surgery",
+     "src": "Patient is expected to survive at least 2 years beyond surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to come to the visits before and after surgery",
+     "src": "Patient is willing to participate by complying with pre- and postoperative visit",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to read and sign the consent form",
+     "src": "Patient is willing and able to read and sign a study informed consent form",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone infection in the upper arm bone or shoulder blade (other infections must clear first)",
+     "src": "Osteomyelitis of the proximal humerus or scapula",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone too weak or misshapen to hold the implant",
+     "src": "Inadequate or malformed bone that precludes adequate support",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone loss on the inner side of the upper arm bone that weakens the implant's hold",
+     "src": "Medial humeral bone loss resulting in compromised humeral stem fixation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone loss at the top of the upper arm bone reaching below its neck, weakening the implant's hold",
+     "src": "Proximal humeral bone loss extending distal to the surgical neck",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve or muscle disorder that stops you controlling the joint",
+     "src": "Neuromuscular disorders that do not allow control of the joint",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Serious injury to the nerves of the shoulder and arm (brachial plexus)",
+     "src": "Significant injury to the brachial plexus",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shoulder (deltoid) muscles that don't work",
+     "src": "Non-functional deltoid muscles",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Age, weight or activity level that makes the surgeon expect the implant to fail early",
+     "src": "Patient's age, weight, or activity level would cause the surgeon to expect early failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling or unable to follow the care instructions after surgery",
+     "src": "The patient is unwilling or unable to comply with the post-operative care instructions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol, drug or other substance misuse",
+     "src": "Alcohol, drug, or other subtance abuse",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any disease that could affect how well or how long the implant works",
+     "src": "Any disease state that could adversaly affect the function or longevity of the implant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "Patient is pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in prison",
+     "src": "Patient is a prisoner",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have the surgery",
+     "src": "Patient is contraindicated for the surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stemless implant only: a redo surgery where a stemmed upper arm part was used",
+     "src": "Revision cases in which a stemmed humeral component was used",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stemless implant only: allergy or sensitivity to metal or the implant materials",
+     "src": "Metal allergy or sensitivity to the implants materials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stemless implant only: certain recent breaks at the top of the upper arm bone, depending on the type of replacement",
+     "src": "Acute fracture of the proximal humerus and displacement of the tuberosities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Stemless implant only: a recent break at the top of the upper arm bone with joint wear and a badly torn rotator cuff that can't be repaired",
+     "src": "Acute fracture of the proximal humerus in combination with degenerative diseases",
+     "test": null
+    }
+   ]
+  },
+  "NCT06979609": {
+   "groups": [
+    "infection_other",
+    "gut_other"
+   ],
+   "short": "Vancomycin pills to prevent C. diff coming back during antibiotics",
+   "summary": "Tests whether vancomycin pills prevent C. diff from coming back in people who had C. diff in the last 120 days and now need antibiotics for another reason. Some people get a placebo (a dummy pill).",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, treated at a study hospital (in hospital or as an outpatient)",
+     "src": "Inpatient or outpatient adults (≥18 years old)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A C. diff infection in the last 120 days, confirmed by a stool test and symptoms like diarrhea",
+     "src": "An episode of CDI within the preceding 120 days",
+     "test": [
+      "all",
+      [
+       [
+        "b39_cdiff_when",
+        "map",
+        {
+         "older": false,
+         "never": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had a C. diff infection in the last 4 months."
+    },
+    {
+     "kind": "need",
+     "text": "That C. diff was treated with vancomycin or fidaxomicin for at least 10 days, and the diarrhea cleared up",
+     "src": "Treatment of the qualifying CDI episode with vancomycin or fidaxomicin",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Started an antibiotic by mouth or drip in the last 3 days, planned for at least 1 more day",
+     "src": "Receipt of ≤3 days of at least one oral or intravenous systemic antibiotic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already had 3 days or more of vancomycin to prevent C. diff for this antibiotic course",
+     "src": "≥72 hours of off-study vancomycin prophylaxis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Finished C. diff treatment 1 day ago or less",
+     "src": "≤1 day elapsed since discontinuation of CDI treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "That C. diff was treated only with metronidazole, or with IV immune globulin",
+     "src": "Treatment of the qualifying episode of CDI with metronidazole monotherapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stool transplant (FMT), bezlotoxumab, VOWST, REBYOTA or another microbiome treatment, given or planned for that C. diff",
+     "src": "Planned treatment with or treatment of the qualifying episode of CDI with fecal microbiota",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take medicine by mouth",
+     "src": "Inability to take medications orally.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An ileostomy or colostomy, or your whole colon removed with the small bowel joined to the rectum",
+     "src": "Ileostomy, colostomy, or total colectomy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe side effects from, or allergy to, vancomycin pills",
+     "src": "Severe intolerance or allergy to oral vancomycin.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The C. diff didn't clear up with treatment",
+     "src": "Lack of achievement of clinical cure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The new antibiotic is only to prevent infection, or you'll need antibiotics for more than 4 weeks",
+     "src": "The qualifying antibiotic is solely for prophylaxis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antibiotics nonstop since your C. diff treatment ended, without at least a 1-day break",
+     "src": "Patients on ongoing systemic antibiotics since the completion of treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In a palliative care unit, or expected to die from another illness within 8 weeks",
+     "src": "Patients admitted to a palliative care ward",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The new antibiotic rarely causes C. diff (like a single dose, azithromycin, nitrofurantoin, doxycycline or a cream), unless another one counts",
+     "src": "The qualifying antibiotic is non-systemic (i.e., topical)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking rifaximin (for example, for liver-related confusion)",
+     "src": "Concomitant receipt of rifaximin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Two or more courses of vancomycin to prevent C. diff since that infection, or one ending less than 2 weeks ago",
+     "src": "Receipt of ≥2 courses of vancomycin prophylaxis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Your treating team said no to you joining",
+     "src": "Treating team declined participation.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already took part in this trial",
+     "src": "Prior enrollment in this trial.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to consent and no substitute decision-maker",
+     "src": "Inability to consent and without a healthcare proxy.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No health insurance",
+     "src": "Lack of health insurance.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to move to a hospital not in the trial, or to palliative care",
+     "src": "Anticipated transfer to a site not involved in this trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to do follow-up, or no way to be contacted after leaving hospital",
+     "src": "Patient declared anticipated inability to participate in study follow-up",
+     "test": null
+    }
+   ]
+  },
+  "NCT06177184": {
+   "groups": [
+    "newborn",
+    "pregnancy"
+   ],
+   "short": "Donor breast milk or formula top-ups for babies born by C-section",
+   "summary": "Compares donor breast milk with formula as a top-up for full-term babies born by caesarean section who need extra feeding, to see the effect on their gut bacteria, sleep and growth.",
+   "kind": "Compares two feeding options already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Baby born at full term (after 37 weeks of pregnancy)",
+     "src": "Gestation greater than 37 weeks gestation (full-term)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Baby born by caesarean section",
+     "src": "Caesarean Section delivery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mother plans to breastfeed",
+     "src": "Intending to breastfeed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent for the baby to get donor milk",
+     "src": "Consent for infant to receive DHM",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mother reads and understands English well",
+     "src": "Working understanding (proficient in reading and understanding) of English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read and understand English well."
+    },
+    {
+     "kind": "need",
+     "text": "Mother signs the consent form, including use of health information",
+     "src": "Mother has provided signed and dated informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The study doctor thinks the mother can follow the study plan and finish the study",
+     "src": "In the investigator's opinion, the subject mother understands",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Baby has a major birth defect that will affect breastfeeding or growth",
+     "src": "Diagnosed with clinically significant major congenital malformation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No plan to breastfeed",
+     "src": "No intention to breastfeed",
+     "test": null
+    }
+   ]
+  },
+  "NCT04198740": {
+   "groups": [
+    "eye_ear",
+    "healthy"
+   ],
+   "short": "Tear samples from healthy eyes and common eye-surface conditions",
+   "summary": "Collects tear samples with a small paper strip from people with healthy eyes or with dry eye, eye infections, mucous membrane pemphigoid or eye allergies, to find each condition's tear 'fingerprint'. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy corneas (front of the eye), or dry eye, an eye infection (keratitis or conjunctivitis), mucous membrane pemphigoid, or eye allergies",
+     "src": "Patients with healthy corneas or suffering from one of these pathologies",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Younger than 18",
+     "src": "Patients younger than 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're younger than 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "Patients incapable of giving informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT05453695": {
+   "groups": [
+    "serious_infection",
+    "critical_care"
+   ],
+   "short": "IV DNase I for sepsis in intensive care (early safety study)",
+   "summary": "Tests the safety of different doses of DNase I, a new treatment for sepsis given by drip, in adults in intensive care with sepsis. Some people don't get it, for comparison.",
+   "kind": "Tests a new medicine",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age of ≥18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Admitted to intensive care in the last 48 hours",
+     "src": "Admitted to the ICU in the last 48 hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Admitted for a suspected or proven infection",
+     "src": "Suspected or proven infection as the admitting diagnosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Organ problems from sepsis (SOFA score up by 2 or more)",
+     "src": "A sequential (sepsis) organ function assessment (SOFA) score",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to stay in intensive care at least 72 hours",
+     "src": "Expected to remain in the ICU for ≥ 72 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No consent possible from you or a substitute decision-maker",
+     "src": "No consent/inability to obtain consent from a substitute decision-maker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shock from another cause, like heart failure, a blood clot in the lungs, bleeding, a nerve injury or a severe allergy",
+     "src": "Have other forms of clinically apparent shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A high risk of bleeding, from any of the reasons below",
+     "src": "Have a significant risk of bleeding as evidenced by one of the following",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: surgery with general or spinal anesthesia in the 24 hours before joining",
+     "src": "Surgery requiring general or spinal anesthesia within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: may need surgery in the next 24 hours",
+     "src": "The potential need for surgery in the next 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: bleeding now",
+     "src": "Evidence of active bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: ever in hospital for a severe head injury",
+     "src": "A history of severe head trauma requiring hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: brain surgery or a stroke in the last 3 months",
+     "src": "Intracranial surgery, or stroke within three months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: ever had a tangle of blood vessels (AVM), an aneurysm or a growth in the brain or spinal cord",
+     "src": "Any history of intracerebral arteriovenous malformation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: a bleeding disorder you were born with",
+     "src": "A history of congenital bleeding diatheses",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: bleeding in the stomach or bowel in the last 5 weeks, unless fixed with surgery",
+     "src": "Gastrointestinal bleeding within five weeks before the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: an injury (trauma) thought to raise bleeding risk",
+     "src": "Trauma is considered to increase the risk of bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: an epidural catheter (a thin tube in the back for pain relief)",
+     "src": "Presence of an epidural catheter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bleeding risk: needing full-dose blood thinners",
+     "src": "Need for therapeutic anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting DNase by inhaler (like Pulmozyme)",
+     "src": "Receiving DNase I by inhalation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A terminal illness with less than 3 months to live",
+     "src": "Terminal illness with a life expectancy of fewer than three months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant and/or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    }
+   ]
+  }
+ }
+}

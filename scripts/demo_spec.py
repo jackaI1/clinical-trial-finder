@@ -13,8 +13,12 @@ Facts a person can't answer stay unknown. A line with no test at all is
 something the study team checks at screening.
 """
 
+from demo_questions import AREAS
+
 YES, NO = 'yes', 'no'
 TEAM = ('team',)
+# Vancouver Coastal Health and Providence Health areas, for the one trial limited to them.
+VCH_AREAS = {'downtown', 'east_van', 'west_van_side', 'richmond', 'north_shore'}
 
 
 def need(text, src, test=None, say=None):
@@ -446,8 +450,7 @@ TRIALS = {
                  say='You need to be taking a loop water pill like furosemide.'),
             need('Living in the Vancouver Coastal Health or Providence area (Vancouver, Richmond, North Shore)',
                  'Residing in VCH or PHC regions',
-                 ('area', 'map', {'downtown': True, 'east_van': True, 'west_van_side': True, 'richmond': True, 'north_shore': True,
-                                  'burnaby': False, 'surrey': False, 'tricities': False, 'fraser_valley': False}),
+                 ('area', 'map', {a['id']: a['id'] in VCH_AREAS for a in AREAS}),
                  say='You need to live in the Vancouver Coastal Health or Providence area, which includes Vancouver, Richmond, the North Shore, the Sea-to-Sky and the Sunshine Coast.'),
             need('Fits one of the study\'s three groups', 'Group-specific inclusion'),
             cant('eGFR under 20', r'eGFR \<20', ('egfr', '>=', 20)),

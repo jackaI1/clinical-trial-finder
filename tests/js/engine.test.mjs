@@ -1,7 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { DATA } from '../../web/trial-finder/data.js';
-import { assess, distanceKm, evalTest, nextQuestion, rank, reqStatus } from '../../web/trial-finder/engine.js';
+import { assess, distanceKm, evalTest, nextQuestion, rank, reqStatus, trialsInReach } from '../../web/trial-finder/engine.js';
+
+// The page loads one condition file at a time; the tests load them all.
+const byId = new Map();
+for (const c of DATA.conditions) {
+  const chunk = JSON.parse(readFileSync(new URL(`../../web/trial-finder/${c.file}`, import.meta.url), 'utf8'));
+  assert.equal(chunk.id, c.id);
+  assert.equal(chunk.trials.length, c.count, `${c.id}: count in the index matches its file`);
+  Object.assign(DATA.questions, chunk.questions);
+  Object.assign(DATA.phrases, chunk.phrases);
+  for (const t of chunk.trials) byId.set(t.id, t);
+}
+DATA.trials = [...byId.values()];
 
 const fact = (value, source = 'You said') => (typeof value === 'object' ? { ...value, source } : { value, source });
 
@@ -77,16 +90,34 @@ test('a failed line moves a trial to not a fit, and distance sorting works', () 
   }
 });
 
+test('the index lists every trial once, and travel distance keeps far trials apart', () => {
+  assert.equal(DATA.trials.length, DATA.total);
+  const facts = { area: fact('downtown'), travel: fact('k50') };
+  const near = trialsInReach(DATA, facts, 'breast_cancer');
+  assert.ok(near.length > 0);
+  const at = DATA.areas.find(a => a.id === 'downtown').at;
+  for (const t of near) assert.ok(Math.min(...t.sites.map(s => distanceKm(at, s.at))) <= 50 || !t.sites.length);
+  const { fits, far } = rank(DATA, facts, 'breast_cancer');
+  for (const x of fits) assert.ok(x.km == null || x.km <= 50);
+  for (const x of far) assert.ok(x.km > 50);
+  assert.equal(rank(DATA, { area: fact('downtown'), travel: fact('any') }, 'breast_cancer').far.length, 0);
+});
+
+test('every place has a province and coordinates', () => {
+  for (const a of DATA.areas) assert.ok(a.province && a.at && a.place, a.id);
+});
+
 test('location can rule a trial out: the urine salt study is only for the VCH and Providence area', () => {
   const trial = DATA.trials.find(t => t.id === 'NCT07369856');
   assert.equal(assess(trial, { area: fact('surrey') }).notmet, 1);
   assert.equal(assess(trial, { area: fact('north_shore') }).notmet, 0);
+  assert.equal(assess(trial, { area: fact('toronto') }).notmet, 1);
 });
 
 test('every requirement quotes its source and every trial belongs to a condition', () => {
   for (const t of DATA.trials) {
     assert.ok(t.groups.every(g => DATA.conditions.some(c => c.id === g)));
-    for (const r of t.reqs) assert.ok(r.quote.length > 5, `${t.id}: ${r.text}`);
+    for (const r of t.reqs) assert.ok(r.quote.length >= 3, `${t.id}: ${r.text}`);   // some lines are just "Male"
   }
 });
 

@@ -1,0 +1,6135 @@
+{
+ "batch": "b32",
+ "facts": {
+  "b32_cied": {
+   "ask": "Do you have an implanted heart device? If so, which one?",
+   "type": "choice",
+   "label": "Implanted heart device",
+   "options": [
+    {
+     "label": "A pacemaker",
+     "value": "pacemaker"
+    },
+    {
+     "label": "A defibrillator (ICD), with or without pacing",
+     "value": "icd"
+    },
+    {
+     "label": "Only an implanted heart monitor (loop recorder)",
+     "value": "monitor"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "A CRT device (one that paces both sides of the heart) counts as a pacemaker if it can't give a shock, and as a defibrillator if it can. A heart pump (LVAD) doesn't count here.",
+   "phrases": {
+    "topic": "whether you have an implanted heart device",
+    "pacemaker": "you have a pacemaker",
+    "icd": "you have a defibrillator (ICD)",
+    "monitor": "you have only an implanted heart monitor",
+    "no": "you don't have an implanted heart device"
+   }
+  },
+  "b32_arni": {
+   "ask": "Do you take sacubitril/valsartan (Entresto)? If so, for how long?",
+   "type": "choice",
+   "label": "Entresto",
+   "options": [
+    {
+     "label": "Yes, for 4 weeks or more",
+     "value": "long"
+    },
+    {
+     "label": "Yes, for less than 4 weeks",
+     "value": "new"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Entresto is a heart failure pill that combines sacubitril and valsartan.",
+   "phrases": {
+    "topic": "whether you take sacubitril/valsartan (Entresto)",
+    "long": "you've taken sacubitril/valsartan (Entresto) for at least 4 weeks",
+    "new": "you started sacubitril/valsartan (Entresto) less than 4 weeks ago",
+    "no": "you don't take sacubitril/valsartan (Entresto)"
+   }
+  }
+ },
+ "trials": {
+  "NCT06677060": {
+   "groups": [
+    "cv_risk",
+    "t2d"
+   ],
+   "short": "Baxdrostat with dapagliflozin to prevent heart failure in type 2 diabetes",
+   "summary": "Tests whether adding baxdrostat, a blood pressure medicine, to dapagliflozin lowers the chance of heart failure or death from heart disease in people with type 2 diabetes, heart or artery disease and high blood pressure. Some people get a placebo with dapagliflozin instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 or older",
+     "src": "must be ≥ 40 years old at the time of signing",
+     "test": [
+      "age",
+      ">=",
+      40
+     ],
+     "say": "You need to be at least 40."
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes that needs treatment",
+     "src": "Diagnosed with T2DM and requiring treatment",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": true,
+       "type1": false,
+       "no": false
+      }
+     ],
+     "say": "You need to have type 2 diabetes that needs treatment."
+    },
+    {
+     "kind": "need",
+     "text": "Disease from clogged arteries in the heart, brain or legs (like a past heart attack, angina, a stroke from a clot or narrowed leg arteries)",
+     "src": "Established CV disease (ischaemic heart disease",
+     "test": [
+      "b07_ascvd",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You need to have disease from clogged arteries, like a past heart attack, angina, a stroke or narrowed leg arteries."
+    },
+    {
+     "kind": "need",
+     "text": "High blood pressure, with a top number of 130 or more at screening (checked by the study)",
+     "src": "History of HTN and an SBP ≥ 130 mmHg at screening",
+     "test": [
+      "all",
+      [
+       [
+        "b08_htn",
+        "map",
+        {
+         "treated": true,
+         "untreated": true,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have high blood pressure."
+    },
+    {
+     "kind": "need",
+     "text": "One more heart failure risk: age 70+, eGFR under 60, AF or flutter, protein in the urine, a high NT-proBNP, or artery disease in two places",
+     "src": "At least one additional risk factor for HF",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        70
+       ],
+       [
+        "egfr",
+        "<",
+        60
+       ],
+       [
+        "has_af",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need at least one more risk factor, like being 70 or older, an eGFR under 60, or AF."
+    },
+    {
+     "kind": "cant",
+     "text": "Being diagnosed and treated for heart failure before",
+     "src": "Previously confirmed diagnosis and treatment of heart failure",
+     "test": [
+      "hf_dx",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've been diagnosed with heart failure."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 30",
+     "src": "An eGFR \\< 30 mL/min/1.73 m2 at screening",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "High potassium (5.5 or more) in the 3 months before screening",
+     "src": "Known hyperkalaemia, defined as potassium ≥ 5.5 mmol/L",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, or an HbA1c over 10.5%",
+     "src": "Type 1 diabetes mellitus or uncontrolled T2DM with HbA1c",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": false,
+         "type2": true,
+         "no": true
+        }
+       ],
+       [
+        "hba1c",
+        "<=",
+        10.5
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 1 diabetes or your HbA1c is over 10.5%."
+    },
+    {
+     "kind": "cant",
+     "text": "Low sodium in the blood (under 135) at screening",
+     "src": "Serum sodium \\< 135 mmol/L at screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke, mini-stroke, valve procedure, neck artery (carotid) procedure or heart surgery in the last 3 months",
+     "src": "Stroke, transient ischaemic cerebral attack, valve implantation",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack in the last 3 months (in the last month if no more artery procedures are planned)",
+     "src": "Myocardial infarction within 3 months prior to randomisation",
+     "test": [
+      "mi_months",
+      ">=",
+      1
+     ],
+     "say": "You can't take part if you had a heart attack in the last month."
+    },
+    {
+     "kind": "cant",
+     "text": "A stent or balloon procedure in a heart artery (PCI) in the last month",
+     "src": "Percutaneous coronary intervention within 1 month",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe liver damage (Child-Pugh class C)",
+     "src": "Known severe hepatic impairment, defined as Child-Pugh Class C",
+     "test": [
+      "b75_child_pugh",
+      "<",
+      10
+     ],
+     "say": "You can't take part if your Child-Pugh class is C."
+    },
+    {
+     "kind": "cant",
+     "text": "Adrenal insufficiency (adrenal glands that don't make enough hormones)",
+     "src": "Documented history of adrenal insufficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any dialysis in the 3 months before screening",
+     "src": "Any dialysis (including for acute kidney injury)",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden kidney injury in the 3 months before screening",
+     "src": "Any acute kidney injury within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines the study doesn't allow",
+     "src": "Prohibited concomitant medications",
+     "test": null
+    }
+   ]
+  },
+  "NCT06812533": {
+   "groups": [
+    "hf"
+   ],
+   "short": "A heart shunt made without an implant for heart failure with low pumping",
+   "summary": "Tests whether making a small opening between the upper heart chambers with a catheter (the Alleviant system, which leaves no implant) helps people with heart failure and a low ejection fraction. Some people get a sham (pretend) procedure instead.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Ejection fraction 40% or lower",
+     "src": "LVEF ≤ 40%",
+     "test": [
+      "lvef",
+      "<=",
+      40
+     ],
+     "say": "You need an ejection fraction of 40% or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure that limits you (NYHA class II, III, or IV if you can still get around)",
+     "src": "NYHA class II, III or ambulatory IV HF",
+     "test": [
+      "any",
+      [
+       [
+        "nyha",
+        "between",
+        [
+         2,
+         3
+        ]
+       ],
+       [
+        "all",
+        [
+         [
+          "nyha",
+          ">=",
+          4
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need heart failure symptoms with ordinary or light activity."
+    },
+    {
+     "kind": "need",
+     "text": "On the best heart failure medicines you can take, at steady doses",
+     "src": "Receiving optimal, maximally tolerated, stable GDMT",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced (end-stage) heart failure",
+     "src": "Advanced heart failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 12 months",
+     "src": "Life-expectancy \\< 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Signs that the right side of the heart isn't working well",
+     "src": "Evidence of right heart dysfunction",
+     "test": null
+    }
+   ]
+  },
+  "NCT06935370": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Vicadrostat with empagliflozin for heart failure with low pumping",
+   "summary": "Tests whether adding vicadrostat to empagliflozin helps adults with long-term heart failure and an ejection fraction under 40%. Some people get a placebo with empagliflozin instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "At least 18 years old and at least at the legal age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Signed and dated written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any sex; women who could get pregnant must use very reliable birth control",
+     "src": "Male or female participants. Women of childbearing potential",
+     "test": [
+      "team"
+     ]
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure for at least 3 months, with symptoms (NYHA II to IV) and an ejection fraction under 40%",
+     "src": "Chronic heart failure (HF) diagnosed at least 3 months before Visit 1",
+     "test": [
+      "all",
+      [
+       [
+        "years_dx",
+        ">=",
+        0.25
+       ],
+       [
+        "nyha",
+        ">=",
+        2
+       ],
+       [
+        "lvef",
+        "<",
+        40
+       ]
+      ]
+     ],
+     "say": "You need to have had heart failure for at least 3 months, with symptoms and an ejection fraction under 40%."
+    },
+    {
+     "kind": "need",
+     "text": "A high NT-proBNP heart blood test (checked by the study)",
+     "src": "Elevated N-terminal pro-brain natriuretic peptide",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On standard heart failure treatment, as your doctor judges",
+     "src": "Treated according to best possible standard of care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking spironolactone, eplerenone or finerenone (an MRA) in the last 14 days, or needing one",
+     "src": "Treatment with an MRA (e.g. spironolactone, eplerenone, finerenone)",
+     "test": [
+      "mra",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take spironolactone or eplerenone."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking amiloride or another potassium-sparing water pill in the last 14 days, or needing one",
+     "src": "Treatment with amiloride or other potassium-sparing diuretic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Some other medicines (like aliskiren, two of ACE inhibitor/ARB/ARNI at once, baxdrostat or fludrocortisone), or IV heart support for a flare-up",
+     "src": "Receiving the following treatments:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, mini-stroke, stroke, bypass, valve procedure or other major surgery in the last 90 days, or major surgery planned",
+     "src": "Myocardial infarction (MI), transient ischemic attack (TIA), stroke, coronary artery bypass",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "stroke_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or stroke in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart artery stent procedure (PCI) or X-ray dye test in the last 7 days",
+     "src": "Percutaneous coronary intervention (PCI) or any angiography",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart transplant, being on the transplant list, or a heart pump (LVAD)",
+     "src": "Heart transplant recipient, awaiting heart transplant",
+     "test": [
+      "all",
+      [
+       [
+        "b25_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart muscle disease from certain causes, like amyloidosis, Fabry disease, blocking hypertrophic cardiomyopathy, or a reversible cause like chemo",
+     "src": "Known cardiomyopathy based on infiltrative diseases",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "b07_fabry",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have amyloidosis or Fabry disease affecting the heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden heart inflammation, like myocarditis, in the last 90 days",
+     "src": "Acute inflammatory heart disease, such as acute myocarditis",
+     "test": null
+    }
+   ]
+  },
+  "NCT06969560": {
+   "groups": [
+    "hf",
+    "child_health"
+   ],
+   "short": "A wearable shirt to monitor children with heart failure at home",
+   "summary": "Tests whether a shirt with built-in sensors and an online platform can safely track children and teens with heart failure at home and warn of problems early. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 8 to 18, and not in hospital when joining",
+     "src": "Patients from 8-18 years of age who are outpatients",
+     "test": [
+      "age",
+      "between",
+      [
+       8,
+       18
+      ]
+     ],
+     "say": "You need to be between 8 and 18."
+    },
+    {
+     "kind": "need",
+     "text": "Chest at least 69.85 cm around, measured just under the chest muscles",
+     "src": "Patients with a chest size of at least 69.85 cm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure, or at risk of it with heart changes (AHA stage B to D), with or without heart failure medicine",
+     "src": "Patients at-risk for heart failure and with American Heart Association",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure from a listed cause, like a heart defect from birth, cardiomyopathy, past myocarditis, a muscle or metabolic disorder, or chemotherapy",
+     "src": "HF etiologies include: congenital cardiac malformation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery in the last 3 months",
+     "src": "Patients within 3 months of a surgery.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart pump (ventricular assist device)",
+     "src": "Patients supported by ventricular assist device",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The child or caregiver can't use the technology because of a physical or thinking problem",
+     "src": "Inability to use technology due to physical or cognitive",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not speaking English",
+     "src": "Non-English speaking.",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't speak English."
+    },
+    {
+     "kind": "cant",
+     "text": "A defibrillator (ICD) or pacemaker",
+     "src": "Patients who have an implantable cardiac defibrillator or pacemaker",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false,
+       "icd": false,
+       "monitor": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker or defibrillator."
+    },
+    {
+     "kind": "cant",
+     "text": "A chest too big or small for the shirt sizes available",
+     "src": "Patients whose chest size is too large or small",
+     "test": null
+    }
+   ]
+  },
+  "NCT06979362": {
+   "groups": [
+    "hf"
+   ],
+   "short": "CDR132L for heart failure with normal pumping and a thick heart wall",
+   "summary": "Tests whether different doses of CDR132L, given by infusion, improve the structure and function of the heart in people with heart failure, an ejection fraction of 40% or more and a thickened heart muscle. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 40 to 84",
+     "src": "Age 40-84 years (both inclusive)",
+     "test": [
+      "age",
+      "between",
+      [
+       40,
+       84
+      ]
+     ],
+     "say": "You need to be between 40 and 84."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure with symptoms (NYHA II or III) for at least 90 days, needing a water pill at least weekly or an SGLT2 medicine",
+     "src": "Documented symptomatic chronic heart failure (HF) diagnosed greater than",
+     "test": [
+      "all",
+      [
+       [
+        "years_dx",
+        ">=",
+        0.25
+       ],
+       [
+        "nyha",
+        "between",
+        [
+         2,
+         3
+        ]
+       ],
+       [
+        "any",
+        [
+         [
+          "loop_diuretic",
+          "is",
+          "yes"
+         ],
+         [
+          "b07_sglt2",
+          "is",
+          "now"
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to have had heart failure for at least 3 months, with symptoms during ordinary or light activity."
+    },
+    {
+     "kind": "need",
+     "text": "Stable, on the same heart failure medicines at the best doses for at least 45 days",
+     "src": "Clinically stable and on optimised doses",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction 40% or more (checked by the study's echo)",
+     "src": "Left ventricular ejection fraction ≥40% as assessed",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        ">=",
+        40
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need an ejection fraction of 40% or more."
+    },
+    {
+     "kind": "need",
+     "text": "A thickened heart muscle on the study's heart ultrasound (echo)",
+     "src": "Left ventricular hypertrophy assessed by echocardiography",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 18.5 to 45 and weight 140 kg or less",
+     "src": "Body mass index 18.5-45 kilogram per square meter",
+     "test": [
+      "all",
+      [
+       [
+        "bmi",
+        "between",
+        [
+         18.5,
+         45
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need a BMI between 18.5 and 45."
+    },
+    {
+     "kind": "need",
+     "text": "A high NT-proBNP heart blood test (checked by the study)",
+     "src": "NT-proBNP ≥300 picograms per milliliter",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 30",
+     "src": "Estimated glomerular filtration rate lesser than",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden kidney failure or injury in the last 90 days",
+     "src": "Participants with an episode of acute kidney failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, unstable angina or hospital stay for heart failure in the last 30 days",
+     "src": "Myocardial infarction, unstable angina pectoris or HF hospitalisation",
+     "test": [
+      "all",
+      [
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false,
+         "1-3m": true,
+         "3-12m": true,
+         "none": true
+        }
+       ],
+       [
+        "mi_months",
+        ">=",
+        1
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or a heart failure hospital stay in the last 30 days."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure medicine through a vein (IV) in the last 45 days",
+     "src": "Participants receiving intravenous HF medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A pacemaker, defibrillator (ICD) or CRT device",
+     "src": "Participants with CRT, pacemaker or implantable",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false,
+       "icd": false,
+       "monitor": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a pacemaker, defibrillator or CRT device."
+    },
+    {
+     "kind": "cant",
+     "text": "A planned artery procedure, device implant, rhythm ablation or valve repair",
+     "src": "Planned coronary revascularisation, pacemaker",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke or mini-stroke in the last 12 months",
+     "src": "Stroke or transient ischemic attack within 12 months",
+     "test": [
+      "stroke_months",
+      ">",
+      12
+     ],
+     "say": "You can't take part if you had a stroke or mini-stroke in the last 12 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A condition that may weaken the blood-brain barrier, like multiple sclerosis",
+     "src": "Participants with potential disruption of the blood-brain barrier",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe liver disease, or high liver blood tests at screening",
+     "src": "Known history of severe liver disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known or suspected inherited cause of a thick or enlarged heart, like hypertrophic or dilated cardiomyopathy genes or Fabry disease",
+     "src": "Known genetic (or highly suspected due to family history)",
+     "test": [
+      "all",
+      [
+       [
+        "b07_fabry",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have Fabry disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Known or suspected amyloidosis or sarcoidosis of the heart",
+     "src": "Participants with suspected or diagnosed cardiac amyloidosis",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have amyloidosis affecting your heart."
+    }
+   ]
+  },
+  "NCT06991257": {
+   "groups": [
+    "hf"
+   ],
+   "short": "PF-07328948 for heart failure with an ejection fraction over 40%",
+   "summary": "Tests the safety and effects of different doses of a new pill, PF-07328948, in adults with heart failure and an ejection fraction over 40%. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 79",
+     "src": "aged 18 years to \\< 80 years",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "age",
+        "<",
+        80
+       ]
+      ]
+     ],
+     "say": "You need to be between 18 and 79."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure for at least 3 months",
+     "src": "clinically confirmed to have a diagnosis of heart failure",
+     "test": [
+      "years_dx",
+      ">=",
+      0.25
+     ],
+     "say": "You need to have had heart failure for at least 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure symptoms (NYHA class II to IV)",
+     "src": "New York Heart Association Class II-IV symptoms",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You need heart failure symptoms with ordinary activity or less."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction over 40%",
+     "src": "left ventricular ejection fraction greater than 40%",
+     "test": [
+      "lvef",
+      ">",
+      40
+     ],
+     "say": "You need an ejection fraction over 40%."
+    },
+    {
+     "kind": "need",
+     "text": "Enough symptoms on a heart failure questionnaire (KCCQ symptom score under 85)",
+     "src": "Kansas City Cardiomyopathy Questionnaire-23",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk more than 75 metres in 6 minutes",
+     "src": "Six-minute walking distance greater than 75 meters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, cirrhosis of the liver, or a condition that affects how medicine is absorbed",
+     "src": "Type 1 diabetes mellitus, liver cirrhosis",
+     "test": [
+      "all",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": false,
+         "type2": true,
+         "no": true
+        }
+       ],
+       [
+        "cirrhosis",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 1 diabetes or cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery planned during the study that would affect walking",
+     "src": "Major surgery scheduled for the duration of the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart transplant, being on the transplant list, or planned IV heart medicines",
+     "src": "History of heart transplantation, or currently listed",
+     "test": [
+      "all",
+      [
+       [
+        "b25_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take an SGLT2 medicine (like empagliflozin or dapagliflozin) because of side effects, allergy or another reason",
+     "src": "Prior intolerance/known hypersensitivity to an SGLT2 inhibitor",
+     "test": null
+    }
+   ]
+  },
+  "NCT07201714": {
+   "groups": [
+    "hf",
+    "ckd"
+   ],
+   "short": "Carnitine pills for heart failure with kidney disease",
+   "summary": "Tests whether L-carnitine, a supplement taken by mouth, improves symptoms, heart function and quality of life in people with heart failure and chronic kidney disease.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Heart failure that also affects the kidneys (cardiorenal syndrome)",
+     "src": "Clinical-pathological diagnosis of heart failure",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "Chronic kidney disease, stage 1 to 4",
+     "src": "Stage 1, 2, 3a, 3b, or 4 chronic kidney disease",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        15
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have chronic kidney disease that isn't stage 5 (eGFR 15 or more)."
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to speak and read English",
+     "src": "Able to speak and read English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak and read English."
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to give consent",
+     "src": "Willing and able to provide consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 15 (stage 5 kidney disease)",
+     "src": "Estimated GFR \\<15 mL/min/1.73m2",
+     "test": [
+      "egfr",
+      ">=",
+      15
+     ],
+     "say": "You can't take part if your eGFR is under 15."
+    },
+    {
+     "kind": "cant",
+     "text": "Dialysis or any other kidney replacement treatment now",
+     "src": "Currently undergoing renal replacement therapy",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "b12_kidney_tx",
+        "map",
+        {
+         "none": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy",
+     "src": "Pregnant, breastfeeding or intending pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having seizures of any kind",
+     "src": "History of seizures of any type",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've ever had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to levocarnitine or the pill's other ingredients",
+     "src": "Known allergy to levocarnitine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "Unable to provide consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT07447908": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Apple Watch data to predict how heart failure will go",
+   "summary": "Studies whether Apple Watch data, combined with an exercise test, heart tests and blood tests, can better predict how people recently treated for a heart failure flare-up will do. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "broad age range",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A high NT-proBNP heart blood test",
+     "src": "NT-proBNP \\> 400 or 1000 if in AF",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A hospital stay, emergency visit or rapid clinic visit for heart failure, with more water pills, in the last 3 months",
+     "src": "Within 3 months post discharge from HF hospitalization",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": true,
+       "1-3m": true
+      }
+     ],
+     "say": "You need to have had a hospital or emergency visit for heart failure in the last 3 months."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure of any type and any symptom level",
+     "src": "NYHA functional class I-IV, heart failure with reduced",
+     "test": [
+      "hf_dx",
+      "is",
+      "yes"
+     ],
+     "say": "You need to have heart failure."
+    },
+    {
+     "kind": "need",
+     "text": "Able to read English",
+     "src": "Literacy in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to read English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Patient provided informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to do a standard exercise test on a bike or treadmill (CPET)",
+     "src": "Unable to perform a CPET based on the standard protocol",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure needing dialysis",
+     "src": "End stage renal disease requiring dialysis",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Living with a heart pump (LVAD)",
+     "src": "Living with LVAD",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The study doctor judges you unfit for the study",
+     "src": "MRP deems patient unfit for the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart transplant",
+     "src": "Post heart transplant",
+     "test": [
+      "b25_heart_tx",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    }
+   ]
+  },
+  "NCT07037459": {
+   "groups": [
+    "hf",
+    "obesity"
+   ],
+   "short": "Maridebart cafraglutide for heart failure with obesity",
+   "summary": "Tests whether maridebart cafraglutide (MariTide), a weight-loss shot, lowers heart failure flare-ups and deaths from heart disease and improves symptoms in people with obesity and heart failure with an ejection fraction over 40%. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years at the time of informed consent.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "BMI 30 or more",
+     "src": "BMI ≥ 30.0 kg/m",
+     "test": [
+      "bmi",
+      ">=",
+      30
+     ],
+     "say": "You need a BMI of 30 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure for at least 30 days, with symptoms (NYHA II to IV)",
+     "src": "HF diagnosed for at least 30 days",
+     "test": [
+      "all",
+      [
+       [
+        "years_dx",
+        ">=",
+        0.083
+       ],
+       [
+        "nyha",
+        ">=",
+        2
+       ]
+      ]
+     ],
+     "say": "You need to have had heart failure for at least 30 days, with symptoms during ordinary activity or less."
+    },
+    {
+     "kind": "need",
+     "text": "Getting standard heart failure treatment",
+     "src": "Managed with HF standard of care therapies.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction over 40% in the last 12 months",
+     "src": "Left ventricular ejection fraction (LVEF) of \\> 40% within 12 months",
+     "test": [
+      "lvef",
+      ">",
+      40
+     ],
+     "say": "You need an ejection fraction over 40%."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, valve procedure, artery stent or bypass, other major heart surgery, or stroke in the last 60 days",
+     "src": "History of any of the following within 60 days prior",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        2
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 2 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure from certain conditions, like hypertrophic cardiomyopathy, amyloidosis, myocarditis, untreated valve disease or a major birth defect",
+     "src": "HF due to: hypertrophic cardiomyopathy, infiltrative cardiomyopathy",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have amyloidosis affecting your heart."
+    },
+    {
+     "kind": "cant",
+     "text": "In hospital for a heart failure flare-up during screening",
+     "src": "Hospitalized with acute decompensated HF at the time",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, or any diabetes other than type 2 or past pregnancy diabetes",
+     "src": "Type 1 diabetes mellitus, or any type of diabetes with the exception",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes only: HbA1c over 10%, diabetes needing urgent treatment, DKA in the last year, recent severe lows, or serious diabetic eye disease",
+     "src": "For participants with a prior diagnosis of T2DM",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "map",
+        {
+         "no": true
+        }
+       ],
+       [
+        "all",
+        [
+         [
+          "hba1c",
+          "<=",
+          10
+         ],
+         [
+          "severe_hypo",
+          "map",
+          {
+           "yes": false,
+           "no": true
+          }
+         ],
+         [
+          "eye_treatment",
+          "map",
+          {
+           "yes": false,
+           "no": true
+          }
+         ],
+         [
+          "team"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have type 2 diabetes with an HbA1c over 10%, recent severe lows or diabetes eye treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Very high blood pressure at screening (top number 180 or more, or over 160 on three or more medicines)",
+     "src": "SBP ≥ 180 mmHg during the screening period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term pancreatitis, or pancreatitis in the last 180 days",
+     "src": "History of chronic pancreatitis or acute pancreatitis",
+     "test": [
+      "pancreatitis",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had long-term or recent pancreatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a parent, sibling or child had medullary thyroid cancer or MEN2",
+     "src": "Any personal lifetime history of, or family history",
+     "test": [
+      "mtc_men2",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 20, or on dialysis",
+     "src": "eGFR \\< 20 mL/min/1.73 m",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">=",
+        20
+       ],
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is under 20 or you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A high calcitonin blood test at screening",
+     "src": "Calcitonin ≥ 50 ng/L (pg/mL) at screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hepatitis, short-term or long-term",
+     "src": "Acute or chronic hepatitis.",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hepatitis B or C now."
+    },
+    {
+     "kind": "cant",
+     "text": "Certain mental health history, like unstable severe depression in the last 2 years",
+     "src": "Any of the following psychiatric history:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that the study doctor thinks would stop you from following the study",
+     "src": "History of any other condition that, in the opinion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A GLP-1, GIP or amylin medicine (like Ozempic, Wegovy or Mounjaro) in the last 90 days, or planned",
+     "src": "Use of any glucagon-like peptide 1 receptor agonist",
+     "test": [
+      "glp1",
+      "map",
+      {
+       "now": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a GLP-1 medicine now."
+    }
+   ]
+  },
+  "NCT07761117": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Elecoglipron for heart failure with an ejection fraction over 40%",
+   "summary": "Tests whether elecoglipron, a GLP-1 pill, lowers heart problems and deaths in adults with heart failure and an ejection fraction over 40%, with or without type 2 diabetes, who also take dapagliflozin. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Ejection fraction over 40% in the last 12 months",
+     "src": "Left ventricular ejection fraction (LVEF) of \\> 40% within 12 months prior to screening",
+     "test": [
+      "lvef",
+      ">",
+      40
+     ],
+     "say": "You need an ejection fraction over 40%."
+    },
+    {
+     "kind": "need",
+     "text": "Signs of heart structure changes on tests",
+     "src": "Structural heart disease evidence.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure with symptoms (NYHA class II to IV)",
+     "src": "HF diagnosed with New York Heart Association",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You need heart failure symptoms with ordinary activity or less."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 25",
+     "src": "BMI \\<25 kg/m² at screening.",
+     "test": [
+      "bmi",
+      ">=",
+      25
+     ],
+     "say": "You can't take part if your BMI is under 25."
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, ever",
+     "src": "History of type 1 diabetes.",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "HbA1c 10% or higher",
+     "src": "HbA1c ≥10% at screening.",
+     "test": [
+      "hba1c",
+      "<",
+      10
+     ],
+     "say": "You can't take part if your HbA1c is 10% or higher."
+    },
+    {
+     "kind": "cant",
+     "text": "Getting, or about to get, treatment for diabetes-related eye problems",
+     "src": "Currently receiving or anticipated to receive therapeutic intervention for diabetic retinopathy",
+     "test": [
+      "eye_treatment",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're being treated, or about to be, for diabetes-related eye problems."
+    },
+    {
+     "kind": "cant",
+     "text": "More than one severe low blood sugar in the last 6 months, or trouble noticing lows",
+     "src": "more than 1 episode of severe hypoglycemic event",
+     "test": [
+      "severe_hypo",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've had more than one severe low in the last 6 months or have trouble noticing lows."
+    },
+    {
+     "kind": "cant",
+     "text": "On dialysis, or kidney function below the study's limit",
+     "src": "On a prespecified renal replacement therapy",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Major heart surgery, an artery or valve procedure, AF ablation, or a CRT or ICD implant in the last 90 days, or one planned",
+     "src": "Major cardiac surgery, coronary revascularization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure from amyloidosis or similar, myocarditis, a stiff heart lining, fluid around the heart, inherited hypertrophic cardiomyopathy or ARVC",
+     "src": "Heart failure due to infiltrative cardiomyopathy, active myocarditis",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have amyloidosis affecting your heart."
+    },
+    {
+     "kind": "cant",
+     "text": "A stomach or gut condition that affects digestion or medicine absorption, regular use of gut-motility drugs, or past stomach surgery",
+     "src": "Clinically significant upper GI condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having pancreatitis",
+     "src": "History of acute or chronic pancreatitis.",
+     "test": [
+      "pancreatitis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've ever had pancreatitis."
+    },
+    {
+     "kind": "cant",
+     "text": "You or a family member had medullary thyroid cancer or MEN2, or a high calcitonin test",
+     "src": "History/ family history of medullary thyroid carcinoma",
+     "test": [
+      "all",
+      [
+       [
+        "mtc_men2",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you or a close relative had medullary thyroid cancer or MEN2."
+    }
+   ]
+  },
+  "NCT06405555": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Midodrine for low blood pressure in people in hospital with heart failure",
+   "summary": "Tests whether midodrine, a pill that raises blood pressure, helps people in hospital with heart failure and a low ejection fraction whose low blood pressure limits their heart failure medicines.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adults \\>= 18 years of age.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction 40% or lower in the last 3 months",
+     "src": "LVEF \\<= 40 % within the last 3 months",
+     "test": [
+      "lvef",
+      "<=",
+      40
+     ],
+     "say": "You need an ejection fraction of 40% or lower."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure, or heart changes that lead to it (stage B or C)",
+     "src": "AHA/ACC Stage B or C Heart Failure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In hospital on a ward or in cardiac intensive care, at least 48 hours after the last IV blood pressure or heart-pumping medicine",
+     "src": "Hospitalized patients in the ward setting",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Low blood pressure, with a top number of 100 or less on two readings at least 8 hours apart",
+     "src": "Seated upright or supine SBP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "You or your substitute decision-maker can't or won't give consent",
+     "src": "Patient OR substitute decision-maker (SDM) unwilling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to midodrine or unable to take it",
+     "src": "Documented allergy or intolerance to midodrine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being treated for an infection now",
+     "src": "Treatment for active infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IV heart-pumping or blood pressure medicine now or in the last 48 hours, or needing it",
+     "src": "Current use OR any use within the last 48 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina in the last 72 hours",
+     "src": "Patient within 72 hours of an acute coronary syndrome.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart transplant",
+     "src": "Heart transplant recipient.",
+     "test": [
+      "b25_heart_tx",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "A temporary or permanent heart pump or other circulation support device",
+     "src": "Presence of temporary or durable mechanical circulatory",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe valve disease that will be fixed during this hospital stay",
+     "src": "Severe valvular disease expected to be intervened",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High potassium (5.5 or more)",
+     "src": "Hyperkalemia \\>= 5.5 mmol/L.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR 20 or lower in the last 3 months",
+     "src": "Baseline eGFR (as calculated by the CKD-EPI method)",
+     "test": [
+      "egfr",
+      ">",
+      20
+     ],
+     "say": "You can't take part if your eGFR is 20 or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure from a treatable cause, like bleeding, dehydration, infection or adrenal problems",
+     "src": "A treatable cause for hypotension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiogenic shock (the heart can't pump enough blood to the organs)",
+     "src": "Clinical diagnosis of ongoing cardiogenic shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnant patient.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to go home in less than 2 days",
+     "src": "Anticipated patient discharge in less than two days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A sudden brain problem, like bleeding in the brain, where raising blood pressure is unsafe",
+     "src": "Acute brain pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An overactive thyroid that isn't treated",
+     "src": "Untreated thyrotoxicosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden liver failure",
+     "src": "Acute or acute on chronic liver failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take pills by mouth",
+     "src": "Patient unable to take oral medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A slow resting heart rate (under 50)",
+     "src": "Bradycardia with resting heart rate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing high doses of IV furosemide (Lasix 80 mg or more twice a day)",
+     "src": "Patients on an equivalent dose of Lasix",
+     "test": null
+    }
+   ]
+  },
+  "NCT07465653": {
+   "groups": [
+    "hf"
+   ],
+   "short": "HJB647 safety study for heart failure with lower pumping",
+   "summary": "Tests the safety of two doses of a new medicine, HJB647, and how the body handles it, in people with stable heart failure and an ejection fraction under 50% who take Entresto. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Men and women aged 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Stable heart failure symptoms with ordinary or light activity (NYHA II or III)",
+     "src": "Stable NYHA functional class II-III",
+     "test": [
+      "nyha",
+      "between",
+      [
+       2,
+       3
+      ]
+     ],
+     "say": "You need heart failure symptoms with ordinary or light activity, but not at rest."
+    },
+    {
+     "kind": "need",
+     "text": "Ejection fraction under 50%",
+     "src": "LVEF \\<50%",
+     "test": [
+      "lvef",
+      "<",
+      50
+     ],
+     "say": "You need an ejection fraction under 50%."
+    },
+    {
+     "kind": "need",
+     "text": "A high NT-proBNP heart blood test at screening",
+     "src": "NT-proBNP ≥600 pg/ml if in sinus rhythm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On a steady dose of sacubitril/valsartan (Entresto) for at least 4 weeks",
+     "src": "On stable standard of care therapy with sacubitril/valsartan",
+     "test": [
+      "all",
+      [
+       [
+        "b32_arni",
+        "map",
+        {
+         "long": true,
+         "new": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have taken sacubitril/valsartan (Entresto) for at least 4 weeks."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart failure flare-up in the last 3 months",
+     "src": "Acute decompensated heart failure within 3 months",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": false,
+       "1-3m": false,
+       "3-12m": true,
+       "none": true
+      }
+     ],
+     "say": "You can't take part if you were in hospital for heart failure in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Low blood pressure (top number under 105) at screening",
+     "src": "SBP \\<105 mmHg at screening or baseline.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina, stroke, mini-stroke, major heart or artery surgery, stent or neck artery procedure in the last 6 months",
+     "src": "Acute coronary syndrome, stroke, transient ischemic attack, cardiac",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack, stroke or mini-stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Serious mitral or aortic valve disease, or any valve replacement (leaking mitral valve from an enlarged heart is OK)",
+     "src": "Hemodynamically significant mitral and/or aortic valve disease",
+     "test": [
+      "all",
+      [
+       [
+        "b07_aortic_valve",
+        "map",
+        {
+         "surgery": false,
+         "catheter": false
+        }
+       ],
+       [
+        "b26_as",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "b28_mitral_stenosis",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a valve replaced or have a severely narrowed valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 30",
+     "src": "eGFR \\<30 ml/min/1.73m2 at screening",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "BMI \\>40 kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain medicines, like vericiguat, sildenafil-type pills (PDE5 inhibitors), nitroglycerin, or some drugs that change how medicines break down",
+     "src": "Strong CYP3A4 inhibitors or inducers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being a woman who could become pregnant",
+     "src": "Women of childbearing potential",
+     "test": [
+      "b91_can_conceive",
+      "map",
+      {
+       "yes": false,
+       "meno": true,
+       "surgery": true,
+       "other_no": true,
+       "male": true
+      }
+     ],
+     "say": "You can't take part if you could become pregnant."
+    }
+   ]
+  },
+  "NCT03103932": {
+   "groups": [
+    "hf"
+   ],
+   "short": "Blood-test-guided discharge after a hospital stay for heart failure",
+   "summary": "Tests whether using heart blood tests (like NT-proBNP) to plan when and how people go home after a heart failure flare-up works better than usual care.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "In hospital mainly for a heart failure flare-up",
+     "src": "Patients admitted to hospital with a primary diagnosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give blood samples or come to follow-up",
+     "src": "Patient unable to provide blood samples",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "End-stage organ failure: kidneys (eGFR 15 or lower), liver, or lungs",
+     "src": "Patient with end stage organ failure",
+     "test": [
+      "all",
+      [
+       [
+        "egfr",
+        ">",
+        15
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your eGFR is 15 or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a breathing tube",
+     "src": "Patient requiring intubation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A very high NT-proBNP on admission (over 30,000)",
+     "src": "Patient with an admission NTproBNP measurement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On the heart transplant list, or admitted for a transplant assessment",
+     "src": "Patient listed for heart transplant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cardiogenic shock",
+     "src": "Patient in cardiogenic shock",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 6 months, or another serious illness like a new stroke, cancer or pneumonia",
+     "src": "Patient with life expectancy of less than 6 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Something that will make leaving hospital hard, like a fall or waiting for a long-term care bed",
+     "src": "Patient with conditions that will make it difficult to discharge",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious condition that the study doctor thinks makes it unsafe or would affect the results",
+     "src": "Any other significant disease or disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study with a test drug in the last 30 days",
+     "src": "Patient who has participated in another research trial",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    }
+   ]
+  },
+  "NCT06547788": {
+   "groups": [
+    "valve",
+    "heart_surgery"
+   ],
+   "short": "Mitral valve repair with a small opening between the upper heart chambers",
+   "summary": "Studies people having surgery to repair a leaking mitral valve, in which surgeons also make a small 8 mm opening between the upper heart chambers, and tracks pressure in the left upper chamber before and after.",
+   "kind": "Tests a device or procedure",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Patients ≥18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A severely leaking mitral valve with symptoms, caused by a floppy or worn valve (degenerative, Carpentier type II)",
+     "src": "Severe (4+) symptomatic Carpentier Type II MR",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Mitral valve repair surgery planned",
+     "src": "Planned surgical mitral valve repair",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A pressure difference of 5 or more between the upper heart chambers (measured by the study)",
+     "src": "Right-to-left atrial pressure gradient",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung blood vessel resistance of 4 Wood units or less (measured by the study)",
+     "src": "Pulmonary vascular resistance ≤ 4 Wood units",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A leaking mitral valve from another cause, or a valve that is both leaking and narrowed",
+     "src": "Secondary causes of MR and mixed mitral valve disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart valve infection (endocarditis) in the last 30 days",
+     "src": "Infective endocarditis within 30-days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any past mitral valve procedure",
+     "src": "Any prior mitral valve intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing an emergency procedure or surgery",
+     "src": "Need for emergency intervention or surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction or another heart finding outside the study's limits (the registry wording is cut off)",
+     "src": "Left ventricular ejection fraction 2+",
+     "test": null
+    }
+   ]
+  },
+  "NCT07567001": {
+   "groups": [
+    "hf",
+    "obesity"
+   ],
+   "short": "NNC0487-0111 weekly shot for heart failure with obesity",
+   "summary": "Tests whether a new weekly shot, NNC0487-0111, is safe and helps people with obesity and heart failure with an ejection fraction that is normal or mildly reduced. Some people get a placebo.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 30 or more",
+     "src": "Body Mass Index (BMI) greater than or equal to",
+     "test": [
+      "bmi",
+      ">=",
+      30
+     ],
+     "say": "You need a BMI of 30 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Heart failure with symptoms (NYHA II to IV) that is stable, as the study doctor judges",
+     "src": "Diagnosis of HF with New York Heart Association",
+     "test": [
+      "all",
+      [
+       [
+        "nyha",
+        ">=",
+        2
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need heart failure symptoms with ordinary activity or less."
+    },
+    {
+     "kind": "need",
+     "text": "Type 2 diabetes only: diagnosed at least 30 days before screening",
+     "src": "Diagnosed with T2D \\>= 30 days before screening.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, stroke, unstable angina, or a heart failure flare-up needing hospital or IV water pills in the last 30 days",
+     "src": "MI, stroke, unstable angina pectoris or worsening HF",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        1
+       ],
+       [
+        "hf_hosp",
+        "map",
+        {
+         "now": false,
+         "1-3m": true,
+         "3-12m": true,
+         "none": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or a heart failure hospital stay in the last 30 days."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure from certain conditions, like amyloidosis, sarcoidosis, ARVC, Takotsubo, Chagas, inherited or blocking cardiomyopathy, or valve disease",
+     "src": "HF due to infiltrative cardiomyopathy (e.g., sarcoid, amyloid)",
+     "test": [
+      "all",
+      [
+       [
+        "attr",
+        "map",
+        {
+         "heart": false,
+         "both": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have amyloidosis affecting your heart."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe lung disease, like pulmonary hypertension, old lung clots, or severe COPD (home oxygen, daily steroid pills, or a COPD hospital stay this year)",
+     "src": "Severe pulmonary disease including primary pulmonary hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition the study doctor thinks causes your symptoms, like anemia or an underactive thyroid",
+     "src": "Any other condition judged by the investigator to be the cause",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 1 diabetes, ever",
+     "src": "History of type 1 diabetes.",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type1": false,
+       "type2": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 1 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Treatment for diabetes-related eye problems in the last 180 days, or expected soon",
+     "src": "Participant with diabetic retinopathy or maculopathy who received treatment",
+     "test": [
+      "eye_treatment",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're being treated, or about to be, for diabetes-related eye problems."
+    },
+    {
+     "kind": "cant",
+     "text": "HbA1c over 10%",
+     "src": "Glycated haemoglobin (HbA1c) greater than",
+     "test": [
+      "hba1c",
+      "<=",
+      10
+     ],
+     "say": "You can't take part if your HbA1c is over 10%."
+    }
+   ]
+  },
+  "NCT06570473": {
+   "groups": [
+    "hf",
+    "lung_other"
+   ],
+   "short": "Empagliflozin or ranolazine for right heart failure from pulmonary hypertension",
+   "summary": "A small trial to see if a larger study is possible. It compares empagliflozin or ranolazine, added to usual care, with usual care alone in people whose right heart is weak because of high blood pressure in the lungs.",
+   "kind": "Compares treatments already in use with usual care",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "Able to provide informed consent.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to do all the study visits and tests",
+     "src": "Able to comply with all study procedures.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A weak or failing right heart caused by pulmonary hypertension (high blood pressure in the lungs), groups 1 to 4",
+     "src": "History of RV dysfunction or RHF secondary",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Symptoms with ordinary activity or less (NYHA II to IV)",
+     "src": "Symptomatic with current NYHA Functional Class II-IV",
+     "test": [
+      "nyha",
+      ">=",
+      2
+     ],
+     "say": "You need symptoms with ordinary activity or less."
+    },
+    {
+     "kind": "need",
+     "text": "Signs of a weak right heart on blood tests and a heart ultrasound in the last 3 months",
+     "src": "Biomarker and 2D echocardiogram evidence of RV dysfunction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Taking a loop water pill (like furosemide) or spironolactone/eplerenone for at least 4 weeks",
+     "src": "Receiving loop diuretics or mineralocorticoid receptor antagonists",
+     "test": [
+      "all",
+      [
+       [
+        "any",
+        [
+         [
+          "loop_diuretic",
+          "is",
+          "yes"
+         ],
+         [
+          "mra",
+          "is",
+          "yes"
+         ]
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to take a water pill like furosemide, or spironolactone or eplerenone."
+    },
+    {
+     "kind": "need",
+     "text": "A smartphone or tablet (iPhone or Android)",
+     "src": "Access to an iOS or android smart phone or tablet.",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You need a smartphone or tablet."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR under 30",
+     "src": "Estimated glomerular filtration rate (eGFR) \\<30 ml/min.",
+     "test": [
+      "egfr",
+      ">=",
+      30
+     ],
+     "say": "You can't take part if your eGFR is under 30."
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction under 50%",
+     "src": "LVEF \\< 50%",
+     "test": [
+      "lvef",
+      ">=",
+      50
+     ],
+     "say": "You can't take part if your ejection fraction is under 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "A right heart that is normal in size and strength",
+     "src": "Normal RV size and function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe aortic or mitral valve disease",
+     "src": "Severe aortic or mitral valvular disease",
+     "test": [
+      "all",
+      [
+       [
+        "b26_as",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "b28_mitral_stenosis",
+        "map",
+        {
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a severely narrowed aortic or mitral valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Moderate or severe liver damage (Child-Pugh class B or C)",
+     "src": "Moderate or severe hepatic dysfunction",
+     "test": [
+      "b75_child_pugh",
+      "<",
+      7
+     ],
+     "say": "You can't take part if your Child-Pugh class is B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing more water pills, or not otherwise stable",
+     "src": "Participants requiring augmentation of diuretics",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnancy or lactation",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent or come to follow-up visits",
+     "src": "Unable to provide consent and comply with follow-up visits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On the list for a lung or heart transplant",
+     "src": "Listed for lung, heart or heart/lung transplantation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack or unstable angina in the last 90 days",
+     "src": "Myocardial infarction or acute coronary syndrome within 90 days",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study that tests a treatment",
+     "src": "Enrolled in another interventional trial",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart or chest surgery planned in the next 6 months",
+     "src": "Planned cardiac or thoracic surgical intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to empagliflozin or ranolazine",
+     "src": "Known hypersensitivity to empagliflozin or ranolazine.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain medicines, like some antifungals, antibiotics and HIV drugs, amiodarone, sotalol, dronedarone, quinidine, rifampin or St. John's wort",
+     "src": "Concurrent treatment with:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inherited long QT syndrome, or a long QT on the heart tracing (over 500 ms)",
+     "src": "Congenital long QT syndrome",
+     "test": null
+    }
+   ]
+  },
+  "NCT05450328": {
+   "groups": [
+    "heart_surgery"
+   ],
+   "short": "Inhaled milrinone and epoprostenol during heart surgery",
+   "summary": "Tests whether breathing in two medicines, milrinone and epoprostenol, before coming off the heart-lung machine prevents problems with the right side of the heart during heart surgery. Some people get a salt-water placebo.",
+   "kind": "Tests medicines already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older and having heart surgery on the heart-lung machine",
+     "src": "Only patients undergoing cardiac surgery with CPB",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery only to fix a heart defect from birth (with another procedure, like a valve replacement, it's OK)",
+     "src": "The presence of congenital cardiomyopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart transplant or heart pump (VAD) surgery",
+     "src": "Heart transplant or ventricular assist device surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Urgent surgery, including unstable blood pressure needing medicine on arrival in the operating room",
+     "src": "Urgent surgery including hemodynamic instability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have an ultrasound probe through the throat (TEE), or an unstable neck",
+     "src": "A contraindication to transesophageal ultrasound",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have these medicines, like a blocked heart outflow, severe untreated aortic stenosis, or an allergy to either one",
+     "src": "Presence of a contraindication related to Epoprostenol",
+     "test": null
+    }
+   ]
+  },
+  "NCT05002543": {
+   "groups": [
+    "valve",
+    "heart_surgery"
+   ],
+   "short": "Real-world follow-up of CORCYM heart valve devices",
+   "summary": "Follows people treated with CORCYM devices for aortic, mitral or tricuspid valve disease during normal care to check how safe they are and how well they work over time.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Signed and dated approved Informed Consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to come to follow-up",
+     "src": "Subject is willing and able to comply",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to be treated with a CORCYM aortic, mitral or tricuspid valve product",
+     "src": "Eligible for treatment with CORCYM aortic",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in another study that could affect the results",
+     "src": "Subject is already participating to another clinical investigation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live 12 months or less",
+     "src": "Subject has a life expectancy ≤ 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have CORCYM valve devices",
+     "src": "Subject has contraindications to the use of CORCYM",
+     "test": null
+    }
+   ]
+  },
+  "NCT04915261": {
+   "groups": [
+    "rhythm"
+   ],
+   "short": "Fewer or stricter arm limits after pacemaker or defibrillator surgery",
+   "summary": "Compares relaxed arm instructions with the usual strict ones after surgery to put in a pacemaker or defibrillator with a new wire, to see which gives a better experience and fewer complications.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having heart device surgery with at least one new wire (lead) put in through a vein",
+     "src": "all patients undergoing device surgery which includes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only replacing the device battery (generator)",
+     "src": "Standalone CIED generator replacement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A defibrillator placed under the skin, without wires in the heart (S-ICD)",
+     "src": "Subcutaneous implantable cardioverter defibrillators",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A leadless pacemaker placed inside the heart",
+     "src": "Leadless endocardial pacemakers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A temporary pacemaker",
+     "src": "Temporary permanent pacemakers",
+     "test": null
+    }
+   ]
+  },
+  "NCT05713630": {
+   "groups": [
+    "brain_injury"
+   ],
+   "short": "Tranexamic acid for a bleed on the surface of the brain (subdural hematoma)",
+   "summary": "Tests whether tranexamic acid, a common medicine that helps blood clot, lowers the chance of more bleeding and more surgery in people with a subdural hematoma that causes symptoms. Some people get a placebo.",
+   "kind": "Tests a medicine already in use against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 45 or older, weighing 45 to 150 kg, with a bleed at least 8 mm thick on CT that causes symptoms (like headache, confusion or weakness)",
+     "src": "Patients aged 45 and older weighing between 45-150 kg",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        45
+       ],
+       [
+        "b91_weight_kg",
+        ">=",
+        45
+       ],
+       [
+        "b91_weight_kg",
+        "<=",
+        150
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 45 and weigh 45 to 150 kg."
+    },
+    {
+     "kind": "cant",
+     "text": "No symptoms for more than 72 hours",
+     "src": "Asymptomatic for longer than 72 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleed less than 8 mm thick",
+     "src": "SDH less than 8 mm in maximal thickness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Getting quickly worse in a way likely to be fatal within hours",
+     "src": "Have an acutely deteriorating neurological status",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A large brain bruise or other large brain bleed with lowered alertness",
+     "src": "Presence of brain contusion larger than 5 cubic centimeters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleed mainly between the brain halves or near the back of the brain (interhemispheric or tentorial)",
+     "src": "Patients with primarily interhemispheric or tentorial SDH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to tranexamic acid or the placebo's ingredients",
+     "src": "Hypersensitivity to TXA or any of the placebo ingredients",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Irregular periods with bleeding from an unknown cause",
+     "src": "Irregular menstrual bleeding with unidentified cause",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A colour vision problem that started later in life",
+     "src": "Known acquired colour vision disturbances",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood in the urine caused by kidney disease",
+     "src": "Hematuria caused by renal parenchymal disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney function eGFR 30 or lower",
+     "src": "Acute and chronic renal insufficiency indicated by estimated",
+     "test": [
+      "egfr",
+      ">",
+      30
+     ],
+     "say": "You can't take part if your eGFR is 30 or lower."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking birth control pills or hormone replacement, or certain clotting factor products",
+     "src": "Concomitant intake of birth control pill",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A serious clotting problem (DIC) in the last 7 days",
+     "src": "Consumption coagulopathy/disseminated intravascular coagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to take the study medicine properly, with no caregiver to help",
+     "src": "Not competent to take study medication properly",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A mechanical heart valve",
+     "src": "Mechanical heart valve",
+     "test": [
+      "b25_mech_valve",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have a mechanical heart valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Cirrhosis of the liver",
+     "src": "Liver cirrhosis",
+     "test": [
+      "cirrhosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you have cirrhosis."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot in a vein or artery in the last 6 months",
+     "src": "Recent venous and/or arterial thromboembolism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known condition that makes blood clot too easily, like antiphospholipid syndrome",
+     "src": "Known thrombophilia",
+     "test": [
+      "all",
+      [
+       [
+        "b26_aps",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have antiphospholipid syndrome."
+    },
+    {
+     "kind": "cant",
+     "text": "Active cancer: cancer that has spread, or a cancerous brain tumour treated in the last 6 months",
+     "src": "Any active malignancy: metastatic cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking part in this trial before for an earlier bleed",
+     "src": "Previous enrolment in this trial for a prior episode",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than 3 days between your assessment and being checked for the study",
+     "src": "Time interval \\>3 days from the time of clinical assessment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weighing under 45 kg or over 150 kg",
+     "src": "Patients weighing \\<45 kg or \\>150 kg",
+     "test": [
+      "all",
+      [
+       [
+        "b91_weight_kg",
+        ">=",
+        45
+       ],
+       [
+        "b91_weight_kg",
+        "<=",
+        150
+       ]
+      ]
+     ],
+     "say": "You can't take part if you weigh under 45 kg or over 150 kg."
+    },
+    {
+     "kind": "cant",
+     "text": "Given any tranexamic acid in hospital before joining",
+     "src": "Patients received any amount of TXA",
+     "test": null
+    }
+   ]
+  },
+  "NCT06181994": {
+   "groups": [
+    "brain_injury"
+   ],
+   "short": "Results of artery blocking (MMAE) for chronic subdural hematoma",
+   "summary": "Looks back at the records of adults whose chronic subdural hematoma (an old bleed on the surface of the brain) was treated by blocking the middle meningeal artery, to see how well and how safely it worked.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Consecutive adult patients (18 yrs. of age or older)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Treated by blocking the middle meningeal artery through a catheter, with particles, glue, Onyx or coils",
+     "src": "Endovascular embolization of middle meningeal artery using any embolization material:",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Treated with a different blocking material",
+     "src": "using any other embolization material",
+     "test": null
+    }
+   ]
+  },
+  "NCT00084292": {
+   "groups": [
+    "stroke",
+    "child_health"
+   ],
+   "short": "International registry of stroke in babies and children",
+   "summary": "Collects health information and brain scans from babies, children and teens who had a stroke or are at high risk of one, to learn how to prevent and treat stroke in children. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A child from birth to 18 seen at a study site, diagnosed after 2003 with a stroke or a condition that puts them at high risk",
+     "src": "This registry will include all children from birth to 18 years",
+     "test": [
+      "age",
+      "<=",
+      18
+     ],
+     "say": "The child needs to be 18 or younger."
+    },
+    {
+     "kind": "need",
+     "text": "A stroke from a blocked artery, a clot in the brain's veins, a stroke around birth, or a bleeding stroke",
+     "src": "This registry will include children diagnosed with below stroke types",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or high stroke risk from an artery disease, like vasculitis, moyamoya, a torn artery, or sickle cell disease",
+     "src": "Those diagnosed with arteriopathy, arteritis/vasculitis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Or a tangle of blood vessels in the brain (AVM)",
+     "src": "Brain arteriovenous malformations",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born early (premature) with a stroke from a blocked artery",
+     "src": "Premature children diagnosed with AIS.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Born early (premature) with a stroke found later that likely happened around birth",
+     "src": "Premature children diagnosed with PPIS",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Only a mini-stroke (TIA)",
+     "src": "Children diagnosed with TIA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain bleed caused by an injury",
+     "src": "Brain hemorrhage secondary to trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not giving consent",
+     "src": "Refusal to provide consent for participation",
+     "test": null
+    }
+   ]
+  },
+  "NCT07064954": {
+   "groups": [
+    "heart_surgery"
+   ],
+   "short": "Giving your own platelets ahead of complex heart surgery",
+   "summary": "Tests whether donating your own platelets before planned complex heart surgery, stored cold and given back during surgery, works better than platelets from donors. People can choose their group or be assigned by chance.",
+   "kind": "Compares a new treatment with one already in use",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Adult (≥18 years old) patients who meet all following criteria:",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Planned complex heart surgery: more than one valve, the aortic arch, two of bypass, valve or aorta surgery, or a complex birth-defect repair",
+     "src": "Undergoing elective complex cardiac surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Seven days or less between joining and surgery",
+     "src": "Seven days or less from recruitment to surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Veins that are hard to use for a drip",
+     "src": "Poor intravenous access",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A low platelet count (150 or less)",
+     "src": "Low baseline platelet count",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low hemoglobin (under 100)",
+     "src": "Low baseline hemoglobin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart that can't handle fluid shifts during donation, like very severe aortic stenosis, a badly narrowed main artery, or ejection fraction under 30%",
+     "src": "Inability to tolerate fluid shifts during donation",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your ejection fraction is under 30%."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now, taking antibiotics, or dental work in the 72 hours before donating",
+     "src": "Increased risk of bacterial contamination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The care team judges you can't donate your own platelets",
+     "src": "Attending clinicians deem the patient ineligible",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known active blood-borne infection, like HIV, hepatitis B or C, HTLV or syphilis",
+     "src": "Known positivity for active infectious blood-borne disease",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV or hepatitis B or C."
+    },
+    {
+     "kind": "cant",
+     "text": "Highly specialized surgery, like putting in or removing a heart pump, or repair of an aneurysm in the chest and belly aorta",
+     "src": "Highly specialized procedures such as insertion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any bleeding disorder, inherited or acquired, including low platelets or needing specially matched platelets",
+     "src": "Any history of congenital or acquired bleeding disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood thinner or platelet medicine (other than aspirin) that can't be stopped at least 7 days before donating",
+     "src": "On any anticoagulant or antiplatelet medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Refusing donor blood products, for religious or other reasons",
+     "src": "Refusal of allogeneic blood products",
+     "test": [
+      "b07_transfusion",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you would refuse blood transfusions."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, or possibly pregnant",
+     "src": "Known or suspected pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT03636295": {
+   "groups": [
+    "valve"
+   ],
+   "short": "A lower warfarin target for people with a mechanical aortic valve",
+   "summary": "Tests whether a lower warfarin (Coumadin) target, an INR of 1.5 to 2.5, lowers bleeding without raising the risk of clots and stroke in people with a mechanical aortic valve.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age is 18 or older at the time of enrolment",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "A two-leaflet (bileaflet) mechanical aortic valve put in at least 3 months ago",
+     "src": "Have had a bileaflet mechanical heart valve implant",
+     "test": [
+      "all",
+      [
+       [
+        "b25_mech_valve",
+        "is",
+        "yes"
+       ],
+       [
+        "b07_aortic_valve",
+        "map",
+        {
+         "surgery": true,
+         "catheter": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have a mechanical aortic valve."
+    },
+    {
+     "kind": "need",
+     "text": "Written consent from you or your substitute decision-maker",
+     "src": "Written informed consent from either the patient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A second mechanical valve, in any position",
+     "src": "Has a second implanted mechanical valve",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A planned INR range that starts below 2.0",
+     "src": "Lower boundary of planned INR range is less than 2.0",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or planning a pregnancy during the study",
+     "src": "Pregnant or expecting to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or planning a pregnancy."
+    }
+   ]
+  },
+  "NCT03302195": {
+   "groups": [
+    "heart_surgery",
+    "obesity"
+   ],
+   "short": "Lean-weight dosing on the heart-lung machine for people with obesity",
+   "summary": "Tests whether setting the heart-lung machine's flow and the heparin (blood thinner) dose by lean body weight, instead of total weight, is safe and works better for people with obesity having heart surgery.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "BMI 30 or more",
+     "src": "Obese patients (BMI ≥ 30kg/m2)",
+     "test": [
+      "bmi",
+      ">=",
+      30
+     ],
+     "say": "You need a BMI of 30 or more."
+    },
+    {
+     "kind": "need",
+     "text": "Heart surgery planned",
+     "src": "Planned cardiac surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "A permanent pacemaker",
+     "src": "Permanent pacemaker",
+     "test": [
+      "b32_cied",
+      "map",
+      {
+       "pacemaker": false,
+       "monitor": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a permanent pacemaker."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have protamine (the medicine that reverses heparin)",
+     "src": "Known intolerance to protamine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the bleeding-control medicine used in surgery",
+     "src": "Known or suspected allergy to the used antifibrinolytic agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Refusing blood products",
+     "src": "Refusal to receive blood products",
+     "test": [
+      "b07_transfusion",
+      "map",
+      {
+       "yes": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you would refuse blood transfusions."
+    },
+    {
+     "kind": "cant",
+     "text": "Planned bypass surgery without the heart-lung machine (off-pump)",
+     "src": "Planned off pump coronary artery bypass",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned use of desmopressin around surgery",
+     "src": "Planned peri-operative use of desmopressin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known low platelets caused by heparin (HIT)",
+     "src": "Known Heparin-induced thrombocytopenia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known lack of protein C, protein S or antithrombin, or two copies of factor V Leiden",
+     "src": "Known deficiency in protein C, protein S",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bleeding disorder you were born with",
+     "src": "Known congenital bleeding disorders",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you were born with a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart valve infection (endocarditis) now",
+     "src": "Current endocarditis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned deep cooling with the circulation stopped",
+     "src": "Planned hypothermic circulatory arrest",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Two or more heart procedures in the same surgery",
+     "src": "Two or more cardiac surgery procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Emergency heart surgery (needed within 24 hours of symptoms)",
+     "src": "Emergency cardiac surgery procedures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned priming of the heart-lung machine with red blood cells",
+     "src": "Planned CPB priming with red blood cells",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any known autoimmune disease",
+     "src": "Any known autoimmune disease",
+     "test": [
+      "autoimmune",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have an autoimmune disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having a stroke, or a blood clot outside the heart arteries, like a deep vein clot (DVT) or lung clot (PE)",
+     "src": "Any history of stroke or non-coronary thrombotic disorders",
+     "test": [
+      "all",
+      [
+       [
+        "stroke_months",
+        ">=",
+        999
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've ever had a stroke."
+    },
+    {
+     "kind": "cant",
+     "text": "A neck artery (carotid) narrowed by 50% or more",
+     "src": "Significant (≥50%) carotid artery stenosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A low molecular weight heparin shot (like enoxaparin) less than 24 hours before surgery",
+     "src": "Patient dosed with low molecular weight Heparin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy, or not using birth control if you could get pregnant",
+     "src": "Females of childbearing potential who are pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "A major heart attack (STEMI) in the last 7 days",
+     "src": "Confirmed ST elevation myocardial infarction (STEMI) within 7 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A platelet count under 100,000 before surgery",
+     "src": "Pre-operative platelet count",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Anemia (low hematocrit)",
+     "src": "Anaemia (Hematocrit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Clopidogrel or ticagrelor in the 5 days before surgery, or prasugrel in the 7 days before",
+     "src": "Dosed with clopidogrel or ticagrelor within the last 5 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IV platelet-blocking medicine in the 24 hours before surgery",
+     "src": "Dosed with GPIIb/IIIa receptor blockers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "On warfarin with an INR over 1.5 on the day of surgery",
+     "src": "International ratio (INR)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High liver blood tests (at least twice normal)",
+     "src": "Liver dysfunction (aspartate aminotransferase",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure (high creatinine, or dialysis)",
+     "src": "Renal failure (creatinine ≥ 175 micromol/L or dialysis)",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot problem now, other than a heart attack",
+     "src": "Current thromboembolic disease other than myocardial infarct",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having already donated your own blood for the surgery",
+     "src": "Patients who have pre-donated autologous blood",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Resistance to heparin",
+     "src": "Patient presenting with a resistance to Heparin",
+     "test": null
+    }
+   ]
+  },
+  "NCT04273607": {
+   "groups": [
+    "critical_care",
+    "lung_other"
+   ],
+   "short": "ECMO without full blood thinning for severe lung failure",
+   "summary": "Tests whether it is safe and practical to run a lung-support machine (VV-ECMO) for people with severe lung failure (ARDS) using only small heparin shots instead of full blood thinning.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult with ARDS (severe lung failure) on VV-ECMO",
+     "src": "Adult patient with ARDS on VV-ECMO",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        18
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't have heparin, like heparin-caused low platelets (HIT), active bleeding, or surgery that rules it out",
+     "src": "Contraindication to anticoagulation with UFH",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing full blood thinning for another reason, like a clot in the lungs or legs, or a blood thinner before ECMO",
+     "src": "Indication for therapeutic anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low-flow ECMO used only to remove carbon dioxide (ECCO2R)",
+     "src": "Low-flow (\\<2 liters/min) VV-ECMO",
+     "test": null
+    }
+   ]
+  },
+  "NCT07257198": {
+   "groups": [
+    "coronary"
+   ],
+   "short": "Ticagrelor alone, without aspirin, after a heart attack treated with medicine",
+   "summary": "Tests whether taking ticagrelor alone, without aspirin, for 12 months lowers bleeding without raising heart problems in people whose heart attack is treated with medicines only (no stent or bypass). Some people get a placebo in place of aspirin.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥18 years;",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "In hospital for a heart attack caused by a blocked heart artery (type 1)",
+     "src": "Hospitalized for type 1 MI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Had a heart artery X-ray (coronary angiogram)",
+     "src": "Coronary angiogram performed;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Planned treatment with medicines only, without a stent or bypass",
+     "src": "Planned for medical management alone",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to take part and come to study visits",
+     "src": "Willingness to participate and to attend study visits;",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live at least 12 months",
+     "src": "Expected life expectancy ≥12 months.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack of another type (2 to 5), or unstable angina",
+     "src": "Patients hospitalized for type 2-5 MI",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major heart attack (STEMI) with a fresh clot in a main heart artery",
+     "src": "Patients hospitalized for a STEMI with an acute thrombotic lesion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Raised heart blood tests the doctor thinks aren't from a blocked artery, like myocarditis or Takotsubo",
+     "src": "Elevations in cardiac biomarkers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A confirmed or suspected tear in a heart artery (SCAD)",
+     "src": "Confirmed or suspected spontaneous coronary artery dissection;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing a long-term blood thinner pill",
+     "src": "Concomitant indication for chronic oral anticoagulant;",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "xa": false,
+       "dabigatran": false,
+       "warfarin": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a blood thinner pill like apixaban, rivaroxaban, dabigatran or warfarin."
+    },
+    {
+     "kind": "cant",
+     "text": "Needing two platelet medicines for a reason other than the heart arteries",
+     "src": "Concomitant non-coronary indication for dual antiplatelet therapy;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing to keep taking another platelet medicine",
+     "src": "Use of any non-trial antiplatelet drug",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hospital stay for a heart attack, a stent or a bypass in the 12 months before this one",
+     "src": "Previous hospitalization for MI, PCI, or CABG within 12 months;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or other reason you can't take aspirin or ticagrelor",
+     "src": "Known hypersensitivity, intolerance, or contra-indication to ASA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The treating doctor judges either study treatment unsuitable",
+     "src": "Unsuitability for either randomization treatment",
+     "test": null
+    }
+   ]
+  },
+  "NCT05156983": {
+   "groups": [
+    "surgery_anesthesia"
+   ],
+   "short": "TAK-330 to reverse apixaban, rivaroxaban or edoxaban before urgent surgery",
+   "summary": "Compares TAK-330 with the usual medicine (4F-PCC) for reversing the effect of blood thinners like apixaban, rivaroxaban or edoxaban in people who need urgent surgery. People stay in hospital.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "You or a legal representative willing to give consent",
+     "src": "Participant or legally authorized representative willing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Participants at least 18 years of age at enrollment.",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Taking apixaban (Eliquis), rivaroxaban (Xarelto) or edoxaban now",
+     "src": "Participant currently on treatment with oral Factor Xa inhibitor",
+     "test": [
+      "b25_anticoag",
+      "map",
+      {
+       "xa": true,
+       "dabigatran": false,
+       "warfarin": false,
+       "heparin": false,
+       "no": false
+      }
+     ],
+     "say": "You need to take apixaban, rivaroxaban or edoxaban."
+    },
+    {
+     "kind": "need",
+     "text": "Needing urgent surgery with a high bleeding risk, soon after the last blood thinner dose, and needing it reversed",
+     "src": "In the opinion of the surgeon, the participant requires an urgent surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women who could get pregnant need a negative pregnancy test",
+     "src": "Women of childbearing potential should have a negative pregnancy test",
+     "test": [
+      "team"
+     ]
+    },
+    {
+     "kind": "cant",
+     "text": "Expected to live less than 30 days even with the best care",
+     "src": "The participant has an expected survival of less than 30 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A blood clot, heart attack, DIC, stroke from a clot, mini-stroke, unstable angina, or severe COVID-19 in the last 90 days",
+     "src": "Recent history (within 90 days prior to screening)",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        3
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Major bleeding now, or bleeding in the brain (some older subdural bleeds are OK)",
+     "src": "Active major bleeding defined as bleeding",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Many injuries where reversing the blood thinner alone won't stop bleeding",
+     "src": "Polytrauma for which reversal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known condition that makes blood clot too easily, like antiphospholipid syndrome",
+     "src": "Known prothrombotic disorder including primary antiphospholipid syndrome",
+     "test": [
+      "all",
+      [
+       [
+        "b26_aps",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have antiphospholipid syndrome."
+    },
+    {
+     "kind": "cant",
+     "text": "A known bleeding disorder, like hemophilia or von Willebrand disease",
+     "src": "Known bleeding disorder (example, platelet function disorders",
+     "test": [
+      "b18_bleeding",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "A platelet count under 50,000",
+     "src": "Platelet count less than",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having heparin-caused low platelets (HIT)",
+     "src": "History of heparin-induced thrombocytopenia.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Clotting medicines or blood products (other than red cells) in the last 7 days",
+     "src": "Administration of procoagulant drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planned clotting medicines or blood products before the 24-hour check",
+     "src": "Planned use of procoagulant drugs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heparin through a vein in the last 2 hours, or a heparin shot in the last 6 hours",
+     "src": "Administration of unfractionated heparin within 2 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to the ingredients of PCC or TAK-330",
+     "src": "Hypersensitivity to PCC constituents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IgA deficiency with allergic reactions and IgA antibodies",
+     "src": "Participants with history of confirmed immunoglobulin A (IgA) deficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Septic shock",
+     "src": "Septic shock as defined by persistent hypotension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Liver failure (Child-Pugh class C)",
+     "src": "Acute or chronic liver failure",
+     "test": [
+      "b75_child_pugh",
+      "<",
+      10
+     ],
+     "say": "You can't take part if your Child-Pugh class is C."
+    },
+    {
+     "kind": "cant",
+     "text": "Kidney failure needing dialysis",
+     "src": "Renal failure requiring dialysis",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that the study doctor thinks makes it unsafe",
+     "src": "Any other condition that could, in the opinion of the investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study of a test drug or device in the last 30 days, or planned (observational studies are OK)",
+     "src": "Participation in another clinical study involving an investigational product",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "Usual-care treatment would be Prothromplex Total",
+     "src": "The use of PROTHROMPLEX TOTAL as SOC 4F-PCC.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Breastfeeding",
+     "src": "Women who are breastfeeding at the time of enrollment.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "pregnant": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding."
+    }
+   ]
+  },
+  "NCT07175038": {
+   "groups": [
+    "lung_other",
+    "lung_fibrosis"
+   ],
+   "short": "ROC-101 for pulmonary hypertension from PAH or lung scarring",
+   "summary": "Tests the effects of a new pill, ROC-101, added to usual treatment for 24 weeks in adults with pulmonary arterial hypertension (PAH) or high lung blood pressure linked to lung scarring (ILD-PH). Everyone gets ROC-101; there is no placebo.",
+   "kind": "Tests a new medicine (everyone gets it)",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older, and able to give consent",
+     "src": "Must be age 18 or older at the time of signing",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Pulmonary hypertension group 1 (PAH) or group 3 (from lung disease), confirmed by a right heart catheter test",
+     "src": "Documented findings on a right heart catheterization",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Symptoms with ordinary or light activity (WHO functional class II or III)",
+     "src": "Symptomatic Pulmonary Hypertension (PH) classified",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Lung blood pressure and resistance within the study's limits on the catheter test",
+     "src": "PAH participants: Pulmonary Vascular Resistance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On steady treatment for PAH or ILD-PH",
+     "src": "Participants on stable background therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Women who could get pregnant must use very reliable birth control",
+     "src": "Females of childbearing potential (as defined in protocol)",
+     "test": [
+      "team"
+     ]
+    },
+    {
+     "kind": "need",
+     "text": "Men must follow the study's birth control rules",
+     "src": "Male participants must follow protocol-specified contraception",
+     "test": [
+      "team"
+     ]
+    },
+    {
+     "kind": "need",
+     "text": "Able to communicate well with the study team and follow the study",
+     "src": "Participants must be able to communicate well",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to swallow tablets",
+     "src": "Must be able to swallow tablets.",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Breathing tests (and CT if needed) within the study's limits for your type",
+     "src": "Pulmonary function tests (PFT):",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "PAH group only: a lung scan that shows no clots in the lungs",
+     "src": "In PAH participants, i.e., Cohorts 1 and 2 only",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A heart tracing (ECG) within the study's limits",
+     "src": "Acceptable Electrocardiogram (ECG) findings",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Weight over 50 kg and BMI 19 to 36",
+     "src": "Body weight at the Screening visit and at Baseline",
+     "test": [
+      "all",
+      [
+       [
+        "b91_weight_kg",
+        ">",
+        50
+       ],
+       [
+        "bmi",
+        "between",
+        [
+         19,
+         36
+        ]
+       ]
+      ]
+     ],
+     "say": "You need to weigh over 50 kg and have a BMI between 19 and 36."
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk 100 to 550 metres in 6 minutes, with steady results",
+     "src": "6MWD ≥ 100 and ≤ 550 meters",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pulmonary hypertension group 2, 4 or 5",
+     "src": "Diagnosis of PH WHO Groups 2, 4, or 5",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "PAH linked to HIV, liver portal hypertension or schistosomiasis, or veno-occlusive disease",
+     "src": "Diagnosis of the following PAH Group 1 subtypes",
+     "test": [
+      "all",
+      [
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "A positive test for hepatitis B, hepatitis C (unless treated and cleared) or HIV",
+     "src": "Positive blood test for hepatitis B virus surface antigen",
+     "test": [
+      "all",
+      [
+       [
+        "hepatitis",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ],
+       [
+        "hiv",
+        "map",
+        {
+         "yes": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have hepatitis B or C now, or HIV."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to ROC-101 or its ingredients",
+     "src": "Participants with known hypersensitivity to ROC-101",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer in the last 5 years (some skin cancers and early cervical changes are OK)",
+     "src": "History of malignancy within the last 5 years",
+     "test": [
+      "other_cancer_years",
+      ">=",
+      5
+     ],
+     "say": "You can't take part if you had cancer in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "Another serious health problem that the study doctor thinks would limit taking part",
+     "src": "History of clinically significant (as determined by the Investigator)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in another study of a test drug or device in the last 4 weeks (follow-up only is OK)",
+     "src": "Participation in another clinical trial involving intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Major surgery in the last 8 weeks, or planned during the study",
+     "src": "Major surgery within 8 weeks prior to Baseline Visit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A heart or heart-lung transplant, being on a transplant list, or a lung removed",
+     "src": "Prior heart or heart-lung transplants",
+     "test": [
+      "all",
+      [
+       [
+        "b25_heart_tx",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've had a heart transplant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant or breastfeeding females",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Men who won't follow the study's birth control rules",
+     "src": "Males who do not agree to protocol contraception guidelines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure that is too high (over 160/100) at the study visits",
+     "src": "Uncontrolled systemic hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure that is too low (top number under 90), or a big drop with symptoms on standing",
+     "src": "Systolic BP \\< 90 mm Hg during Screening Visit",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stiff heart lining or more than a trace of fluid around the heart",
+     "src": "History of known pericardial constriction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A right heart catheter test is unsafe for you",
+     "src": "RHC contraindicated during the study per Investigator",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stroke in the last 3 months (120 days)",
+     "src": "Cerebrovascular accident within 3 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Restrictive, constrictive or congestive cardiomyopathy",
+     "src": "History of restrictive or constrictive or congestive cardiomyopathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ejection fraction under 50%, or moderate or worse stiffness of the heart (diastolic dysfunction)",
+     "src": "Left ventricular ejection fraction (LVEF) \\< 50% on historical",
+     "test": [
+      "all",
+      [
+       [
+        "lvef",
+        ">=",
+        50
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your ejection fraction is under 50%."
+    },
+    {
+     "kind": "cant",
+     "text": "Heart artery disease with symptoms: a heart attack, stent, bypass or angina in the last 6 months",
+     "src": "Any current symptomatic coronary disease",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "A flare-up of left or right heart failure in the last 90 days",
+     "src": "History of acutely decompensated left heart failure",
+     "test": [
+      "hf_hosp",
+      "map",
+      {
+       "now": false,
+       "1-3m": false
+      }
+     ],
+     "say": "You can't take part if you were in hospital for heart failure in the last 3 months."
+    },
+    {
+     "kind": "cant",
+     "text": "More than mild leaking or narrowing of the mitral or aortic valve",
+     "src": "Significant (≥ 2+ \\[or \\> mild\\] regurgitation)",
+     "test": [
+      "all",
+      [
+       [
+        "b26_as",
+        "map",
+        {
+         "moderate": false,
+         "severe": false
+        }
+       ],
+       [
+        "b28_mitral_stenosis",
+        "map",
+        {
+         "moderate": false,
+         "severe": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have moderate or severe narrowing of the aortic or mitral valve."
+    },
+    {
+     "kind": "cant",
+     "text": "Starting or stopping supportive PH treatment, like oxygen, blood thinners or digoxin, in the last 30 days",
+     "src": "Started or stopped receiving any general supportive therapy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing more than 10 litres a minute of oxygen, or low oxygen levels on oxygen",
+     "src": "Use of supplemental oxygen \\> 10 liters/minute",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "IV heart-pumping medicines in the last 30 days",
+     "src": "Received intravenous (IV) inotropes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A procedure to make an opening between the upper heart chambers (atrial septostomy) in the last 180 days",
+     "src": "History of atrial septostomy within 180 days",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Portal hypertension or long-term liver disease (any Child-Pugh class)",
+     "src": "History of portal hypertension or chronic liver disease",
+     "test": [
+      "cirrhosis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you have cirrhosis or other long-term liver disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe sleep apnea that isn't treated",
+     "src": "Untreated, severe (defined as apnea hypoxia index",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking tobacco or cannabis every day",
+     "src": "Active daily smoker of cannabis or tobacco",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Current alcohol or drug misuse",
+     "src": "Current alcohol abuse or current illicit drug use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lung-related PH from severe COPD or lung scarring with emphysema, or breathing tests below the study's limits",
+     "src": "WHO Group 3 due to severe chronic obstructive pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Lab test results outside the study's limits at screening",
+     "src": "Presence of lab abnormalities at Screening",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe kidney disease, including sudden kidney failure that needed dialysis",
+     "src": "History of greater than severe renal disease",
+     "test": [
+      "dialysis",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Starting a heart and lung rehab exercise program in the last 90 days, or planned (staying in an ongoing program is OK)",
+     "src": "Initiation of an exercise program for cardiopulmonary rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking certain medicines broken down by specific liver enzymes, like nortriptyline, venlafaxine or amitriptyline",
+     "src": "Participants who plan to continue, or start during the study, medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Weak heart function, now or before",
+     "src": "History or presence of impaired cardiac function",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Planning to donate blood during the study or in the 28 days after",
+     "src": "Participants who plan to donate blood",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Extension only: finished the main 24-week study, a negative pregnancy test if you could get pregnant, and following birth control rules",
+     "src": "Participants must complete the main study period",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Extension only: left the main study due to a drug side effect, pregnancy or plans for one, not following birth control rules, or another risk",
+     "src": "Participant withdrew from main study period due to an AE",
+     "test": null
+    }
+   ]
+  },
+  "NCT04743765": {
+   "groups": [
+    "fracture_ortho",
+    "coronary"
+   ],
+   "short": "Faster surgery for a broken hip with heart strain",
+   "summary": "Tests whether doing hip fracture surgery faster lowers deaths in the next 90 days, compared with usual timing, in people whose blood tests show heart strain (raised troponin) after breaking a hip.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 45 or older",
+     "src": "age ≥45 years;",
+     "test": [
+      "age",
+      ">=",
+      45
+     ],
+     "say": "You need to be at least 45."
+    },
+    {
+     "kind": "need",
+     "text": "A hip broken in a low-energy way, like a fall from standing, that needs surgery, diagnosed during working hours",
+     "src": "diagnosis of hip fracture during working hours",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A raised troponin heart blood test after the fracture",
+     "src": "troponin elevation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent",
+     "src": "informed consent.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a full-dose blood thinner that can't be reversed, when the team thinks surgery within 6 hours wouldn't be safe",
+     "src": "taking a therapeutic dose of an anticoagulant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking warfarin-type blood thinner with a history of heparin-caused low platelets (HIT)",
+     "src": "patients on a therapeutic vitamin K antagonist",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture around a hip implant, an open fracture, or both hips broken",
+     "src": "patients with peri-prosthetic fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing emergency surgery for another reason",
+     "src": "patients requiring an emergency surgery for another reason",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable heart attack, a major heart attack (STEMI), heart damage like a torn valve muscle, or cardiogenic shock",
+     "src": "patients with acute myocardial infarction deemed to be clinically unstable",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Refusing consent",
+     "src": "patients refusing consent; or",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in this trial before",
+     "src": "patients previously enrolled in HIP ATTACK-2.",
+     "test": null
+    }
+   ]
+  },
+  "NCT05775965": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Rivaroxaban or aspirin pills to prevent clots after hip fracture surgery",
+   "summary": "A small trial comparing rivaroxaban pills with low-dose aspirin pills for preventing blood clots after surgery for a broken hip in people aged 50 and older, to see if a larger study is possible.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 or older with a broken hip that needs surgery, arriving at hospital within 24 hours of the injury",
+     "src": "Patients aged 50 years or older with an acute hip fracture",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        ">=",
+        50
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be at least 50."
+    },
+    {
+     "kind": "need",
+     "text": "A hip fracture of a type the study includes (other injuries are OK)",
+     "src": "Age ≥ 50 years with a hip fracture (AO-OTA classification",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Open or closed fractures can both join",
+     "src": "Both open and closed fractures will be included",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Taking one platelet medicine, like aspirin or clopidogrel, is OK",
+     "src": "Patients on single agent anti-platelet therapy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Consent from you or someone who can decide for you",
+     "src": "Signed informed consent or surrogate consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arriving at hospital more than 24 hours after the fracture",
+     "src": "Delayed presentation (over 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture caused by cancer in the bone",
+     "src": "Pathological fractures secondary to primary cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fracture around a hip or knee implant",
+     "src": "Peri-prosthetic femur fractures.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than two doses of a clot-prevention medicine after surgery, before joining",
+     "src": "Received more than two doses of any thromboprophylaxis agent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A full-dose blood thinner (like warfarin, apixaban, rivaroxaban or heparin shots), clopidogrel, ticagrelor or regular aspirin in the 3 months before",
+     "src": "Pre-hospital therapeutic intensity antithrombotic therapy",
+     "test": [
+      "all",
+      [
+       [
+        "b25_anticoag",
+        "map",
+        {
+         "xa": false,
+         "dabigatran": false,
+         "warfarin": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner pill like warfarin, apixaban, rivaroxaban or dabigatran."
+    },
+    {
+     "kind": "cant",
+     "text": "A known inherited clotting or bleeding disorder, like factor V Leiden or protein C or S deficiency",
+     "src": "Known inherited bleeding or clotting disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A brain bleed needing repeat scans or surgery",
+     "src": "Intracranial hemorrhage requiring serial CT scans",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take aspirin, like an allergy, a stomach ulcer in the last year, or very low platelets",
+     "src": "Contraindication to ASA use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't take rivaroxaban, like an allergy or sudden kidney failure",
+     "src": "Contraindication to rivaroxaban use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "You or your substitute can't or won't give consent or do follow-up",
+     "src": "Participant or surrogate unable to or unwilling",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under age 50",
+     "src": "Under age 50 years",
+     "test": [
+      "age",
+      ">=",
+      50
+     ],
+     "say": "You can't take part if you're under 50."
+    },
+    {
+     "kind": "cant",
+     "text": "Many injuries needing longer or delayed clot prevention",
+     "src": "Multiply injured patients who require prolonged",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to come to follow-up visits",
+     "src": "Patient unable to attend follow-up visits.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Currently in a correctional facility",
+     "src": "Currently incarcerated, at a correctional facility.",
+     "test": null
+    }
+   ]
+  },
+  "NCT06555393": {
+   "groups": [
+    "t2d",
+    "obesity",
+    "healthy"
+   ],
+   "short": "An egg white protein drink for blood sugar and blood pressure",
+   "summary": "A small study of whether a drink with an egg white protein (IRW) changes blood sugar and blood pressure after breakfast in people with or at risk of type 2 diabetes, compared with healthy people. Each person tries four different drinks on separate days.",
+   "kind": "Tests a diet or food supplement",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Healthy group only: age 18 to 70, living in or near Edmonton",
+     "src": "Men and women aged between 18 and 70 years living in Edmonton",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: normal weight (BMI under 25, or under 23 for people of Asian background)",
+     "src": "Normal weight (BMI below 25 kg/m2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: a waist size under the limit for your background",
+     "src": "Waist circumference below the following ethnic specific cut offs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: fasting blood sugar under 5.6",
+     "src": "Fasting glucose \\<5.6 mmol/L",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: HbA1c under 5.6%",
+     "src": "HbA1c \\<5.6 %",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: blood pressure under 130/85",
+     "src": "Blood pressure \\<130/85 mmHg",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: triglycerides under 1.7",
+     "src": "Triglycerides \\<1.7 mmol/L",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group only: HDL (good) cholesterol above the limit",
+     "src": "HDL-Cholesterol \\>1.03 mmol/L men",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Weight steady (within 3%) for at least 6 months",
+     "src": "Body weight stable (within 3% fluctuation)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Never smoked, smoked fewer than 100 cigarettes in your life, or quit at least a year ago",
+     "src": "Individuals who have never smoke, have smoke less than 100 cigarettes",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "never": true
+      }
+     ],
+     "say": "You need to not smoke now."
+    },
+    {
+     "kind": "need",
+     "text": "At-risk group only: overweight or obesity (BMI over 25, or over 23 for people of Asian background)",
+     "src": "Overweight or obesity (BMI above 25 kg/m2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At-risk group only: a waist size at or over the limit for your background",
+     "src": "Waist circumference at or above the following ethnic specific cut offs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At-risk group only: fasting blood sugar 6.0 or higher",
+     "src": "Fasting glucose ≥ 6.0 mmol/L",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At-risk group only: HbA1c 6.0% or higher",
+     "src": "HbA1c ≥ 6.0 %",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past heart or blood vessel disease, kidney disease, inherited cholesterol disorder, or a hormone disorder other than type 2 diabetes",
+     "src": "Individuals with a previous history of CVD, renal disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b07_ascvd",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "hf_dx",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart or blood vessel disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Regularly taking anti-inflammatory medicines, including aspirin, antihistamines or omega-3 supplements",
+     "src": "Individuals taking chronic anti-inflammatory drugs",
+     "test": [
+      "all",
+      [
+       [
+        "b25_antiplatelet",
+        "map",
+        {
+         "aspirin": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take aspirin regularly."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant or breastfeeding",
+     "src": "Pregnant/lactating women",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Over age 70",
+     "src": "Individuals aged above 70 years",
+     "test": [
+      "age",
+      "<=",
+      70
+     ],
+     "say": "You can't take part if you're over 70."
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking now, even sometimes, or having smoked more than 100 cigarettes in your life",
+     "src": "Smokers (current smokers: daily/occasional",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke now."
+    },
+    {
+     "kind": "cant",
+     "text": "A diet that rules out eggs, like vegan, or an egg allergy",
+     "src": "Individuals with specific nutritional restrictions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poorly controlled diabetes (HbA1c over 12%) or using insulin",
+     "src": "Individuals with poorly controlled (HbA1c",
+     "test": [
+      "all",
+      [
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ],
+       [
+        "hba1c",
+        "<=",
+        12
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use insulin or your HbA1c is over 12%."
+    }
+   ]
+  },
+  "NCT06845514": {
+   "groups": [
+    "cv_risk",
+    "healthy"
+   ],
+   "short": "Light or heavy weight training and blood pressure in women after menopause",
+   "summary": "Compares the effect of one session of weight training with lighter or heavier weights, against no exercise, on blood pressure over the next day in inactive women aged 50 to 70 after menopause.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 to 70",
+     "src": "aged 50 to 70 years;",
+     "test": [
+      "age",
+      "between",
+      [
+       50,
+       70
+      ]
+     ],
+     "say": "You need to be between 50 and 70."
+    },
+    {
+     "kind": "need",
+     "text": "No periods for 12 months in a row",
+     "src": "absence of menstruation for 12 consecutive months;",
+     "test": [
+      "b01_menopause",
+      "map",
+      {
+       "post": true,
+       "peri": false
+      }
+     ],
+     "say": "You need to have gone through menopause."
+    },
+    {
+     "kind": "need",
+     "text": "Blood pressure that is high-normal or mildly high (stage 1)",
+     "src": "normal-high resting blood pressure",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not physically active (less than 150 minutes of planned aerobic exercise a week)",
+     "src": "physically inactive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not doing regular weight training (2 or more times a week) for more than 3 months of the year",
+     "src": "not engaging in regular resistance exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A joint or bone problem or other reason you can't do weight training",
+     "src": "orthopedic limitations or other contraindications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery planned during the study",
+     "src": "scheduled surgery during the study;",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very high blood pressure (160/100 or more)",
+     "src": "unstable hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Type 2 diabetes",
+     "src": "diagnosis of type 2 diabetes;",
+     "test": [
+      "diabetes",
+      "map",
+      {
+       "type2": false,
+       "type1": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have type 2 diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart attack, stroke or other heart or blood vessel event in the last 6 months, or effects that stop you exercising",
+     "src": "cardiovascular event in the past 6 months",
+     "test": [
+      "all",
+      [
+       [
+        "mi_months",
+        ">=",
+        6
+       ],
+       [
+        "stroke_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you had a heart attack or stroke in the last 6 months."
+    },
+    {
+     "kind": "cant",
+     "text": "Starting hormone replacement therapy in the last 4 months",
+     "src": "initiation of hormonal replacement therapy",
+     "test": null
+    }
+   ]
+  },
+  "NCT02648009": {
+   "groups": [
+    "cardiomyopathy",
+    "hf",
+    "healthy"
+   ],
+   "short": "A new MRI scan that shows how the heart uses energy",
+   "summary": "Tests a new kind of heart MRI that uses an injection of hyperpolarized pyruvate to show how the heart muscle uses energy, in healthy volunteers and in people with a thick heart muscle, heart failure or type 2 diabetes.",
+   "kind": "Tests a new test or scan",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Written consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 19 to 50 for healthy volunteers, or 30 to 75 for patients",
+     "src": "Age: 19 to 50 in Arm 1, 30 to 75 in Arm 2",
+     "test": [
+      "all",
+      [
+       [
+        "age",
+        "between",
+        [
+         19,
+         75
+        ]
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be between 19 and 75."
+    },
+    {
+     "kind": "need",
+     "text": "Patient group only: a thickened heart muscle (left ventricular hypertrophy)",
+     "src": "Group 2A and 2E participants have left-ventricular hypertrophy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patient group only: diagnosed hypertrophic cardiomyopathy",
+     "src": "Group 2B and 2F participants have diagnosed hypertrophic cardiomyopathy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patient group only: stable heart failure (NYHA 1 to 3) with a thick heart muscle, any ejection fraction",
+     "src": "Group 2C and 2G participants are stable outpatients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Patient group only: stable type 2 diabetes on pills, with an HbA1c of 6.5 to 9%",
+     "src": "Group 2D and 2H participants are stable patients with type 2 DM",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to have an MRI or MRI contrast dye",
+     "src": "Contraindications to MRI or MRI contrast agents",
+     "test": [
+      "all",
+      [
+       [
+        "mri_ok",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you can't have an MRI."
+    },
+    {
+     "kind": "cant",
+     "text": "Patient group only: hemoglobin 9.0 or lower",
+     "src": "Hemoglobin ≤ 9.0 gm/dL",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Patient group only: kidney function eGFR under 30",
+     "src": "Glomerular filtration rate (based on MDRD Equation)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A condition expected to limit life to less than 1 year",
+     "src": "Any condition leading to a life expectancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed claustrophobia (fear of tight spaces)",
+     "src": "Medically diagnosed claustrophobia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A test medicine in another study from 1 month before to 1 month after joining",
+     "src": "Have received, or are scheduled to receive, another investigational",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another study that tests a treatment."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 18.5 or over 32",
+     "src": "BMI of less than 18.5 or greater than 32",
+     "test": [
+      "bmi",
+      "between",
+      [
+       18.5,
+       32
+      ]
+     ],
+     "say": "You can't take part if your BMI is under 18.5 or over 32."
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group only: diagnosed heart disease",
+     "src": "Group 1: medically diagnosed heart disease",
+     "test": null
+    }
+   ]
+  },
+  "NCT05252208": {
+   "groups": [
+    "cv_risk",
+    "healthy"
+   ],
+   "short": "Stretching or walking to lower blood pressure",
+   "summary": "Compares a supervised stretching program with a supervised walking program, five days a week for six months, to see which lowers blood pressure more in adults with high-normal or mildly high blood pressure.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Blood pressure a bit high: top number 130 to 159, or bottom number 85 to 99",
+     "src": "Systolic blood pressure between 130 and 159 mmHg",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to walk without help for 30 minutes",
+     "src": "Able to walk unaided for 30 minutes",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Safe to exercise, based on the Get Active Questionnaire",
+     "src": "Can safely perform exercises as determined",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking blood pressure medicine, unless the dose has been steady for 6 months and your blood pressure is still 140/90 or higher",
+     "src": "Not on blood pressure medication unless it has been a stable dose",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Smoking",
+     "src": "Smoking",
+     "test": [
+      "smoking",
+      "map",
+      {
+       "current": false,
+       "former": true,
+       "never": true
+      }
+     ],
+     "say": "You can't take part if you smoke."
+    },
+    {
+     "kind": "cant",
+     "text": "Already doing 150 minutes or more of moderate or hard exercise a week",
+     "src": "Already performing 150 minutes or more",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a flexibility program, like yoga or Pilates",
+     "src": "Already involved in a flexibility-training program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy during the study",
+     "src": "Pregnant or lactating or planning to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    }
+   ]
+  },
+  "NCT07648498": {
+   "groups": [
+    "cv_risk"
+   ],
+   "short": "Handgrip exercise for blood pressure and thinking in older adults",
+   "summary": "Tests whether a 4-week supervised handgrip squeezing exercise program at a community exercise centre is practical for adults 65 and older with high blood pressure, and whether it helps blood pressure and thinking.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 or older",
+     "src": "65 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be at least 65."
+    },
+    {
+     "kind": "need",
+     "text": "Now attending the Physical Activity Centre of Excellence at McMaster University",
+     "src": "Currently attending the Physical Activity Centre",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks English",
+     "src": "English speaking",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to speak English."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with high or raised blood pressure",
+     "src": "Diagnosed with hypertension or elevated blood pressure",
+     "test": [
+      "b08_htn",
+      "map",
+      {
+       "treated": true,
+       "untreated": true
+      }
+     ],
+     "say": "You need to have been told you have high blood pressure."
+    },
+    {
+     "kind": "cant",
+     "text": "Doing, or having done, regular handgrip (isometric) exercise training",
+     "src": "Current or prior participation in chronic isometric exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina",
+     "src": "Unstable angina.",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Blood pressure that isn't under control",
+     "src": "Uncontrolled hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Heart failure or heart rhythm problems that aren't under control",
+     "src": "Uncontrolled heart failure and/or arrhythmias",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A recent heart attack or recent changes on a heart tracing (ECG)",
+     "src": "Recent myocardial infarction or electrocardiography changes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Complete heart block",
+     "src": "Complete heart block",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Carpal tunnel syndrome",
+     "src": "Carpal tunnel syndrome",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arthritis that handgrip exercise could make worse",
+     "src": "Arthritis that may be aggravated by handgrip exercise",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A change in blood pressure medicines in the 3 months before starting",
+     "src": "Changes to the type and/or dose of blood pressure medications",
+     "test": null
+    }
+   ]
+  },
+  "NCT06281756": {
+   "groups": [
+    "sleep",
+    "cv_risk"
+   ],
+   "short": "Talk therapy (CBT-I) or trazodone for insomnia and blood pressure",
+   "summary": "Compares cognitive behavioural therapy for insomnia (CBT-I) with low-dose trazodone, a sleep medicine, in adults with long-term insomnia, and looks at sleep and blood pressure. Some people get a placebo pill.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be at least 18."
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and communicate well in English or French",
+     "src": "Able to read and effectively communicate in English at the United States sites",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to read and speak English or French."
+    },
+    {
+     "kind": "need",
+     "text": "Long-term (chronic) insomnia",
+     "src": "Meets criteria for chronic insomnia",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "BMI 18.5 or more",
+     "src": "Body Mass Index (BMI) 18.5 kg/m2 and higher",
+     "test": [
+      "bmi",
+      ">=",
+      18.5
+     ],
+     "say": "You need a BMI of 18.5 or more."
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Age \\< 18",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to read and communicate in English or French",
+     "src": "Unable to read and effectively communicate in English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't read and speak English or French."
+    },
+    {
+     "kind": "cant",
+     "text": "Unwilling to share an email or cell number for surveys",
+     "src": "Unwilling to share email address/cell phone number",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever diagnosed with a psychotic disorder or bipolar disorder",
+     "src": "Life time diagnosis of psychotic or bipolar disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "other": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you've been diagnosed with psychosis or bipolar disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe sleep apnea that isn't treated",
+     "src": "History of severe apnea or an Apnea Hypopnea Index",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Starting or changing sleep apnea treatment in the last 3 months",
+     "src": "Started new or changed treatment for sleep apnea",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not meeting the criteria for long-term insomnia",
+     "src": "Does not meet criteria for chronic insomnia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Narcolepsy or another disorder of too much sleepiness",
+     "src": "Meets criteria for narcolepsy or hypersomnia disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A body clock sleep disorder, including night shift work",
+     "src": "Meets criteria for circadian rhythm disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable health problem that would make taking part unsafe",
+     "src": "Unstable medical conditions that would make participation unsafe",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A fall in the last 12 months that led to a hospital stay, serious injury or a broken bone",
+     "src": "Falls resulting in hospitalization",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Two or more hospital stays or emergency visits for long-term conditions in the last 12 months",
+     "src": "2 hospitalizations or emergency room visits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chemotherapy or radiation for cancer now",
+     "src": "Active chemotherapy or radiation therapy for cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ever having long-term kidney failure, liver failure or heart failure",
+     "src": "Lifetime diagnoses/treatment of chronic renal failure",
+     "test": [
+      "all",
+      [
+       [
+        "hf_dx",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "dialysis",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have heart failure or are on dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Not willing to avoid other insomnia treatments during the study",
+     "src": "Does not agree to refrain from other treatments for insomnia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI under 18.5",
+     "src": "BMI less than 18.5",
+     "test": [
+      "bmi",
+      ">=",
+      18.5
+     ],
+     "say": "You can't take part if your BMI is under 18.5."
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug misuse or dependence in the last 12 months",
+     "src": "Substance abuse or dependence in the past 12 months",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking sleep medicines (prescription or over the counter) more than twice a week",
+     "src": "Current use of prescription or over the counter medications taken for sleep",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking steroid pills or opioid pain medicines now",
+     "src": "Current use of systemic corticosteroids or opiate medications",
+     "test": [
+      "all",
+      [
+       [
+        "steroids",
+        "map",
+        {
+         "yes": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a steroid pill every day."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant, breastfeeding or planning a pregnancy, or not willing to use birth control",
+     "src": "Current pregnancy or breastfeeding; plans to get pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant, breastfeeding or planning a pregnancy."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that can't be combined with trazodone",
+     "src": "Current use of medications contraindicated with trazodone",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sleep apnea or a leg movement disorder found on a sleep study",
+     "src": "Sleep apnea or periodic leg movement disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very high blood pressure (over 180/110)",
+     "src": "Blood Pressure levels defined as seated SBP greater than 180",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A long QT on the heart tracing (500 ms or more)",
+     "src": "EKG corrected QT interval",
+     "test": null
+    }
+   ]
+  },
+  "NCT06655675": {
+   "groups": [
+    "pregnancy"
+   ],
+   "short": "Blood flow to the baby before and after a spinal-epidural in labour",
+   "summary": "Uses ultrasound to measure blood flow in the womb and umbilical cord before and after a combined spinal-epidural for labour pain, to understand why the baby's heart rate sometimes drops for a short time.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to give written consent",
+     "src": "Written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant at full term, in active labour and asking for pain relief",
+     "src": "Term pregnant patients requesting labor analgesia",
+     "test": [
+      "all",
+      [
+       [
+        "pregnant",
+        "is",
+        "pregnant"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Pregnant with one baby",
+     "src": "Singleton pregnancy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "In active labour at term",
+     "src": "Term pregnant patients in active labor",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Not severely ill overall (ASA class under 4)",
+     "src": "ASA\\<4",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "No signs of birth defects or distress in the baby before the spinal-epidural",
+     "src": "No evidence of fetal congenital anomalies",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "People with or without high blood pressure in pregnancy can join",
+     "src": "Patients with and without diagnosed hypertensive disorders",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Refusing consent",
+     "src": "Refusal to consent for the study",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A known spine deformity",
+     "src": "Known spinal deformities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past back surgery with hardware",
+     "src": "Previous back instrumentation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 50",
+     "src": "Patients with BMI",
+     "test": [
+      "bmi",
+      "<=",
+      50
+     ],
+     "say": "You can't take part if your BMI is over 50."
+    }
+   ]
+  },
+  "NCT02057783": {
+   "groups": [
+    "sleep",
+    "cv_risk"
+   ],
+   "short": "Exercise program for hard-to-control blood pressure with sleep apnea",
+   "summary": "Tests whether adding a physical activity program to CPAP treatment improves 24-hour blood pressure in people with obstructive sleep apnea whose blood pressure stays high despite 3 or more medicines.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Obstructive sleep apnea (15 or more breathing pauses an hour on a sleep study)",
+     "src": "Patient with an obstructive sleep apnea",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "High blood pressure that stays high despite 3 or more blood pressure medicines",
+     "src": "Patient with resistant hypertension",
+     "test": [
+      "all",
+      [
+       [
+        "b08_htn",
+        "map",
+        {
+         "treated": true,
+         "untreated": false,
+         "no": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need high blood pressure treated with medicine."
+    },
+    {
+     "kind": "need",
+     "text": "Not in hospital (an outpatient)",
+     "src": "Ambulatory patient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Sudden liver failure, biliary cirrhosis or blocked bile flow (cholestasis)",
+     "src": "Acute hepatic failure, biliary cirrhosis, cholestasis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Very high blood pressure (180/110 or more)",
+     "src": "Acute hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason you can't use CPAP",
+     "src": "Contraindication to CPAP treatment",
+     "test": null
+    }
+   ]
+  },
+  "NCT05719415": {
+   "groups": [
+    "lung_other",
+    "vascular"
+   ],
+   "short": "Measuring lung blood vessel recovery after balloon angioplasty for CTEPH",
+   "summary": "Measures how much of the lungs' small blood vessel surface works before and after a balloon angioplasty session in people with pulmonary hypertension caused by old lung clots (CTEPH). No new treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Able to have balloon pulmonary angioplasty for CTEPH (high lung blood pressure from old clots)",
+     "src": "All patients eligible for balloon pulmonary angioplasty",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking an ACE inhibitor (like ramipril) or an ARB (like losartan)",
+     "src": "Treatment with angiotensin-converting enzyme inhibitors",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A small hole between the upper heart chambers (patent foramen ovale)",
+     "src": "Presence of patent foramen ovale",
+     "test": null
+    }
+   ]
+  }
+ }
+}

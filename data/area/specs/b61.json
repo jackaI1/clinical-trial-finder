@@ -1,0 +1,4567 @@
+{
+ "batch": "b61",
+ "facts": {
+  "b61_shoulder_surgery": {
+   "ask": "Have you had surgery on the shoulder this study is about?",
+   "type": "choice",
+   "label": "Surgery on that shoulder",
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Count any operation on that shoulder, including keyhole (arthroscopic) surgery. Injections, and having a dislocated shoulder put back in place, don't count.",
+   "phrases": {
+    "topic": "whether you've had surgery on that shoulder",
+    "yes": "you've had surgery on that shoulder",
+    "no": "you haven't had surgery on that shoulder"
+   }
+  },
+  "b61_spine_surgery": {
+   "ask": "Have you ever had surgery on your spine? If so, where?",
+   "type": "choice",
+   "label": "Spine surgery",
+   "options": [
+    {
+     "label": "No, never",
+     "value": "no"
+    },
+    {
+     "label": "Yes, lower back: only a discectomy or microdiscectomy",
+     "value": "lumbar_disc"
+    },
+    {
+     "label": "Yes, lower back: another kind, like a fusion or laminectomy",
+     "value": "lumbar_other"
+    },
+    {
+     "label": "Yes, but only on my neck or upper back",
+     "value": "upper"
+    }
+   ],
+   "help": "Your lower back is the lumbar spine. If you've had surgery on your lower back and somewhere else on your spine, answer for your lower back. Injections and nerve blocks don't count.",
+   "phrases": {
+    "topic": "whether you've had spine surgery",
+    "no": "you've never had spine surgery",
+    "lumbar_disc": "you've had a discectomy in your lower back",
+    "lumbar_other": "you've had lower-back surgery like a fusion or laminectomy",
+    "upper": "you've had surgery on your neck or upper back"
+   }
+  },
+  "b61_claim": {
+   "ask": "Are you part of an open lawsuit, insurance claim or workers' compensation claim about an injury or health problem?",
+   "type": "choice",
+   "label": "Legal or compensation claim",
+   "options": [
+    {
+     "label": "Yes, about the problem this study is for",
+     "value": "this"
+    },
+    {
+     "label": "Yes, about something else",
+     "value": "other"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "Workers' compensation includes WSIB, WorkSafeBC and CNESST. Count a claim that is still open, not one that is settled.",
+   "phrases": {
+    "topic": "whether you have an open legal, insurance or workers' compensation claim",
+    "this": "you have an open legal, insurance or workers' compensation claim about this problem",
+    "other": "you have an open legal, insurance or workers' compensation claim about something else",
+    "no": "you have no open legal, insurance or workers' compensation claim"
+   }
+  },
+  "b61_walk": {
+   "ask": "Can you walk on your own, with or without a cane or walker? If you just broke a bone, answer for how you walked before the injury.",
+   "type": "choice",
+   "label": "Walking",
+   "options": [
+    {
+     "label": "Yes, without another person's help",
+     "value": "alone"
+    },
+    {
+     "label": "Only with another person helping me",
+     "value": "helper"
+    },
+    {
+     "label": "No, I can't walk",
+     "value": "no"
+    }
+   ],
+   "help": "Using a cane, crutches or a walker still counts as walking on your own.",
+   "phrases": {
+    "topic": "how well you can walk",
+    "alone": "you can walk without another person's help",
+    "helper": "you can walk only with another person's help",
+    "no": "you can't walk"
+   }
+  },
+  "b61_ataxia": {
+   "ask": "Has genetic testing shown that you have ARSACS or SPG7?",
+   "type": "choice",
+   "label": "ARSACS or SPG7",
+   "options": [
+    {
+     "label": "Yes, ARSACS (spastic ataxia of Charlevoix-Saguenay)",
+     "value": "arsacs"
+    },
+    {
+     "label": "Yes, SPG7 (spastic paraplegia type 7)",
+     "value": "spg7"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "help": "These are inherited conditions that cause stiff legs and poor balance. Your neurologist or genetic counsellor can tell you.",
+   "phrases": {
+    "topic": "whether genetic testing shows you have ARSACS or SPG7",
+    "arsacs": "genetic testing shows you have ARSACS",
+    "spg7": "genetic testing shows you have SPG7",
+    "no": "genetic testing hasn't shown ARSACS or SPG7"
+   }
+  }
+ },
+ "trials": {
+  "NCT06848374": {
+   "groups": [
+    "osteoarthritis"
+   ],
+   "short": "Two steroid doses with a stretching injection for frozen shoulder",
+   "summary": "Compares two doses of a steroid (methylprednisolone 40 mg or 80 mg), each given with an ultrasound-guided injection that stretches the shoulder joint (hydrodilatation), for frozen shoulder. There is no placebo.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": ">18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with frozen shoulder (adhesive capsulitis)",
+     "src": "Diagnostic of adhesive capsulitis of the shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any kind of injection in that shoulder in the last 3 months",
+     "src": "Injection received in the affected shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery on that shoulder before",
+     "src": "History of previous surgery in the affected shoulder",
+     "test": [
+      "b61_shoulder_surgery",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had surgery on that shoulder."
+    },
+    {
+     "kind": "cant",
+     "text": "More than mild arthritis in the shoulder joint on X-ray",
+     "src": "Glenohumeral osteoarthritis more than mild",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a blood thinner (low-dose aspirin 80 mg is OK) or having a bleeding disorder",
+     "src": "Blood thinner (other than Aspirin 80 mg) or bleeding disorder",
+     "test": [
+      "all",
+      [
+       [
+        "b25_anticoag",
+        "is",
+        "no"
+       ],
+       [
+        "b25_antiplatelet",
+        "map",
+        {
+         "p2y12": false,
+         "no": true
+        }
+       ],
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you take a blood thinner other than low-dose aspirin, or have a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now that needs antibiotics",
+     "src": "Active infection (requiring antibiotic)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to steroids or lidocaine",
+     "src": "Allergy to steroid or lidocaine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems with memory or thinking",
+     "src": "Cognitive impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being part of an active lawsuit",
+     "src": "Active litigation",
+     "test": [
+      "b61_claim",
+      "map",
+      {
+       "this": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're in an open lawsuit about your shoulder."
+    },
+    {
+     "kind": "cant",
+     "text": "An inflammatory connective tissue disease, like lupus or scleroderma",
+     "src": "Inflammatory connective tissue disorder",
+     "test": null
+    }
+   ]
+  },
+  "NCT07481773": {
+   "groups": [
+    "critical_care",
+    "serious_infection"
+   ],
+   "short": "Blood biomarker test to guide antibiotics in intensive care",
+   "summary": "Tests whether a blood test that helps tell bacterial from viral infection (a biomarker signature) can guide doctors on antibiotics for adults in intensive care. Others get usual care without the test result.",
+   "kind": "Tests a new test or scan",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Admitted to the intensive care unit (ICU)",
+     "src": "Admitted to the Intensive Care Unit (ICU)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Started antibiotics for a suspected or confirmed infection in the last 72 hours",
+     "src": "Started on antibiotics for any suspected or confirmed infection",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The treating doctors are willing to use the test result",
+     "src": "Treating doctor(s) willing to consider BV test result",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A badly weakened immune system (like an inborn immune problem, HIV with very low CD4, very low white cells from chemo, or high-dose steroids)",
+     "src": "Severe immunocompromise/immunosuppression",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced cancer that has spread, whatever the treatment",
+     "src": "Advanced metastatic cancer irrespective of treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Care aimed at comfort only, with death expected within 4 weeks",
+     "src": "Palliative intent, death imminent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Antibiotics planned to stop within 24 hours (like preventive antibiotics)",
+     "src": "Antibiotic to be discontinued within 24h",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection diagnosed and treated with antibiotics in the 2 weeks before",
+     "src": "Active infection diagnosed and treated with antibiotics within preceding 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in this study during the same hospital stay",
+     "src": "Previously included during the same hospitalization",
+     "test": null
+    }
+   ]
+  },
+  "NCT06579040": {
+   "groups": [
+    "repro_other",
+    "chronic_pain"
+   ],
+   "short": "Hyperbaric oxygen for endometriosis pain",
+   "summary": "Tests whether sessions of breathing pure oxygen in a pressurized chamber (hyperbaric oxygen) ease pelvic pain from endometriosis in people waiting for surgery. The other group keeps usual care without chamber sessions.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age ≥ 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Pelvic pain from endometriosis for more than 6 months, at least 4 out of 10, that treatment hasn't relieved",
+     "src": "Patients having refractory pelvic pain (NRS≥4)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You may or may not be on usual treatments (medicines or other care)",
+     "src": "May or may not be on traditional multi-modal treatment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "On a waitlist for endometriosis surgery",
+     "src": "On waitlist for surgical treatment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Chronic pain from another condition, like IBS, migraine, fibromyalgia, chronic low back pain or a muscle or joint injury",
+     "src": "Patients with chronic pain resulting from disease processes unrelated",
+     "test": [
+      "all",
+      [
+       [
+        "b20_ibs",
+        "is",
+        "no"
+       ],
+       [
+        "b62_migraine",
+        "map",
+        {
+         "chronic": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have chronic pain from another condition, like irritable bowel syndrome or chronic migraine."
+    },
+    {
+     "kind": "cant",
+     "text": "A health reason you can't safely have hyperbaric oxygen as an outpatient (like a collapsed lung, unstable heart disease, or being in hospital)",
+     "src": "Contraindications/medically unfit to receive hyperbaric treatments",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unlikely to come to follow-up visits (like no fixed address, or planning to move away)",
+     "src": "Unlikely to comply with follow-up assessments",
+     "test": null
+    }
+   ]
+  },
+  "NCT04076735": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Knee replacement or plate fixation for a thighbone break above the knee",
+   "summary": "Compares two surgeries for a recent break at the lower end of the thighbone, into the knee joint, in people 65 and older: replacing that end of the bone and the knee with an implant, or fixing the break with plates and screws.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Men and women can join",
+     "src": "Male and female patients",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 65 or older",
+     "src": "65 years and older",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be 65 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A break at the lower end of the thighbone (distal femur), with no other major injury",
+     "src": "Isolated fracture of the distal femur",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The break can be treated either way",
+     "src": "Fracture is amendable to both treatments",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The break happened in the last 2 weeks",
+     "src": "Fracture is acute (within 2 weeks",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Could walk before the injury, with or without a cane or walker",
+     "src": "Patient was ambulatory (with or without walking aids) prior to the injury",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you could walk before the injury, with or without a cane or walker."
+    },
+    {
+     "kind": "need",
+     "text": "Living independently, or no more than moderately frail (Clinical Frailty Scale 3 to 6)",
+     "src": "Independent or moderately frail with score of 3 to 6",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and understand English, French or Spanish",
+     "src": "Patient is able to read and understand English, French, or Spanish",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to read and understand English, French or Spanish."
+    },
+    {
+     "kind": "need",
+     "text": "You or your substitute decision maker can give written consent",
+     "src": "Patient or substitute decision maker is able to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection now or in the past around the break (skin or bone)",
+     "src": "Active or previous infection around the fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An open fracture (the bone broke through the skin)",
+     "src": "Open fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both thighbones broken",
+     "src": "Bilateral femur fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major blood vessel or nerve injury, or compartment syndrome",
+     "src": "Major vascular injuries requiring intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break caused by a disease that weakens bone, like cancer (osteoporosis is OK)",
+     "src": "Pathological fracture excluding osteoporosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery to fix the lower thighbone or upper shinbone, or a knee replacement on that side",
+     "src": "Previous surgical fixation or total knee replacement of the distal femur",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery to fix the hip, or a hip replacement",
+     "src": "Previous surgical fixation or hemi/total replacement of the hip",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past or current tear or repair of the kneecap or its tendons",
+     "src": "Current or previous extensor mechanism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Several serious injuries, or another major leg injury",
+     "src": "Polytrauma (Injury Severity Score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with dementia",
+     "src": "Previous medical diagnosis of dementia",
+     "test": [
+      "b09_dementia",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been diagnosed with dementia."
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have surgery",
+     "src": "Medical or surgical contra-indication to surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT05805774": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Knee implant or plate fixation for a break around a knee replacement",
+   "summary": "Compares two surgeries for a recent break of the thighbone just above a knee replacement, in people 65 and older: replacing the lower thighbone and knee with a new implant, or fixing the break with plates, screws and wires.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 or older",
+     "src": "65 years and older",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be 65 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A break of the lower thighbone around a knee replacement that is still stable (Lewis and Rorabeck type 1 or 2), with no other major injury",
+     "src": "Isolated periprosthetic fracture of the distal femur",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The break happened in the last week",
+     "src": "Fracture is acute (within 1 week",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Could walk at home and in the community before the injury, with or without a cane or walker",
+     "src": "Patient was ambulatory (with or without walking aids) in the community",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you could walk before the injury, with or without a cane or walker."
+    },
+    {
+     "kind": "need",
+     "text": "Living independently, or no more than moderately frail (Clinical Frailty Scale 3 to 6)",
+     "src": "Independent or moderately frail with score of 3 to 6",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read the consent form, or an interpreter is available",
+     "src": "Patient is able to read and understand the consent form document",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You or your substitute decision maker can give written consent",
+     "src": "Patient or substitute decision maker is able to provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection around the break now (skin or bone)",
+     "src": "Active infection around the fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An open fracture (the bone broke through the skin)",
+     "src": "Open fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Both thighbones broken",
+     "src": "Bilateral femur fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A major nerve or blood vessel injury, or compartment syndrome",
+     "src": "Major neuro-vascular injury requiring intervention",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break caused by a disease that weakens bone, like cancer (osteoporosis is OK)",
+     "src": "Pathological fracture excluding osteoporosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A knee replacement on that side made with revision parts (more constrained or stemmed)",
+     "src": "Ipsilateral total knee arthroplasty using revision components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The knee replacement is loose or failing",
+     "src": "around a loose or failing primary total knee arthroplasty",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A partial knee or kneecap-joint replacement on that side",
+     "src": "Ipsilateral primary partial knee or patellofemoral arthroplasty",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery to fix the lower thighbone, upper shinbone or kneecap",
+     "src": "Previous ORIF of the distal femur or proximal tibia or patella",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past or current tear or repair of the kneecap or its tendons",
+     "src": "Current or previous extensor mechanism",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Several serious injuries, or another major leg injury that would make walking after surgery hard",
+     "src": "Poly-trauma status (Injury Severity Score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason you can't have surgery",
+     "src": "Medical contraindication to surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT06944964": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "One or two implants to fix a thighbone break above the knee",
+   "summary": "Compares fixing a break at the lower end of the thighbone with one implant (a plate or a rod) or two implants (a plate and a rod), in older adults or adults with weaker bones. It is a small study to see if a larger one is possible.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A break at the lower end of the thighbone, or around a stable knee replacement, with no other major injury",
+     "src": "Isolated DFF (native AO/OTA-type A2",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 60 or older, or age 18 to 60 with osteoporosis, obesity (BMI over 30), a shattered bone end or diabetes",
+     "src": "Age 18-60 years with one or more of",
+     "test": [
+      "any",
+      [
+       [
+        "age",
+        ">=",
+        60
+       ],
+       [
+        "b60_osteoporosis",
+        "map",
+        {
+         "meds": true,
+         "yes": true
+        }
+       ],
+       [
+        "bmi",
+        ">",
+        30
+       ],
+       [
+        "diabetes",
+        "map",
+        {
+         "type1": true,
+         "type2": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to be 60 or older, or have osteoporosis, obesity (BMI over 30), diabetes or a badly shattered bone."
+    },
+    {
+     "kind": "need",
+     "text": "The break can be fixed with either a plate or a rod",
+     "src": "Fracture amenable to plating and nailing",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to read and speak English, or a translator is available",
+     "src": "Ability to read and speak English or availability of a translator",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to read and speak English, or have a translator."
+    },
+    {
+     "kind": "need",
+     "text": "The break happened in the last 14 days",
+     "src": "Acute fractures (within 14-days of injury)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The surgeon has no preference between one or two implants",
+     "src": "No surgeon preference regarding SIF vs. DIF",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You give informed consent",
+     "src": "Provision of informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The surgeon thinks a joint replacement is the better choice",
+     "src": "Candidate for primary or revision arthroplasty",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break around a loose knee implant",
+     "src": "Periprosthetic fracture with loose implant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A severe open fracture (Gustilo grade III)",
+     "src": "Gustillo grade III open fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hip implant on the same side",
+     "src": "Ipsilateral hip implant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Likely trouble coming to follow-up (like no fixed address), as the team judges",
+     "src": "Likely problems, in the judgment of the investigators",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not able to walk before the injury",
+     "src": "Non-ambulatory patients",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": true,
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you couldn't walk before the injury."
+    },
+    {
+     "kind": "cant",
+     "text": "Several serious injuries (Injury Severity Score 16 or more)",
+     "src": "Multi-trauma patient (Injury Severity Score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone too weak or missing to fix, as the surgeon judges",
+     "src": "Lack of bone substance or poor bone-quality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other leg injury at the same time",
+     "src": "Any concomitant lower-extremity injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A language barrier that prevents consent",
+     "src": "Inability to obtain informed consent due to language barrier",
+     "test": null
+    }
+   ]
+  },
+  "NCT04195256": {
+   "groups": [
+    "child_health",
+    "fracture_ortho"
+   ],
+   "short": "Nose-spray sedation instead of an IV to set children's broken bones",
+   "summary": "Compares three mixes of two sedation medicines given as a nose spray (dexmedetomidine and ketamine) with usual IV ketamine, for children 2 to 17 in the emergency department who need a broken bone or dislocation put back in place.",
+   "kind": "Compares a new medicine with one already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "Provision of signed and dated informed consent form",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow all study steps for the whole study",
+     "src": "Stated willingness to comply with all study procedures",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The treating doctor decides sedation is needed",
+     "src": "Deemed by treating physician to require procedural sedation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 2 to 17, seen at a study children's emergency department",
+     "src": "Children presenting to the paediatric EDs of participating sites age 2-17 years",
+     "test": [
+      "age",
+      "between",
+      [
+       2,
+       17
+      ]
+     ],
+     "say": "You need to be between 2 and 17 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Weighs 100 kg or less",
+     "src": "Weighing up to and including 100 kg",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One of these injuries: a closed forearm break, a broken hand or finger bone, a dislocated shoulder or elbow, or a type II elbow break (supracondylar)",
+     "src": "One of the following injuries",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Would need only one dose of IV sedation if not in the study",
+     "src": "Expected to not require more than one dose of IV sedative",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Both nostrils fully open",
+     "src": "Both nares are fully patent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The doctor plans to sedate",
+     "src": "Physician plans to sedate patient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past allergic or bad reaction to ketamine or dexmedetomidine",
+     "src": "Previous hypersensitivity reaction to ketamine or dexmedetomidine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A possible burst eyeball",
+     "src": "Suspected globe rupture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A head injury with bleeding in the brain",
+     "src": "Concomitant traumatic brain injury with intracranial hemorrhage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "High blood pressure that isn't controlled",
+     "src": "Uncontrolled hypertension",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A bent nose bone or deviated septum",
+     "src": "Nasal bone deformity or septal deviation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Limited English or French, with no interpreter",
+     "src": "Poor English or French fluency",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't speak English or French well, unless an interpreter is available."
+    },
+    {
+     "kind": "cant",
+     "text": "A serious health condition (ASA class 3 or higher)",
+     "src": "American Society of Anesthesiologists (ASA) class 3 or greater",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed with schizophrenia, or psychosis now",
+     "src": "Previous diagnosis of schizophrenia or active psychosis",
+     "test": [
+      "b11_psychosis",
+      "map",
+      {
+       "scz": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you've been diagnosed with schizophrenia."
+    },
+    {
+     "kind": "cant",
+     "text": "Thinking problems that prevent consent or reporting pain",
+     "src": "Neuro-cognitive impairment that precludes informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than one break or dislocation that needs setting",
+     "src": "More than one fracture or dislocation requiring reduction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable blood pressure or circulation",
+     "src": "Hemodynamic compromise as per the treating physician",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Not fully alert (Glasgow coma score under 15)",
+     "src": "Glasgow coma score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Ketamine sedation or a numbing injection into the break (hematoma block) in the last 24 hours",
+     "src": "Previous sedation with ketamine or hematoma block within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A shattered break, or a break with a dislocation",
+     "src": "Fracture is comminuted or associated with a dislocation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hematoma block in the last 24 hours",
+     "src": "Participant has undergone a hematoma block within 24 hours",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Obstructive sleep apnea",
+     "src": "Obstructive sleep apnea",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in this study before",
+     "src": "Previous enrollment in the trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Might be pregnant",
+     "src": "Suspected pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or might be."
+    },
+    {
+     "kind": "cant",
+     "text": "A heart condition from birth, or a known heart rhythm problem",
+     "src": "Congenital heart disease or known cardiac dysrhythmia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known or suspected liver problems",
+     "src": "Known or suspected hepatic impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Known kidney problems",
+     "src": "Known renal insufficiency",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An untreated lack of the hormone aldosterone (mineralocorticoid deficiency)",
+     "src": "Uncorrected mineralocorticoid deficiency",
+     "test": null
+    }
+   ]
+  },
+  "NCT06372067": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Screw or pin fixation for broken finger bones",
+   "summary": "Compares two ways to fix a broken finger bone (not into the joint) in surgery: a small screw inside the bone, or thin pins (K-wires) put in through the skin.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "adult patients ≥18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Booked for surgery at the study hospital on a closed break of the first or middle bone of a finger, not into the joint",
+     "src": "scheduled for operative management of extraarticular proximal or middle closed phalanx fracture",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The bone can be lined up without opening the skin",
+     "src": "feasible to perform closed reduction",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give consent and fill in questionnaires in English",
+     "src": "able to provide informed consent and complete health-related quality of life",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be able to fill in questionnaires in English."
+    },
+    {
+     "kind": "cant",
+     "text": "Other breaks that can't be treated with a screw or pins",
+     "src": "other fractures that cannot be managed with IM screws or K-wires",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other breaks that go into a joint",
+     "src": "other intraarticular fractures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other serious hand injuries at the same time",
+     "src": "significant concomitant hand trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't come to 3 months of follow-up at the study hospital",
+     "src": "cannot commit to 3 months of follow up",
+     "test": null
+    }
+   ]
+  },
+  "NCT05402072": {
+   "groups": [
+    "fracture_ortho",
+    "osteoarthritis"
+   ],
+   "short": "Collagen patch or microfracture for hip cartilage damage",
+   "summary": "Compares two ways to repair a patch of damaged cartilage in the hip socket during keyhole hip surgery: microfracture (tiny holes in the bone) alone, or microfracture covered with a collagen membrane (AMIC). It is a small early study.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 to 55",
+     "src": "All patients aged 18-55 years",
+     "test": [
+      "age",
+      "between",
+      [
+       18,
+       55
+      ]
+     ],
+     "say": "You need to be between 18 and 55."
+    },
+    {
+     "kind": "need",
+     "text": "Hip pain for 6 months or more that non-surgical treatment hasn't relieved",
+     "src": "Hip pain lasting 6 months or more",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A full-thickness patch of cartilage damage in the hip socket, seen on MRI and confirmed during surgery",
+     "src": "Focal articular cartilage defects of the acetabulum on MRI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The damaged patch is between 3 and 25 square centimetres",
+     "src": "Focal acetabular articular cartilage lesions measuring between",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Agrees to follow the study's rehab plan after surgery",
+     "src": "Patient agrees to participate in the study-specific postoperative rehabilitation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks, reads and understands the language used at the study site",
+     "src": "Patient can speak, read, and understand the language of the site",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "You give informed consent",
+     "src": "Patient has provided informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cartilage damage on the ball of the hip (femoral head)",
+     "src": "Cartilage defects of the femoral head",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery on that hip",
+     "src": "Previous surgery on the study hip",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cartilage damage from a single injury or accident",
+     "src": "Traumatic chondral injury of the hip",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced hip arthritis, or any inflammatory joint disease",
+     "src": "Presence of advanced osteoarthritis (Tonnis grade 3)",
+     "test": [
+      "b36_arthritis_type",
+      "map",
+      {
+       "ra": false,
+       "psa": false,
+       "axspa": false,
+       "jia": false,
+       "other": false
+      }
+     ],
+     "say": "You can't take part if you have an inflammatory arthritis."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to pork (porcine) collagen",
+     "src": "Known hypersensitivity or allergy to porcine collagen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection where the surgery would be",
+     "src": "Acute or chronic infection at the surgical site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Hip dysplasia (a shallow hip socket)",
+     "src": "Evidence of hip dysplasia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hip socket that covers too much of the ball (like coxa profunda or protrusio)",
+     "src": "Evidence of acetabular over coverage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that weaken the immune system or stop cells from growing",
+     "src": "Immunosuppressive or anti-proliferative medication use",
+     "test": [
+      "steroids",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you take steroid pills or other medicines that weaken the immune system."
+    },
+    {
+     "kind": "cant",
+     "text": "A chronic pain condition",
+     "src": "Chronic pain syndromes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other serious health problems that mean you need help with daily activities",
+     "src": "Significant medical co-morbidities",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hip disease as a child (like Perthes disease or a slipped hip)",
+     "src": "History of paediatric hip disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes that isn't under control",
+     "src": "Uncontrolled diabetes",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if your diabetes isn't under control."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have an MRI (like a fear of tight spaces)",
+     "src": "Contraindications to MRI imaging",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Involved in a legal or workplace claim",
+     "src": "Patient is involved in ongoing legal or workplace claims",
+     "test": [
+      "b61_claim",
+      "map",
+      {
+       "this": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an open legal or workplace claim about your hip."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in prison",
+     "src": "Patient is incarcerated",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant or breastfeeding",
+     "src": "Patient is pregnant or breastfeeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "Likely trouble keeping up with follow-up visits, as the team judges",
+     "src": "Patient who will likely have problems",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other reason the team feels you shouldn't take part",
+     "src": "Any other reason(s) the investigator feels is relevant",
+     "test": null
+    }
+   ]
+  },
+  "NCT03824106": {
+   "groups": [
+    "rehab"
+   ],
+   "short": "Group exercise, protein and a medicine review to prevent frailty",
+   "summary": "Tests group exercise at the YMCA, protein and vitamin D supplements, and a review of nutrition and medicines, for adults 65 and older at risk of frailty. Results are compared with a control group.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 or older and living in the community (not in a care home)",
+     "src": "Community-dwelling ≥65 years of age",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be 65 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Can walk 25 metres on your own, with or without a cane or walker",
+     "src": "Able to independently ambulate 25m",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk 25 metres without another person's help (a cane or walker is fine)."
+    },
+    {
+     "kind": "need",
+     "text": "At high risk of losing mobility or the ability to do daily tasks",
+     "src": "At high risk for mobility disability",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A doctor says it's OK for you to take part",
+     "src": "Received medical clearance",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can get to the YMCA up to 2 times a week",
+     "src": "Can arrange transportation to the YMCA",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Proof of full COVID-19 vaccination, and ID",
+     "src": "Proof of being fully vaccinated against COVID-19",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't speak or understand English",
+     "src": "Unable to speak or understand English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't speak and understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a group exercise program",
+     "src": "Currently attending a group exercise program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a medicine-review study or program",
+     "src": "Currently in a drug optimization study/program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking protein supplements every day",
+     "src": "Currently taking protein supplements daily",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Memory or thinking problems that make it hard to follow two-step instructions",
+     "src": "Significant cognitive impairment where",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Receiving palliative or end-of-life care",
+     "src": "Receiving palliative/end of life care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina or heart failure",
+     "src": "Unstable angina or heart failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't come to more than 20% of the program",
+     "src": "Unable to attend for more than 20%",
+     "test": null
+    }
+   ]
+  },
+  "NCT05977556": {
+   "groups": [
+    "rehab",
+    "surgery_anesthesia"
+   ],
+   "short": "Exercise program before and after planned surgery for frail adults",
+   "summary": "Tests an exercise program and a 'sit less, move more' plan before and after planned surgery, for adults 50 and older who are somewhat frail. Others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 50 or older",
+     "src": "50 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      50
+     ],
+     "say": "You need to be 50 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Somewhat frail (Clinical Frailty Scale 4 to 6)",
+     "src": "score of 4-6 (vulnerable, mildly or moderately frail)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Booked for a planned (elective) surgery",
+     "src": "scheduled for elective surgery",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can walk indoors or outdoors, with or without a walking aid",
+     "src": "ambulatory (indoor and/or outdoor) with or without gait aids",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk, with or without a walking aid."
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable health condition that limits exercise, like ME/CFS (chronic fatigue syndrome)",
+     "src": "Unstable medical conditions that limit exercise tolerance",
+     "test": null
+    }
+   ]
+  },
+  "NCT06870149": {
+   "groups": [
+    "rehab"
+   ],
+   "short": "Dance-based exercise program for frail older adults",
+   "summary": "Tests a group dance and exercise program (Cognitive Groove by GERAS DANCE) at the YMCA for adults 65 and older living with frailty. Others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 65 or older and living in the community (not in a care home)",
+     "src": "Community-dwelling aged ≥65 years",
+     "test": [
+      "age",
+      ">=",
+      65
+     ],
+     "say": "You need to be 65 or older."
+    },
+    {
+     "kind": "need",
+     "text": "At high risk of losing mobility (FRAIL Scale score 2 or more)",
+     "src": "At high risk for mobility disability/functional limitations as assessed",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can walk 25 metres on your own, with or without a walking aid",
+     "src": "Able to ambulate independently (25 m)",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You need to be able to walk 25 metres without another person's help (a cane or walker is fine)."
+    },
+    {
+     "kind": "need",
+     "text": "Can follow two-step instructions",
+     "src": "Able to follow two-step instructions",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A doctor says it's safe for you to exercise",
+     "src": "Medical clearance from referring clinician",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Can get to the YMCA up to 2 times a week",
+     "src": "Can arrange transportation to the YMCA up to 2 times per week",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't speak or understand English",
+     "src": "Unable to speak or understand English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't speak and understand English."
+    },
+    {
+     "kind": "cant",
+     "text": "Already doing a regular structured exercise program, or active physiotherapy",
+     "src": "Current regular participation in a structured exercise program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe heart or lung disease",
+     "src": "Severe cardiac or pulmonary disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unstable angina or heart failure",
+     "src": "Unstable angina or heart failure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe osteoarthritis (like waiting for a joint replacement)",
+     "src": "Severe osteoarthritis (e.g., awaiting joint replacement)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Parkinson's disease or another nerve disease that gets worse over time",
+     "src": "Parkinson's disease or other progressive neurological disorder",
+     "test": [
+      "b09_parkinsons",
+      "map",
+      {
+       "pd": false
+      }
+     ],
+     "say": "You can't take part if you have Parkinson's disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Receiving palliative care",
+     "src": "Receiving palliative care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Travel or other plans that would make you miss more than 2 weeks",
+     "src": "Travel/commitments requiring missing more than two weeks",
+     "test": null
+    }
+   ]
+  },
+  "NCT03481010": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Hip socket surgery (PAO) with or without hip arthroscopy",
+   "summary": "Compares a periacetabular osteotomy (surgery that turns the hip socket to cover the ball better) done alone, or together with keyhole surgery inside the hip joint (arthroscopy), for people with hip dysplasia.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Done growing, and having a Bernese periacetabular osteotomy (PAO) for hip dysplasia or an unstable hip that causes symptoms",
+     "src": "Skeletally mature patient undergoing Bernese periacetabular osteotomy",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A hip MRI before surgery (3T MRI or MR arthrogram)",
+     "src": "Pre-Operative MRI at 3T",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 16 to 50",
+     "src": "Age, 16-50 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       16,
+       50
+      ]
+     ],
+     "say": "You need to be between 16 and 50."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Patient capable of giving informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any past surgery on that hip, or on the pelvis on that side",
+     "src": "Prior hip/pelvis surgery of any kind on the surgical side",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hip replacement on either side",
+     "src": "Prior hip arthroplasty surgery on either side",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arthritis in the hip on X-ray (Tönnis grade 2)",
+     "src": "Radiographic evidence of arthritis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A connective tissue disorder (like Ehlers-Danlos syndrome)",
+     "src": "Known connective tissue disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A neuromuscular disorder (like cerebral palsy or spina bifida)",
+     "src": "Known neuromuscular disorder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A skeletal dysplasia (like achondroplasia)",
+     "src": "Known skeletal dysplasia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thinking problems that would stop you filling in the questionnaires",
+     "src": "Cognitive impairment that prevents accurate completion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't or won't come to all follow-up visits",
+     "src": "Patient unable/unwilling to complete all required follow-up visits",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Also having a thighbone osteotomy or surgical hip dislocation at the same time",
+     "src": "Concurrent proximal femoral osteotomy",
+     "test": null
+    }
+   ]
+  },
+  "NCT05972005": {
+   "groups": [
+    "fracture_ortho",
+    "rehab"
+   ],
+   "short": "Home rehab program after a hip fracture in older adults",
+   "summary": "Compares a 14-week home exercise and rehab program tailored to each person (Stronger at Home) with usual care, for adults 55 and older going home after a broken hip.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A hip fracture, at age 55 or older",
+     "src": "Hip fracture patients who are 55 years or older",
+     "test": [
+      "age",
+      ">=",
+      55
+     ],
+     "say": "You need to be 55 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Living in the community (not in a care home)",
+     "src": "Currently living in the community",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Going home, or to a retirement home, from hospital",
+     "src": "Either being discharged to their home or a retirement home",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The break came from a fall from standing height or lower",
+     "src": "Fall from a standing height or less",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Living within 45 km of the study site",
+     "src": "Live within 45km radius of recruitment site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Came from, or going to, long-term care",
+     "src": "Came from long term care or discharged to long term care",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break that isn't a hip fracture (like a pelvic fracture)",
+     "src": "Not a hip fracture (e.g., pelvic fracture)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't give consent, and no one can consent for you",
+     "src": "Unable to give consent and no proxy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A break caused by a disease, like cancer or Paget's disease",
+     "src": "Fracture due to pathological disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Doesn't speak English, and no translator",
+     "src": "Does not speak English and no translator",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't speak English, unless a translator is available."
+    },
+    {
+     "kind": "cant",
+     "text": "The fall and break happened while in hospital",
+     "src": "Fracture sustained at hospital",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A terminal illness, or a reason you shouldn't exercise",
+     "src": "Terminal illness or exercise contraindications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Going home with other services that don't fit the study",
+     "src": "Discharged with other services not eligible",
+     "test": null
+    }
+   ]
+  },
+  "NCT05425355": {
+   "groups": [
+    "fracture_ortho",
+    "surgery_anesthesia"
+   ],
+   "short": "IV or oral acetaminophen after hip fracture surgery",
+   "summary": "Compares acetaminophen (Tylenol) given by IV with acetaminophen pills after hip fracture surgery in adults 60 and older, to see if a larger study on confusion after surgery (delirium) is possible. Each person also gets a dummy (placebo) of the other form.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 60 or older",
+     "src": "60 years of age and older",
+     "test": [
+      "age",
+      ">=",
+      60
+     ],
+     "say": "You need to be 60 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Walked without another person's help before the break, and the hip fracture wasn't caused by cancer",
+     "src": "Patients who were ambulating without human assistance before fracture",
+     "test": [
+      "b61_walk",
+      "map",
+      {
+       "alone": true,
+       "helper": false,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if you walked without another person's help before the break."
+    },
+    {
+     "kind": "need",
+     "text": "Having hip fracture surgery as a hospital inpatient",
+     "src": "Patients undergoing surgical treatment as an inpatient",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hip fracture caused by cancer",
+     "src": "Patients with neoplastic hip fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe memory or thinking problems (MoCA score under 10)",
+     "src": "Severe cognitive impairment (Montreal Cognitive Assessment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Confusion (delirium) before surgery",
+     "src": "Pre-existing delirium",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to acetaminophen",
+     "src": "Known hypersensitivity or allergy to acetaminophen",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe or long-term liver or kidney problems",
+     "src": "Severe or chronic liver or kidney dysfunction",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have severe or long-term liver or kidney problems, like cirrhosis or dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Planned to stay on a breathing machine after surgery",
+     "src": "Planned postoperative ventilation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Trouble swallowing",
+     "src": "Swallowing issues and/or dysphagia",
+     "test": [
+      "b89_swallow",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you have trouble swallowing."
+    },
+    {
+     "kind": "cant",
+     "text": "Limited English",
+     "src": "English language limitation",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if your English is limited."
+    },
+    {
+     "kind": "cant",
+     "text": "Weight under 50 kg",
+     "src": "Weight <50kg",
+     "test": null
+    }
+   ]
+  },
+  "NCT06011551": {
+   "groups": [
+    "spine_back",
+    "chronic_pain"
+   ],
+   "short": "Hydrogel injected into worn lower-back discs for back pain",
+   "summary": "Tests the HYDRAFIL system, a gel injected into one or two worn discs in the lower back, for long-lasting low back pain from disc wear. It is compared with a sham (pretend) procedure and with usual non-surgical care.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 22 to 85",
+     "src": "Male or female subjects aged 22 to 85 years",
+     "test": [
+      "age",
+      "between",
+      [
+       22,
+       85
+      ]
+     ],
+     "say": "You need to be between 22 and 85."
+    },
+    {
+     "kind": "need",
+     "text": "Low back pain worse than any leg pain, from worn discs in the lower back (L1 to S1), for at least 6 months",
+     "src": "Subjects presenting with LBP greater than leg pain",
+     "test": [
+      "all",
+      [
+       [
+        "b44_back_pain_months",
+        ">=",
+        6
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You need to have had low back pain for at least 6 months."
+    },
+    {
+     "kind": "need",
+     "text": "One or two painful discs, found by a dye test of the disc (discography)",
+     "src": "Presence of one (1) or two (2) symptomatic disc(s)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The painful discs show moderate to severe wear on MRI (Pfirrmann grade 4 to 8)",
+     "src": "Symptomatic disc(s) exhibiting Grade 4 to 8 degeneration",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Symptoms haven't improved after at least 6 months of non-surgical care",
+     "src": "Failure to have their symptoms resolve or reduce",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able and willing to follow the study plan, visits and forms",
+     "src": "Psychosocially, mentally and physically able",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fluent in English",
+     "src": "English fluency",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be fluent in English."
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent",
+     "src": "Signed informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the body or at the injection site now",
+     "src": "Active systemic or local infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A skin disease or poor skin cover where the injection would go",
+     "src": "Any skin disease or inadequate tissue coverage",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A disc tear that leaks dye into the spinal canal during discography",
+     "src": "Annular tear or defect that shows free contrast",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "More than two painful discs on discography",
+     "src": "Presence of more than two (2) symptomatic discs",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A disc herniation that has pushed out or broken off, at or next to the painful level",
+     "src": "Presence of extruded or sequestered disc herniation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Wide disc tears joined with large disc bulges at the painful level",
+     "src": "Presence of wide annular fissures",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A spinal or disc injection, nerve block or trigger point injection in the 60 days before",
+     "src": "Epidural steroid injection, intradiscal injection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Opioids above 60 mg of morphine (or the same) a day, or more opioids in the last 60 days",
+     "src": "Opioid medication usage",
+     "test": [
+      "b60_opioid",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you take a high or rising dose of opioid pain medicine."
+    },
+    {
+     "kind": "cant",
+     "text": "Modic type 3 changes in the bone next to the painful disc on MRI",
+     "src": "Evidence of Modic type 3 changes",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Nerve pain down the leg from a pinched nerve that is worse than back pain, now or in the past 6 months",
+     "src": "Subjects presenting with nerve pain following a dermatomal distribution",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Leg pain or cramping with walking from spinal stenosis (neurogenic claudication)",
+     "src": "Evidence of neurogenic claudication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past lower-back surgery (an older surgery without implants at a different level may be OK)",
+     "src": "Subjects having had any prior lumbar spine surgery",
+     "test": [
+      "b61_spine_surgery",
+      "map",
+      {
+       "no": true,
+       "upper": true
+      }
+     ],
+     "say": "You can't take part if you've had lower-back surgery, unless it was an older surgery without implants at a different level."
+    },
+    {
+     "kind": "cant",
+     "text": "A past break of a lower-back bone",
+     "src": "History of vertebral fractures in the lumbar spine",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Severe pressure on the nerve bundle at the base of the spine (cauda equina)",
+     "src": "Evidence of severe compression of cauda equina",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable spine, a slipped vertebra above grade 1, severe narrowing of the spinal canal, or scoliosis over 20 degrees at that level",
+     "src": "Evidence of spinal segmental instability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Arachnoiditis (inflammation of the lining around the spinal nerves)",
+     "src": "Subjects with arachnoiditis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being in prison or a ward of the court",
+     "src": "Subjects who are prisoners or wards of courts",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A lawsuit or workers' compensation case",
+     "src": "Subjects involved in active litigation",
+     "test": [
+      "b61_claim",
+      "map",
+      {
+       "this": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an open lawsuit or workers' compensation claim about your back."
+    },
+    {
+     "kind": "cant",
+     "text": "A long-term blood thinner for a bleeding problem that can't be safely stopped, or any blood thinner in the 3 days before the procedure",
+     "src": "Subjects on chronic anticoagulation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Low back pain that doesn't come from the spine, or has an unknown cause",
+     "src": "Subjects with LBP of non-spinal or unknown etiology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Alcohol or drug addiction in the last 5 years, or now",
+     "src": "Subjects who have a history (in the last five (5) years) of substance abuse",
+     "test": [
+      "b11_sud_months",
+      ">=",
+      60
+     ],
+     "say": "You can't take part if you've had an alcohol or drug use disorder in the last 5 years."
+    },
+    {
+     "kind": "cant",
+     "text": "A major mental health condition, like major depression, bipolar disorder or schizophrenia",
+     "src": "Subjects who have major psychiatric disorders",
+     "test": [
+      "all",
+      [
+       [
+        "b11_mdd",
+        "map",
+        {
+         "current": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_bipolar",
+        "map",
+        {
+         "bp1": false,
+         "bp2": false,
+         "no": true
+        }
+       ],
+       [
+        "b11_psychosis",
+        "map",
+        {
+         "scz": false,
+         "no": true
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have major depression now, bipolar disorder or schizophrenia."
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant, or trying to become pregnant during the study",
+     "src": "If female, subjects who are pregnant or are trying to become pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "planning": false,
+       "breastfeeding": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or trying to become pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to understand consent, or to follow the visit schedule",
+     "src": "Failure to understand informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In another clinical study now or planned, or one in the last 3 months that could affect this one",
+     "src": "Subjects who have participated in any other clinical study",
+     "test": [
+      "other_trial",
+      "map",
+      {
+       "yes": false
+      }
+     ],
+     "say": "You can't take part if you're in another research study now."
+    },
+    {
+     "kind": "cant",
+     "text": "BMI over 40",
+     "src": "Body Mass Index (BMI) >40 kg/m2",
+     "test": [
+      "bmi",
+      "<=",
+      40
+     ],
+     "say": "You can't take part if your BMI is over 40."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to any of the device materials",
+     "src": "Known allergy or hypersensitivity to any of the device materials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A hormone or metabolic condition known to affect bone growth",
+     "src": "Endocrine or metabolic disorder known to affect osteogenesis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes treated with insulin",
+     "src": "Insulin-dependent diabetes mellitus",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "insulin",
+        "map",
+        {
+         "now": false,
+         "no": true
+        }
+       ]
+      ]
+     ],
+     "say": "You can't take part if you use insulin for diabetes."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have X-rays, MRI, CT scans or discography",
+     "src": "Inability to undergo X-ray, MRI, CT scans",
+     "test": [
+      "mri_ok",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Any other health condition the team feels makes you unsuitable",
+     "src": "Any comorbid medical condition which, in the best judgement",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer now, or past cancer with signs it's still there",
+     "src": "Subjects with any active malignancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A degenerative or nerve condition that would affect results or raise the risk of problems",
+     "src": "Any degenerative or neurological condition",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Long-term or sudden kidney or liver problems",
+     "src": "Chronic or acute renal and/ or hepatic impairment",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "cirrhosis",
+        "is",
+        "no"
+       ],
+       [
+        "egfr",
+        ">=",
+        30
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have kidney or liver problems, like cirrhosis or dialysis."
+    },
+    {
+     "kind": "cant",
+     "text": "Severe osteoporosis (T-score below -2.5 on a bone density scan)",
+     "src": "Evidence of severe osteoporosis",
+     "test": null
+    }
+   ]
+  },
+  "NCT07145645": {
+   "groups": [
+    "child_health",
+    "fracture_ortho"
+   ],
+   "short": "Diclofenac gel or ibuprofen by mouth for children's ankle or knee sprains",
+   "summary": "Compares an anti-inflammatory gel rubbed on the skin (diclofenac, Voltaren) with ibuprofen by mouth for pain from a new ankle or knee sprain or strain, in children 6 to 18 seen in the emergency department. Each child also gets a dummy (placebo) of the other.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 6 to 18",
+     "src": "Age 6 to 18 years old.",
+     "test": [
+      "age",
+      "between",
+      [
+       6,
+       18
+      ]
+     ],
+     "say": "You need to be between 6 and 18."
+    },
+    {
+     "kind": "need",
+     "text": "The injury happened 4 days ago or less",
+     "src": "Injury less than or equal to 4 days old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An ankle or knee sprain or strain with no broken bone",
+     "src": "Non-fractured MSK soft-tissue injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Pain of 3 or more out of 10 when moving",
+     "src": "Pain score of more than or equal to 3",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to fill in follow-up surveys",
+     "src": "Willing and able to complete follow-up surveys",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in this study before",
+     "src": "Previous enrolment in the trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Something that stops the gel being put on, like eczema, an infection, an open wound or a hard cast",
+     "src": "Barriers to topical treatment application",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition or treatment that makes the study unsuitable, as the doctor judges",
+     "src": "Any other history, condition, therapy, or uncontrolled intercurrent illness",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A reason not to take NSAIDs (anti-inflammatories), like past stomach bleeding or ulcer, IBD, brain bleeding, a bleeding disorder or kidney disease",
+     "src": "Any contraindication to NSAID use",
+     "test": [
+      "all",
+      [
+       [
+        "b18_bleeding",
+        "is",
+        "no"
+       ],
+       [
+        "b13_ibd_type",
+        "map",
+        {
+         "crohns": false,
+         "uc": false,
+         "ibdu": false
+        }
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have a reason not to take anti-inflammatory medicines, like inflammatory bowel disease or a bleeding disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Taking NSAIDs every day for something else (like chronic pain or arthritis)",
+     "src": "Taking NSAIDs daily for other indications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to ibuprofen, diclofenac or other NSAIDs",
+     "src": "Known hypersensitivity to ibuprofen, diclofenac",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or intolerance to anything in the study products (like aloe vera, tree nuts or corn)",
+     "src": "Any known allergy or intolerance to any components",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking medicines that could harm the kidneys or stomach when combined with NSAIDs",
+     "src": "Current use of prohibited medications",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "No parent or guardian present (unless the child is a mature minor)",
+     "src": "Absence of a parent/guardian",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Thinking problems in the child or caregiver that prevent doing the study",
+     "src": "Caregiver and/or child cognitive impairment",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A language barrier that prevents consent or surveys",
+     "src": "Inability to obtain consent, and to complete follow-up surveys due to language barrier",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant 20 weeks or more (known or suspected), or breastfeeding",
+     "src": "Known or suspected late pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're breastfeeding or 20 or more weeks pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "In another pain study, or a study that could interfere with this one",
+     "src": "Current enrollment in another pain-related clinical trial",
+     "test": null
+    }
+   ]
+  },
+  "NCT04194138": {
+   "groups": [
+    "spine_back"
+   ],
+   "short": "Follow-up of surgery for complex spine curvature in adults",
+   "summary": "Follows adults having surgery, or repeat surgery, for a complex spinal deformity (like severe scoliosis or a spine bent forward) to record results and complications. No extra treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult spinal deformity (present from birth, from wear and tear, with no known cause, or from past surgery)",
+     "src": "Diagnosis of adult congenital, degenerative, idiopathic or iatrogenic spinal deformity",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Full-body standing X-rays (EOS)",
+     "src": "Full body EOS radiographic assessment",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A complex case, meeting at least one of the next three",
+     "src": "Complex patients are defined as and meeting any one",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "One way: a large curve or imbalance on X-ray (like a chest curve of 70 degrees or more, or a lower curve of 50 degrees or more)",
+     "src": "Thoracic scoliosis ≥ 70 degrees",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Another way: a large surgery (fusion of more than 12 levels, or a major bone cut like a 3-column osteotomy)",
+     "src": "Posterior spinal fusion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Another way: over age 65 with at least 7 levels fixed with screws and rods",
+     "src": "minimum 7 levels of spinal instrumentation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Age <18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "A spine tumour or infection now",
+     "src": "Active spine tumor or infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Deformity from a recent injury",
+     "src": "Deformity due to acute trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve or muscle disease (like Parkinson's, MS or post-polio syndrome)",
+     "src": "Neuromuscular conditions/diseases",
+     "test": [
+      "b09_parkinsons",
+      "map",
+      {
+       "pd": false
+      }
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another nerve or muscle disease."
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis that is part of a syndrome",
+     "src": "Syndromic scoliosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory arthritis or an autoimmune disease (like rheumatoid arthritis, lupus or ankylosing spondylitis)",
+     "src": "Inflammatory arthritis/auto immune diseases",
+     "test": [
+      "b36_arthritis_type",
+      "map",
+      {
+       "ra": false,
+       "psa": false,
+       "axspa": false,
+       "jia": false
+      }
+     ],
+     "say": "You can't take part if you have an inflammatory arthritis like rheumatoid arthritis or ankylosing spondylitis."
+    },
+    {
+     "kind": "cant",
+     "text": "Being in prison",
+     "src": "Prisoners",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Women who are pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Doesn't speak English",
+     "src": "Non English speaking patients",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you don't speak English."
+    }
+   ]
+  },
+  "NCT06089616": {
+   "groups": [
+    "rare_metabolic"
+   ],
+   "short": "Long-term follow-up of palovarotene for FOP",
+   "summary": "Follows people with fibrodysplasia ossificans progressiva (FOP) whose own doctor has prescribed palovarotene (Sohonos), to record its long-term safety and effects. The study gives no treatment.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Diagnosed with FOP and prescribed palovarotene by your own doctor, separate from this study",
+     "src": "Adult or child with FOP who have been prescribed palovarotene",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Signed consent (and a parent's consent for children)",
+     "src": "Signed informed consent as per local regulations",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In a palovarotene clinical trial now",
+     "src": "Currently participating in a palovarotene clinical trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "In any other treatment trial for FOP now",
+     "src": "Currently participating in any interventional clinical trial for FOP",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A medical reason not to take palovarotene (people who were pregnant after stopping it can still join for safety follow-up)",
+     "src": "Have any contraindication to palovarotene",
+     "test": null
+    }
+   ]
+  },
+  "NCT07945223": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Two plate types for a broken elbow tip (olecranon)",
+   "summary": "Compares two plates for fixing a simple break of the bony tip of the elbow: a short plate that leaves the triceps tendon whole, or a longer plate that needs a small split in the tendon. It looks at triceps strength and elbow movement.",
+   "kind": "Compares two treatments already in use",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "Age 18 years or older",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A recent, simple break of the elbow tip that has shifted (Mayo type 2A), with no other injury",
+     "src": "Isolated, acute, simple displaced olecranon fracture",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Treated at a study site",
+     "src": "Presenting for treatment at a participating study site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The break is in many pieces",
+     "src": "Comminuted (multi-fragment) olecranon fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Several serious injuries",
+     "src": "Polytrauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past triceps injury",
+     "src": "Previous triceps injury",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past break of the elbow tip",
+     "src": "Previous olecranon fracture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A complication that needs another surgery",
+     "src": "Complication requiring reoperation",
+     "test": null
+    }
+   ]
+  },
+  "NCT06208267": {
+   "groups": [
+    "osteoarthritis",
+    "surgery_anesthesia"
+   ],
+   "short": "Extra tranexamic acid pills after hip or knee replacement",
+   "summary": "Compares the usual dose of tranexamic acid (a medicine that reduces bleeding) during hip or knee replacement with the usual dose plus extra doses by mouth after surgery. It looks at bleeding, pain and getting moving.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "clinic",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "An adult having a first hip or knee replacement at St. Mary's Hospital in Montreal",
+     "src": "All adults undergoing primary TKA and THA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Age < 18 years",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to tranexamic acid",
+     "src": "Known hypersensitivity or allergy to TXA",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past blood clot (like a DVT or a clot in the lung)",
+     "src": "Previous history of thromboembolic disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer now (other than skin cancer that hasn't spread)",
+     "src": "Active malignancy (all current cancers",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Significant kidney disease (blood in the urine, dialysis or a kidney transplant)",
+     "src": "Significant renal disease",
+     "test": [
+      "all",
+      [
+       [
+        "dialysis",
+        "is",
+        "no"
+       ],
+       [
+        "b12_kidney_tx",
+        "is",
+        "none"
+       ],
+       [
+        "team"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you're on dialysis, have had a kidney transplant, or have other significant kidney disease."
+    },
+    {
+     "kind": "cant",
+     "text": "A history of seizures (convulsions)",
+     "src": "History of convulsions",
+     "test": [
+      "b10_seizures",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had seizures."
+    },
+    {
+     "kind": "cant",
+     "text": "Known colour blindness",
+     "src": "Known defective colour vision",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't or won't use the MyMobility phone app",
+     "src": "Inability or unwillingness to use MyMobility app",
+     "test": [
+      "smartphone",
+      "map",
+      {
+       "no": false
+      }
+     ],
+     "say": "You can't take part if you don't have a smartphone to use the study app."
+    },
+    {
+     "kind": "cant",
+     "text": "Can't communicate in French or English",
+     "src": "Unable to communicate in French or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You can't take part if you don't speak French or English."
+    }
+   ]
+  },
+  "NCT06357234": {
+   "groups": [
+    "child_health",
+    "spine_back",
+    "surgery_anesthesia"
+   ],
+   "short": "Aprepitant to prevent sickness after scoliosis surgery in children",
+   "summary": "Tests whether aprepitant, an anti-nausea medicine, prevents nausea and vomiting after back surgery for scoliosis in children and teens. Some get a placebo instead.",
+   "kind": "Tests a new medicine against a placebo",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having spinal fusion with rods and screws from the back (PSIF) for idiopathic scoliosis",
+     "src": "Posterior Spinal Instrumentation and Fusion (PSIF)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The fusion covers at least 6 vertebrae",
+     "src": "The fusion must include at least 6 vertebral levels",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 8 to 18 on the day of surgery",
+     "src": "Children greater than or equal to 8 years old",
+     "test": [
+      "age",
+      "between",
+      [
+       8,
+       18
+      ]
+     ],
+     "say": "You need to be between 8 and 18 years old."
+    },
+    {
+     "kind": "need",
+     "text": "Weighs more than 40 kg",
+     "src": "Weight > 40kg - for ease of pharmacy preparation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The patient or parent says no",
+     "src": "Patient/ Parent refusal",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy or a bad reaction to aprepitant",
+     "src": "Hypersensitivity to Aprepitant",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Developmental delay, as reported by parents",
+     "src": "Developmental delay as reported by parents",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant (a test is done before surgery)",
+     "src": "Pregnant - Pregnancy test done",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A severe health condition (ASA class III or higher)",
+     "src": "Severe systemic disease ASA classification",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Taking a medicine that interacts badly with aprepitant",
+     "src": "Concurrent use of any medication with severe interaction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis from a nerve or muscle condition, or present from birth",
+     "src": "Neuromuscular or congenital scoliosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't take medicine by mouth",
+     "src": "Inability to take PO medications",
+     "test": null
+    }
+   ]
+  },
+  "NCT05444465": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Collagen implant alone or standard repair for partial rotator cuff tears",
+   "summary": "Compares two surgeries for a deep partial tear of the rotator cuff tendon in the shoulder: placing a collagen implant (REGENETEN) over the tear without cutting the tendon, or completing the tear and repairing it the standard way.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Written informed consent",
+     "src": "The subject must provide written informed consent",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 18 or older",
+     "src": "years of age (no upper limit)",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "A deep partial tear (more than half the thickness) of the supraspinatus tendon, with or without the infraspinatus",
+     "src": "Subject has an isolated high-grade",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 months of non-surgical treatment that didn't work",
+     "src": "Subject has failed a minimum of 3 months of conservative management",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing and able to come to all study visits",
+     "src": "Subject willing and able to make all required study visits",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to follow instructions and fill in the questionnaires",
+     "src": "Subject able to follow instructions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Tendon tissue not good enough for the implant",
+     "src": "Subjects with insufficient tendon tissue quality",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The study's physiotherapy plan doesn't suit your rehab",
+     "src": "Subjects where the prescribed Physical Therapy guidelines",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shoulder joint arthritis grade 2 or higher",
+     "src": "Subjects with Samilson-Prieto osteoarthritis grade 2",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A current or past infection in that shoulder",
+     "src": "Subjects with current or prior infection of the ipsilateral shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to cow (bovine) materials",
+     "src": "Subjects with known hypersensitivity to bovine-derived materials",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Inflammatory arthritis now or in the past, long-term joint disease, or chronic pain in the shoulders or arms",
+     "src": "Subjects with known inflammatory arthropathy",
+     "test": [
+      "b36_arthritis_type",
+      "map",
+      {
+       "ra": false,
+       "psa": false,
+       "axspa": false,
+       "jia": false,
+       "other": false
+      }
+     ],
+     "say": "You can't take part if you have or had an inflammatory arthritis."
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery on that shoulder (including decompression, biceps or collarbone-end surgery)",
+     "src": "Subjects with prior shoulder surgery on index shoulder",
+     "test": [
+      "b61_shoulder_surgery",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had surgery on that shoulder."
+    },
+    {
+     "kind": "cant",
+     "text": "Surgery planned on the other shoulder during the study",
+     "src": "Subjects with a planned surgery on the contra-lateral shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Steroid pills or IV, or a steroid shot, in the 3 months before surgery",
+     "src": "Systemic steroid use (oral, IV) or local steroid injection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A full-thickness rotator cuff tear",
+     "src": "Subjects with a full thickness rotator cuff tear",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A subscapularis tear that needs repair",
+     "src": "Subjects with a subscapularis tear requiring repair",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing another repair at the same time (labrum, SLAP tear or bone defect)",
+     "src": "Subjects requiring a concomitant labral fixation procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing os acromiale fixation at the same time",
+     "src": "Subjects requiring a concomitant os acromiale fixation",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unstable shoulder (several dislocations or partial dislocations)",
+     "src": "Subjects with glenohumeral joint instability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other shoulder problems that complicate surgery, like cuff arthritis, muscle wasting, a shoulder-area break or bone death in the arm bone",
+     "src": "Subjects with condition(s) that contraindicate",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve condition affecting either arm",
+     "src": "Subjects with neurologic conditions effecting either upper extremity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have an MRI",
+     "src": "Subjects who are unable to tolerate magnetic resonance imaging",
+     "test": [
+      "mri_ok",
+      "is",
+      "yes"
+     ],
+     "say": "You can't take part if you can't have an MRI scan."
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant or breastfeeding",
+     "src": "Subjects who are pregnant or breast feeding",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": false,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant or breastfeeding."
+    },
+    {
+     "kind": "cant",
+     "text": "In a lawsuit about this shoulder injury",
+     "src": "Subjects who are currently involved in any injury litigation",
+     "test": [
+      "b61_claim",
+      "map",
+      {
+       "this": false,
+       "other": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an open legal claim about this shoulder."
+    },
+    {
+     "kind": "cant",
+     "text": "A current workers' compensation claim",
+     "src": "Subjects with current workers compensation claim",
+     "test": [
+      "b61_claim",
+      "map",
+      {
+       "this": false,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an open workers' compensation claim."
+    },
+    {
+     "kind": "cant",
+     "text": "In, or planning to join, another study that would affect this one",
+     "src": "Subjects who are enrolled, or plan to enroll",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A history of not keeping up with treatment, physiotherapy or past studies",
+     "src": "Subjects with a history of poor compliance",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An emotional or neurological condition, or drug or alcohol misuse, that would affect taking part, as the team judges",
+     "src": "Subject who, in the opinion of the Investigator, has an emotional",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Doesn't fit the implant's approved uses",
+     "src": "Subjects who do not meet the indication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being a vulnerable person under research rules (ISO 14155)",
+     "src": "Any subject that meets the definition of a Vulnerable Subject",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Was in this study before",
+     "src": "Subjects who have participated previously in this clinical trial",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any other condition that makes it unsafe, as the team judges",
+     "src": "Subjects with a medical or physical condition that, in the opinion",
+     "test": null
+    }
+   ]
+  },
+  "NCT03617562": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Capsule rebuild or partial repair for massive rotator cuff tears",
+   "summary": "Compares two keyhole surgeries for a massive rotator cuff tear that can't be fully repaired: rebuilding the top of the shoulder capsule with a graft (superior capsular reconstruction), or repairing as much of the tear as possible. It is a small study.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Shoulder pain or weakness from the tear",
+     "src": "Symptomatic shoulder pain and/ or weakness",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A massive rotator cuff tear on MRI (over 4 cm, involving the whole supraspinatus and infraspinatus)",
+     "src": "Massive rotator cuff tear, identified by MRI",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "At least 3 months of physiotherapy and activity changes that didn't work",
+     "src": "Failure of at least a 3 month trial",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The surgeon finds during surgery that the tear can't be fully repaired",
+     "src": "Irreparable tear determined intra-operatively",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Informed consent",
+     "src": "Informed consent obtained",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Missing or unrepairable subscapularis tendon",
+     "src": "Absence of subscapularis muscle insertion",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Advanced cuff arthritis or shoulder joint arthritis",
+     "src": "Advanced rotator cuff tear arthropathy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A tear that happened in the last 6 months",
+     "src": "Acute tears (within 6 months)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve injury that paralyzes the shoulder or arm",
+     "src": "Neurologic injury causing paralysis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Any past surgery on that shoulder",
+     "src": "Any previous surgery to the affected shoulder",
+     "test": [
+      "b61_shoulder_surgery",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had surgery on that shoulder."
+    },
+    {
+     "kind": "cant",
+     "text": "Short life expectancy from other illness, or a medical reason you can't have surgery (ASA 4 or higher)",
+     "src": "Limited life expectancy due to significant medical co-morbidity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Likely trouble with follow-up (like no fixed address), as the team judges",
+     "src": "Anticipated problems with ability to maintain follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other health problems that make surgery high-risk",
+     "src": "Are there any non-orthopedic comorbidities",
+     "test": null
+    }
+   ]
+  },
+  "NCT05925881": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Tendon transfer or bridging graft for massive rotator cuff tears",
+   "summary": "Compares two surgeries for a massive rotator cuff tear that can't be repaired: moving a nearby muscle tendon to the shoulder (lower trapezius transfer), or bridging the gap with a donated human skin graft.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A massive rotator cuff tear confirmed on MRI",
+     "src": "magnetic resonance imaging (MRI) proven diagnosis of a massive rotator cuff tear",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "The tear is larger than 5 cm",
+     "src": "tear size >5cm",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Two tendons torn, and the tear can't be repaired",
+     "src": "two-tendon, irreparable tear",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "An adult (over 18) able to make your own decisions",
+     "src": "competent adult",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Less than 50% muscle wasting",
+     "src": "<50% muscle atrophy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "An unrepairable subscapularis tear",
+     "src": "irreparable subscapular tear",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Shoulder joint arthritis",
+     "src": "glenohumeral osteoarthritis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A shoulder score (WORC) above 70, meaning milder symptoms",
+     "src": "WORC score > 70",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes not under control (A1C over 7%)",
+     "src": "uncontrolled diabetes (Hgb A1C",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "hba1c",
+        "<=",
+        7
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes with an A1C over 7%."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the shoulder or elsewhere in the body",
+     "src": "presence of local or systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to follow or understand instructions after surgery",
+     "src": "inability to cooperate with and/or comprehend",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer",
+     "src": "cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Paralysis of the shoulder",
+     "src": "paralysis of the shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stiff shoulder (contracture)",
+     "src": "contracture of the shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "inability to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT05959733": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Maximal repair or BioBrace bridging for large rotator cuff tears",
+   "summary": "Compares two surgeries for a large or massive rotator cuff tear: repairing the tendons as much as possible, or bridging the gap with a BioBrace implant.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A large or massive (over 3 cm) tear of two rotator cuff tendons (supraspinatus and infraspinatus), confirmed on MRI",
+     "src": "magnetic resonance imaging (MRI) proven diagnosis of a large or massive",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age over 18",
+     "src": "over 18 years of age",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You need to be 18 or older."
+    },
+    {
+     "kind": "cant",
+     "text": "Shoulder joint arthritis",
+     "src": "glenohumeral osteoarthritis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A Western Ontario rotator cuff score above 60, meaning milder symptoms",
+     "src": "Western Ontario rotator cuff score",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diabetes not under control (A1C over 7%)",
+     "src": "uncontrolled diabetes (Hgb A1C",
+     "test": [
+      "any",
+      [
+       [
+        "diabetes",
+        "is",
+        "no"
+       ],
+       [
+        "hba1c",
+        "<=",
+        7
+       ]
+      ]
+     ],
+     "say": "You can't take part if you have diabetes with an A1C over 7%."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "pregnant",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "An infection in the shoulder or elsewhere in the body",
+     "src": "local or systemic infection",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to follow or understand instructions after surgery",
+     "src": "inability to cooperate with and/or comprehend",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor blood supply to the tendon on MRI",
+     "src": "MRI proven non-vascular sites",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Poor nutrition (albumin under 30 g/L)",
+     "src": "poor nutritional state",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Cancer",
+     "src": "cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Paralysis of the shoulder",
+     "src": "paralysis of the shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A stiff shoulder (contracture)",
+     "src": "contracture of the shoulder",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to give consent",
+     "src": "patients unable to provide informed consent",
+     "test": null
+    }
+   ]
+  },
+  "NCT02434003": {
+   "groups": [
+    "spine_back",
+    "child_health"
+   ],
+   "short": "Predicting which scoliosis curves in young teens will get worse",
+   "summary": "Tests a new model that uses spine X-ray images to predict whether scoliosis will get worse in young people 10 to 15 who are still growing. It follows them over time; no treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Idiopathic scoliosis (no known cause), diagnosed by the surgeon",
+     "src": "Idiopathic Scoliosis (as diagnosed by the surgeon)",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Age 10 or older",
+     "src": "Patients above 10 year old",
+     "test": [
+      "age",
+      ">=",
+      10
+     ],
+     "say": "You need to be at least 10."
+    },
+    {
+     "kind": "need",
+     "text": "Spina bifida occulta is OK if there are no nerve signs",
+     "src": "Spina bifida occulta with no neurological signs",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "A curve between 11 and 40 degrees",
+     "src": "Curves ranging between 11º and 40º",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Still growing (Risser 0 or 1 on X-ray)",
+     "src": "Risser 0 or 1",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Any curve pattern can join",
+     "src": "All single thoracic, thoraco-lumbar",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past chest, pelvis or spine surgery",
+     "src": "Previous thoracic, pelvis or spine surgery",
+     "test": [
+      "b61_spine_surgery",
+      "map",
+      {
+       "lumbar_disc": false,
+       "lumbar_other": false,
+       "upper": false
+      }
+     ],
+     "say": "You can't take part if you've had spine surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis present from birth (congenital)",
+     "src": "Congenital scoliosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Problems on MRI (like a syrinx over 4 mm or a Chiari malformation)",
+     "src": "MRI abnormalities (including",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis from a syndrome, like Marfan syndrome",
+     "src": "Syndromic scoliosis (associated with Marfan's",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis from a nerve or muscle condition",
+     "src": "Neuromuscular scoliosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Developmental delay",
+     "src": "Developmental delay",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other uneven shape of the spine (spinal asymmetry)",
+     "src": "Spinal asymmetry",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A slipped vertebra that causes symptoms (spondylolisthesis)",
+     "src": "Symptomatic spondylolisthesis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Legs that differ in length by more than 1 cm",
+     "src": "Leg length discrepancy",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't commit to coming back for follow-up visits",
+     "src": "Unable or unwilling to firmly commit",
+     "test": null
+    }
+   ]
+  },
+  "NCT05538871": {
+   "groups": [
+    "spine_back",
+    "healthy"
+   ],
+   "short": "Body shape and physical ability in adults with scoliosis",
+   "summary": "Compares body shape, strength and physical ability in adults with idiopathic or degenerative scoliosis and in matched healthy adults, using surveys and a physical exam. No treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Scoliosis group 1: diagnosed with idiopathic scoliosis",
+     "src": "Diagnosis of idiopathic scoliosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scoliosis group 1: age 18 or older",
+     "src": "Age ⩾18 years old",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scoliosis groups: a curve over 10 degrees",
+     "src": "Curve severity over 10°",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fluent in English",
+     "src": "Fluent in English",
+     "test": [
+      "english",
+      "is",
+      "yes"
+     ],
+     "say": "You need to be fluent in English."
+    },
+    {
+     "kind": "need",
+     "text": "Scoliosis group 2: diagnosed with degenerative (new adult-onset) scoliosis",
+     "src": "Diagnosis of degenerative (De novo) scoliosis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Scoliosis group 2: age 45 or older",
+     "src": "Age ⩾45 years old",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis groups: past spine surgery",
+     "src": "History of spine surgery or",
+     "test": [
+      "b61_spine_surgery",
+      "map",
+      {
+       "no": true,
+       "lumbar_disc": false,
+       "lumbar_other": false,
+       "upper": false
+      }
+     ],
+     "say": "You can't take part if you've had spine surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis groups: diseases affecting the torso or the legs",
+     "src": "History of diseases affecting the torso",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis groups: other past surgery or injury affecting the torso or legs",
+     "src": "Surgery or trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Scoliosis caused by another condition (secondary scoliosis)",
+     "src": "Secondary scoliosis",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Unable to fill out questionnaires or come to the physical exam",
+     "src": "Unable to fill out the questionnaires or attend the physical examination",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Pregnant now, or gave birth in the last 2 years",
+     "src": "Pregnant or gave birth between 0 and 2 years ago",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group: age 18 or older",
+     "src": "Age ⩾ 18 years",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Healthy group: similar in age, height and weight to a scoliosis participant",
+     "src": "Matched for age/height/weight",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group: a serious illness affecting the whole body",
+     "src": "Serious systemic pathology",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group: any spine deformity",
+     "src": "Spine deformity",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group: spine surgery",
+     "src": "Spine surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Healthy group: treatment for the spine or legs in the last year",
+     "src": "Received treatments for the spine/the lower limbs",
+     "test": null
+    }
+   ]
+  },
+  "NCT05715021": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Keyhole surgery or rehab after a first shoulder dislocation",
+   "summary": "Compares keyhole surgery to tighten the shoulder (Bankart repair with remplissage) with non-surgical care after a first forward shoulder dislocation, in people 14 to 40. It is a small study to see if a larger one is possible.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 14 to 40",
+     "src": "Patients ages 14-40 years",
+     "test": [
+      "age",
+      "between",
+      [
+       14,
+       40
+      ]
+     ],
+     "say": "You need to be between 14 and 40."
+    },
+    {
+     "kind": "need",
+     "text": "A first forward (anterior) shoulder dislocation in the last 3 months, confirmed by X-ray or records and an exam",
+     "src": "Diagnosis of first-time shoulder anterior dislocation",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Informed consent",
+     "src": "Provision of informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Can't have surgery or anesthesia",
+     "src": "Patients that cannot undergo surgery or anesthesia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other injuries with it (like a rotator cuff tear or a break)",
+     "src": "Patients with concomitant injuries",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past shoulder surgery",
+     "src": "Previous shoulder surgery",
+     "test": [
+      "b61_shoulder_surgery",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've had surgery on that shoulder."
+    },
+    {
+     "kind": "cant",
+     "text": "Likely trouble with follow-up, or being in prison",
+     "src": "Patients that will likely have problems with maintaining follow-up",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Epilepsy or a seizure disorder",
+     "src": "Epilepsy/seizure disorder",
+     "test": [
+      "b10_seizures",
+      "map",
+      {
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have epilepsy or a seizure disorder."
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "Pregnancy;",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "A shoulder that is loose in many directions (multidirectional instability)",
+     "src": "Diagnosis of multidirectional instability",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Bone loss from the shoulder socket over 10% (bony Bankart)",
+     "src": "Bony glenoid defect (bony Bankart)",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "The dislocation happened without an injury, from loose joints",
+     "src": "Dislocation without trauma",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A legal or workplace insurance claim (like WSIB)",
+     "src": "Cases involving litigation or workplace insurance claims",
+     "test": [
+      "b61_claim",
+      "map",
+      {
+       "this": false,
+       "other": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you have an open legal or workplace insurance claim about this injury."
+    }
+   ]
+  },
+  "NCT06261424": {
+   "groups": [
+    "neuro_other",
+    "rehab"
+   ],
+   "short": "Rehab program for spastic ataxias (ARSACS or SPG7)",
+   "summary": "Tests a 12-week rehabilitation program, including pool exercise, for people with ARSACS or SPG7, inherited conditions that cause stiff legs and poor balance. Others get usual care.",
+   "kind": "Tests an exercise, diet or support program",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A genetic diagnosis of ARSACS or SPG7",
+     "src": "have a confirmed genetic diagnosis of ARSACS or SPG7",
+     "test": [
+      "b61_ataxia",
+      "map",
+      {
+       "arsacs": true,
+       "spg7": true,
+       "no": false
+      }
+     ],
+     "say": "You can only take part if genetic testing shows you have ARSACS or SPG7."
+    },
+    {
+     "kind": "need",
+     "text": "Able to stand, and to move from one seat to another",
+     "src": "be able to maintain standing position",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Your neurologist says it's OK",
+     "src": "be authorized by their treating neurologist",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Speaks French or English",
+     "src": "speak French or English",
+     "test": [
+      "any",
+      [
+       [
+        "english",
+        "is",
+        "yes"
+       ],
+       [
+        "b60_french",
+        "is",
+        "yes"
+       ]
+      ]
+     ],
+     "say": "You need to speak French or English."
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "be able to give informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Already in a rehab program",
+     "src": "have active participation in a rehabilitation program",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Another condition that limits you physically",
+     "src": "have another condition causing physical limitations",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Uncomfortable in a swimming pool",
+     "src": "be uncomfortable in a swimming pool",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant",
+     "src": "be pregnant.",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    }
+   ]
+  },
+  "NCT04825522": {
+   "groups": [
+    "spine_back",
+    "surgery_anesthesia"
+   ],
+   "short": "Vancomycin powder in the wound to prevent infection after spine surgery",
+   "summary": "Tests whether putting vancomycin antibiotic powder into the wound during spine surgery lowers the chance of a wound infection. Others have surgery without the powder.",
+   "kind": "Tests a new way of adjusting standard treatment",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Needing surgery for any spine disease",
+     "src": "Patients requiring surgery due to any spine disease",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past infection where the spine surgery will be",
+     "src": "A previous history of infections at the spine surgical site",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Having only a biopsy",
+     "src": "Biopsy procedure",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Follow-up of less than 12 weeks after surgery",
+     "src": "Patients with a postoperative follow-up time of less than 12 weeks",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Allergy to vancomycin",
+     "src": "Patients allergic to vancomycin",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Under 18",
+     "src": "Patient is less than 18 years old",
+     "test": [
+      "age",
+      ">=",
+      18
+     ],
+     "say": "You can't take part if you're under 18."
+    }
+   ]
+  },
+  "NCT03344484": {
+   "groups": [
+    "spine_back"
+   ],
+   "short": "Two ways to reach the spine in lower-back fusion for a slipped vertebra",
+   "summary": "Compares two ways of reaching the spine during fusion surgery for a worn, slipped vertebra in the lower back (degenerative spondylolisthesis): one cut down the middle of the back, or cuts just to the side of the middle. It looks at infection, repeat surgery and costs.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "A surgery candidate with a worn, slipped vertebra (degenerative spondylolisthesis) at one or two levels",
+     "src": "surgical candidates with single or two level degenerative spondylolisthesis",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Back, buttock and leg pain when walking or standing that gets better lying, sitting or bending forward",
+     "src": "a clinical history of back, buttock and leg pain",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Leg symptoms as bad as or worse than back symptoms when walking or standing",
+     "src": "a clinical history of leg symptoms",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Symptoms for more than 6 months, and non-surgical care hasn't worked",
+     "src": "greater than 6 months of symptoms with failed conservative care",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Fluent enough in English for consent and questionnaires, with or without an interpreter",
+     "src": "sufficiently fluent in English to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "A past break from osteoporosis, or taking steroid pills long-term",
+     "src": "clinical history of osteoporotic fracture or chronic oral steroid use",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past surgery at the back of the lower spine (a past microdiscectomy is OK)",
+     "src": "previous posterior lumbar spinal surgery",
+     "test": [
+      "b61_spine_surgery",
+      "map",
+      {
+       "no": true,
+       "upper": true
+      }
+     ],
+     "say": "You can't take part if you've had lower-back surgery other than a microdiscectomy."
+    },
+    {
+     "kind": "cant",
+     "text": "A nerve or nerve-muscle condition (like neuropathy, MS or Parkinson's) or a body-wide illness (like inflammatory arthritis) that limits how you move",
+     "src": "patients who have evidence of neurological disorders",
+     "test": [
+      "b09_parkinsons",
+      "map",
+      {
+       "pd": false
+      }
+     ],
+     "say": "You can't take part if you have Parkinson's disease or another condition that affects how you move."
+    }
+   ]
+  },
+  "NCT03439228": {
+   "groups": [
+    "spine_back"
+   ],
+   "short": "Back brace or no brace after a one-level lower-back fusion",
+   "summary": "Compares wearing a back brace with no brace after fusion surgery at one level of the lower back for wear-and-tear changes (spondylosis). It looks at bone healing on a CT scan and how people function.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Having a fusion with screws and rods at one level of the lower back (L2 to L5)",
+     "src": "Single-level lumbar instrumented postero-lateral fusion",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Expected to live more than 2 years",
+     "src": "Life expectancy greater than 2 years",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past lower-back surgery",
+     "src": "Previous lumbar surgery",
+     "test": [
+      "b61_spine_surgery",
+      "map",
+      {
+       "no": true,
+       "upper": true,
+       "lumbar_disc": false,
+       "lumbar_other": false
+      }
+     ],
+     "say": "You can't take part if you've had lower-back surgery."
+    },
+    {
+     "kind": "cant",
+     "text": "A tumour or cancer in the spine",
+     "src": "Spine tumour/cancer",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Diagnosed osteoporosis",
+     "src": "Documented osteoporosis",
+     "test": [
+      "b60_osteoporosis",
+      "is",
+      "no"
+     ],
+     "say": "You can't take part if you've been told you have osteoporosis."
+    },
+    {
+     "kind": "cant",
+     "text": "A badly slipped vertebra (grade 3 or 4 spondylolisthesis)",
+     "src": "High grade (3 or 4) spondylolisthesis",
+     "test": null
+    }
+   ]
+  },
+  "NCT07497061": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Two surgical techniques for trigger finger",
+   "summary": "Compares two ways to release a trigger finger in surgery: opening the tight band (A1 pulley) lengthwise, the usual method, or removing it completely. It looks at whether the problem comes back.",
+   "kind": "Compares two treatments already in use",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Needing surgery for a trigger finger",
+     "src": "Patients requiring surgical intervention for the treatment of a trigger finger",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Able to give informed consent",
+     "src": "Patients able to provide informed consent",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past trigger finger surgery on the same finger",
+     "src": "History of surgery for trigger finger correction",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Needing surgery on more than one trigger finger at the same time",
+     "src": "Patients requiring simultaneous surgery",
+     "test": null
+    }
+   ]
+  },
+  "NCT07534345": {
+   "groups": [
+    "repro_other",
+    "chronic_pain"
+   ],
+   "short": "Dry needling for pain during sex from provoked vestibulodynia",
+   "summary": "Tests whether dry needling (thin needles placed in tight muscles) eases pain at the vaginal opening during sex from provoked vestibulodynia. Some get sham (pretend) needling instead.",
+   "kind": "Tests a device or procedure",
+   "setting": "community",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Pain at the vaginal opening during sex for more than 3 months, averaging 5 or more out of 10",
+     "src": "Women reporting vulvo-vaginal pain during intercourse",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Provoked vestibulodynia confirmed by a study gynecologist after a standard exam",
+     "src": "Confirmed diagnosis of provoked vestibulodynia",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other vulvar or pelvic pain conditions (like constant pain, deep pain during sex, or a skin condition)",
+     "src": "Other urogynecological and vulvar pain conditions",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Past vulvar, vaginal or pelvic surgery",
+     "src": "Prior vulvovaginal or pelvic surgery",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Being pregnant now",
+     "src": "Current pregnancy",
+     "test": [
+      "pregnant",
+      "map",
+      {
+       "pregnant": false,
+       "breastfeeding": true,
+       "planning": true,
+       "no": true
+      }
+     ],
+     "say": "You can't take part if you're pregnant."
+    },
+    {
+     "kind": "cant",
+     "text": "Being past menopause",
+     "src": "Postmenopausal status",
+     "test": [
+      "b01_menopause",
+      "map",
+      {
+       "pre": true,
+       "peri": true,
+       "post": false
+      }
+     ],
+     "say": "You can't take part if you've gone through menopause."
+    },
+    {
+     "kind": "cant",
+     "text": "Past dry needling or acupuncture",
+     "src": "Having previously received DN or acupuncture",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Expected changes to medicines that affect pain (like antidepressants)",
+     "src": "Expected changes of medication",
+     "test": null
+    },
+    {
+     "kind": "cant",
+     "text": "Other serious health problems that would interfere with the study",
+     "src": "Any significant coexisting medical conditions",
+     "test": null
+    }
+   ]
+  },
+  "NCT04370626": {
+   "groups": [
+    "fracture_ortho"
+   ],
+   "short": "Follow-up study of perilunate wrist injuries across Canada",
+   "summary": "Records how perilunate injuries (a serious dislocation of the small bones of the wrist) are treated across Canada and how people do 2, 5 and 10 years later. No extra treatment is given.",
+   "kind": "Observational: collects information, no treatment is given",
+   "setting": "hospital",
+   "reqs": [
+    {
+     "kind": "need",
+     "text": "Age 14 or older",
+     "src": "The subject is 14 years of age or older",
+     "test": [
+      "age",
+      ">=",
+      14
+     ],
+     "say": "You need to be 14 or older."
+    },
+    {
+     "kind": "need",
+     "text": "Diagnosed with a perilunate injury",
+     "src": "The subject has been clinically diagnosed with a perilunate injury",
+     "test": null
+    },
+    {
+     "kind": "need",
+     "text": "Willing to follow the study plan, including therapy after surgery and all follow-up visits and questionnaires",
+     "src": "The subject is willing to adhere to the study protocol",
+     "test": null
+    }
+   ]
+  }
+ }
+}

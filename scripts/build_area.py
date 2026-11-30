@@ -1,15 +1,21 @@
-"""Build the trial finder's data for every recruiting trial near Vancouver.
+"""Build the trial finder's data for every recruiting trial in Canada.
 
 Combines the 17 hand-read trials (scripts/demo_spec.py) with the spec files in
-data/area/specs/, checks every quote against the snapshot in
-data/metro_vancouver.json, adds the registry's age and sex limits where the
-criteria text doesn't state them, and writes web/trial-finder/data.js.
+data/area/specs/, checks every quote against the snapshot in data/canada.json,
+adds the registry's age and sex limits where the criteria text doesn't state
+them, and writes the page's data in two parts so it loads quickly:
+
+- web/trial-finder/data.js: a small index (conditions, places, shared questions)
+- web/trial-finder/data/<condition>.<hash>.json: one file per condition with its
+  trials and the extra questions they use, fetched only when someone picks it.
+  The hash changes with the content, so browsers can cache each file for good.
 
     python3 scripts/build_area.py            # write the data file
     python3 scripts/build_area.py --check    # fail if it is out of date
     python3 scripts/build_area.py --partial  # skip trials whose spec isn't written yet
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -19,13 +25,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_demo import MASKING, comparison_text, phase_text, rule_sentence  # noqa: E402
-from demo_questions import AREAS, CONDITIONS, FILES, PHRASES, PRIORITY, QUESTIONS  # noqa: E402
+from demo_questions import AREAS, CONDITIONS, FILES, PHRASES, PRIORITY, QUESTIONS, TRAVEL  # noqa: E402
 from demo_spec import TRIALS  # noqa: E402
 
 AREA = ROOT / 'data' / 'area'
-SNAPSHOT = ROOT / 'data' / 'metro_vancouver.json'
+SNAPSHOT = ROOT / 'data' / 'canada.json'
 OLD_SOURCE = ROOT / 'data' / 'demo_trials_source.json'
 OUTPUT = ROOT / 'web' / 'trial-finder' / 'data.js'
+CHUNKS = 'data'   # folder next to data.js
 # Answers that picking a condition already gives, so the page never asks them.
 IMPLIED = {'t2d': {'diabetes': 'type2'}, 't1d': {'diabetes': 'type1'}}
 CORE_ORDER = ['age', 'sex', 'cancer_spread', 'cancer_course', 'ecog', 'brain_mets', 'prior_chemo', 'prior_io',
@@ -123,6 +130,16 @@ def facts_in(test, out):
 PLAN = re.compile(r'plan|intend|wish|desire|become pregnant|get pregnant|conceiv', re.I)
 CONTRA = re.compile(r'contracept|birth control|childbearing|child-bearing|reproductive potential', re.I)
 NURSE = re.compile(r'breast|lactat|nursing', re.I)
+PARENT = re.compile(r'\b(parents?|caregivers?|guardians?|mothers?|fathers?)\s+(of|to|who|whose)\b', re.I)
+# "No X within 14 days before the first dose": the window ends at a future date, so someone
+# taking X today may stop in time. For medicine questions, such a line can't fail anyone.
+FUTURE_WINDOW = re.compile(r'within\s+\d+\s*(days?|weeks?|months?|hours?)\s+(before|prior to|of)\s+(the\s+)?'
+                           r'(first|initiation|start|randomi|enrol|study|day 1|treatment|anticipated|planned|surgery|procedure|radio|dosing|baseline|screening|cycle)'
+                           r'|\b(prior to|before)\s+(the\s+)?(first dose|randomi|study (drug|treatment|intervention)|day 1|enrol)', re.I)
+MEDICINES = {'steroids', 'b14_immune_med', 'glp1', 'insulin', 'metformin_1500', 'b11_cannabis', 'b60_opioid', 'b07_sglt2',
+             'b59_wl_med', 'b47_benzo', 'b55_sleep_meds', 'b13_antibiotics', 'b09_antibiotics', 'b25_anticoag', 'anticoag',
+             'b25_antiplatelet', 'b57_noninsulin', 'b58_lipid_meds', 'b49_anticonvulsant', 'b71_hrt', 'b45_ad_meds',
+             'b41_asthma_bio', 'b17_biologic'}
 STUDY = re.compile(r'(participat|enrol|taking part)\w*\b.{0,60}\b(another|other|concurrent|any|second|different)\b.{0,40}\b(study|studies|trial|trials|investigation|research)', re.I)
 
 
@@ -165,6 +182,12 @@ def fix_test(test, quote):
         # any spread excluded (treated too) means untreated is excluded; otherwise untreated goes to the team
         new['untreated'] = False if old['treated'] is False and old['active'] is False else (None if old['active'] is False else old['active'])
         return ['brain_mets', 'map', {k: v for k, v in new.items() if v is not None}]
+    if fact in MEDICINES and FUTURE_WINDOW.search(quote):
+        if op == 'map':
+            res = {k: v for k, v in value.items() if v is not False}
+            return [fact, 'map', res] if res else None
+        if op == 'is':
+            return [fact, 'map', {value: True}]
     if fact == 'other_trial' and not STUDY.search(quote):
         res = answers(op, value, ('yes', 'no')) if op == 'is' else dict(value)
         res.pop('yes', None)
@@ -257,8 +280,11 @@ def build(partial=False):
                 return o
         return None
 
+    ex_doc = json.loads((AREA / 'exclude.json').read_text(encoding='utf-8')) if (AREA / 'exclude.json').exists() else {}
+    excluded, reg_fix = ex_doc.get('trials', {}), ex_doc.get('registry_fixes', {})
+    studies = {k: v for k, v in studies.items() if k not in excluded}
     trials, problems, applied = [], [], set()
-    known = set(questions) | {'area'}
+    known = set(questions) | {'area', 'travel'}
     for nct, s in studies.items():
         hand = TRIALS.get(nct)
         spec = specs.get(nct)
@@ -288,8 +314,10 @@ def build(partial=False):
                 if q is None:
                     problems.append(f'{nct}: src not found: {r["src"][:60]!r}')
                     continue
-                if re.fullmatch(r'(none|n/a|not applicable)\.?', q.strip(), re.I):
+                if re.fullmatch(r'(none|n/?a|not applicable|nil|-+)\.?', q.strip(), re.I) or re.match(r'(exclusion criteria:?\s*)?(none|n/?a)\b', q.strip(), re.I) and len(q) < 40:
                     continue   # "Exclusion criteria: None" isn't a requirement
+                if not r.get('test') and re.match(r'(the trial lists )?no (other )?(exclusions?|reasons)\b', r['text'], re.I):
+                    continue   # a writer's note that nothing is excluded
                 o = override(nct, r)
                 say = r.get('say')
                 if o:
@@ -305,11 +333,17 @@ def build(partial=False):
         used = set()
         for r in reqs:
             facts_in(r['test'], used)
-        if 'age' not in used:
+        if 'age' not in used and 'age' not in reg_fix.get(nct, {}).get('skip', []):
             a = registry_age(s['eligibility'])
+            child = reg_fix.get(nct, {}).get('child_age') or PARENT.search(' '.join(r['text'] for r in reqs if r['kind'] == 'need'))
+            if a and child and (years(s['eligibility'].get('maximumAge')) or 99) < 18:
+                # The registry's ages are the child's, but a parent or caregiver is the one taking part.
+                e = s['eligibility']
+                span = ' to '.join(x.lower() for x in (e.get('minimumAge'), e.get('maximumAge')) if x)
+                a = dict(kind='need', text=f"The child is {span} old (the parent or family is who takes part)", quote=a['quote'], test=None, rule=None)
             if a:
                 reqs.insert(0, a)
-        if 'sex' not in used:
+        if 'sex' not in used and 'sex' not in reg_fix.get(nct, {}).get('skip', []):
             x = registry_sex(s['eligibility'])
             if x:
                 reqs.insert(1 if reqs and reqs[0]['quote'].startswith('Registry age') else 0, x)
@@ -324,7 +358,7 @@ def build(partial=False):
             if name in seen:
                 continue
             seen.add(name)
-            sites.append(dict(name=name, city=site.get('city'), at=site['at']))
+            sites.append(dict(name=name, city=site.get('city'), at=[round(site['at'][0], 3), round(site['at'][1], 3)]))
         trials.append(dict(
             id=nct, title=meta['short'], officialTitle=s['briefTitle'], groups=meta['groups'], summary=meta['summary'],
             kind=meta['kind'], setting=meta.get('setting', 'community'), phase=phase_text(s), comparison=comparison_text(s),
@@ -367,14 +401,37 @@ def build(partial=False):
     use = Counter(f for t in trials for r in t['reqs'] for f in facts_in(r['test'], set()))
     priority = list(dict.fromkeys(PRIORITY + CORE_ORDER + [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0]))]))
     priority = [k for k in priority if k in questions]
-    used_any = set(use) | {'area', 'years_dx', 'age'} | {f for file in FILES for f in file['facts']}
+    used_any = set(use) | {'area', 'travel', 'years_dx', 'age'} | {f for file in FILES for f in file['facts']}
     questions = {k: v for k, v in questions.items() if k in used_any}
     phrases = {k: v for k, v in phrases.items() if k in questions}
-    data = dict(retrieved=snap['retrieved_at'][:10], radius_km=50, categories=categories, conditions=conditions, areas=AREAS,
-                questions=questions, phrases=phrases, priority=priority, files=FILES, trials=trials)
-    body = json.dumps(tuples_to_lists(data), ensure_ascii=False, separators=(',', ':'))
-    return ('// Generated by scripts/build_area.py from data/metro_vancouver.json and data/area/specs. Do not edit by hand.\n'
-            f'export const DATA = {body};\n'), len(trials), problems
+    return split(dict(retrieved=snap['retrieved_at'][:10], total=len(trials), categories=categories, conditions=conditions,
+                      areas=AREAS, travel=TRAVEL, questions=questions, phrases=phrases, priority=priority, files=FILES),
+                 trials, set(QUESTIONS) | set(core)), len(trials), problems
+
+
+def dumps(x):
+    return json.dumps(tuples_to_lists(x), ensure_ascii=False, separators=(',', ':'))
+
+
+def split(index, trials, shared):
+    """The index (data.js) and one file per condition. Shared questions live in the index;
+    a condition's file carries only the other questions its trials use."""
+    files = {}
+    q_all, p_all = index['questions'], index['phrases']
+    index['questions'] = {k: v for k, v in q_all.items() if k in shared}
+    index['phrases'] = {k: v for k, v in p_all.items() if k in shared}
+    for c in index['conditions']:
+        group = [t for t in trials if c['id'] in t['groups']]
+        used = sorted({f for t in group for r in t['reqs'] for f in facts_in(r['test'], set())} - set(index['questions']))
+        body = dumps(dict(id=c['id'], trials=group, questions={k: q_all[k] for k in used if k in q_all},
+                          phrases={k: p_all[k] for k in used if k in p_all}))
+        name = f"{CHUNKS}/{c['id']}.{hashlib.sha256(body.encode()).hexdigest()[:10]}.json"
+        c['file'] = name
+        files[name] = body + '\n'
+    files['data.js'] = ('// Generated by scripts/build_area.py from data/canada.json and data/area/specs. Do not edit by hand.\n'
+                        '// Each condition\'s trials are in its own file (conditions[].file), loaded when someone picks it.\n'
+                        f'export const DATA = {dumps(index)};\n')
+    return files
 
 
 def main():
@@ -383,16 +440,24 @@ def main():
     ap.add_argument('--partial', action='store_true')
     ap.add_argument('--output', default=str(OUTPUT))
     a = ap.parse_args()
-    content, n, _ = build(a.partial)
-    out = Path(a.output)
+    files, n, _ = build(a.partial)
+    base = Path(a.output).parent
+    old = {f'{CHUNKS}/{p.name}' for p in (base / CHUNKS).glob('*.json')}
     if a.check:
-        if not out.exists() or out.read_text(encoding='utf-8') != content:
-            ap.exit(1, f'{out} is out of date. Run python3 scripts/build_area.py\n')
-        print(f'{out} is up to date')
+        stale = [k for k, v in files.items() if not (base / k).exists() or (base / k).read_text(encoding='utf-8') != v]
+        extra = old - set(files)
+        if stale or extra:
+            ap.exit(1, f'{base} is out of date ({len(stale)} changed, {len(extra)} left over). Run python3 scripts/build_area.py\n')
+        print(f'{base / "data.js"} and {len(files) - 1} condition files are up to date')
         return
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(content, encoding='utf-8')
-    print(f'Wrote {out}: {n} trials, {len(content) // 1024} KB')
+    (base / CHUNKS).mkdir(parents=True, exist_ok=True)
+    for name in old - set(files):
+        (base / name).unlink()
+    for name, body in files.items():
+        (base / name).write_text(body, encoding='utf-8')
+    sizes = sorted(((len(v.encode()), k) for k, v in files.items() if k != 'data.js'), reverse=True)
+    print(f"Wrote {base / 'data.js'} ({len(files['data.js'].encode()) // 1024} KB) and {len(sizes)} condition files for {n} trials; "
+          f"largest {sizes[0][1]} {sizes[0][0] // 1024} KB, total {sum(x for x, _ in sizes) // 1024} KB")
 
 
 if __name__ == '__main__':
