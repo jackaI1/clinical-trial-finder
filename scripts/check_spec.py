@@ -29,11 +29,29 @@ def norm(s):
     return re.sub(r'\s+', ' ', s).strip().casefold()
 
 
-def load_facts(batch_facts):
+def library(skip=None):
+    """Questions other batches already wrote, minus the ones merged into another (fact_aliases.json)."""
+    alias_doc = json.loads((AREA / 'fact_aliases.json').read_text(encoding='utf-8'))
+    merged = set(alias_doc.get('aliases', {}))
+    facts = dict(alias_doc.get('facts', {}))
+    for path in sorted((AREA / 'specs').glob('b*.json')):
+        if path.stem == skip:
+            continue
+        try:
+            spec = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            continue   # another writer is mid-save
+        facts.update({k: v for k, v in (spec.get('facts') or {}).items() if k.startswith(path.stem + '_')})
+    return {k: v for k, v in facts.items() if k not in merged}, merged
+
+
+def load_facts(batch_id):
     facts = {}
     for name in ('facts_core.json', 'facts_demo.json'):
         facts.update(json.loads((AREA / name).read_text(encoding='utf-8'))['facts'])
-    return facts, set(facts)
+    lib, merged = library(batch_id)
+    facts.update(lib)
+    return facts, set(facts), merged
 
 
 def criteria_lines(text):
@@ -48,7 +66,7 @@ def criteria_lines(text):
     return lines
 
 
-def check_test(test, facts, where, errors, used):
+def check_test(test, facts, where, errors, used, merged=frozenset()):
     if not isinstance(test, list) or not test:
         errors.append(f'{where}: test must be a non-empty list, got {test!r}')
         return
@@ -62,16 +80,20 @@ def check_test(test, facts, where, errors, used):
             errors.append(f'{where}: ["{head}", [test, test, ...]] needs at least two parts')
             return
         for part in test[1]:
-            check_test(part, facts, where, errors, used)
+            check_test(part, facts, where, errors, used, merged)
         return
     if len(test) != 3:
         errors.append(f'{where}: a fact test is [fact, op, value], got {test!r}')
         return
     fact, op, value = test
+    if fact in merged and fact not in facts:
+        used.add(fact)
+        return   # an older batch's question that the build maps onto a shared one
     if fact in ('age',):
         pass
     elif fact not in facts:
-        errors.append(f'{where}: unknown fact {fact!r} (define it in "facts" with your batch prefix, or use a shared one)')
+        errors.append(f'{where}: unknown fact {fact!r} (define it in "facts" with your batch prefix, or use a shared one; '
+                      'python3 scripts/facts_catalog.py lists them)')
         return
     used.add(fact)
     if op not in OPS:
@@ -115,7 +137,7 @@ def check(path, partial=False):
     studies = {t['nctId']: t for t in source['trials']}
     groups = {g['id'] for c in json.loads((AREA / 'groups.json').read_text(encoding='utf-8'))['categories'] for g in c['groups']}
     errors, warnings = [], []
-    facts, shared = load_facts(None)
+    facts, shared, merged = load_facts(batch_id)
     for key, q in (spec.get('facts') or {}).items():
         w = f'fact {key}'
         if key in shared or key in RESERVED:
@@ -202,7 +224,7 @@ def check(path, partial=False):
                 srcs.append(ns)
             test = r.get('test')
             if test is not None:
-                check_test(test, facts, w, errors, used_facts)
+                check_test(test, facts, w, errors, used_facts, merged if int(batch_id[1:]) < 20 else frozenset())
                 if test != ['team'] and not r.get('say'):
                     errors.append(f'{w}: a checkable req needs a "say" sentence')
         dupes = {s for s in srcs if srcs.count(s) > 1}

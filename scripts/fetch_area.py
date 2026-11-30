@@ -1,9 +1,10 @@
-"""Download every recruiting study with a recruiting site near Vancouver.
+"""Download every recruiting study with a recruiting site near Vancouver, or anywhere in Canada.
 
 Keeps only what the trial finder needs: identifiers, titles, design, eligibility,
 condition tags and the nearby recruiting sites (no contact details).
 
     python3 scripts/fetch_area.py --output data/metro_vancouver.json
+    python3 scripts/fetch_area.py --canada --output data/canada.json
 """
 import argparse, json, math, time
 from datetime import datetime, timezone
@@ -34,7 +35,7 @@ def get(params):
             time.sleep(2 * (attempt + 1))
 
 
-def slim(study):
+def slim(study, canada=False):
     p = study['protocolSection']
     ident, status, design = p['identificationModule'], p['statusModule'], p.get('designModule', {})
     elig = p.get('eligibilityModule', {})
@@ -43,9 +44,9 @@ def slim(study):
         g = s.get('geoPoint')
         if s.get('status') != 'RECRUITING' or not g:
             continue
-        d = km(CENTRE, (g['lat'], g['lon']))
-        if d <= RADIUS_KM and s.get('country') == 'Canada':
-            sites.append({k: s[k] for k in ('facility', 'city', 'state', 'country') if k in s} | {'at': [g['lat'], g['lon']]})
+        if s.get('country') != 'Canada' or not canada and km(CENTRE, (g['lat'], g['lon'])) > RADIUS_KM:
+            continue
+        sites.append({k: s[k] for k in ('facility', 'city', 'state', 'country') if k in s} | {'at': [g['lat'], g['lon']]})
     browse = study.get('derivedSection', {}).get('conditionBrowseModule', {})
     return {
         'nctId': ident['nctId'],
@@ -75,23 +76,30 @@ def slim(study):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--output', required=True)
+    ap.add_argument('--canada', action='store_true', help='every recruiting Canadian site, not just near Vancouver')
     args = ap.parse_args()
     keep, dropped, requests, token = [], [], [], None
     while True:
-        params = {'format': 'json', 'filter.overallStatus': 'RECRUITING', 'pageSize': 100,
-                  'filter.geo': f'distance({CENTRE[0]},{CENTRE[1]},{RADIUS_KM}km)'}
+        params = {'format': 'json', 'filter.overallStatus': 'RECRUITING', 'pageSize': 100}
+        if args.canada:
+            params['query.locn'] = 'Canada'
+        else:
+            params['filter.geo'] = f'distance({CENTRE[0]},{CENTRE[1]},{RADIUS_KM}km)'
+
         if token:
             params['pageToken'] = token
         url, page = get(params)
         requests.append(url)
         for st in page.get('studies', []):
-            s = slim(st)
+            s = slim(st, args.canada)
             (keep if s['sites'] else dropped).append(s['nctId'] if not s['sites'] else s)
         token = page.get('nextPageToken')
         if not token:
             break
     out = {'retrieved_at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'source': ENDPOINT,
-           'request': requests[0], 'note': f'Recruiting studies with a recruiting Canadian site within {RADIUS_KM} km of downtown Vancouver. Contacts omitted.',
+           'request': requests[0],
+           'note': ('Recruiting studies with at least one recruiting site in Canada.' if args.canada else
+                    f'Recruiting studies with a recruiting Canadian site within {RADIUS_KM} km of downtown Vancouver.') + ' Contacts omitted.',
            'dropped_no_recruiting_site_nearby': dropped, 'studies': keep}
     json.dump(out, open(args.output, 'w'), indent=1, ensure_ascii=False)
     print(f'kept {len(keep)}, dropped {len(dropped)}')
