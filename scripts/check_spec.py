@@ -88,7 +88,7 @@ def check_test(test, facts, where, errors, used, merged=frozenset()):
     fact, op, value = test
     if fact in merged and fact not in facts:
         used.add(fact)
-        return   # an older batch's question that the build maps onto a shared one
+        return   # a question the build maps onto another (fact_aliases.json)
     if fact in ('age', 'years_dx'):
         pass
     elif fact not in facts:
@@ -224,7 +224,7 @@ def check(path, partial=False):
                 srcs.append(ns)
             test = r.get('test')
             if test is not None:
-                check_test(test, facts, w, errors, used_facts, merged if int(batch_id[1:]) < 20 else frozenset())
+                check_test(test, facts, w, errors, used_facts, merged)
                 if test != ['team'] and not r.get('say'):
                     errors.append(f'{w}: a checkable req needs a "say" sentence')
         dupes = {s for s in srcs if srcs.count(s) > 1}
