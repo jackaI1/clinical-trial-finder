@@ -37,6 +37,7 @@ export async function understandRequest(request, env, { data, loadChunk, today =
   try { body = JSON.parse(await request.text()); } catch { return fail('input'); }
   const text = typeof body?.text === 'string' ? body.text.trim() : '';
   const condition = body?.condition ?? null;
+  const asked = typeof body?.asked === 'string' && /^[a-z0-9_]{1,40}$/.test(body.asked) ? body.asked : null;
   if (!text || text.length > MAX_TEXT * 2) return fail('input');
   if (condition !== null && !data.conditions.some(c => c.id === condition)) return fail('input');
 
@@ -45,12 +46,13 @@ export async function understandRequest(request, env, { data, loadChunk, today =
     if (limiter && !(await limiter.limit({ key })).success) return fail('busy');
   }
 
-  const read = async picked => {
+  // asked: the question they're replying to, if any. Only ever matched against the site's own questions.
+  const read = async (picked, asked = null) => {
     const c = data.conditions.find(x => x.id === picked);
     const chunk = c ? await loadChunk(c.file) : null;
-    const questions = questionsFor(data, chunk, text);
+    const questions = questionsFor(data, chunk, text, undefined, asked);
     const result = await env.AI.run(env.MODEL || MODEL, {
-      messages: buildMessages(data, questions, text, { condition: picked, today }),
+      messages: buildMessages(data, questions, text, { condition: picked, asked: questions[asked] ? asked : null, today }),
       max_tokens: 3000,
       temperature: 0,
       reasoning_effort: 'low',
@@ -59,7 +61,7 @@ export async function understandRequest(request, env, { data, loadChunk, today =
   };
 
   try {
-    let out = await read(condition);
+    let out = await read(condition, asked);
     // Typed before picking a condition: once we know it, read again with its own questions.
     if (!condition && out.condition) {
       const first = out;

@@ -31,8 +31,8 @@ export const PRESETS = [
  },
  {
   "id": "long_typos",
-  "label": "Long, with typos: type 2 in Burnaby",
-  "text": "Hi, im 64 and live in burnaby. Got diagnosed with type two diabetis in 2015 so about 11 yrs now. meds: metfromin 1000mg twice a day, ozempic once a week since last spring, never been on insulin. my last a1c was 7.8% in october. bmi is around 31. never had pancreatitis. no kidney problems that i know of, not on dialysis. had laser eye surgery years ago so i dont need glasses anymore lol. weight hasnt really changed, maybe 1kg.",
+  "label": "Long, with typos: type 2 in Mississauga",
+  "text": "Hi, im 64 and live in mississauga. Got diagnosed with type two diabetis in 2015 so about 11 yrs now. meds: metfromin 1000mg twice a day, ozempic once a week since last spring, never been on insulin. my last a1c was 7.8% in october. bmi is around 31. never had pancreatitis. no kidney problems that i know of, not on dialysis. had laser eye surgery years ago so i dont need glasses anymore lol. weight hasnt really changed, maybe 1kg.",
   "condition": "t2d",
   "facts": {
    "years_dx": {
@@ -40,7 +40,7 @@ export const PRESETS = [
     "hi": 11
    },
    "area": {
-    "value": "burnaby"
+    "value": "peel"
    },
    "age": {
     "lo": 64,
@@ -76,12 +76,12 @@ export const PRESETS = [
  },
  {
   "id": "af_mixed",
-  "label": "AFib and heart failure, North Van",
-  "text": "71 yr old guy from north van. I have afib, it comes and goes, usually stops by itself after a day or two. been on eliquis about 2 years. they tried me on flecainide but i stopped it. had an ablation in 2022 but it came back. no pacemaker. also have mild heart failure, ef was 45 on my last echo.",
+  "label": "AFib and heart failure, Laval",
+  "text": "71 yr old guy from laval. I have afib, it comes and goes, usually stops by itself after a day or two. been on eliquis about 2 years. they tried me on flecainide but i stopped it. had an ablation in 2022 but it came back. no pacemaker. also have mild heart failure, ef was 45 on my last echo.",
   "condition": "af",
   "facts": {
    "area": {
-    "value": "north_shore"
+    "value": "montreal"
    },
    "age": {
     "lo": 71,
