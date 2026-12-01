@@ -1,37 +1,26 @@
-// Optional Cloudflare Worker that lets people type in the trial finder.
-// It only extracts facts from the text and sends them back. It stores nothing
-// and never logs what people write. Setup steps are in README.md.
-import Anthropic from '@anthropic-ai/sdk';
+// Standalone Cloudflare Worker for the trial finder's typing box. jacklai.ca runs the
+// same handler inside its own site Worker instead (see README.md).
 import { DATA } from '../trial-finder/data.js';
-import { understand } from './understand.js';
-
-const json = (body, status, origin) => new Response(JSON.stringify(body), {
-  status,
-  headers: {
-    'content-type': 'application/json',
-    'access-control-allow-origin': origin,
-    'access-control-allow-methods': 'POST, OPTIONS',
-    'access-control-allow-headers': 'content-type',
-    'cache-control': 'no-store',
-  },
-});
+import { understandRequest } from './handler.js';
 
 export default {
   async fetch(request, env) {
-    const origin = env.ALLOWED_ORIGIN || 'https://jacklai.ca';
-    if (request.method === 'OPTIONS') return json({}, 204, origin);
-    if (request.method !== 'POST') return json({ error: 'Send a POST with {"text": "..."}' }, 405, origin);
-    let body;
-    try { body = await request.json(); } catch { return json({ error: 'The body must be JSON' }, 400, origin); }
-    const text = typeof body.text === 'string' ? body.text.trim() : '';
-    if (!text) return json({ error: 'Add some text to read' }, 400, origin);
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    try {
-      const result = await understand(client, DATA, text, { model: env.MODEL || 'claude-opus-5-5' });
-      return json(result, 200, origin);
-    } catch (error) {
-      const status = error instanceof Anthropic.RateLimitError ? 429 : 502;
-      return json({ error: 'The model could not read that just now' }, status, origin);
-    }
+    const origin = request.headers.get('origin') || '';
+    const cors = {
+      'access-control-allow-origin': String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).includes(origin) ? origin : 'null',
+      'access-control-allow-methods': 'POST, OPTIONS',
+      'access-control-allow-headers': 'content-type',
+      vary: 'origin',
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    // Each condition's questions come from the published site, never from the request.
+    const loadChunk = async file => {
+      const res = await fetch(new URL(file, env.DATA_BASE));
+      if (!res.ok) throw new Error(`data ${res.status}`);
+      return res.json();
+    };
+    const res = await understandRequest(request, env, { data: DATA, loadChunk });
+    for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+    return res;
   },
 };

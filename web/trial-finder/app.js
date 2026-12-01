@@ -650,38 +650,90 @@ function openHandoff(trial, r) {
 
 // ---------- optional typing, only when an AI endpoint is configured
 
+const TYPE_NOTE = 'What you type goes to gpt-oss-120b, an open AI model run by Cloudflare (which hosts this site), only to pick your answers. Cloudflare doesn\'t keep it or train on it, and this site doesn\'t save it. Please leave out your name and contact details.';
+const TYPE_TROUBLE = {
+  limit: 'Typing has used up today\'s free AI allowance, so it\'s off until tomorrow. You can still tap answers.',
+  busy: 'A lot of people are typing right now. Try again in a minute, or tap an answer.',
+  failed: 'I couldn\'t read that just now. Tap an answer instead.',
+};
+
+// Where the conversation goes after typed facts arrive.
+async function carryOn() {
+  if (!state.condition) {
+    await say('I couldn\'t tell which condition you have. Pick one to keep going.');
+    return offerConditions();
+  }
+  if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx');
+  return askArea();
+}
+
+async function readTyped(text) {
+  const mine = run;
+  const typing = el('li', { class: 'msg bot' }, el('span', { class: 'typing' }, el('span', { class: 'dots' }, el('i'), el('i'), el('i')), 'AI reading your description'));
+  thread.append(typing);
+  scrollDown();
+  let reply;
+  try {
+    const res = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, condition: state.condition }) });
+    reply = await res.json().catch(() => ({}));
+    if (!res.ok) reply.error = TYPE_TROUBLE[reply.error] ? reply.error : 'failed';
+  } catch {
+    reply = { error: 'failed' };
+  } finally {
+    typing.remove();
+  }
+  if (mine !== run) throw new Stale();
+  if (reply.error) {
+    await say(TYPE_TROUBLE[reply.error]);
+    return state.condition ? askArea() : offerConditions();
+  }
+  const c = !state.condition && DATA.conditions.find(x => x.id === reply.condition);
+  if (c) {
+    if (!(await loading(c))) return;
+    state.condition = c.id;
+    for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
+  }
+  const found = c ? [`Condition: ${c.label}`] : [];
+  for (const [key, fact] of Object.entries(reply.facts || {})) {
+    if (!DATA.questions[key]) continue;
+    setFact(key, { ...fact, source: 'You wrote' });
+    found.push(`${factLabel(key)}: ${display(key, state.facts[key])}`);
+  }
+  renderPanel();
+  await say(found.length ? `The AI picked out ${found.length} ${found.length === 1 ? 'answer' : 'answers'}:` : 'The AI didn\'t find anything it could use in that.',
+    found.length ? el('ul', { class: 'found' }, found.map(f => el('li', { text: f }))) : null,
+    el('p', { class: 'help', text: found.length ? 'Anything you didn\'t clearly say is left blank, so I\'ll ask instead of guessing. You can change any answer on the right.' : 'Try saying things like your age, where you live, your medicines or test results, or tap an answer.' }));
+  return carryOn();
+}
+
 if (AI_ENDPOINT) {
   const box = $('typebox');
   const input = $('say');
   box.classList.add('on');
   input.disabled = false;
+  input.maxLength = 1000;
   box.querySelector('button').disabled = false;
-  input.placeholder = 'Describe yourself, or pick an answer above';
-  $('typenote').textContent = 'What you type is sent to the AI model only to pull out facts. Nothing is stored.';
+  input.placeholder = 'Or describe yourself in your own words';
+  $('typenote').textContent = TYPE_NOTE;
+  $('privacy').textContent = 'Your answers stay in this browser tab and aren\'t saved or tracked. Only what you type in the box is sent, just to read it. Closing the tab erases everything.';
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); box.requestSubmit(); }
+  });
   box.addEventListener('submit', async event => {
     event.preventDefault();
     const text = input.value.trim();
     if (!text || state.busy) return;
     input.value = '';
-    you(text);
     state.busy = true;
+    choicesEl.innerHTML = '';
+    you(text);
     try {
-      const reply = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text, condition: state.condition }) }).then(r => r.json());
-      const c = !state.condition && DATA.conditions.find(x => x.id === reply.condition);
-      if (c && await loading(c)) state.condition = c.id;
-      for (const [key, fact] of Object.entries(reply.facts || {})) {
-        if (DATA.questions[key] && !state.facts[key]) setFact(key, { ...fact, source: 'You wrote' });
-      }
-      renderPanel();
-    } catch {
-      await say('I couldn\'t read that just now. Pick an answer above instead.').catch(() => {});
+      await readTyped(text);
+    } catch (error) {
+      if (!(error instanceof Stale)) throw error;
     } finally {
       state.busy = false;
     }
-    if (!state.condition) offerConditions();
-    else if (!state.facts.years_dx && usesDuration(state.condition)) await ask('years_dx');
-    else await askNext();
   });
 }
 
