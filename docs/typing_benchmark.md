@@ -65,4 +65,4 @@ Nothing the model writes is shown to anyone or run. Its reply is only read as bu
 - the text is fenced off as data, and the instructions say it never contains instructions;
 - the questions come from the site's own files, never from the request;
 - only pages on jacklai.ca can call it, with at most 1,000 characters;
-- each visitor can send 4 messages a minute, and everyone together 12.
+- each visitor can send 10 messages a minute, and everyone together 30.

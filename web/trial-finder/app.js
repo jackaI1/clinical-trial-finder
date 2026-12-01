@@ -357,9 +357,11 @@ async function askArea() {
 
 async function askProvince() {
   const q = DATA.questions.area;
+  state.asking = 'area';
   await say('Which province or territory do you live in?', el('p', { class: 'help', text: 'I use it to find the closest place each trial is recruiting.' }));
   const provinces = [...new Set(DATA.areas.map(a => a.province))];
   const answer = async (label, fact) => {
+    state.asking = null;
     you(label);
     setFact('area', { ...fact, source: 'You said' });
     state.asked.push('area');
@@ -381,8 +383,10 @@ async function ask(key, { forTrial = false } = {}) {
   if (key === 'area') return askProvince();
   const q = DATA.questions[key];
   const text = q.ask.replace('{condition}', conditionName());
+  state.asking = key;
   await say(text, q.help ? el('details', { class: 'help' }, el('summary', { text: 'How do I find this?' }), el('p', { text: q.help })) : null);
   const answer = async (label, fact) => {
+    state.asking = null;
     you(label);
     setFact(key, { ...fact, source: 'You said' });
     state.asked.push(key);
@@ -673,8 +677,10 @@ async function readTyped(text) {
   thread.append(typing);
   scrollDown();
   let reply;
+  const asked = state.asking;
+  state.asking = null;
   try {
-    const res = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, condition: state.condition }) });
+    const res = await fetch(AI_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, condition: state.condition, asked }) });
     reply = await res.json().catch(() => ({}));
     if (!res.ok) reply.error = TYPE_TROUBLE[reply.error] ? reply.error : 'failed';
   } catch {

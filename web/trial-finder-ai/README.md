@@ -4,7 +4,7 @@ This folder lets people type instead of tapping. Someone writes "I'm 58, type 2 
 
 It runs on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) with the open model `gpt-oss-120b`, which won a benchmark of the free models ([docs/typing_benchmark.md](../../docs/typing_benchmark.md)). The free plan includes 10,000 neurons a day, about 80 typed messages. On the free plan that's a hard stop, so it can't run up a bill. When the allowance runs out, the page says so and people keep tapping.
 
-- [`understand.js`](understand.js) picks the questions to ask about, builds the prompt and reads the reply. Every answer must be one of the question's own buttons, and anything else is dropped.
+- [`understand.js`](understand.js) picks the questions to ask about (just the one on screen for a short reply like "Toronto" or "64", which costs a fraction of a full description), builds the prompt and reads the reply. Every answer must be one of the question's own buttons, and anything else is dropped.
 - [`handler.js`](handler.js) handles a request: checks it came from the site, applies rate limits, calls the model and reports a used-up allowance.
 - [`worker.js`](worker.js) runs the handler as its own Worker. jacklai.ca runs the same handler inside its site Worker instead, at `/api/understand`.
 
@@ -14,7 +14,7 @@ What someone types goes to Cloudflare, which already hosts the site. Cloudflare'
 
 ## Prompt injection
 
-Nothing the model writes is shown or run, so the most a crafted message can do is tap wrong buttons for the person who typed it, which they see and can change. The text is fenced off as data, the questions come from the site's own files rather than the request, only the site's own pages can call the Worker, messages are capped at 1,000 characters, and each visitor gets 4 a minute (12 a minute for everyone together).
+Nothing the model writes is shown or run, so the most a crafted message can do is tap wrong buttons for the person who typed it, which they see and can change. The text is fenced off as data, the questions come from the site's own files rather than the request, only the site's own pages can call the Worker, messages are capped at 1,000 characters, and each visitor gets 10 a minute (30 a minute for everyone together).
 
 ## Turning it on
 

@@ -95,3 +95,19 @@ test('a used-up daily allowance and other failures are reported, not thrown', as
   const broken = fakeEnv(() => { throw new Error('boom'); });
   assert.deepEqual(await (await understandRequest(post({ text: 'hi', condition: 't2d' }), broken, deps)).json(), { error: 'failed' });
 });
+
+test('a short reply to the question on screen sends only that question', async () => {
+  const few = questionsFor(DATA, T2D, 'toronto, canada', undefined, 'area');
+  assert.equal(Object.keys(few)[0], 'area');
+  assert.ok(Object.keys(few).length <= 6);
+  const [system] = buildMessages(DATA, few, 'toronto, canada', { condition: 't2d', asked: 'area', today: '2026-11-30' });
+  assert.match(system.content, /They were just asked "Around where do you live/);
+  const long = questionsFor(DATA, T2D, 'x '.repeat(60), undefined, 'b07_sglt2');
+  assert.equal(Object.keys(long).length, 40);
+  assert.equal(Object.keys(long)[0], 'b07_sglt2', 'a long reply still reads the question on screen first');
+  assert.equal(Object.keys(questionsFor(DATA, T2D, '64', undefined, 'not_a_question')).length, 40, 'an unknown question is ignored');
+  const env = fakeEnv(chat({ answers: { area: 'toronto', age: 70 } }));
+  const out = await (await understandRequest(post({ text: 'toronto, canada', condition: 't2d', asked: 'area' }), env, deps)).json();
+  assert.deepEqual(out.facts, { area: { value: 'toronto' } }, 'answers to questions not sent are dropped');
+  assert.ok(env.calls[0].input.messages[0].content.length < 4000);
+});
