@@ -650,7 +650,7 @@ function openHandoff(trial, r) {
 
 // ---------- optional typing, only when an AI endpoint is configured
 
-const TYPE_NOTE = 'What you type goes to gpt-oss-120b, an open AI model run by Cloudflare (which hosts this site), only to pick your answers. Cloudflare doesn\'t keep it or train on it, and this site doesn\'t save it. Please leave out your name and contact details.';
+const TYPE_NOTE = 'What you type is sent securely to Cloudflare\'s AI just to fill in your answers, and is never saved. No need to include your name.';
 const TYPE_TROUBLE = {
   limit: 'Typing has used up today\'s free AI allowance, so it\'s off until tomorrow. You can still tap answers.',
   busy: 'A lot of people are typing right now. Try again in a minute, or tap an answer.',
@@ -715,7 +715,7 @@ if (AI_ENDPOINT) {
   box.querySelector('button').disabled = false;
   input.placeholder = 'Or describe yourself in your own words';
   $('typenote').textContent = TYPE_NOTE;
-  $('privacy').textContent = 'Your answers stay in this browser tab and aren\'t saved or tracked. Only what you type in the box is sent, just to read it. Closing the tab erases everything.';
+  $('privacy').textContent = 'Your answers stay in this browser tab and aren\'t saved or tracked. Typed text is sent securely to fill them in, then thrown away.';
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); box.requestSubmit(); }
   });
