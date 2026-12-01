@@ -66,3 +66,13 @@ Nothing the model writes is shown to anyone or run. Its reply is only read as bu
 - the questions come from the site's own files, never from the request;
 - only pages on jacklai.ca can call it, with at most 1,000 characters;
 - each visitor can send 10 messages a minute, and everyone together 30.
+
+## Round 3: the new diagnosis questions (December 1, 2026)
+
+The finder now asks which diagnosis someone has and whether they have any others, and keeps typed numbers exact. 35 checks against gpt-oss-120b: 20 short replies and first messages (all right, including "twenty" for age, "near guelph" for Kitchener-Waterloo and an injection asking it to answer yes to everything), and 15 first messages across conditions. The first run of those 15 found three problems, all fixed in code rather than the prompt:
+
+- It guessed "no other diagnoses" for people who never said so. That answer is now dropped unless the message says it.
+- It filed "PTSD" under "other mental health" and "I'm healthy" under nothing. A message that plainly names one condition is now matched by the site's search words before the model reads it.
+- It missed that "my daughter is 8" means the patient is an 8-year-old girl. The prompt now says answers are about the child when a parent writes.
+
+After the fixes all 35 passed (one lung cancer message timed out once and passed on two reruns).

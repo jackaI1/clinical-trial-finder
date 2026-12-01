@@ -5,6 +5,7 @@ This folder lets people type instead of tapping. Someone writes "I'm 58, type 2 
 It runs on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) with the open model `gpt-oss-120b`, which won a benchmark of the free models ([docs/typing_benchmark.md](../../docs/typing_benchmark.md)). The free plan includes 10,000 neurons a day, about 80 typed messages. On the free plan that's a hard stop, so it can't run up a bill. When the allowance runs out, the page says so and people keep tapping.
 
 - [`understand.js`](understand.js) picks the questions to ask about (just the one on screen for a short reply like "Toronto" or "64", which costs a fraction of a full description), builds the prompt and reads the reply. Every answer must be one of the question's own buttons, and anything else is dropped.
+- A message that plainly names one condition ("PTSD", "crohn's") is matched to it by the site's own search words, so the model reads it once instead of twice. "No other diagnoses" is only kept when the message says so ("nothing else", "otherwise healthy"), because the model tended to guess it.
 - [`handler.js`](handler.js) handles a request: checks it came from the site, applies rate limits, calls the model and reports a used-up allowance.
 - [`worker.js`](worker.js) runs the handler as its own Worker. jacklai.ca runs the same handler inside its site Worker instead, at `/api/understand`.
 
