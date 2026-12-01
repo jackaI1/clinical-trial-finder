@@ -2,8 +2,17 @@
   "name": "trial-finder-ai",
   "main": "worker.js",
   "compatibility_date": "2026-10-24",
-  "compatibility_flags": ["nodejs_compat"],
-  // ANTHROPIC_API_KEY is a secret: wrangler secret put ANTHROPIC_API_KEY
-  "vars": { "ALLOWED_ORIGIN": "https://jacklai.ca", "MODEL": "claude-opus-5-5" },
+  "ai": { "binding": "AI" },
+  // Per-visitor and overall limits, per minute.
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://jacklai.ca",
+    // Where the finder's data files are published (the folder that holds data.js).
+    "DATA_BASE": "https://jacklai.ca/projects/trial-finder/",
+    "MODEL": "@cf/openai/gpt-oss-120b"
+  },
   "observability": { "enabled": false }
 }

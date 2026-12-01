@@ -1,28 +1,38 @@
 # Typing for the trial finder
 
-The live trial finder only takes tapped answers, because reading what people type needs an AI model and every message would cost money. This folder is what turns typing on: a small Cloudflare Worker that reads a description like "I'm 58, type 2 diabetes for about 6 years, on metformin, last A1C was 8.1" and sends back the same facts the tiles would.
+This folder lets people type instead of tapping. Someone writes "I'm 58, type 2 diabetes for about 6 years, on metformin, last A1C was 8.1", and a small Cloudflare Worker taps the matching answer buttons for them.
 
-It sends the text to Anthropic's Claude API with a JSON schema that has one field per fact the finder knows (age, HbA1c, "do you use insulin" and so on). Every field can be empty, and the instructions say to fill one only when the text clearly states it. [`understand.js`](understand.js) then drops anything outside the allowed answers, so a strange reply can't add a fact the page doesn't understand. The worker doesn't store or log anything people write.
+It runs on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) with the open model `gpt-oss-120b`, which won a benchmark of the free models ([docs/typing_benchmark.md](../../docs/typing_benchmark.md)). The free plan includes 10,000 neurons a day, about 80 typed messages. On the free plan that's a hard stop, so it can't run up a bill. When the allowance runs out, the page says so and people keep tapping.
+
+- [`understand.js`](understand.js) picks the questions to ask about, builds the prompt and reads the reply. Every answer must be one of the question's own buttons, and anything else is dropped.
+- [`handler.js`](handler.js) handles a request: checks it came from the site, applies rate limits, calls the model and reports a used-up allowance.
+- [`worker.js`](worker.js) runs the handler as its own Worker. jacklai.ca runs the same handler inside its site Worker instead, at `/api/understand`.
+
+## Privacy
+
+What someone types goes to Cloudflare, which already hosts the site. Cloudflare's [Workers AI data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) commitments: inputs and outputs aren't kept after the response, aren't used to train models and aren't shared with other customers. Cloudflare keeps only metadata like token counts and timestamps. The model runs on Cloudflare's own servers, so the text doesn't go to OpenAI. The Worker stores nothing and logs nothing (observability is off), and the page tells people what's sent before they type.
+
+## Prompt injection
+
+Nothing the model writes is shown or run, so the most a crafted message can do is tap wrong buttons for the person who typed it, which they see and can change. The text is fenced off as data, the questions come from the site's own files rather than the request, only the site's own pages can call the Worker, messages are capped at 1,000 characters, and each visitor gets 4 a minute (12 a minute for everyone together).
 
 ## Turning it on
 
-You need a Cloudflare account and an Anthropic API key.
+You need a free Cloudflare account.
 
 ```sh
 cd web/trial-finder-ai
-npm install
-npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler deploy
 ```
 
-Then add one line to `web/trial-finder/index.html`, before the `app.js` script, using the address `wrangler deploy` printed:
+Set `ALLOWED_ORIGINS` and `DATA_BASE` in [`wrangler.jsonc`](wrangler.jsonc) to the site that hosts the finder. Then add one line to `web/trial-finder/index.html`, before the `app.js` script, with the address `wrangler deploy` printed:
 
 ```html
 <script>window.TRIAL_FINDER_AI = 'https://trial-finder-ai.<your-subdomain>.workers.dev';</script>
 ```
 
-The text box switches on by itself when that address is set. `ALLOWED_ORIGIN` in [`wrangler.jsonc`](wrangler.jsonc) limits which website can call the worker, and `MODEL` picks the model (`claude-opus-5-5` by default; `claude-haiku-5-5` is much cheaper for a job this small).
+The text box switches on by itself when that address is set.
 
 ## Testing
 
-`node --test tests/js/understand.test.mjs` (from the repository root) checks the schema, the request and how replies are read, using a fake client, so it never calls the API.
+`node --test tests/js/understand.test.mjs` (from the repository root) checks question picking, the prompt, how replies are read and the request handler, with a fake model, so it never calls Cloudflare.
