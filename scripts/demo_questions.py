@@ -178,6 +178,10 @@ QUESTIONS = {
     'transplant': dict(ask='Have you had an organ transplant?', type='choice', options=YES_NO, label='Organ transplant'),
     'pregnant': dict(ask='Are you pregnant, breastfeeding, or planning a pregnancy?', type='choice', options=YES_NO,
                      label='Pregnant or planning'),
+    'other_dx': dict(ask='Apart from {condition}, has a doctor ever diagnosed you with another health condition?', type='choice',
+                     options=choices(('No, nothing else', 'none'), ('Yes', 'some')), label='Other diagnoses',
+                     help='Like diabetes, asthma, high blood pressure, depression, heart disease or cancer. '
+                          'If you\'re answering for your child, answer for them.'),
 }
 
 # How each answer reads in a sentence ("You said you're not on dialysis"), and
@@ -195,6 +199,8 @@ PHRASES = {
     'travel': dict(topic='how far you could travel', k50='you could travel up to 50 km', k150='you could travel up to 150 km',
                    k500='you could travel up to 500 km', any='you could travel anywhere in Canada'),
     'age': dict(topic='your age', v='you\'re {v}'),
+    'other_dx': dict(topic='whether you have other diagnoses', none='you have no other diagnoses',
+                     some='you have other diagnoses too'),
     'hba1c': dict(topic='your HbA1c', v='your HbA1c is {v}'),
     'bmi': dict(topic='your BMI', v='your BMI is {v}'),
     'lvef': dict(topic='your ejection fraction', v='your ejection fraction is {v}'),
@@ -265,7 +271,7 @@ PHRASES = {
 PRIORITY = ['age', 'hba1c', 'bmi', 'lvef', 'af_type', 'hf_hosp', 'insulin', 'glp1', 'treatment_stable', 't1d_dka',
             'hf_dx', 'has_af', 'anticoag', 'prior_ablation', 'device', 'loop_diuretic', 'egfr', 'weight_stable',
             'weight_attempt', 'pancreatitis', 'severe_hypo', 'eye_treatment', 'mtc_men2', 'metformin_1500', 'recent_cv',
-            'obesity_surgery', 'antiarrhythmic', 'af_stress', 'mra', 'dialysis', 'transplant', 'pregnant', 'nyha']
+            'obesity_surgery', 'antiarrhythmic', 'af_stress', 'mra', 'dialysis', 'transplant', 'pregnant', 'nyha', 'other_dx']
 
 
 def exact(value):

@@ -1,6 +1,6 @@
 import { DATA } from './data.js';
 import { PRESETS } from './presets.js';
-import { assess, evalTest, factsIn, isKnown, nextQuestion, rank, reachKm, reqStatus, trialsFor, trialsInReach } from './engine.js';
+import { assess, evalTest, factsIn, impliedAnswers, isKnown, nextQuestion, noOtherAnswers, rank, reachKm, reqStatus, trialsFor, trialsInReach } from './engine.js';
 
 // Typing is off unless an AI endpoint is configured (see ai/README.md).
 // Set window.TRIAL_FINDER_AI = 'https://your-worker.example/understand' before this script loads.
@@ -66,7 +66,20 @@ const el = (tag, attrs = {}, ...kids) => {
   return node;
 };
 const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 150) : ms));
-const conditionName = () => DATA.conditions.find(c => c.id === state.condition)?.name ?? 'your condition';
+const DX = DATA.diagnoses || {};
+const PROPER = /^(Alagille|Alzheimer|Angelman|Crohn|Dravet|Duchenne|Ewing|Fabry|Friedreich|Gaucher|Hodgkin|Huntington|Lewy|Lyme|Merkel|Niemann|Parkinson|Peyronie|Phelan|Pompe|Sjögren|Tourette|Von|Waldenström|Wilms|Down|Barth|Marfan)\b/;
+const lowerFirst = s => (/^[A-Z]{2}|^[A-Z][a-z]*[A-Z]/.test(s) || PROPER.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+// The diagnosis they picked: {value: "group" or "group/item", g, s, item}.
+function mainDx() {
+  const value = state.facts.dx_main?.value;
+  if (!value) return null;
+  const [g, s] = value.split('/');
+  return { value, g, s, item: (DX[g]?.items || []).find(i => i.id === s) };
+}
+const conditionName = () => {
+  const item = mainDx()?.item;
+  return item ? lowerFirst(item.label) : DATA.conditions.find(c => c.id === state.condition)?.name ?? 'your condition';
+};
 const fileIcon = () => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 20 20'); svg.setAttribute('aria-hidden', 'true');
@@ -148,17 +161,40 @@ function display(key, fact) {
 }
 function factLabel(key) {
   if (key === 'condition') return 'Condition';
+  if (key === 'dx_main') return 'Diagnosis';
   return DATA.questions[key]?.label ?? key;
 }
 function setFact(key, fact) {
   state.facts[key] = fact;
+  // Someone assigned male at birth can't be pregnant or breastfeeding, so don't ask.
+  if (key === 'sex' && fact.value === 'male' && !isKnown(state.facts.pregnant)) state.facts.pregnant = { value: 'no', source: 'Worked out' };
+  if (key === 'other_dx' && fact.value === 'none') applyNoOther();
+  if (key === 'dx_main') Object.assign(state.facts, impliedAnswers(DATA.questions, fact.value, state.facts));
+  // "No organ or bone marrow transplant" also answers the stem cell transplant question.
+  if (key === 'transplant' && fact.value === 'no' && DATA.questions.b03_sct && !isKnown(state.facts.b03_sct)) state.facts.b03_sct = { value: 'none', source: 'Worked out' };
+}
+
+// "No other diagnoses" answers every question about having some other condition
+// with its "no", except questions about the diagnosis they picked.
+function applyNoOther() {
+  Object.assign(state.facts, noOtherAnswers(DATA.questions, state.facts.dx_main?.value, state.facts));
+}
+
+// Picking a condition, by tapping, typing or a simulated patient.
+function settleCondition(c, item) {
+  state.condition = c.id;
+  $('composer').classList.remove('starting');
+  for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
+  if (item) setFact('dx_main', { value: `${c.id}/${item.id}`, source: 'condition' });
+  else if (!(DX[c.id]?.items || []).length && !state.facts.dx_main) setFact('dx_main', { value: c.id, source: 'condition' });
+  if (c.id === 'healthy' && !state.facts.other_dx) setFact('other_dx', { value: 'none', source: 'condition' });
 }
 
 function renderPanel() {
   const facts = $('facts');
   facts.innerHTML = '';
-  const entries = Object.entries(state.facts).filter(([k, f]) => f.source !== 'condition');
-  if (state.condition) entries.unshift(['condition', { label: DATA.conditions.find(c => c.id === state.condition).label, source: 'You said' }]);
+  const entries = Object.entries(state.facts).filter(([k, f]) => !['condition', 'No other diagnoses', 'Your diagnosis'].includes(f.source));
+  if (state.condition) entries.unshift(['condition', { label: mainDx()?.item?.label ?? DATA.conditions.find(c => c.id === state.condition).label, source: 'You said' }]);
   $('known-count').textContent = entries.length;
   if (!entries.length) {
     facts.append(el('div', { class: 'empty', text: 'Nothing yet. Answers and file details show up here, with where each one came from.' }));
@@ -192,48 +228,84 @@ function renderPanel() {
 
 async function start() {
   sayNow(`Hi. I can help you find clinical trials recruiting in Canada. I know all ${DATA.total.toLocaleString('en-CA')} that have a recruiting site here.`,
-    'Tell me about yourself, and add any medical files you have. Let\'s start with your condition. What are you living with?');
+    'What condition do you want to find a trial for?');
   offerConditions();
 }
 
 const conditionChoice = c => ({ label: c.label, count: c.count, run: () => chooseCondition(c), hover: () => fetchCondition(c.id).catch(() => {}) });
+const itemChoice = (c, item) => ({ label: item.label, run: () => chooseCondition(c, false, item), hover: () => fetchCondition(c.id).catch(() => {}) });
 
-// Words someone might type for a condition: its label plus the trials' own condition names.
+// Conditions and specific diagnoses matching what someone types, best first.
+// Every word typed has to start a word in the name or its search words.
 function matches(query) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const scored = DATA.conditions.map(c => {
+  const plain = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ');
+  const words = plain(query).split(' ').filter(Boolean);
+  if (!words.length) return [];
+  const has = (hay, w) => (' ' + plain(hay)).includes(' ' + w);
+  const all = (hay) => words.every(w => has(hay, w));
+  const phrase = words.join(' ');
+  const same = n => plain(n).trim() === phrase;
+  const out = [];
+  for (const c of DATA.conditions) {
+    const d = DX[c.id] || {};
+    for (const item of d.items || []) {
+      const names = [item.label, ...(item.words || [])];
+      if (names.some(n => all(n))) out.push({ c, item, score: names.some(same) ? 40 : 30 });
+    }
     const label = `${c.label} ${c.name}`.toLowerCase();
-    const keys = (c.keywords || []).join(' ').toLowerCase();
-    if (!words.every(w => label.includes(w) || keys.includes(w))) return null;
-    // A match in the group's own name beats one in a trial's condition list.
-    return { c, score: words.filter(w => label.includes(w)).length };
-  }).filter(Boolean);
-  return scored.sort((a, b) => b.score - a.score || b.c.count - a.c.count).slice(0, 10).map(x => x.c);
+    const extra = [...(d.words || []), ...(c.keywords || [])].join(' | ').toLowerCase();
+    if (all(label)) out.push({ c, score: 20 });
+    else if (words.every(w => has(label, w) || has(extra, w))) out.push({ c, score: 10 });
+  }
+  const seen = new Set();
+  return out.sort((a, b) => b.score - a.score || b.c.count - a.c.count)
+    .filter(x => { const k = x.c.id + '/' + (x.item?.id || ''); if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 8);
 }
 
 function searchBox() {
-  const input = el('input', { type: 'search', class: 'find', placeholder: 'Search conditions, like "breast" or "Crohn\'s"', 'aria-label': 'Search conditions', autocomplete: 'off' });
-  const wrap = el('div', { class: 'findwrap' }, input);
+  const input = el('input', { type: 'search', class: 'find', placeholder: 'Type a condition, like "ADHD" or "asthma"', 'aria-label': 'Your condition', autocomplete: 'off', enterkeyhint: 'search' });
+  const note = el('p', { class: 'help', hidden: true, text: AI_ENDPOINT ? TYPE_NOTE : '' });
+  const wrap = el('div', { class: 'findwrap' }, input, note);
   input.addEventListener('input', () => {
     const q = input.value.trim();
-    if (!q) return offerConditions(undefined, { keep: wrap });
-    const found = matches(q);
-    offerConditions(found.length ? found.map(c => c.id) : [], { keep: wrap, searching: true });
+    note.hidden = true;
+    if (!q) return offerConditions({ keep: wrap });
+    const found = matches(q).map(x => (x.item ? itemChoice(x.c, x.item) : conditionChoice(x.c)));
+    // A sentence rather than a condition name: the AI can read it, if typing is on.
+    if (AI_ENDPOINT && q.split(/\s+/).length >= 3) {
+      note.hidden = false;
+      found.push({ label: 'Let the AI read this', run: async () => { you(q); await readTyped(q); } });
+    }
+    if (!found.length) found.push({ label: 'No condition matches that. Browse them all', quiet: true, run: browse });
+    offer(found, wrap);
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    choicesEl.querySelector('button.choice')?.click();
   });
   return wrap;
 }
 
-function offerConditions(only, { keep, searching } = {}) {
-  const fresh = !only && !state.condition && !Object.keys(state.facts).length;
-  if (only) {
-    const list = only.map(id => DATA.conditions.find(c => c.id === id));
-    const items = list.map(conditionChoice);
-    if (searching && !items.length) items.push({ label: 'No condition matches that. Clear the search to browse.', quiet: true, run: async () => offerConditions() });
-    return offer(items, keep);
-  }
+// The opening: one search box, plus a few quiet ways in.
+function offerConditions({ keep } = {}) {
+  const fresh = !state.condition && !Object.keys(state.facts).length;
+  $('composer').classList.toggle('starting', !state.condition);
+  const healthy = DATA.conditions.find(c => c.id === 'healthy');
+  offer([
+    ...(healthy ? [{ label: 'I\'m a healthy volunteer', quiet: true, run: () => chooseCondition(healthy) }] : []),
+    { label: 'Browse all conditions', quiet: true, run: browse },
+    ...(fresh ? [{ label: 'Try a simulated patient', quiet: true, run: pickPreset }] : []),
+  ], keep || searchBox());
+  if (keep || !matchMedia('(pointer: coarse)').matches) choicesEl.querySelector('input.find')?.focus();
+}
+
+async function browse() {
+  you('Browse all conditions');
+  await say('Here they all are, by area.');
   offer([...DATA.categories.map(cat => ({ label: cat.label, count: cat.count, run: () => chooseCategory(cat) })),
-    ...(fresh ? [{ label: 'Or try a simulated patient', quiet: true, run: pickPreset }] : [])], keep || searchBox());
-  if (keep) keep.querySelector('input').focus();
+    { label: 'Back', quiet: true, run: async () => { you('Back'); offerConditions(); } }]);
 }
 
 async function chooseCategory(cat) {
@@ -241,7 +313,7 @@ async function chooseCategory(cat) {
   you(cat.label);
   await say('Which of these is closest?');
   offer([...cat.groups.map(id => conditionChoice(DATA.conditions.find(c => c.id === id))),
-    { label: 'Back', quiet: true, run: async () => { you('Back'); offerConditions(); } }]);
+    { label: 'Back', quiet: true, run: async () => { you('Back'); await browse(); } }]);
 }
 
 // Only ask how long someone has had it when a trial mainly about that condition asks.
@@ -261,14 +333,13 @@ async function usePreset(p) {
   you(p.text);
   const c = DATA.conditions.find(x => x.id === p.condition);
   if (c && !(await loading(c))) return;
-  if (p.condition) state.condition = p.condition;
+  if (c) settleCondition(c);
   const found = [];
   for (const [key, fact] of Object.entries(p.facts)) {
     if (!DATA.questions[key]) continue;
     setFact(key, { ...fact, source: 'You wrote' });
     found.push(`${factLabel(key)}: ${display(key, state.facts[key])}`);
   }
-  for (const [k, v] of Object.entries(c?.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
   if (c) found.unshift(`Condition: ${c.label}`);
   await say({ typingLabel: 'AI reading your description' },
     found.length ? `The AI pulled out ${found.length} ${found.length === 1 ? 'fact' : 'facts'}:` : 'The AI didn\'t find any facts it could use.',
@@ -277,10 +348,9 @@ async function usePreset(p) {
   renderPanel();
   if (!state.condition) {
     await say('It didn\'t find a diagnosis, so it didn\'t pick a condition for you. To keep going, pick one to try with made-up answers.');
-    return offerConditions(DATA.conditions.map(x => x.id));
+    return offerConditions();
   }
-  if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx');
-  return askArea();
+  return carryOn();
 }
 
 // Fetch a condition's trials, with a typing indicator. Returns false if it failed.
@@ -305,15 +375,39 @@ async function loading(c) {
   return true;
 }
 
-async function chooseCondition(c, retry = false) {
-  if (!retry) you(c.label);
+async function chooseCondition(c, retry = false, item = null) {
+  if (!retry) you(item ? item.label : c.label);
   if (!(await loading(c))) return;
-  state.condition = c.id;
-  for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
+  settleCondition(c, item);
   renderPanel();
-  if (state.filesAdded.length) return askArea();
-  if (usesDuration(c.id)) return ask('years_dx');
-  await askFiles();
+  await afterCondition();
+}
+
+// After the condition: which one exactly, any other diagnoses, how long, then files.
+async function afterCondition({ files = true } = {}) {
+  if (!state.facts.dx_main) return askWhich(() => afterCondition({ files }));
+  if (!state.facts.other_dx) return ask('other_dx', { then: () => afterCondition({ files }) });
+  if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx', { then: files ? askFiles : askArea });
+  if (files && !state.filesAdded.length) return askFiles();
+  return askArea();
+}
+
+// "Which of these do you have?" for a condition group that holds several diagnoses.
+async function askWhich(then) {
+  const c = DATA.conditions.find(x => x.id === state.condition);
+  const d = DX[c.id];
+  state.asking = 'dx_main';
+  await say(d.ask || 'Which of these do you have?', el('p', { class: 'help', text: 'Trials are often for one diagnosis, so this rules out the ones that aren\'t for you.' }));
+  const answer = async (label, value) => {
+    state.asking = null;
+    you(label);
+    setFact('dx_main', { value, source: 'condition' });
+    renderPanel();
+    return then();
+  };
+  offer([...d.items.map(item => ({ label: item.label, run: () => answer(item.label, `${c.id}/${item.id}`) })),
+    { label: 'Something else', quiet: true, run: () => answer('Something else', `${c.id}/~other`) },
+    { label: 'I\'m not sure', quiet: true, run: () => answer('I\'m not sure', c.id) }]);
 }
 
 async function askFiles(again = false) {
@@ -379,7 +473,7 @@ async function askProvince() {
   { label: 'I\'d rather not say', quiet: true, run: () => answer('I\'d rather not say', { state: 'private' }) }]);
 }
 
-async function ask(key, { forTrial = false } = {}) {
+async function ask(key, { forTrial = false, then = null } = {}) {
   if (key === 'area') return askProvince();
   const q = DATA.questions[key];
   const text = q.ask.replace('{condition}', conditionName());
@@ -391,16 +485,43 @@ async function ask(key, { forTrial = false } = {}) {
     setFact(key, { ...fact, source: 'You said' });
     state.asked.push(key);
     renderPanel();
+    if (forTrial) return askOpen(forTrial);
+    if (then) return then();
     if (key === 'years_dx') return askFiles();
     if (key === 'travel') return askNext();
-    if (forTrial) return askOpen(forTrial);
     return askNext();
   };
-  offer([
-    ...q.options.map(o => ({ label: o.label, run: () => answer(o.label, o.value !== undefined ? { value: o.value } : { lo: o.lo, hi: o.hi, label: o.label }) })),
+  const unsure = [
     { label: 'I don\'t know', quiet: true, run: () => answer('I don\'t know', { state: 'unsure' }) },
     { label: 'I\'d rather not say', quiet: true, run: () => answer('I\'d rather not say', { state: 'private' }) },
+  ];
+  // Age is typed as a number: a range like "18 to 39" can't settle a trial for ages 6 to 18.
+  if (key === 'age') return offer(unsure, numberBox('Your age', 0, 120, n => answer(String(n), { lo: n, hi: n })));
+  offer([
+    ...q.options.map(o => ({ label: o.label, run: () => answer(o.label, o.value !== undefined ? { value: o.value } : { lo: o.lo, hi: o.hi, label: o.label }) })),
+    ...unsure,
   ]);
+}
+
+function numberBox(label, min, max, done) {
+  const input = el('input', { type: 'number', inputmode: 'numeric', min, max, step: 'any', class: 'find num', placeholder: label, 'aria-label': label });
+  const form = el('form', { class: 'numform' }, input, el('button', { type: 'submit', class: 'choice', text: 'OK' }));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const n = Number(input.value);
+    if (input.value === '' || !(n >= min && n <= max) || state.busy) { input.focus(); return; }
+    state.busy = true;
+    choicesEl.innerHTML = '';
+    try {
+      await done(Math.round(n * 10) / 10);
+    } catch (error) {
+      if (!(error instanceof Stale)) throw error;
+    } finally {
+      state.busy = false;
+    }
+  });
+  if (!matchMedia('(pointer: coarse)').matches) requestAnimationFrame(() => input.focus());
+  return form;
 }
 
 async function askNext() {
@@ -457,6 +578,9 @@ function phrase(key, fact) {
 
 function sourceLead(source) {
   if (source === 'You said') return 'You said';
+  if (source === 'Worked out') return 'From your other answers,';
+  if (source === 'Your diagnosis') return 'From your diagnosis,';
+  if (source === 'No other diagnoses') return 'You said you have no other diagnoses, so';
   if (source === 'You wrote') return 'You wrote that';
   return DATA.files.find(f => f.name === source)?.says ?? `Your ${source.toLowerCase()} says`;
 }
@@ -469,6 +593,7 @@ function failing(test, out = new Set()) {
     return out;
   }
   if (evalTest(test, state.facts) === false) out.add(test[0]);
+  if (test[1] === 'needs') out.add('other_dx');
   return out;
 }
 
@@ -482,6 +607,12 @@ function evidence(req, only) {
     if (!words) continue;
     if (!bySource.has(fact.source)) bySource.set(fact.source, []);
     bySource.get(fact.source).push(words);
+  }
+  // "You said you have no other diagnoses, so ..." already says it; don't repeat it.
+  if (bySource.has('No other diagnoses')) {
+    const said = bySource.get('You said') || [];
+    const rest = said.filter(w => w !== DATA.phrases.other_dx?.none);
+    if (rest.length) bySource.set('You said', rest); else bySource.delete('You said');
   }
   return [...bySource.entries()].map(([source, words]) => `${sourceLead(source)} ${join(words)}.`).join(' ');
 }
@@ -605,7 +736,7 @@ function card({ trial, result: r, km, site }, i, n) {
           el('span', { class: 'ico', 'aria-label': { met: 'Met', notmet: 'Not met', ask: 'Open question', team: 'Study team checks' }[status], text: MARKS[status] }),
           el('div', {}, el('p', { class: 'what', text: req.text }), el('p', { class: 'why', text: explain({ req, status }) }),
             status === 'ask' ? el('button', { type: 'button', class: 'linkish', onclick: () => backToTalk(trial, [...factsIn(req.test)].find(k => !state.facts[k])), text: 'Answer now' }) : null,
-            el('details', {}, el('summary', { text: 'The trial\'s wording' }), el('blockquote', { text: req.quote }))))))]),
+            req.quote ? el('details', {}, el('summary', { text: 'The trial\'s wording' }), el('blockquote', { text: req.quote })) : null))))]),
     el('div', { class: 'actions' },
       el('button', { type: 'button', class: 'btn primary', onclick: () => openHandoff(trial, r), text: 'See what the study team would get' }),
       r.ask ? el('button', { type: 'button', class: 'btn', onclick: () => backToTalk(trial), text: `Answer ${r.ask} open ${r.ask === 1 ? 'question' : 'questions'}` }) : null,
@@ -664,11 +795,10 @@ const TYPE_TROUBLE = {
 // Where the conversation goes after typed facts arrive.
 async function carryOn() {
   if (!state.condition) {
-    await say('I couldn\'t tell which condition you have. Pick one to keep going.');
+    await say('I couldn\'t tell which condition you have. Type it in the box above, or browse.');
     return offerConditions();
   }
-  if (!state.facts.years_dx && usesDuration(state.condition)) return ask('years_dx');
-  return askArea();
+  return afterCondition({ files: false });
 }
 
 async function readTyped(text) {
@@ -691,16 +821,26 @@ async function readTyped(text) {
   if (mine !== run) throw new Stale();
   if (reply.error) {
     await say(TYPE_TROUBLE[reply.error]);
-    return state.condition ? askArea() : offerConditions();
+    return state.condition ? carryOn() : offerConditions();
   }
   const c = !state.condition && DATA.conditions.find(x => x.id === reply.condition);
   if (c) {
     if (!(await loading(c))) return;
-    state.condition = c.id;
-    for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
+    settleCondition(c);
   }
   const found = c ? [`Condition: ${c.label}`] : [];
-  for (const [key, fact] of Object.entries(reply.facts || {})) {
+  const facts = Object.entries(reply.facts || {});
+  // The diagnosis first, so "no other diagnoses" knows which questions are about it.
+  facts.sort(([a], [b]) => (b === 'dx_main') - (a === 'dx_main') || (a === 'other_dx') - (b === 'other_dx'));
+  for (const [key, fact] of facts) {
+    if (key === 'dx_main') {
+      const [g, s] = String(fact.value).split('/');
+      const item = g === state.condition && (DX[g]?.items || []).find(i => i.id === s);
+      if (!item) continue;
+      setFact('dx_main', { value: `${g}/${s}`, source: 'condition' });
+      found.push(`Diagnosis: ${item.label}`);
+      continue;
+    }
     if (!DATA.questions[key]) continue;
     setFact(key, { ...fact, source: 'You wrote' });
     found.push(`${factLabel(key)}: ${display(key, state.facts[key])}`);
@@ -708,7 +848,7 @@ async function readTyped(text) {
   renderPanel();
   await say(found.length ? `The AI picked out ${found.length} ${found.length === 1 ? 'answer' : 'answers'}:` : 'The AI didn\'t find anything it could use in that.',
     found.length ? el('ul', { class: 'found' }, found.map(f => el('li', { text: f }))) : null,
-    el('p', { class: 'help', text: found.length ? 'Anything you didn\'t clearly say is left blank, so I\'ll ask instead of guessing. You can change any answer on the right.' : 'Try saying things like your age, where you live, your medicines or test results, or tap an answer.' }));
+    el('p', { class: 'help', text: found.length ? 'Anything you didn\'t clearly say is left blank, so I\'ll ask instead of guessing. If one is wrong, just type the right answer.' : 'Try saying things like your age, where you live, your medicines or test results, or tap an answer.' }));
   return carryOn();
 }
 
@@ -719,7 +859,7 @@ if (AI_ENDPOINT) {
   input.disabled = false;
   input.maxLength = 1000;
   box.querySelector('button').disabled = false;
-  input.placeholder = 'Or describe yourself in your own words';
+  input.placeholder = 'Or type your answer';
   $('typenote').textContent = TYPE_NOTE;
   $('privacy').textContent = 'Your answers stay in this browser tab and aren\'t saved or tracked. Typed text is sent securely to fill them in, then thrown away.';
   input.addEventListener('keydown', event => {

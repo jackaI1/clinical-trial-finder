@@ -6,7 +6,7 @@
 // - the questions come from the site's data, never from the request
 // - per-visitor and overall rate limits, so one visitor can't use up the day's free allowance
 // - on the Workers Free plan the daily allowance is a hard stop, so it can't run up a bill
-import { MAX_TEXT, buildMessages, parseReply, questionsFor, readFacts } from './understand.js';
+import { MAX_TEXT, buildMessages, guessCondition, parseReply, questionsFor, readFacts, saidNoOthers } from './understand.js';
 
 export const MODEL = '@cf/openai/gpt-oss-120b';
 
@@ -61,13 +61,20 @@ export async function understandRequest(request, env, { data, loadChunk, today =
   };
 
   try {
-    let out = await read(condition, asked);
+    // A message that plainly names one condition skips the model's first read.
+    const guess = condition ? null : guessCondition(data, text);
+    let out = await read(condition || guess?.condition || null, asked);
+    if (guess) {
+      out.condition = guess.condition;
+      if (guess.dx && !out.facts.dx_main) out.facts.dx_main = { value: guess.dx };
+    }
     // Typed before picking a condition: once we know it, read again with its own questions.
-    if (!condition && out.condition) {
+    if (!condition && !guess && out.condition) {
       const first = out;
       out = await read(out.condition);
       out.facts = { ...first.facts, ...out.facts };
     }
+    if (out.facts.other_dx?.value === 'none' && asked !== 'other_dx' && !saidNoOthers(text)) delete out.facts.other_dx;
     return reply(out);
   } catch (error) {
     const message = String(error?.message || error);

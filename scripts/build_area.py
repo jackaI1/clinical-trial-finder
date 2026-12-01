@@ -106,6 +106,47 @@ def registry_age(e):
                 rule=f'You need to be {fmt(hi)} or younger.')
 
 
+def evaluate(test, facts):
+    """Three-valued check of a test against number facts (True, False or None), like engine.js."""
+    if not test or test[0] == 'team':
+        return None
+    if test[0] in ('all', 'any'):
+        parts = [evaluate(t, facts) for t in test[1]]
+        if test[0] == 'all':
+            return False if False in parts else (True if all(p is True for p in parts) else None)
+        return True if True in parts else (False if parts and all(p is False for p in parts) else None)
+    if test[0] not in facts or test[1] in ('is', 'map', 'needs'):
+        return None
+    n, op, v = facts[test[0]], test[1], test[2]
+    if op == 'between':
+        return v[0] <= n <= v[1]
+    return {'>=': lambda: n >= v, '>': lambda: n > v, '<=': lambda: n <= v, '<': lambda: n < v}.get(op, lambda: None)()
+
+
+def age_limit_missing(reqs, e):
+    """True when the registry's age limits rule out someone the written requirements don't,
+    like a children's study whose criteria only say "age 4 or older"."""
+    lo, hi = years(e.get('minimumAge')), years(e.get('maximumAge'))
+    # A registry maximum of 90 or more isn't a real limit ("18 to 100").
+    for age in ([hi + 1] if hi is not None and hi < 90 else []) + ([lo - 0.5] if lo else []):
+        if not any(evaluate(r['test'], {'age': age}) is False for r in reqs):
+            return True
+    return False
+
+
+def sex_maps(test):
+    """A sex test that names only one sex ("female: yes") also rules out the other."""
+    if not test:
+        return test
+    if test[0] in ('all', 'any'):
+        return [test[0], [sex_maps(t) for t in test[1]]]
+    if test[0] == 'sex' and test[1] == 'map' and len(test[2]) == 1:
+        (k, v), = test[2].items()
+        other = 'male' if k == 'female' else 'female'
+        return ['sex', 'map', {k: v, other: (not v) if isinstance(v, bool) else None}]
+    return test
+
+
 def registry_sex(e):
     s = e.get('sex')
     if s not in ('FEMALE', 'MALE'):
@@ -122,9 +163,100 @@ def facts_in(test, out):
     if test[0] in ('all', 'any'):
         for t in test[1]:
             facts_in(t, out)
+    elif len(test) > 1 and test[1] == 'needs':
+        out.update(('dx_main', 'other_dx'))
     elif test[0] != 'team':
         out.add(test[0])
     return out
+
+
+# Diagnoses named after people or places keep their capital ("Tourette syndrome", "Crohn's disease").
+PROPER = re.compile(r"(Alagille|Alzheimer|Angelman|Crohn|Dravet|Duchenne|Ewing|Fabry|Friedreich|Gaucher|Hodgkin|Huntington|Lewy|Lyme|"
+                    r"Merkel|Niemann|Parkinson|Peyronie|Phelan|Pompe|Sjögren|Tourette|Von|Waldenström|Wilms|Down|Barth|Marfan)\b")
+
+
+def lower_first(s):
+    return s if re.match(r'[A-Z]{2}|[A-Z][a-z]*[A-Z]', s) or PROPER.match(s) else s[:1].lower() + s[1:]
+
+
+class Diagnoses:
+    """The specific diagnoses in each condition group (data/area/diagnoses.json), each trial's
+    tags saying which ones it's for (data/area/trial_dx.json), and which questions are
+    about having another diagnosis (data/area/dx_questions.json)."""
+
+    def __init__(self, groups_doc):
+        load = lambda name: json.loads((AREA / name).read_text(encoding='utf-8')) if (AREA / name).exists() else {}
+        self.vocab, self.tags, self.questions = load('diagnoses.json'), load('trial_dx.json'), load('dx_questions.json')
+        self.implied = load('implied.json')
+        self.tags = self.tags.get('trials', self.tags)
+        self.labels = {g['id']: g['label'] for cat in groups_doc['categories'] for g in cat['groups']}
+
+    def item(self, it, problems, nct):
+        g, _, s = it.partition('/')
+        if it == 'healthy':
+            return it, 'no health conditions (a healthy volunteer)'
+        v = self.vocab.get(g)
+        if g not in self.labels or v is None:
+            problems.append(f'{nct}: unknown diagnosis group {it!r}')
+            return None, None
+        label = lower_first(self.labels[g])
+        if s:
+            match = [x for x in v.get('items', []) if x['id'] == s]
+            if not match:
+                problems.append(f'{nct}: unknown diagnosis {it!r}')
+                return None, None
+            label = lower_first(match[0]['label'])
+        return ('~' if v.get('kind') == 'situation' else '') + it, label
+
+    def apply(self, nct, reqs, problems):
+        """Adds the trial's diagnosis check to its diagnosis line (or as a new line). Returns the clauses."""
+        tag = self.tags.get(nct)
+        if not tag or not tag.get('needs'):
+            return None
+        clauses, words = [], []
+        for clause in tag['needs']:
+            items = [self.item(it, problems, nct) for it in clause]
+            if any(i is None for i, _ in items):
+                return None
+            clauses.append([i for i, _ in items])
+            words.append(' or '.join(dict.fromkeys(l for _, l in items)))
+        who = ', and '.join(words)
+        test = ['dx_main', 'needs', clauses]
+        rule = 'This study is only for healthy volunteers.' if clauses == [['healthy']] else f'This study is for people with {who}.'
+        row = tag.get('row')
+        if isinstance(row, int) and 0 <= row < len(reqs) and reqs[row]['kind'] == 'need':
+            r = reqs[row]
+            r['test'] = test if not r['test'] else ['all', [r['test'], test]]
+            r['rule'] = r['rule'] or rule
+        else:
+            reqs.insert(0, dict(kind='need', text=f'Has {who}' if clauses != [['healthy']] else 'Healthy volunteers only',
+                                quote=None, test=test, rule=rule))
+        return clauses
+
+    def index(self):
+        return {g: {k: v[k] for k in ('kind', 'ask', 'items', 'words') if k in v} for g, v in self.vocab.items()}
+
+    def annotate(self, questions, problems):
+        """Marks each question about having another diagnosis with the answer that means
+        "no", so saying "no other diagnoses" can answer it, and each question the picked
+        diagnosis already answers ("Which kind of IBD?" for Crohn's) with that answer."""
+        def pick(key, q, want):
+            for o in q['options']:
+                if o.get('value', o['label']) == want or o['label'] == want:
+                    return {'value': o['value']} if 'value' in o else {'lo': o['lo'], 'hi': o['hi'], 'label': o['label']}
+            problems.append(f'{key}: no option {want!r}')
+        for key, d in self.questions.items():
+            q = questions.get(key)
+            if not q:
+                continue
+            out = {'no': pick(key, q, d['no']), 'about': d.get('about', [])}
+            if d.get('yes') is not None:
+                out['yes'] = pick(key, q, d['yes'])
+            q['dx'] = out
+        for key, by_dx in self.implied.items():
+            q = questions.get(key)
+            if q:
+                q['implied'] = {dx: pick(key, q, want) for dx, want in by_dx.items()}
 
 
 PLAN = re.compile(r'plan|intend|wish|desire|become pregnant|get pregnant|conceiv', re.I)
@@ -218,6 +350,7 @@ def build(partial=False):
     old = {s['nctId']: s for s in json.loads(OLD_SOURCE.read_text(encoding='utf-8'))['studies']}
     groups_doc = json.loads((AREA / 'groups.json').read_text(encoding='utf-8'))
     core = json.loads((AREA / 'facts_core.json').read_text(encoding='utf-8'))['facts']
+    dx = Diagnoses(groups_doc)
 
     questions = {k: dict(v) for k, v in QUESTIONS.items()}
     phrases = {k: dict(v) for k, v in PHRASES.items()}
@@ -284,7 +417,7 @@ def build(partial=False):
     excluded, reg_fix = ex_doc.get('trials', {}), ex_doc.get('registry_fixes', {})
     studies = {k: v for k, v in studies.items() if k not in excluded}
     trials, problems, applied = [], [], set()
-    known = set(questions) | {'area', 'travel'}
+    known = set(questions) | {'area', 'travel', 'dx_main'}
     for nct, s in studies.items():
         hand = TRIALS.get(nct)
         spec = specs.get(nct)
@@ -347,6 +480,15 @@ def build(partial=False):
             x = registry_sex(s['eligibility'])
             if x:
                 reqs.insert(1 if reqs and reqs[0]['quote'].startswith('Registry age') else 0, x)
+        for r in reqs:
+            r['test'] = sex_maps(r['test'])
+        # Diagnosis tags point at lines by position, so add them before any line below.
+        needs = dx.apply(nct, reqs, problems)
+        if 'age' in used and 'age' not in reg_fix.get(nct, {}).get('skip', []) and age_limit_missing(reqs, s['eligibility']):
+            a = registry_age(s['eligibility'])
+            child = reg_fix.get(nct, {}).get('child_age') or PARENT.search(' '.join(r['text'] for r in reqs if r['kind'] == 'need'))
+            if a and not (child and (years(s['eligibility'].get('maximumAge')) or 99) < 18):
+                reqs.insert(0, a)
         used = set()
         for r in reqs:
             facts_in(r['test'], used)
@@ -364,7 +506,7 @@ def build(partial=False):
             kind=meta['kind'], setting=meta.get('setting', 'community'), phase=phase_text(s), comparison=comparison_text(s),
             blinding=MASKING.get(s['masking']) if s['studyType'] == 'INTERVENTIONAL' else None,
             enrollment=s['enrollment'], healthy=bool(s['eligibility'].get('healthyVolunteers')), sites=sites,
-            url='https://clinicaltrials.gov/study/' + nct, reqs=reqs, hand=bool(hand)))
+            url='https://clinicaltrials.gov/study/' + nct, reqs=reqs, hand=bool(hand), **({'needs': needs} if needs else {})))
     for o in ov_doc['rows']:
         if id(o) not in applied and not partial:
             problems.append(f"override never matched: {o['trial']} {o.get('text') or o.get('match_test_fact')}")
@@ -401,11 +543,14 @@ def build(partial=False):
     use = Counter(f for t in trials for r in t['reqs'] for f in facts_in(r['test'], set()))
     priority = list(dict.fromkeys(PRIORITY + CORE_ORDER + [k for k, _ in sorted(use.items(), key=lambda kv: (-kv[1], kv[0]))]))
     priority = [k for k in priority if k in questions]
-    used_any = set(use) | {'area', 'travel', 'years_dx', 'age'} | {f for file in FILES for f in file['facts']}
+    used_any = set(use) | {'area', 'travel', 'years_dx', 'age', 'other_dx'} | {f for file in FILES for f in file['facts']}
     questions = {k: v for k, v in questions.items() if k in used_any}
+    dx.annotate(questions, problems)
+    if problems and not partial:
+        raise SystemExit('\n'.join(problems))
     phrases = {k: v for k, v in phrases.items() if k in questions}
     return split(dict(retrieved=snap['retrieved_at'][:10], total=len(trials), categories=categories, conditions=conditions,
-                      areas=AREAS, travel=TRAVEL, questions=questions, phrases=phrases, priority=priority, files=FILES),
+                      areas=AREAS, travel=TRAVEL, diagnoses=dx.index(), questions=questions, phrases=phrases, priority=priority, files=FILES),
                  trials, set(QUESTIONS) | set(core)), len(trials), problems
 
 

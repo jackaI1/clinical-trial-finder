@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DATA } from '../../web/trial-finder/data.js';
-import { MAX_TEXT, buildMessages, parseReply, questionsFor, readFacts } from '../../web/trial-finder-ai/understand.js';
+import { MAX_TEXT, buildMessages, guessCondition, parseReply, questionsFor, readFacts, saidNoOthers } from '../../web/trial-finder-ai/understand.js';
 import { understandRequest } from '../../web/trial-finder-ai/handler.js';
 
 const chunkOf = id => JSON.parse(readFileSync(new URL('../../web/trial-finder/' + DATA.conditions.find(c => c.id === id).file, import.meta.url)));
@@ -14,7 +14,7 @@ test('questions come from the condition, capped, with ones the text mentions fir
   assert.ok(plain.age && plain.area);
   const named = questionsFor(DATA, T2D, 'type 2 with jardiance');
   assert.ok(named.b07_sglt2, 'Jardiance is named in the SGLT2 question, so it is included');
-  assert.deepEqual(Object.keys(questionsFor(DATA, null, 'anything')).sort(), ['age', 'area', 'healthy', 'pregnant', 'sex', 'smoking', 'travel', 'years_dx']);
+  assert.deepEqual(Object.keys(questionsFor(DATA, null, 'anything')).sort(), ['age', 'area', 'healthy', 'other_dx', 'pregnant', 'sex', 'smoking', 'travel', 'years_dx']);
 });
 
 test('the prompt fences the text off as data and lists only known answers', () => {
@@ -32,8 +32,8 @@ test('replies are read as button picks; anything else is dropped', () => {
   const qs = questionsFor(DATA, T2D, '');
   const out = readFacts(DATA, qs, parseReply('<think>hmm</think>```json\n{"condition":"lung_cancer","answers":{"age":64,"hba1c":"7.8","bmi":"30 to 34.9","insulin":"no","glp1":"sometimes","egfr":-3,"made_up":"yes","__proto__":"x"}}\n```'), { condition: 't2d' });
   assert.equal(out.condition, 't2d', 'a picked condition is never replaced');
-  assert.deepEqual(out.facts.age, { lo: 55, hi: 64.99, label: '55 to 64' });
-  assert.deepEqual(out.facts.hba1c, { lo: 7.5, hi: 7.99, label: '7.5 to 7.9%' });
+  assert.deepEqual(out.facts.age, { lo: 64, hi: 64 });
+  assert.deepEqual(out.facts.hba1c, { lo: 7.8, hi: 7.8 });
   assert.deepEqual(out.facts.bmi, { lo: 30, hi: 34.99, label: '30 to 34.9' });
   assert.deepEqual(out.facts.insulin, { value: 'no' });
   assert.deepEqual(Object.keys(out.facts).sort(), ['age', 'bmi', 'hba1c', 'insulin']);
@@ -71,7 +71,7 @@ test('a typed message comes back as facts, and rate limits are honoured', async 
   const res = await understandRequest(post({ text: "I'm 58, no insulin", condition: 't2d' }), env, deps);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'no-store');
-  assert.deepEqual(await res.json(), { condition: 't2d', facts: { age: { lo: 55, hi: 64.99, label: '55 to 64' }, insulin: { value: 'no' } } });
+  assert.deepEqual(await res.json(), { condition: 't2d', facts: { age: { lo: 58, hi: 58 }, insulin: { value: 'no' } } });
   assert.equal(env.calls[0].model, '@cf/openai/gpt-oss-120b');
   const limited = fakeEnv(chat({}), { PER_VISITOR: { limit: async () => ({ success: false }) } });
   const busy = await understandRequest(post({ text: 'hi', condition: 't2d' }), limited, deps);
@@ -109,5 +109,27 @@ test('a short reply to the question on screen sends only that question', async (
   const env = fakeEnv(chat({ answers: { area: 'toronto', age: 70 } }));
   const out = await (await understandRequest(post({ text: 'toronto, canada', condition: 't2d', asked: 'area' }), env, deps)).json();
   assert.deepEqual(out.facts, { area: { value: 'toronto' } }, 'answers to questions not sent are dropped');
-  assert.ok(env.calls[0].input.messages[0].content.length < 4000);
+  assert.ok(env.calls[0].input.messages[0].content.length < 5000);
+});
+
+test('a plainly named condition is found without the model, and hedged ones are left to it', () => {
+  assert.deepEqual(guessCondition(DATA, 'veteran with PTSD, 41'), { condition: 'anxiety', dx: 'anxiety/ptsd' });
+  assert.deepEqual(guessCondition(DATA, 'I have ADD'), { condition: 'neurodevelopmental', dx: 'neurodevelopmental/adhd' });
+  assert.equal(guessCondition(DATA, 'I want to add something'), null, 'lowercase "add" is just a word');
+  assert.equal(guessCondition(DATA, 'my doctor thinks I might have diabetes'), null);
+  assert.equal(guessCondition(DATA, 'my mom had breast cancer'), null);
+  assert.equal(guessCondition(DATA, 'I have type 2 diabetes and kidney disease'), null, 'two conditions: the model decides');
+});
+
+test('"no other diagnoses" is only taken when the message says it', async () => {
+  assert.ok(saidNoOthers('ADHD, nothing else'));
+  assert.ok(saidNoOthers('otherwise healthy'));
+  assert.ok(!saidNoOthers("I have crohn's, 26F"));
+  const env = fakeEnv(chat({ condition: 'ibd', answers: { other_dx: 'none', age: 26 } }));
+  const out = await (await understandRequest(post({ text: "I have crohns, 26F" }), env, deps)).json();
+  assert.equal(out.facts.other_dx, undefined);
+  assert.equal(env.calls.length, 1, 'the condition was named, so one read is enough');
+  const asked = fakeEnv(chat({ answers: { other_dx: 'none' } }));
+  const yes = await (await understandRequest(post({ text: 'nope', condition: 'ibd', asked: 'other_dx' }), asked, deps)).json();
+  assert.deepEqual(yes.facts.other_dx, { value: 'none' });
 });

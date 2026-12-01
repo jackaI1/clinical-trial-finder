@@ -50,7 +50,7 @@ test('the match number counts study-team lines as not confirmed', () => {
   const trial = DATA.trials.find(t => t.id === 'NCT07351058');
   const facts = { age: { lo: 58, hi: 58 }, hba1c: { lo: 8.1, hi: 8.1 }, treatment_stable: fact('yes'), insulin: fact('no'),
     bmi: { lo: 31.4, hi: 31.4 }, weight_attempt: fact('yes'), t1d_dka: fact('no'), severe_hypo: fact('no'),
-    weight_stable: fact('under3'), obesity_surgery: fact('no'), recent_cv: fact('no'), glp1: fact('no') };
+    weight_stable: fact('under3'), obesity_surgery: fact('no'), recent_cv: fact('no'), glp1: fact('no'), dx_main: fact('t2d') };
   const r = assess(trial, facts);
   assert.equal(r.notmet, 0);
   assert.equal(r.met, r.canCheck);
@@ -117,7 +117,8 @@ test('location can rule a trial out: the urine salt study is only for the VCH an
 test('every requirement quotes its source and every trial belongs to a condition', () => {
   for (const t of DATA.trials) {
     assert.ok(t.groups.every(g => DATA.conditions.some(c => c.id === g)));
-    for (const r of t.reqs) assert.ok(r.quote.length >= 3, `${t.id}: ${r.text}`);   // some lines are just "Male"
+    // Some lines are just "Male". A diagnosis line added from the trial's tags has no quote.
+    for (const r of t.reqs) assert.ok(r.quote ? r.quote.length >= 3 : r.test?.[1] === 'needs', `${t.id}: ${r.text}`);
   }
 });
 
@@ -137,10 +138,31 @@ test('every requirement a person can check has a plain sentence, and every answe
 
 test('a match is labelled strong only when everything a person could check is confirmed', () => {
   const trial = DATA.trials.find(t => t.id === 'NCT05963698');
-  const facts = { af_type: fact('persistent'), anticoag: fact('yes'), age: { lo: 69, hi: 69 }, prior_ablation: fact('no') };
+  const facts = { af_type: fact('persistent'), anticoag: fact('yes'), age: { lo: 69, hi: 69 }, prior_ablation: fact('no'), dx_main: fact('af') };
   const r = assess(trial, facts);
   assert.equal(r.met, r.canCheck);
   assert.equal(r.fit, 'strong');
   assert.ok(r.percent < 50);
   assert.equal(assess(trial, { ...facts, prior_ablation: fact('yes') }).fit, 'worth');
+});
+
+test('a trial for another diagnosis is ruled out once someone says they have no other diagnoses', () => {
+  const tics = DATA.trials.find(t => t.id === 'NCT06873841');
+  const adhd = { dx_main: fact('neurodevelopmental/adhd'), age: { lo: 20, hi: 20 } };
+  assert.equal(assess(tics, adhd).needs, null, 'ADHD and maybe tics too: can\'t tell yet');
+  assert.equal(assess(tics, { ...adhd, other_dx: fact('none') }).needs, false);
+  assert.equal(assess(tics, { ...adhd, other_dx: fact('none') }).fit, 'notfit');
+  assert.equal(assess(tics, { dx_main: fact('neurodevelopmental/tics'), other_dx: fact('none') }).needs, true);
+  // "Not sure which" leaves it open; a situation (like surgery) is never ruled out by "no other diagnoses".
+  assert.equal(evalTest(['dx_main', 'needs', [['neurodevelopmental/tics']]], { dx_main: fact('neurodevelopmental'), other_dx: fact('none') }), null);
+  assert.equal(evalTest(['dx_main', 'needs', [['~surgery_anesthesia']]], { dx_main: fact('ibd/crohns'), other_dx: fact('none') }), null);
+  assert.equal(evalTest(['dx_main', 'needs', [['ibd/crohns', 'healthy']]], { dx_main: fact('healthy'), other_dx: fact('none') }), true);
+});
+
+test('trials for the exact diagnosis rank first', () => {
+  const facts = { dx_main: fact('neurodevelopmental/adhd'), other_dx: fact('some'), age: { lo: 12, hi: 12 }, sex: fact('male') };
+  const { fits } = rank(DATA, facts, 'neurodevelopmental');
+  const firstOther = fits.findIndex(x => !(x.result.needs === true && x.trial.needs.some(c => c.includes('neurodevelopmental/adhd'))));
+  assert.ok(firstOther > 0, 'at least one ADHD trial comes first');
+  assert.ok(fits.slice(firstOther).every(x => !(x.result.needs === true && x.trial.needs.some(c => c.includes('neurodevelopmental/adhd')))));
 });
