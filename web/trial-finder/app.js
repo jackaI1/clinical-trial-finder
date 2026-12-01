@@ -654,7 +654,7 @@ function openHandoff(trial, r) {
 
 // ---------- optional typing, only when an AI endpoint is configured
 
-const TYPE_NOTE = 'What you type is sent securely to Cloudflare\'s AI just to fill in your answers, and is never saved. No need to include your name.';
+const TYPE_NOTE = 'What you type is sent securely to Cloudflare\'s AI just to fill in your answers, and is never saved.';
 const TYPE_TROUBLE = {
   limit: 'Typing has used up today\'s free AI allowance, so it\'s off until tomorrow. You can still tap answers.',
   busy: 'A lot of people are typing right now. Try again in a minute, or tap an answer.',
