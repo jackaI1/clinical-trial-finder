@@ -8,55 +8,37 @@
 <meta property="og:title" content="Clinical trial finder · Jack Lai">
 <meta property="og:description" content="Every clinical trial recruiting in Canada, in plain English, checked against your answers.">
 <meta property="og:image" content="https://jacklai.ca/assets/projects/site/trial-poster.webp">
+<meta name="theme-color" content="#edf2f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%2317283a' stroke-width='2.5'%3E%3Crect x='4' y='9' width='6' height='19' rx='3'/%3E%3Crect x='13' y='3' width='6' height='25' rx='3'/%3E%3Crect x='22' y='6' width='6' height='22' rx='3'/%3E%3C/g%3E%3Cg fill='%235b4ba0'%3E%3Crect x='3' y='8' width='8' height='5' rx='1.5'/%3E%3Crect x='12' y='2' width='8' height='5' rx='1.5'/%3E%3Crect x='21' y='5' width='8' height='5' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span><strong>Trial finder</strong><span class="by">A demo by Jack Lai</span></span>
+  <div class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>Trial finder</strong>
+    </div>
+    <nav class="tools" id="tools" aria-label="Your session" hidden>
+      <button type="button" class="textbtn" id="answers-btn">Your answers <span id="answers-n"></span></button>
+      <button type="button" class="textbtn" id="restart">Start over</button>
+    </nav>
   </div>
-  <nav class="links">
-    <a href="https://github.com/jackaI1/trial-criteria-checker">Code on GitHub</a>
-    <a href="/projects/">My projects</a>
-    <button type="button" class="link-button" id="restart">Start over</button>
-  </nav>
 </header>
 
-<main class="layout">
-  <section class="talk" id="talk" aria-label="Conversation">
-    <ol class="thread" id="thread" aria-live="polite"></ol>
-    <div class="composer" id="composer">
-      <div class="choices" id="choices" role="group" aria-label="Answers"></div>
-      <form class="typebox" id="typebox">
-        <label for="say" class="visually-hidden">Describe yourself</label>
-        <textarea id="say" rows="1" disabled placeholder="Typing is off in this demo. Pick an answer above."></textarea>
-        <button type="submit" disabled>Send</button>
-      </form>
-      <p class="typenote" id="typenote">In the full version, an AI model reads what you type and pulls out the facts trials care about. Typing is off here so the demo stays free to run. To see that part, pick "Or try a simulated patient": those descriptions were really read by Claude Sonnet 5.5, and its answers are saved. In 15 test runs it found 87 of 87 facts and once added one the person hadn't said. <a href="https://github.com/jackaI1/trial-criteria-checker#typing">How to turn it on</a></p>
-    </div>
-  </section>
+<main class="page" id="view"></main>
 
-  <section class="results" id="results" hidden aria-label="Your matches"></section>
+<footer class="foot">
+  <p>A demo by Jack Lai, using real listings from ClinicalTrials.gov (<span id="retrieved"></span>). It isn't medical advice: only a trial's own team can say whether you can join.</p>
+  <p class="foot-links"><button type="button" class="textbtn" id="demo-btn">See a demo patient</button><span aria-hidden="true"> · </span><a href="https://github.com/jackaI1/trial-criteria-checker">Code on GitHub</a><span aria-hidden="true"> · </span><a href="/projects/">My projects</a></p>
+</footer>
 
-  <aside class="panel" id="panel" aria-label="What I know so far">
-    <details class="panel-fold" id="panel-fold" open>
-      <summary><span>What I know so far</span><span class="count" id="known-count">0</span></summary>
-      <dl class="facts" id="facts"><div class="empty">Nothing yet. Answers and file details show up here, with where each one came from.</div></dl>
-    </details>
-    <div class="narrow" id="narrow" hidden>
-      <p class="narrow-text" id="narrow-text"></p>
-      <div class="tubes" id="tubes" aria-hidden="true"></div>
-    </div>
-    <p class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8V6a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1Zm2 0h4V6a2 2 0 1 0-4 0v2Z"/></svg>
-      <span id="privacy">Everything stays in this browser tab. Nothing is sent, saved or tracked, and closing the tab erases it.</span></p>
-    <p class="fine">A demo with real trials from ClinicalTrials.gov (<span id="retrieved"></span>). It isn't medical advice, and only a trial's own team can say whether you can join.</p>
-  </aside>
-</main>
-
-<dialog class="handoff" id="handoff" aria-labelledby="handoff-title"></dialog>
+<p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+<dialog class="sheet" id="answers"></dialog>
+<dialog class="sheet" id="handoff"></dialog>
+<dialog class="sheet small" id="confirm"></dialog>
 
 <script type="module" src="app.js"></script>
 </body>
