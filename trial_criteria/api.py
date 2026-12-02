@@ -49,7 +49,7 @@ def fetch_studies(condition='', limit=10, ids=None, opener=None, city=None, coun
             params['pageToken'] = token
         url = ENDPOINT + '?' + urlencode(params)
         requests.append(url)
-        request = Request(url, headers={'Accept':'application/json', 'User-Agent':'trial-criteria-checker/1.0'})
+        request = Request(url, headers={'Accept':'application/json', 'User-Agent':'clinical-trial-finder/1.0'})
         for attempt in range(3):
             try:
                 with opener(request, timeout=30) as response:
