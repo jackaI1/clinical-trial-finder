@@ -61,6 +61,19 @@ export function noOtherAnswers(questions, main, facts = {}) {
   return out;
 }
 
+// What someone's sex already answers. Someone who just says "male" is a man: he isn't
+// pregnant, can't become pregnant, doesn't identify as a woman, and the questions only
+// about women's bodies are a no. "Female" likewise means a woman, with no prostate.
+export const SEX_ANSWERS = {
+  male: { pregnant: 'no', b91_can_conceive: 'male', b44_woman: 'no', b71_hrt: 'never', b27_pcos: 'no' },
+  female: { b44_woman: 'yes', b24_bph: 'no', b02_turp: 'no', b02_prostate_tx: 'none' },
+};
+export function sexAnswers(sex, facts = {}) {
+  const out = {};
+  for (const [key, value] of Object.entries(SEX_ANSWERS[sex] || {})) if (!isKnown(facts[key])) out[key] = { value, source: 'Worked out', from: 'sex' };
+  return out;
+}
+
 // Answers the picked diagnosis already gives ("Which kind of IBD?" for Crohn's disease).
 export function impliedAnswers(questions, main, facts = {}) {
   const out = {};
@@ -228,8 +241,11 @@ export function focus(trial, result, condition, main = null) {
   if (result.needs === true) {
     // Named exactly ("ADHD") beats matching a whole group ("autism, ADHD or tics").
     const exact = main && trial.needs.some(c => c.includes(main) || c.includes('~' + main));
-    score += exact ? 9 : 6;
-    if (exact && trial.needs.some(c => c.length <= 2 && c.includes(main))) score += 1;
+    // For a healthy volunteer, "retinoblastoma, or healthy" is a comparison-group slot in a
+    // study about a disease, which ranks below a study that is about healthy people.
+    const control = main === 'healthy' && !trial.needs.some(c => c.length === 1 && c[0] === 'healthy');
+    score += exact && !control ? 9 : 6;
+    if (exact && !control && trial.needs.some(c => c.length <= 2 && c.includes(main))) score += 1;
   } else if (!trial.needs || !trial.needs.length) score += 3;
   if (trial.groups[0] === condition) score += 2;
   // A line that already half-fails ("female, or identifies as a woman" for a man) is likely a no.
@@ -238,7 +254,7 @@ export function focus(trial, result, condition, main = null) {
 }
 
 // Matches first: the trials most about the person's own diagnosis, then the best
-// fit, then the fewest open questions, then the closest. Trials that are not a fit
+// fit, then roughly how far, then the fewest open questions, then the closest. Trials that are not a fit
 // right now come last. Trials that could fit but are farther than the person can
 // travel are kept apart in `far`, closest first.
 export function rank(data, facts, condition, sort = 'fit') {
@@ -253,7 +269,10 @@ export function rank(data, facts, condition, sort = 'fit') {
   const dist = x => (x.km == null ? Number.MAX_VALUE : x.km);
   const sure = x => (x.result.fit === 'strong' ? 1 : 0);
   const checked = x => (x.result.canCheck ? x.result.met / x.result.canCheck : 0);
-  const byFit = (a, b) => b.focus - a.focus || sure(b) - sure(a) || checked(b) - checked(a) || a.result.ask - b.result.ask || dist(a) - dist(b);
+  // Near (100 km), a drive (500 km), far, then no named site: a trial across the
+  // country shouldn't top the list over an equal one in town.
+  const band = x => (x.km == null ? 3 : x.km <= 100 ? 0 : x.km <= 500 ? 1 : 2);
+  const byFit = (a, b) => b.focus - a.focus || sure(b) - sure(a) || band(a) - band(b) || a.result.ask - b.result.ask || checked(b) - checked(a) || dist(a) - dist(b);
   const byDistance = (a, b) => dist(a) - dist(b) || byFit(a, b);
   const tooFar = x => reach != null && x.km != null && x.km > reach;
   const fits = list.filter(x => x.result.fit !== 'notfit' && !tooFar(x)).sort(sort === 'distance' ? byDistance : byFit);

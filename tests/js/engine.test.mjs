@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DATA } from '../../web/trial-finder/data.js';
-import { assess, distanceKm, evalTest, nextQuestion, rank, reqStatus, trialsInReach } from '../../web/trial-finder/engine.js';
+import { assess, distanceKm, evalTest, nextQuestion, rank, reqStatus, sexAnswers, trialsInReach } from '../../web/trial-finder/engine.js';
 
 // The page loads one condition file at a time; the tests load them all.
 const byId = new Map();
@@ -165,4 +165,16 @@ test('trials for the exact diagnosis rank first', () => {
   const firstOther = fits.findIndex(x => !(x.result.needs === true && x.trial.needs.some(c => c.includes('neurodevelopmental/adhd'))));
   assert.ok(firstOther > 0, 'at least one ADHD trial comes first');
   assert.ok(fits.slice(firstOther).every(x => !(x.result.needs === true && x.trial.needs.some(c => c.includes('neurodevelopmental/adhd')))));
+});
+
+test('saying male or female also answers gender and the questions about the other sex', () => {
+  const male = sexAnswers('male');
+  assert.equal(male.pregnant.value, 'no');
+  assert.equal(male.b44_woman.value, 'no');
+  assert.equal(sexAnswers('female').b44_woman.value, 'yes');
+  // A real answer is never overwritten.
+  assert.equal(sexAnswers('male', { pregnant: { value: 'pregnant', source: 'You said' } }).pregnant, undefined);
+  // "Female, or identifies as a woman" rules out a man.
+  const facts = { sex: { value: 'male' }, ...male };
+  assert.equal(evalTest(['any', [['sex', 'is', 'female'], ['b44_woman', 'is', 'yes']]], facts), false);
 });

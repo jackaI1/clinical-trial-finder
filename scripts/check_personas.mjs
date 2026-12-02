@@ -6,7 +6,7 @@
 //   node scripts/check_personas.mjs --report     # also writes docs/persona_report.md
 import { readFileSync, writeFileSync } from 'node:fs';
 import { DATA } from '../web/trial-finder/data.js';
-import { evalNeeds, impliedAnswers, nextQuestion, noOtherAnswers, rank } from '../web/trial-finder/engine.js';
+import { evalNeeds, impliedAnswers, nextQuestion, noOtherAnswers, rank, sexAnswers } from '../web/trial-finder/engine.js';
 import { PERSONAS } from './personas.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -33,7 +33,7 @@ export function factsFor(p) {
   Object.assign(f, impliedAnswers(DATA.questions, p.dx, f));
   put('age', { lo: p.age, hi: p.age });
   put('sex', p.sex);
-  if (p.sex === 'male') put('pregnant', 'no');
+  Object.assign(f, sexAnswers(p.sex, f));
   put('area', p.area || 'toronto');
   put('travel', p.travel || 'any');
   if (p.other) put('other_dx', p.other);
@@ -51,7 +51,7 @@ const REGISTRY_WRONG = {
 function registryProblem(trial, p) {
   const e = registry.get(trial.id);
   if (!e || REGISTRY_WRONG[trial.id]) return null;
-  if (e.sex === 'FEMALE' && p.sex === 'male' && !trial.reqs.some(r => /identif|gender/i.test(r.text))) return `registry says female only`;
+  if (e.sex === 'FEMALE' && p.sex === 'male') return `registry says female only`;
   if (e.sex === 'MALE' && p.sex === 'female') return `registry says male only`;
   const parentTakesPart = trial.reqs.some(r => /parent or family is who takes part|caregiver|parent/i.test(r.text) && !r.test);
   if (parentTakesPart) return null;
