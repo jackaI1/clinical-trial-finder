@@ -1,6 +1,6 @@
 # Clinical trial finder
 
-[![Tests and saved reports](https://github.com/jackaI1/clinical-trial-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/jackaI1/clinical-trial-finder/actions/workflows/tests.yml)
+[![Tests and saved reports](https://github.com/jackaI1/trial-criteria-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/jackaI1/trial-criteria-checker/actions/workflows/tests.yml)
 
 **[Try it at jacklai.ca/projects/trial-finder](https://jacklai.ca/projects/trial-finder/)**: every clinical trial recruiting in Canada, checked against your answers in plain English.
 
@@ -33,8 +33,8 @@ For an exclusion, "met" means the patient is clear of it. The HTML version of th
 You need Python 3.9 or newer. It only uses the standard library, so there is nothing to install.
 
 ```sh
-git clone https://github.com/jackaI1/clinical-trial-finder.git
-cd clinical-trial-finder
+git clone https://github.com/jackaI1/trial-criteria-checker.git
+cd trial-criteria-checker
 python3 -m trial_criteria report --labels data/labels.json
 ```
 
