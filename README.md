@@ -1,6 +1,10 @@
-# Trial criteria checker
+# Clinical trial finder
 
-[![Tests and saved reports](https://github.com/jackaI1/trial-criteria-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/jackaI1/trial-criteria-checker/actions/workflows/tests.yml)
+[![Tests and saved reports](https://github.com/jackaI1/clinical-trial-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/jackaI1/clinical-trial-finder/actions/workflows/tests.yml)
+
+**[Try it at jacklai.ca/projects/trial-finder](https://jacklai.ca/projects/trial-finder/)**: every clinical trial recruiting in Canada, checked against your answers in plain English.
+
+<img src="docs/images/finder-start.png" alt="The trial finder's start page: search for a condition, or choose healthy volunteer, or describe yourself in your own words" width="560">
 
 I built this because I wanted to understand how software can tell whether a person might fit a clinical trial. Every study on ClinicalTrials.gov lists who can join, but the list is written for people to read: "Adults 18 years of age or older", "HbA1c ≥8% at screening/baseline", "Pregnancy or breastfeeding". This program downloads that text, turns the plain, self-contained lines into rules a computer can check (age, sex, diagnosis and a few lab values and measurements), and checks a made-up patient against them. Each rule keeps the exact sentence it came from, so you can always see why it decided what it did.
 
@@ -29,8 +33,8 @@ For an exclusion, "met" means the patient is clear of it. The HTML version of th
 You need Python 3.9 or newer. It only uses the standard library, so there is nothing to install.
 
 ```sh
-git clone https://github.com/jackaI1/trial-criteria-checker.git
-cd trial-criteria-checker
+git clone https://github.com/jackaI1/clinical-trial-finder.git
+cd clinical-trial-finder
 python3 -m trial_criteria report --labels data/labels.json
 ```
 
@@ -47,7 +51,7 @@ To try your own patient, copy the example file, change the values and pass it wi
 
 ## Reading a patient from a FHIR record
 
-Health record systems usually share data as FHIR (Fast Healthcare Interoperability Resources), a standard JSON format. I wanted the checker to take that directly instead of a hand-typed record, so `--patient` also accepts a FHIR R4 Bundle: one Patient, plus Conditions (diagnoses) and Observations (lab results). I'd used FHIR before in my [fhir-emr-bridge](https://github.com/jackaI1/fhir-emr-bridge) project, where I send a fictional patient's visit to a test server and read it back.
+Health record systems usually share data as FHIR (Fast Healthcare Interoperability Resources), a standard JSON format. I wanted the checker to take that directly instead of a hand-typed record, so `--patient` also accepts a FHIR R4 Bundle: one Patient, plus Conditions (diagnoses) and Observations (lab results).
 
 ```sh
 python3 -m trial_criteria patient examples/fhir/type-2-diabetes.json --as-of 2026-11-13
