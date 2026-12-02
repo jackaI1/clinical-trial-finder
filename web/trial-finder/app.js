@@ -434,13 +434,12 @@ function startView({ text = '' } = {}) {
       el('div', { class: 'searchcard' },
         el('label', { for: 'find', class: 'label', text: 'What condition do you want a trial for?' }),
         el('div', { class: 'searchwrap' }, svg(ICON.search, 'ico lead'), input),
-        list, note),
+        list, note,
+        el('p', { class: 'browse' }, el('button', { type: 'button', class: 'textbtn quiet', onclick: () => act(() => { commit(); browseView(); }), text: 'Not sure what it\'s called? Browse all conditions' }))),
       el('p', { class: 'or', text: 'or' }),
       el('div', { class: 'ways' },
         healthy ? way({ icon: ICON.heart, tone: 'healthy', title: 'I\'m a healthy volunteer', sub: `${healthy.count.toLocaleString('en-CA')} studies welcome people without a health condition`, run: () => chooseCondition(healthy) }) : null,
         AI_ENDPOINT ? way({ icon: ICON.pen, title: 'Describe yourself instead', sub: canType() ? 'Write a sentence or two, and AI fills in your answers' : 'Typing is off until tomorrow. You can still search or browse.', off: !canType(), run: () => { commit(); describeView(); } }) : null),
-      el('p', { class: 'alt' },
-        el('button', { type: 'button', class: 'textbtn', onclick: () => act(() => { commit(); browseView(); }), text: 'Browse all conditions' })),
       el('p', { class: 'privacy' }, svg(ICON.lock), el('span', { text: canType()
         ? 'Your answers stay in this browser tab and aren\'t saved or tracked.'
         : 'Everything stays in this browser tab. Nothing is sent, saved or tracked.' }))),
@@ -457,6 +456,7 @@ function way({ icon, tone = '', title, sub, run, off = false }) {
 }
 
 // Describe yourself in a sentence or two; the AI fills in the answers it can.
+const EXAMPLE = 'I\'m 58 and live in Toronto. I\'ve had type 2 diabetes for about 6 years, I take metformin, and my last A1C was 8.1.';
 function describeView({ text = '' } = {}) {
   current = () => describeView();
   state.view = 'describe';
@@ -473,7 +473,8 @@ function describeView({ text = '' } = {}) {
     box,
     el('p', { class: 'typenote', id: 'describe-note', text: TYPE_NOTE }),
     el('div', { class: 'formrow' }, go,
-      el('button', { type: 'button', class: 'textbtn', onclick: () => goBack(), text: 'Search by condition instead' })));
+      el('button', { type: 'button', class: 'textbtn', text: 'Use an example', onclick: () => { box.value = EXAMPLE; sync(); box.focus(); } }),
+      el('button', { type: 'button', class: 'textbtn quiet', onclick: () => goBack(), text: 'Search by condition instead' })));
   form.addEventListener('submit', event => {
     event.preventDefault();
     const t = box.value.trim();
