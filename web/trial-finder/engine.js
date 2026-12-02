@@ -241,8 +241,11 @@ export function focus(trial, result, condition, main = null) {
   if (result.needs === true) {
     // Named exactly ("ADHD") beats matching a whole group ("autism, ADHD or tics").
     const exact = main && trial.needs.some(c => c.includes(main) || c.includes('~' + main));
-    score += exact ? 9 : 6;
-    if (exact && trial.needs.some(c => c.length <= 2 && c.includes(main))) score += 1;
+    // For a healthy volunteer, "retinoblastoma, or healthy" is a comparison-group slot in a
+    // study about a disease, which ranks below a study that is about healthy people.
+    const control = main === 'healthy' && !trial.needs.some(c => c.length === 1 && c[0] === 'healthy');
+    score += exact && !control ? 9 : 6;
+    if (exact && !control && trial.needs.some(c => c.length <= 2 && c.includes(main))) score += 1;
   } else if (!trial.needs || !trial.needs.length) score += 3;
   if (trial.groups[0] === condition) score += 2;
   // A line that already half-fails ("female, or identifies as a woman" for a man) is likely a no.

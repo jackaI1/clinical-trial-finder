@@ -547,8 +547,8 @@ male, 70, healthy, other diagnoses: none. 167 possible, 184 ruled out. Next ques
 1. Training AI to read stomach ultrasound scans in healthy volunteers (NCT07580456) — worth, 2/3 checkable met
 2. Trigonelline supplement and NAD+ levels in healthy adults 40 to 70 (NCT07880925) — worth, 5/11 checkable met
 3. Omega-3 fish oil products and omega-3 blood levels in healthy adults (NCT07900425) — worth, 6/11 checkable met
-4. AP-Brain supplement for memory worries in healthy adults 40 to 79 (NCT07388043) — worth, 9/16 checkable met
-5. A wearable light-based scanner to map how the brain controls its blood flow (NCT05433129) — worth, 1/3 checkable met
+4. A wearable light-based scanner to map how the brain controls its blood flow (NCT05433129) — worth, 1/3 checkable met
+5. One ketone drink and immune cells in healthy adults (NCT06590623) — worth, 3/6 checkable met
 
 ## Man, 44, not sure which heart rhythm problem
 

@@ -39,34 +39,52 @@ async function loadCondition(id) {
 // ---------- state, screens and Back
 //
 // One screen at a time. `current` redraws the screen on show. Before any answer
-// changes the state, commit() saves a copy along with that screen, so Back can
-// put both back exactly as they were.
+// changes the state, commit() saves a copy along with that screen, so Back (the
+// page's own or the browser's) can put both back exactly as they were.
 
-let state, current = null, history = [];
+let state, current = null, trail = [];
 // "Start over" bumps this, so a file or AI reply that arrives late is dropped.
 let run = 0;
-const fresh = () => ({ condition: null, facts: {}, asked: [], answered: 0, filesAdded: [], filesDone: false, demo: false,
-  sort: 'fit', open: null, extra: 0, notice: null, asking: null, view: 'start' });
+const fresh = () => ({ condition: null, facts: {}, asked: [], answered: 0, left: null, filesAdded: [], filesDone: false, demo: false,
+  open: null, extra: 0, notice: null, asking: null, view: 'start', changing: false });
 function reset() {
   run += 1;
   state = fresh();
-  history = [];
+  trail = [];
   startView();
   updateTools();
 }
 function commit() {
   if (!current) return;
   const { notice, ...rest } = state;
-  history.push({ snap: structuredClone(rest), render: current });
+  trail.push({ snap: structuredClone(rest), render: current });
+  window.history.pushState({ step: trail.length }, '');
 }
 function back() {
-  const last = history.pop();
+  const last = trail.pop();
   if (!last) return;
   run += 1;
   state = { ...last.snap, notice: null };
   last.render();
   updateTools();
 }
+// The page's Back goes through the browser's history, so both behave the same.
+function goBack() {
+  if (busy || !trail.length) return;
+  window.history.back();
+}
+// Takes back a commit() whose step didn't happen (a file that didn't load, a reply with nothing in it).
+let ignorePop = 0;
+function undoCommit() {
+  trail.pop();
+  ignorePop += 1;
+  window.history.back();
+}
+window.addEventListener('popstate', () => {
+  if (ignorePop) { ignorePop -= 1; return; }
+  for (const d of document.querySelectorAll('dialog[open]')) d.close();
+  if (!busy) back();
+});
 
 // ---------- small helpers
 
@@ -100,6 +118,7 @@ const DX = DATA.diagnoses || {};
 const PROPER = /^(Alagille|Alzheimer|Angelman|Crohn|Dravet|Duchenne|Ewing|Fabry|Friedreich|Gaucher|Hodgkin|Huntington|Lewy|Lyme|Merkel|Niemann|Parkinson|Peyronie|Phelan|Pompe|Sjögren|Tourette|Von|Waldenström|Wilms|Down|Barth|Marfan)\b/;
 const lowerFirst = s => (/^[A-Z]{2}|^[A-Z][a-z]*[A-Z]/.test(s) || PROPER.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 const upperFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
+const join = list => (list.length < 2 ? list[0] || '' : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]);
 const cond = () => DATA.conditions.find(c => c.id === state.condition);
 // The diagnosis they picked: {value: "group" or "group/item", g, s, item}.
 function mainDx() {
@@ -167,13 +186,22 @@ function factLabel(key) {
   if (key === 'dx_main') return 'Diagnosis';
   return DATA.questions[key]?.label ?? key;
 }
+// An answer worked out from another one, by the label of one of the question's tiles.
+function optionFact(key, pick, from) {
+  const o = DATA.questions[key]?.options?.find(pick);
+  if (!o || isKnown(state.facts[key])) return;
+  state.facts[key] = { ...(o.value !== undefined ? { value: o.value } : { lo: o.lo, hi: o.hi, label: o.label }), source: 'Worked out', from };
+}
+// A healthy volunteer has no condition to treat, so isn't on dialysis or insulin.
+const HEALTHY_ANSWERS = { dialysis: 'no', insulin: 'no', b51_insulin_method: 'none', b56_aid: 'no', b57_noninsulin: 'no' };
 function setFact(key, fact) {
   state.facts[key] = fact;
-  // "Male" also answers pregnancy, "do you identify as a woman" and similar. If they
-  // change their answer, the old worked-out answers go with it.
-  if (key === 'sex') {
-    for (const [k, f] of Object.entries(state.facts)) if (f?.from === 'sex') delete state.facts[k];
-    Object.assign(state.facts, sexAnswers(fact.value, state.facts));
+  for (const [k, f] of Object.entries(state.facts)) if (f?.from === key && k !== key) delete state.facts[k];
+  // "Male" also answers pregnancy, "do you identify as a woman" and similar.
+  if (key === 'sex') Object.assign(state.facts, sexAnswers(fact.value, state.facts));
+  // Not pregnant: no "how many weeks" or "how many babies".
+  if ((key === 'pregnant' && isKnown(fact) && fact.value !== 'pregnant') || (key === 'sex' && fact.value === 'male')) {
+    optionFact('b23_weeks_pregnant', o => /not pregnant/i.test(o.label), key);
   }
   if (key === 'other_dx' && fact.value === 'none') applyNoOther();
   if (key === 'dx_main') {
@@ -181,17 +209,21 @@ function setFact(key, fact) {
     // A diagnosis can settle sex (prostate cancer), which settles pregnancy too.
     if (state.facts.sex?.source === 'Your diagnosis') Object.assign(state.facts, sexAnswers(state.facts.sex.value, state.facts));
   }
+  if (key === 'dialysis' && fact.value === 'no') optionFact('b23_dialysis_months', o => /not on dialysis/i.test(o.label), key);
+  if (key === 'insulin' && fact.value === 'no') optionFact('b51_insulin_method', o => o.value === 'none', key);
   // "No organ or bone marrow transplant" also answers the stem cell transplant question.
-  if (key === 'transplant' && fact.value === 'no' && DATA.questions.b03_sct && !isKnown(state.facts.b03_sct)) state.facts.b03_sct = { value: 'none', source: 'Worked out' };
+  if (key === 'transplant' && fact.value === 'no') optionFact('b03_sct', o => o.value === 'none', key);
 }
+// Follow-up questions that only make sense after a certain answer.
+const ONLY_IF = { b23_babies: f => f.pregnant?.value === 'pregnant' || !isKnown(f.pregnant) };
+const skipped = () => Object.keys(ONLY_IF).filter(k => !ONLY_IF[k](state.facts));
 // Takes an answer back so it can be asked again, with the answers it settled.
 function clearFact(key) {
   delete state.facts[key];
   for (const [k, f] of Object.entries(state.facts)) {
-    if (key === 'sex' && f.from === 'sex') delete state.facts[k];
+    if (f.from === key) delete state.facts[k];
     if (key === 'other_dx' && f.source === 'No other diagnoses') delete state.facts[k];
   }
-  if (key === 'transplant' && state.facts.b03_sct?.source === 'Worked out') delete state.facts.b03_sct;
   state.asked = state.asked.filter(k => k !== key);
 }
 
@@ -207,7 +239,10 @@ function settleCondition(c, item) {
   for (const [k, v] of Object.entries(c.facts || {})) if (!state.facts[k]) setFact(k, { value: v, source: 'condition' });
   if (item) setFact('dx_main', { value: `${c.id}/${item.id}`, source: 'condition' });
   else if (!(DX[c.id]?.items || []).length && !state.facts.dx_main) setFact('dx_main', { value: c.id, source: 'condition' });
-  if (c.id === 'healthy' && !state.facts.other_dx) setFact('other_dx', { value: 'none', source: 'condition' });
+  if (c.id === 'healthy') {
+    if (!state.facts.other_dx) setFact('other_dx', { value: 'none', source: 'condition' });
+    for (const [k, v] of Object.entries(HEALTHY_ANSWERS)) if (!isKnown(state.facts[k])) state.facts[k] = { value: v, source: 'Worked out', from: 'condition' };
+  }
 }
 
 // What "Your answers" lists: the things they told us, not what was worked out from them.
@@ -215,7 +250,7 @@ const HIDDEN_SOURCES = ['condition', 'No other diagnoses', 'Your diagnosis', 'Wo
 function answerEntries() {
   if (!state.condition) return [];
   const entries = Object.entries(state.facts).filter(([, f]) => !HIDDEN_SOURCES.includes(f.source));
-  entries.unshift(['condition', { label: mainDx()?.item?.label ?? cond().label, source: 'You said' }]);
+  entries.unshift(['condition', { label: state.condition === 'healthy' ? 'Healthy volunteer' : mainDx()?.item?.label ?? cond().label, source: 'You said' }]);
   return entries;
 }
 function updateTools() {
@@ -228,15 +263,14 @@ function updateTools() {
 
 // Answer buttons. Two short answers sit side by side, a few sit in a grid, and long
 // lists run one per row.
-function choices(options, { layout } = {}) {
-  const shape = layout || (options.length === 2 && options.every(o => o.label.length <= 18) ? 'pair'
+function choices(options, { layout, labelledby = 'q-title' } = {}) {
+  const shape = layout || (options.length === 2 && options.every(o => o.label.length <= 16) ? 'pair'
     : options.length > 6 || options.some(o => o.label.length > 30) ? 'list' : 'grid');
-  const wrap = el('div', { class: 'answers ' + shape, role: 'group', 'aria-labelledby': 'q-title' });
+  const wrap = el('div', { class: 'answers ' + shape, role: 'group', 'aria-labelledby': labelledby });
   for (const o of options) {
     const b = el('button', { type: 'button', class: 'answer' + (o.file ? ' file' : '') },
       o.file ? svg(ICON.file) : null,
       el('span', { class: 'answer-label', text: o.label }),
-      o.note ? el('span', { class: 'answer-note', text: o.note }) : null,
       o.more ? svg(ICON.chev, 'ico chev') : null);
     if (o.hover) { b.addEventListener('pointerenter', o.hover, { once: true }); b.addEventListener('focus', o.hover, { once: true }); }
     b.addEventListener('click', () => act(o.run, b));
@@ -251,6 +285,7 @@ function noticeBox() {
   if (!n) return null;
   return el('div', { class: 'notice' + (n.warn ? ' warn' : ''), role: n.warn ? 'alert' : null },
     n.title ? el('p', { class: 'notice-title', text: n.title }) : null,
+    n.text ? el('p', { class: 'notice-text', text: n.text }) : null,
     n.body || null,
     n.items?.length ? el('ul', { class: 'found' }, n.items.map(t => el('li', { text: t }))) : null,
     n.foot ? el('p', { class: 'notice-foot', text: n.foot }) : null);
@@ -259,65 +294,70 @@ function noticeBox() {
 // Unanswered questions that could still settle a line in a trial that's still possible.
 function openFacts() {
   const open = new Set();
+  const skip = skipped();
   for (const t of trialsInReach(DATA, state.facts, state.condition)) {
     if (assess(t, state.facts).notmet) continue;
-    for (const r of t.reqs) if (reqStatus(r, state.facts) === 'ask') for (const f of factsIn(r.test)) if (!state.facts[f] && DATA.questions[f]) open.add(f);
+    for (const r of t.reqs) if (reqStatus(r, state.facts) === 'ask') for (const f of factsIn(r.test)) if (!state.facts[f] && DATA.questions[f] && !skip.includes(f)) open.add(f);
   }
   return open;
 }
 const SET_QUESTIONS = ['years_dx', 'area', 'travel', 'other_dx', 'dx_main'];
 const adaptiveCount = () => state.asked.filter(k => !SET_QUESTIONS.includes(k)).length;
+// "About 4 questions left". The estimate only ever goes down, so it never discourages.
 function progress() {
   if (!state.condition) return null;
   let left = ['dx_main', 'other_dx', 'area', 'travel'].filter(k => !state.facts[k]).length;
-  left += Math.max(0, Math.min(MAX_QUESTIONS + state.extra - adaptiveCount(), openFacts().size));
-  const n = state.answered + 1;
-  return { n, total: Math.max(n, state.answered + left) };
+  left += Math.max(0, Math.min(MAX_QUESTIONS + state.extra - adaptiveCount(), openFacts().size, 4));
+  left = Math.max(1, Math.min(left, state.left ?? Infinity));
+  state.left = left;
+  return { done: state.answered, left };
 }
 
-function navRow({ showProgress = true } = {}) {
+function navRow({ showProgress = true, label = null } = {}) {
   const p = showProgress ? progress() : null;
   return [
     el('div', { class: 'qnav' },
-      history.length ? el('button', { type: 'button', class: 'back', onclick: () => { if (!busy) back(); } }, el('span', { 'aria-hidden': 'true', text: '‹ ' }), 'Back') : el('span'),
-      p ? el('span', { class: 'ptext', text: `Question ${p.n} of about ${p.total}` }) : null),
-    p ? el('div', { class: 'progress', 'aria-hidden': 'true' }, el('span', { style: `width:${Math.round((100 * (p.n - 1)) / p.total)}%` })) : null,
+      trail.length ? el('button', { type: 'button', class: 'back', onclick: goBack }, el('span', { 'aria-hidden': 'true', text: '‹ ' }), 'Back') : el('span'),
+      p ? el('span', { class: 'ptext', text: p.left <= 1 ? 'Almost done' : `About ${p.left} questions left` }) : label ? el('span', { class: 'ptext', text: label }) : null),
+    p ? el('div', { class: 'progress', 'aria-hidden': 'true' }, el('span', { style: `width:${Math.round((100 * p.done) / (p.done + p.left))}%` })) : null,
   ];
 }
 
-// "7 of 22 trials for ADHD still possible", with a bar that shrinks as answers come in.
-let lastShare = 1;
+// "Checking 7 trials for ADHD that could fit you."
 function remainingLine() {
   const trials = trialsInReach(DATA, state.facts, state.condition);
   const live = trials.filter(t => assess(t, state.facts).notmet === 0).length;
   const reach = reachKm(DATA, state.facts);
-  const share = trials.length ? live / trials.length : 0;
-  const bar = el('span', { style: `width:${Math.round(lastShare * 100)}%` });
-  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = `${Math.round(share * 100)}%`; }));
-  lastShare = share;
-  return el('div', { class: 'remaining' },
-    el('p', { text: `${live} of ${plural(trials.length, 'trial')} for ${conditionName()}${reach ? ` within ${reach} km` : ''} still possible` }),
-    el('div', { class: 'meter', 'aria-hidden': 'true' }, bar));
+  return el('p', { class: 'remaining', text: live
+    ? `Checking ${plural(live, 'trial')} for ${conditionName()}${reach ? ` within ${reach} km` : ''} that could fit you.`
+    : `None of the trials for ${conditionName()}${reach ? ` within ${reach} km` : ''} fit so far.` });
 }
 
 function readyBanner(n) {
   if (!n) return null;
   return el('div', { class: 'ready' },
     el('p', {}, el('strong', { text: `You already look like a fit for ${plural(n, 'trial')}.` }), ' Keep going to check the others.'),
-    el('button', { type: 'button', class: 'btn small', onclick: e => act(() => { commit(); return showResults(); }, e.currentTarget), text: 'See them now' }));
+    el('button', { type: 'button', class: 'btn small', onclick: e => act(() => { commit(); return showResults(); }, e.currentTarget), text: n === 1 ? 'See it now' : 'See them now' }));
 }
 
-function screen({ title, why, body, skip, skipLabel = 'Skip this question', typing = true, forTrial = null, banner = 0, showProgress = true }) {
+// Help texts written for the old buttons.
+const fixHelp = s => s && s.replace(/,? ?choose ["“]?I don['’]t know["”]?/gi, ', skip this question').replace(/(choose|pick|tap) ["“]I don['’]t know["”]/gi, 'skip this question')
+  .replace(/pick that tile/gi, 'pick that answer');
+
+function screen({ title, why, body, skip, skipLabel = 'Skip this question', typing = true, forTrial = null, banner = 0, showProgress = true, label = null }) {
   state.view = 'question';
   const card = el('section', { class: 'qcard', 'aria-labelledby': 'q-title' },
     forTrial ? el('p', { class: 'context' }, 'For ', el('strong', { text: forTrial.title })) : null,
     el('h1', { id: 'q-title', text: title }),
-    why ? el('p', { class: 'why', text: why }) : null,
+    why ? el('p', { class: 'why', text: fixHelp(why) }) : null,
     body,
-    skip ? el('button', { type: 'button', class: 'textbtn skip', onclick: e => act(skip, e.currentTarget), text: skipLabel }) : null,
-    typing && canType() ? typeBox() : null);
-  paint([navRow({ showProgress }), noticeBox(), showProgress && state.condition ? readyBanner(banner) : null, card,
-    showProgress && state.condition ? remainingLine() : null], { title });
+    skip || (typing && canType()) ? el('div', { class: 'qfoot' },
+      skip ? el('button', { type: 'button', class: 'textbtn quiet', onclick: e => act(skip, e.currentTarget), text: skipLabel }) : null,
+      typing && canType() ? typeLink() : null) : null);
+  const progressShown = showProgress && !state.changing;
+  paint([navRow({ showProgress: progressShown, label: state.changing ? 'Changing an answer' : label }), noticeBox(),
+    progressShown && state.condition ? readyBanner(banner) : null, card,
+    progressShown && state.condition ? remainingLine() : null], { title });
 }
 
 function loadingScreen(text) {
@@ -329,11 +369,12 @@ function loadingScreen(text) {
 
 const TYPE_NOTE = 'What you type is sent securely to Cloudflare\'s AI just to fill in your answers, and is never saved.';
 
-function startView() {
-  current = startView;
+function startView({ text = '' } = {}) {
+  current = () => startView();
   state.view = 'start';
   const input = el('textarea', { id: 'find', class: 'find', rows: 1, maxlength: 1000, autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search',
     placeholder: 'Like ADHD or asthma', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'suggest', 'aria-autocomplete': 'list' });
+  input.value = text;
   const list = el('ul', { id: 'suggest', class: 'suggest', role: 'listbox', 'aria-label': 'Matching conditions', hidden: true });
   const note = el('p', { class: 'typenote', hidden: true, text: TYPE_NOTE });
   let options = [];
@@ -344,20 +385,22 @@ function startView() {
     [...list.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
     if (i >= 0) { input.setAttribute('aria-activedescendant', `opt-${i}`); list.children[i]?.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
   };
+  const close = () => { options = []; list.hidden = true; input.setAttribute('aria-expanded', 'false'); mark(-1); };
   const update = () => {
     input.style.height = 'auto';
     input.style.height = `${input.scrollHeight + 4}px`;
     const q = input.value.trim();
     const sentence = q.split(/\s+/).length >= 3;
-    options = q ? matches(q).map(x => ({ label: x.item ? x.item.label : x.c.label, note: x.item ? x.c.label : plural(x.c.count, 'trial'),
-      run: () => chooseCondition(x.c, x.item), hover: () => fetchCondition(x.c.id).catch(() => {}) })) : [];
+    const found = q ? matches(q) : [];
+    options = found.map(x => ({ label: x.item ? x.item.label : x.c.label, note: x.note, exact: x.score === 50,
+      run: () => chooseCondition(x.c, x.item), hover: () => fetchCondition(x.c.id).catch(() => {}) }));
     // A sentence rather than a condition name: the AI can read it, if typing is on.
-    if (sentence && canType()) options.push({ label: 'Read my sentence and fill in what it can', note: 'AI', ai: true, run: () => readTyped(q) });
+    if (sentence && canType()) options.push({ label: 'Read my sentence and fill in my answers', note: 'AI', ai: true, run: () => readTyped(q) });
     if (q && !options.length) options.push({ label: 'No condition matches that. Browse them all', run: () => { commit(); browseView(); } });
     note.hidden = !(sentence && canType());
     list.replaceChildren(...options.map((o, i) => {
       const li = el('li', { id: `opt-${i}`, role: 'option', 'aria-selected': 'false', class: o.ai ? 'ai' : '' },
-        el('span', { class: 'opt-label', text: o.label }), el('span', { class: 'opt-note', text: o.note || '' }));
+        el('span', { class: 'opt-label', text: o.label }), o.note ? el('span', { class: 'opt-note', text: o.note }) : null);
       li.addEventListener('click', () => choose(i));
       li.addEventListener('pointerdown', e => e.preventDefault()); // keep focus in the box
       if (o.hover) li.addEventListener('pointerenter', o.hover, { once: true });
@@ -366,14 +409,21 @@ function startView() {
     list.hidden = !options.length;
     input.setAttribute('aria-expanded', String(!list.hidden));
     mark(-1);
-    $('status').textContent = q ? (options.length === 1 && !options[0].note ? 'No matches' : `${options.length} ${options.length === 1 ? 'suggestion' : 'suggestions'}`) : '';
+    $('status').textContent = q ? (found.length ? `${plural(found.length, 'suggestion')}` : 'No matches') : '';
   };
   input.addEventListener('input', update);
   input.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown' && options.length) { event.preventDefault(); mark((active + 1) % options.length); }
     else if (event.key === 'ArrowUp' && options.length) { event.preventDefault(); mark(active <= 0 ? options.length - 1 : active - 1); }
-    else if (event.key === 'Escape') { list.hidden = true; input.setAttribute('aria-expanded', 'false'); mark(-1); }
-    else if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); choose(active >= 0 ? active : 0); }
+    else if (event.key === 'Escape') close();
+    else if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      // Enter takes the highlighted row, or the first one when it's exactly what was typed.
+      // Otherwise it highlights the first row, so nobody lands in a condition they didn't pick.
+      if (active >= 0) choose(active);
+      else if (options.length === 1 || options[0]?.exact) choose(0);
+      else if (options.length) mark(0);
+    }
   });
   const healthy = DATA.conditions.find(c => c.id === 'healthy');
   paint([
@@ -392,43 +442,70 @@ function startView() {
         healthy ? el('button', { type: 'button', class: 'textbtn', onclick: () => act(() => chooseCondition(healthy)), text: 'I\'m a healthy volunteer' }) : null,
         el('button', { type: 'button', class: 'textbtn', onclick: () => act(() => { commit(); browseView(); }), text: 'Browse all conditions' }))),
   ], { focus: touch ? null : '#find', title: '' });
+  if (text) update();
 }
 
-// Conditions and specific diagnoses matching what someone types, best first.
-// Every word typed has to start a word in the name or its search words.
+// Conditions and specific diagnoses matching what someone types, best first. Rows
+// whose visible name matches beat rows that only match a hidden search word, and
+// among those the ones with more trials come first.
+const FILLER = new Set(['in', 'of', 'the', 'a', 'an', 'with', 'for', 'and', 'my', 'i', 'have', 'has', 'had', 'im', 'am', 'is', 'to', 'or']);
+const plain = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ');
 function matches(query) {
-  const plain = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ');
-  const words = plain(query).split(' ').filter(Boolean);
-  if (!words.length) return [];
-  const has = (hay, w) => (' ' + plain(hay)).includes(' ' + w);
-  const all = (hay) => words.every(w => has(hay, w));
+  const words = plain(query).split(' ').filter(w => w && !FILLER.has(w));
+  // "ADHD in adults": if every word together finds nothing, drop words from the end.
+  for (let n = words.length; n > 0; n--) {
+    const found = matchWords(words.slice(0, n));
+    if (found.length) return found;
+  }
+  return [];
+}
+function matchWords(words) {
+  // "Children's health (not cancer)" shouldn't come up for "cancer".
+  const has = (hay, w) => (' ' + plain(hay).replace(/\bnot [a-z]+/g, '')).includes(' ' + w);
+  const all = hay => words.every(w => has(hay, w));
   const phrase = words.join(' ');
-  const same = n => plain(n).trim() === phrase;
+  const score = (visible, hidden, low = []) => {
+    if (visible.some(n => plain(n).trim() === phrase)) return 50;
+    if (visible.some(n => all(n))) return 40;
+    if (hidden.some(n => plain(n).trim() === phrase)) return 35;
+    if (hidden.some(n => all(n))) return 20;
+    if (low.length && all(low.join(' | '))) return 10;
+    return 0;
+  };
   const out = [];
   for (const c of DATA.conditions) {
     const d = DX[c.id] || {};
-    for (const item of d.items || []) {
-      const names = [item.label, ...(item.words || [])];
-      if (names.some(n => all(n))) out.push({ c, item, score: names.some(same) ? 40 : 30 });
+    const items = d.items || [];
+    for (const item of items) {
+      const s = score([item.label], item.words || []);
+      // A diagnosis inside a group gets a share of the group's trials, for ordering.
+      if (s) out.push({ c, item, score: s, weight: c.count / Math.max(2, items.length / 2), note: c.label });
     }
-    const label = `${c.label} ${c.name}`.toLowerCase();
-    const extra = [...(d.words || []), ...(c.keywords || [])].join(' | ').toLowerCase();
-    if (all(label)) out.push({ c, score: 20 });
-    else if (words.every(w => has(label, w) || has(extra, w))) out.push({ c, score: 10 });
+    const s = score([c.label, c.name], d.words || [], c.keywords || []);
+    if (s) out.push({ c, score: s, weight: c.count, note: null });
   }
   // Typing exactly "ADHD" means ADHD, not the whole "autism, ADHD or tics" group.
-  const exact = new Set(out.filter(x => x.score === 40).map(x => x.c.id));
-  const seen = new Set();
+  const exact = new Set(out.filter(x => x.item && x.score === 50).map(x => x.c.id));
+  const perGroup = new Map();
+  const labels = new Set();
   return out.filter(x => x.item || !exact.has(x.c.id))
-    .sort((a, b) => b.score - a.score || b.c.count - a.c.count)
-    .filter(x => { const k = x.c.id + '/' + (x.item?.id || ''); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => b.score - a.score || b.weight - a.weight || !!a.item - !!b.item)
+    .filter(x => {
+      const label = plain(x.item ? x.item.label : x.c.label).trim();
+      if (labels.has(label)) return false;
+      const n = perGroup.get(x.c.id) || 0;
+      if (n >= 3) return false;
+      labels.add(label);
+      perGroup.set(x.c.id, n + 1);
+      return true;
+    })
     .slice(0, 8);
 }
 
 function browseView() {
   current = browseView;
   screen({ title: 'Which area is your condition in?', showProgress: false, typing: false,
-    body: choices(DATA.categories.map(cat => ({ label: cat.label, note: plural(cat.count, 'trial'), more: cat.groups.length > 1,
+    body: choices(DATA.categories.map(cat => ({ label: cat.label, more: cat.groups.length > 1,
       run: () => {
         if (cat.groups.length === 1) return chooseCondition(DATA.conditions.find(c => c.id === cat.groups[0]));
         commit();
@@ -438,8 +515,8 @@ function browseView() {
 
 function categoryView(cat) {
   current = () => categoryView(cat);
-  screen({ title: 'Which of these is closest?', why: cat.label, showProgress: false, typing: false,
-    body: choices(cat.groups.map(id => DATA.conditions.find(c => c.id === id)).map(c => ({ label: c.label, note: plural(c.count, 'trial'),
+  screen({ title: `${cat.label}: which is closest to yours?`, showProgress: false, typing: false,
+    body: choices(cat.groups.map(id => DATA.conditions.find(c => c.id === id)).map(c => ({ label: c.label,
       run: () => chooseCondition(c), hover: () => fetchCondition(c.id).catch(() => {}) })), { layout: 'list' }) });
 }
 
@@ -457,8 +534,8 @@ async function loading(c) {
       await loadCondition(c.id);
     } catch {
       if (mine !== run) return false;
-      state.notice = { warn: true, title: 'I couldn\'t load those trials just now. Check your connection and try again.' };
-      history.pop();
+      state.notice = { warn: true, title: 'Those trials didn\'t load.', text: 'Check your connection and try again.' };
+      undoCommit();
       prev();
       return false;
     }
@@ -495,6 +572,7 @@ function askWhich(then) {
   const answer = value => {
     commit();
     state.asking = null;
+    state.changing = false;
     setFact('dx_main', { value, source: 'condition' });
     state.answered += 1;
     updateTools();
@@ -509,17 +587,17 @@ function askWhich(then) {
 // ---------- demo patients and sample files: in the demo only, never in a real patient's answers
 
 const PRESET_LABELS = {
-  short: 'A one-line message: "type 2 with jardiance"',
-  medium: '58, type 2 diabetes, on metformin',
-  long_typos: '64, type 2 diabetes, a long message with typos',
-  af_mixed: '71, AFib and heart failure, in Laval',
-  unsure: '45, not diagnosed yet',
+  short: 'Sam, who typed one line: "type 2 with jardiance"',
+  medium: 'Dana, 58, type 2 diabetes, on metformin',
+  long_typos: 'Raj, 64, type 2 diabetes, a long message with typos',
+  af_mixed: 'Luc, 71, AFib and heart failure, in Laval',
+  unsure: 'Mei, 45, not diagnosed yet',
 };
 
 function presetsView() {
   current = presetsView;
   screen({ title: 'Pick a demo patient', showProgress: false, typing: false,
-    why: 'Each one described themselves in their own words. Claude Sonnet 5.5 read each description ahead of time, and the facts it found are saved here, so nothing is sent. You can then add sample medical files.',
+    why: 'Each one described themselves in their own words. Claude Sonnet 5.5 read each description ahead of time, and the answers it found are saved here, so nothing is sent. You can then add sample medical files.',
     body: choices(PRESETS.map(p => ({ label: PRESET_LABELS[p.id] || p.label, run: () => usePreset(p) })), { layout: 'list' }) });
 }
 
@@ -535,9 +613,9 @@ async function usePreset(p) {
     setFact(key, { ...fact, source: 'You wrote' });
     found.push(`${factLabel(key)}: ${display(key, state.facts[key])}`);
   }
-  state.notice = { title: found.length ? `The AI picked out ${plural(found.length, 'fact')} from this:` : 'The AI didn\'t find any facts it could use in this:',
+  state.notice = { title: found.length ? `The AI picked out ${plural(found.length, 'answer')} from this:` : 'The AI didn\'t find any answers it could use in this:',
     body: el('blockquote', { class: 'said', text: p.text }), items: found,
-    foot: c ? 'Anything not clearly stated is left blank, so it asks instead of guessing.' : 'It didn\'t find a diagnosis, so it didn\'t pick a condition. To keep going, pick one to try with made-up answers.' };
+    foot: c ? 'I\'ll ask about the rest.' : 'It didn\'t find a diagnosis, so it didn\'t pick a condition. To keep going, pick one to try with made-up answers.' };
   updateTools();
   if (!state.condition) return startView();
   return afterCondition();
@@ -565,8 +643,10 @@ function addFile(file) {
     found.push(`${factLabel(key)}: ${display(key, state.facts[key])}`);
   }
   state.notice = { title: found.length ? `Read ${file.file}. It answers ${plural(found.length, 'question')}:` : `Read ${file.file}. Nothing new in this one.`,
-    body: el('div', { class: 'doc' }, el('h4', {}, file.name, el('span', { class: 'sample', text: 'Sample, made up' })), file.lines.map(line => el('p', { text: line }))),
-    items: found };
+    items: found,
+    foot: null,
+    body: el('details', { class: 'docfold' }, el('summary', { text: 'Show the file' }),
+      el('div', { class: 'doc' }, el('h4', {}, file.name, el('span', { class: 'sample', text: 'Sample, made up' })), file.lines.map(line => el('p', { text: line })))) };
   updateTools();
   return askFiles();
 }
@@ -580,26 +660,30 @@ function askArea() {
   return askNext();
 }
 
+// Most people first.
+const PROVINCES = ['Ontario', 'Quebec', 'British Columbia', 'Alberta', 'Manitoba', 'Saskatchewan', 'Nova Scotia', 'New Brunswick', 'Newfoundland and Labrador', 'Prince Edward Island'];
 function askProvince(then = askArea) {
   current = () => askProvince(then);
   state.asking = 'area';
   const answer = fact => {
     commit();
     state.asking = null;
+    state.changing = false;
     setFact('area', { ...fact, source: 'You said' });
     state.asked.push('area');
     state.answered += 1;
     updateTools();
     return then();
   };
-  const provinces = [...new Set(DATA.areas.map(a => a.province))];
+  const order = p => { const i = PROVINCES.indexOf(p); return i === -1 ? 99 : i; };
+  const provinces = [...new Set(DATA.areas.map(a => a.province))].sort((a, b) => order(a) - order(b));
   screen({ title: 'Which province or territory do you live in?', why: 'It\'s used to find the closest place each trial is recruiting.',
     body: choices(provinces.map(p => ({ label: p, run: () => {
       const areas = DATA.areas.filter(a => a.province === p);
       if (areas.length === 1) return answer({ value: areas[0].id });
       commit();
       return askAreaIn(p, answer);
-    } })), { layout: 'list' }),
+    } })), { layout: 'grid' }),
     skip: () => answer({ state: 'private' }) });
 }
 
@@ -614,6 +698,12 @@ function askAreaIn(province, answer) {
 const WHY = {
   age: 'Most trials are for certain ages.',
   sex: 'Some trials are only for women or only for men.',
+  transplant: 'Medicines that keep a transplant safe can change how a new treatment works.',
+  english: 'Some studies need forms or interviews in English.',
+  dialysis: 'Dialysis changes how the body clears medicines.',
+  insulin: 'Some studies are only for people on insulin, or only for people who aren\'t.',
+  mri_ok: 'Some studies take MRI scans.',
+  smartphone: 'Some studies use an app.',
 };
 
 function ask(key, { forTrial = null, then = null, banner = 0 } = {}) {
@@ -625,26 +715,27 @@ function ask(key, { forTrial = null, then = null, banner = 0 } = {}) {
   const answer = fact => {
     commit();
     state.asking = null;
+    state.changing = false;
     setFact(key, { ...fact, source: 'You said' });
     state.asked.push(key);
     state.answered += 1;
     updateTools();
     if (forTrial) return askOpen(forTrial);
     if (then) return then();
-    if (key === 'travel') return askNext();
     return askNext();
   };
   // Age is typed as a number: a range like "18 to 39" can't settle a trial for ages 6 to 18.
   const body = key === 'age' ? numberBox(0, 120, n => answer({ lo: n, hi: n }))
-    : choices(q.options.map(o => ({ label: o.label, run: () => answer(o.value !== undefined ? { value: o.value } : { lo: o.lo, hi: o.hi, label: o.label }) })));
+    : choices(q.options.map(o => ({ label: o.label, run: () => answer(optionValue(o)) })));
   screen({ title: q.ask.replace('{condition}', conditionName()), why: q.help || WHY[key], body, forTrial, banner,
     skip: () => answer({ state: 'unsure' }), typing: key !== 'age' });
 }
+const optionValue = o => (o.value !== undefined ? { value: o.value } : { lo: o.lo, hi: o.hi, label: o.label });
 
 function numberBox(min, max, done) {
-  const input = el('input', { type: 'number', inputmode: 'decimal', min, max, step: 'any', class: 'num', id: 'num', 'aria-labelledby': 'q-title', 'aria-describedby': 'num-err' });
-  const err = el('p', { class: 'err', id: 'num-err', hidden: true, text: `Enter a number from ${min} to ${max}.` });
-  const form = el('form', { class: 'numform' }, el('div', { class: 'numrow' }, input, el('button', { type: 'submit', class: 'btn primary', text: 'Continue' })), err);
+  const input = el('input', { type: 'number', inputmode: 'numeric', min, max, step: 'any', class: 'num', id: 'num', 'aria-labelledby': 'q-title', 'aria-describedby': 'num-err' });
+  const err = el('p', { class: 'err', id: 'num-err', hidden: true, text: `Enter your age in years, from ${min} to ${max}.` });
+  const form = el('form', { class: 'numform', novalidate: true }, el('div', { class: 'numrow' }, input, el('button', { type: 'submit', class: 'btn primary', text: 'Continue' })), err);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const n = Number(input.value);
@@ -661,26 +752,28 @@ function numberBox(min, max, done) {
 }
 
 function askNext() {
-  const next = nextQuestion(DATA, state.facts, state.condition);
+  const next = nextQuestion(DATA, state.facts, state.condition, skipped());
   if (!next || adaptiveCount() >= MAX_QUESTIONS + state.extra) return showResults();
-  const { fits } = rank(DATA, state.facts, state.condition);
-  const ready = fits.filter(x => x.result.fit === 'strong' && x.result.ask === 0).length;
+  const ready = buckets(rank(DATA, state.facts, state.condition).fits).fit.length;
   return ask(next.fact, { banner: ready });
+}
+
+// Unanswered questions behind a trial's open lines.
+function openFor(trial) {
+  const skip = skipped();
+  const waiting = trial.reqs.filter(r => reqStatus(r, state.facts) === 'ask');
+  return [...new Set(waiting.flatMap(r => [...factsIn(r.test)]).filter(f => !state.facts[f] && DATA.questions[f] && !skip.includes(f)))];
 }
 
 // Questions for one trial's open lines, asked from its result.
 function askOpen(trial, first) {
-  // Only lines still waiting on an answer, so settled lines don't bring up extra questions.
-  const waiting = trial.reqs.filter(r => reqStatus(r, state.facts) === 'ask');
-  let open = [...new Set(waiting.flatMap(r => [...factsIn(r.test)]).filter(f => !state.facts[f] && DATA.questions[f]))];
+  let open = openFor(trial);
   if (first && open.includes(first)) open = [first, ...open.filter(f => f !== first)];
   if (!open.length) return showResults(trial.id);
   return ask(open[0], { forTrial: trial });
 }
 
 // ---------- plain sentences
-
-const join = list => (list.length < 2 ? list[0] || '' : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]);
 
 // How an answer reads in a sentence: "you're not on dialysis", "your HbA1c is 8.1%".
 function phrase(key, fact) {
@@ -723,6 +816,7 @@ function evidence(req, only) {
   for (const key of keys) {
     const fact = state.facts[key];
     if (!fact || fact.source === 'condition') continue;
+    // "You said you're male" already covers what being male settles.
     if (fact.from && keys.includes(fact.from)) continue;
     const words = phrase(key, fact);
     if (!words) continue;
@@ -735,32 +829,48 @@ function evidence(req, only) {
     const rest = said.filter(w => w !== DATA.phrases.other_dx?.none);
     if (rest.length) bySource.set('You said', rest); else bySource.delete('You said');
   }
-  return [...bySource.entries()].map(([source, words]) => `${sourceLead(source)} ${join(words)}.`).join(' ');
+  return [...bySource.entries()].map(([source, words]) => `${sourceLead(source)} ${join([...new Set(words)])}.`).join(' ');
 }
 
 function topics(req, test) {
-  return [...factsIn(req.test)].filter(test).map(k => DATA.phrases[k]?.topic).filter(Boolean);
+  return [...new Set([...factsIn(req.test)].filter(test).map(k => DATA.phrases[k]?.topic).filter(Boolean))];
 }
 
+// For a healthy volunteer, a line like "retinoblastoma, or healthy" is a comparison group.
+const controlSlot = req => state.condition === 'healthy' && req.test && JSON.stringify(req.test).includes('"healthy"') && factsIn(req.test).has('dx_main')
+  && !/healthy|volunteer|no health condition/i.test(req.text);
+
 function explain({ req, status }) {
-  const said = evidence(req);
   if (status === 'met') {
+    if (controlSlot(req)) return 'This study also takes people without the condition, as a comparison group.';
+    if (factsIn(req.test).has('dx_main')) return state.condition === 'healthy' ? 'You said you\'re a healthy volunteer.' : `You picked ${conditionName()}.`;
+    const said = evidence(req);
     if (said) return said;
-    // Settled by the condition they picked, which has no sentence of its own.
-    if (factsIn(req.test).has('dx_main') || [...factsIn(req.test)].some(k => state.facts[k]?.source === 'condition')) return `You picked ${conditionName()}.`;
+    if ([...factsIn(req.test)].some(k => state.facts[k]?.source === 'condition')) return `You picked ${conditionName()}.`;
     return 'Matches your answers.';
   }
-  if (status === 'notmet') return [evidence(req, failing(req.test)), req.rule].filter(Boolean).join(' ');
+  if (status === 'notmet') return [evidence(req, failing(req.test)), ruleText(req)].filter(Boolean).join(' ');
   if (status === 'ask') return `Not asked yet: ${join(topics(req, k => !state.facts[k]))}.`;
-  const skipped = topics(req, k => state.facts[k]?.state === 'private' || state.facts[k]?.state === 'unsure');
-  if (skipped.length) return [`You skipped the question about ${join(skipped)}.`, req.rule, 'The study team can check this at screening.'].filter(Boolean).join(' ');
+  const skippedTopics = topics(req, k => state.facts[k]?.state === 'private' || state.facts[k]?.state === 'unsure');
+  if (skippedTopics.length) return [`You skipped the question about ${join(skippedTopics)}.`, ruleText(req), 'The study team can check this at screening.'].filter(Boolean).join(' ');
+  const said = evidence(req);
   if (said) return `${said} The study team checks the rest at screening.`;
   return 'Only the study team can check this, at your screening visit.';
 }
 
+// A rule about a child, read by an adult: "This study is for children aged 9 to 15."
+function ruleText(req) {
+  const rule = req.rule || '';
+  if ((state.facts.age?.lo ?? 0) >= 18) {
+    const m = rule.match(/^(?:The|Your) child needs to be (?:between )?(.+?)(?: years old)?\.(.*)$/i);
+    if (m) return `This study is for children aged ${m[1].replace(' and ', ' to ')}.${m[2]}`;
+  }
+  return rule;
+}
+
 // Why a trial is ruled out: the rule first, then what you told me.
 function reason(req) {
-  return [req.rule, evidence(req, failing(req.test))].filter(Boolean).join(' ');
+  return [ruleText(req), evidence(req, failing(req.test))].filter(Boolean).join(' ');
 }
 
 // ---------- results
@@ -769,123 +879,174 @@ const SETTING = {
   hospital: 'People join this study during a hospital stay, surgery, birth or an emergency, so you can\'t sign up ahead of time. Ask your care team if it comes up.',
   clinic: 'Only patients of the clinic or program running it can join. Ask your own specialist.',
 };
-const looksFit = x => x.result.fit === 'strong' && x.result.ask === 0;
 const SHOW = 8;
 
-function showResults(focusId) {
+// Three groups. "fit": everything you could answer is met, and that's a real share of
+// the list. "questions": a question or two would settle it. "team": only the study
+// team can say.
+function buckets(fits) {
+  const out = { fit: [], questions: [], team: [] };
+  for (const x of fits) {
+    const r = x.result;
+    if (openFor(x.trial).length) out.questions.push(x);
+    else if (r.fit === 'strong' && r.met / r.total >= 0.4 && !x.trial.reqs.some(controlSlot)) out.fit.push(x);
+    else out.team.push(x);
+  }
+  return out;
+}
+
+function showResults(focusId, { keep = null } = {}) {
   current = () => showResults();
   state.view = 'results';
   state.asking = null;
+  state.changing = false;
   if (focusId) state.open = focusId;
-  const { fits, notFits, far } = rank(DATA, state.facts, state.condition, state.sort);
-  const good = fits.filter(looksFit);
-  const maybe = fits.filter(x => !looksFit(x));
+  const { fits, notFits, far } = rank(DATA, state.facts, state.condition);
+  const b = buckets(fits);
   const area = DATA.areas.find(a => a.id === state.facts.area?.value);
-  const headline = good.length ? `${plural(good.length, 'trial')} ${good.length === 1 ? 'looks' : 'look'} like a fit`
-    : maybe.length ? `${plural(maybe.length, 'trial')} ${maybe.length === 1 ? 'is' : 'are'} worth asking about`
+  const headline = b.fit.length ? `${plural(b.fit.length, 'trial')} ${b.fit.length === 1 ? 'looks' : 'look'} like a fit`
+    : b.questions.length ? `${plural(b.questions.length, 'trial')} could fit, with a few more answers`
+    : b.team.length ? `${plural(b.team.length, 'trial')} to ask the study team about`
     : 'No trial fits right now';
   const about = [upperFirst(conditionName()), area?.place ? `near ${area.place}` : null,
-    isKnown(state.facts.travel) ? lowerFirst(display('travel', state.facts.travel)) : null].filter(Boolean).join(' · ');
-  const next = nextQuestion(DATA, state.facts, state.condition);
+    isKnown(state.facts.travel) ? lowerFirst(display('travel', state.facts.travel)) : null].filter(Boolean);
+  const reach = reachKm(DATA, state.facts);
 
   const nodes = [
     navRow({ showProgress: false }),
+    noticeBox(),
     el('div', { class: 'rhead' },
       el('h1', { text: headline }),
-      el('p', { class: 'rsub' }, about, ' ', el('button', { type: 'button', class: 'textbtn', onclick: openAnswers, text: 'Change answers' })),
-      good.length && maybe.length ? el('p', { class: 'rsub', text: `Plus ${plural(maybe.length, 'more trial')} worth asking about.` }) : null),
+      el('p', { class: 'rsub' }, about.map((part, i) => el('span', { class: 'nowrap', text: (i ? ' · ' : '') + part })),
+        el('button', { type: 'button', class: 'textbtn', onclick: openAnswers, text: 'Change answers' }))),
   ];
-  if (fits.length > 1) nodes.push(sortControl());
-  // Group headings only when there are two groups; the headline already names a lone one.
-  const both = good.length > 0 && maybe.length > 0;
-  if (good.length) nodes.push(group(both && 'Looks like a fit', good));
-  if (maybe.length) nodes.push(group(both && 'Worth asking about', maybe));
+  const groups = [['fit', 'Looks like a fit'], ['questions', 'A few questions left'], ['team', 'Ask the study team']].filter(([k]) => b[k].length);
+  for (const [k, title] of groups) nodes.push(group(k, groups.length > 1 ? title : null, b[k]));
   if (!fits.length) {
     nodes.push(el('div', { class: 'nomatch' },
-      el('p', { text: 'None of the trials for this condition fit what you said. Trials open and close every week, so this changes.' }),
-      far.length ? el('p', { text: `${plural(far.length, 'trial')} could fit but ${far.length === 1 ? 'is' : 'are'} farther than you said you could travel. ${far.length === 1 ? 'It\'s' : 'They\'re'} listed below.` }) : null,
+      el('p', { text: `None of the trials for ${conditionName()}${reach ? ` within ${reach} km` : ''} fit what you said. Trials open and close every week, so this changes.` }),
       el('div', { class: 'actions' },
+        far.length ? el('button', { type: 'button', class: 'btn primary', onclick: e => act(() => { commit(); setFact('travel', { value: 'any', source: 'You said' }); state.left = null; return askNext(); }, e.currentTarget), text: `Look farther away (${plural(far.length, 'trial')})` }) : null,
         el('button', { type: 'button', class: 'btn', onclick: openAnswers, text: 'Change an answer' }),
         el('button', { type: 'button', class: 'btn', onclick: confirmRestart, text: 'Try another condition' }))));
   }
+  const next = nextQuestion(DATA, state.facts, state.condition, skipped());
   if (next && fits.length) {
-    nodes.push(el('div', { class: 'more' },
-      el('p', { text: 'A few more questions would narrow these down.' }),
-      el('button', { type: 'button', class: 'btn', onclick: e => act(() => { commit(); state.extra = adaptiveCount() - MAX_QUESTIONS + 4; return askNext(); }, e.currentTarget), text: 'Answer more questions' })));
+    nodes.push(el('p', { class: 'more' }, 'A few more questions would narrow these down. ',
+      el('button', { type: 'button', class: 'textbtn', onclick: e => act(() => { commit(); state.extra = adaptiveCount() - MAX_QUESTIONS + 4; state.left = null; return askNext(); }, e.currentTarget), text: 'Answer more questions' })));
   }
   if (far.length) {
-    nodes.push(el('details', { class: 'out' }, el('summary', {}, `Could fit, but farther than ${reachKm(DATA, state.facts)} km `, el('span', { class: 'n', text: `(${far.length})` })),
-      el('ul', { class: 'outlist' }, far.map(x => el('li', {}, listingLink(x.trial),
-        el('p', { class: 'reason', text: `Closest site: ${x.site?.name || 'not named'}${x.site?.city ? `, ${x.site.city}` : ''}, about ${Math.round(x.km).toLocaleString('en-CA')} km from ${area?.place || 'you'}.` }))))));
+    nodes.push(outList(`Could fit, but farther than ${reach} km`, [['', far.map(x => ({ x,
+      why: `Closest site: ${siteName(x)}${x.site?.city && !siteName(x).includes(x.site.city) ? `, ${x.site.city}` : ''}, about ${Math.round(x.km).toLocaleString('en-CA')} km from ${area?.place || 'you'}.` }))]], { open: !fits.length }));
   }
   if (notFits.length) nodes.push(notFitList(notFits));
   paint(nodes, { title: headline });
-  if (focusId) {
-    const row = $(`t-${focusId}`);
-    if (row) { row.scrollIntoView({ block: 'start' }); row.querySelector('.trial-toggle')?.focus({ preventScroll: true }); }
+  const target = $(`t-${focusId || keep}`);
+  if (target) {
+    target.scrollIntoView({ block: keep ? 'center' : 'start' });
+    target.querySelector('.trial-toggle')?.focus({ preventScroll: true });
   }
 }
 
-function sortControl() {
-  const option = (value, label) => el('label', {},
-    el('input', { type: 'radio', name: 'sort', value, checked: state.sort === value, onchange: () => { state.sort = value; showResults(); requestAnimationFrame(() => document.querySelector(`.sort input[value="${value}"]`)?.focus()); } }),
-    el('span', { text: label }));
-  return el('fieldset', { class: 'sort' }, el('legend', { class: 'visually-hidden', text: 'Sort by' }), option('fit', 'Best fit'), option('distance', 'Closest'));
-}
-
-function group(title, list) {
+function group(kind, title, list) {
   const ul = el('ul', { class: 'trials' });
   const shown = list.slice(0, Math.max(SHOW, list.findIndex(x => x.trial.id === state.open) + 1));
-  ul.append(...shown.map(trialRow));
+  ul.append(...shown.map(x => trialRow(x, kind)));
   const rest = list.slice(shown.length);
   const more = rest.length ? el('button', { type: 'button', class: 'btn showmore', text: `Show ${plural(rest.length, 'more trial')}` }) : null;
-  more?.addEventListener('click', () => { ul.append(...rest.map(trialRow)); more.remove(); ul.children[shown.length]?.querySelector('.trial-toggle')?.focus(); });
+  more?.addEventListener('click', () => {
+    ul.append(...rest.map(x => trialRow(x, kind)));
+    more.remove();
+    ul.children[shown.length]?.querySelector('.trial-toggle')?.focus();
+    $('status').textContent = `${plural(rest.length, 'more trial')} shown`;
+  });
   return el('section', { class: 'group' + (title ? '' : ' solo'), 'aria-label': title || null },
     title ? el('h2', {}, title, ' ', el('span', { class: 'n', text: `(${list.length})` })) : null, ul, more);
 }
 
+// Registry site names, tidied: "Research Site" says nothing, and some names run on.
+function siteName({ trial, site }) {
+  let name = (site?.name || trial.site || '').replace(/Hosptial/g, 'Hospital').replace(/\s+/g, ' ').trim();
+  if (!name || /^(research|investigational|clinical|study)? ?site\b/i.test(name)) return 'Site name not given';
+  if (name.length > 60 && name.includes(',')) name = name.slice(0, name.indexOf(','));
+  return name;
+}
+
 // Where, in one line: "Vancouver General Hospital, Vancouver · 3 km away".
-function whereShort({ trial, km, site }) {
-  const name = site?.name || trial.site || 'Site not named';
+function whereShort(x) {
+  const { trial, km, site } = x;
+  const name = siteName(x);
   const city = site?.city && !name.includes(site.city) ? `, ${site.city}` : '';
-  const dist = km != null ? ` · ${Math.max(1, Math.round(km)).toLocaleString('en-CA')} km away` : '';
+  const dist = km == null ? '' : km < 10 ? ' · under 10 km away' : ` · ${Math.round(km).toLocaleString('en-CA')} km away`;
   const others = (trial.sites || []).length > 1 ? ` · ${plural(trial.sites.length - 1, 'other site')}` : '';
   return `${name}${city}${dist}${others}`;
 }
 
-function status(x) {
-  const r = x.result;
-  if (looksFit(x)) {
-    return { kind: 'fit', label: 'Looks like a fit',
-      say: r.team ? `Nothing you've said rules you out. The study team checks ${plural(r.team, 'more thing')} at screening.` : 'Everything it lists matches your answers.' };
-  }
-  const open = [...new Set(r.rows.filter(row => row.status === 'ask').flatMap(row => [...factsIn(row.req.test)]).filter(k => !state.facts[k] && DATA.questions[k]))];
-  if (open.length) {
-    const about = open.map(k => DATA.phrases[k]?.topic).filter(Boolean).slice(0, 2);
-    return { kind: 'ask', label: `${plural(open.length, 'question')} left`,
-      say: about.length ? `Nothing rules you out so far. Still to ask: ${join(about)}${open.length > about.length ? ', and more' : ''}.` : 'Nothing rules you out so far.' };
-  }
-  return { kind: 'maybe', label: 'Worth asking about', say: 'Nothing you\'ve said rules you out, but only the study team can check what it lists.' };
+// Short names for what a trial checked: "age", "HbA1c", "diagnosis".
+function shortTopic(key) {
+  if (key === 'dx_main') return 'diagnosis';
+  if (key === 'area' || key === 'travel') return 'location';
+  const label = factLabel(key);
+  return label.length > 24 ? null : lowerFirst(label);
 }
 
-function trialRow(x) {
+// The line under a trial's title: why it's shown, in specifics.
+function cardSentence(x, kind) {
+  const r = x.result;
+  // Only what they told us: not answers worked out from "no other diagnoses" and the like.
+  const metKeys = [...new Set(r.rows.filter(row => row.status === 'met').flatMap(row => [...factsIn(row.req.test)])
+    .filter(k => isKnown(state.facts[k]) && k !== 'other_dx' && k !== 'travel'
+      && (k === 'dx_main' ? state.condition !== 'healthy' : !HIDDEN_SOURCES.includes(state.facts[k].source))))];
+  const named = [...new Set(metKeys.map(shortTopic).filter(Boolean))];
+  const head = named.slice(0, 3);
+  const matched = named.length ? `Matches your ${join(named.length > 3 ? [...head, `${named.length - 3} more`] : head)}.` : '';
+  const team = r.team ? ` The study team checks ${plural(r.team, 'more thing')}.` : '';
+  if (kind === 'questions') return `Nothing rules you out so far.${matched ? ' ' + matched : ''}`;
+  return (matched || 'Nothing you\'ve said rules you out.') + team;
+}
+
+// For a trial a question or two from settled: the next question, right on the card.
+function inlineQuestion(x) {
+  const key = openFor(x.trial)[0];
+  const q = DATA.questions[key];
+  if (!q || key === 'age' || !q.options || q.options.length > 5) return null;
+  const id = `iq-${x.trial.id}`;
+  return el('div', { class: 'inlineq' },
+    el('p', { class: 'inlineq-title', id, text: q.ask.replace('{condition}', conditionName()) }),
+    choices(q.options.map(o => ({ label: o.label, run: () => {
+      commit();
+      setFact(key, { ...optionValue(o), source: 'You said' });
+      state.answered += 1;
+      updateTools();
+      showResults(null, { keep: x.trial.id });
+    } })), { labelledby: id }));
+}
+
+function trialRow(x, kind) {
   const { trial } = x;
   const open = state.open === trial.id;
-  const st = status(x);
   const toggle = el('button', { type: 'button', class: 'trial-toggle', 'aria-expanded': String(open), 'aria-controls': `d-${trial.id}` }, trial.title);
-  const li = el('li', { class: `trial ${st.kind}${open ? ' open' : ''}`, id: `t-${trial.id}` },
+  const open1 = openFor(trial);
+  const label = kind === 'questions' ? (open1.length === 1 ? '1 question left' : `${open1.length} questions left`) : kind === 'team' ? 'Ask the study team' : 'Looks like a fit';
+  const li = el('li', { class: `trial ${kind}${open ? ' open' : ''}`, id: `t-${trial.id}` },
     el('div', { class: 'trial-head' },
-      el('p', { class: 'tstatus' }, el('span', { class: 'dot', 'aria-hidden': 'true' }), st.label),
+      el('p', { class: 'tstatus' }, el('span', { class: 'dot', 'aria-hidden': 'true' }), label),
       el('h3', { class: 'trial-title' }, toggle),
       el('p', { class: 'tmeta', text: whereShort(x) }),
-      el('p', { class: 'tsay', text: st.say }),
+      el('p', { class: 'tsay', text: cardSentence(x, kind) }),
       svg(ICON.chev, 'ico chev')),
+    kind === 'questions' && !open ? inlineQuestion(x) : null,
     open ? detail(x) : null);
+  li.dataset.kind = kind;
+  li.trialData = x;
   toggle.addEventListener('click', () => {
+    // One open at a time.
+    for (const other of document.querySelectorAll('.trial.open')) if (other !== li) other.replaceWith(trialRow(other.trialData, other.dataset.kind));
     state.open = open ? null : trial.id;
-    const fresh = trialRow(x);
+    const fresh = trialRow(x, kind);
     li.replaceWith(fresh);
     fresh.querySelector('.trial-toggle').focus({ preventScroll: true });
+    if (!open) fresh.scrollIntoView({ block: 'nearest' });
   });
   return li;
 }
@@ -894,10 +1055,11 @@ const TAGS = { met: 'Met', clear: 'Clear', notmet: 'Not met', ask: 'To ask', tea
 function reqList(rows, trial) {
   return el('ul', { class: 'reqs' }, rows.map(({ req, status: s }) => {
     const tag = s === 'met' && req.kind === 'cant' ? 'clear' : s;
+    const text = tag === 'clear' ? req.text.replace(/,? as well$/i, '') : controlSlot(req) && s === 'met' ? 'Open to healthy volunteers too' : req.text;
     return el('li', { class: `req ${tag}` },
       el('span', { class: 'tag', text: TAGS[tag] }),
       el('div', {},
-        el('p', { class: 'what', text: req.text }),
+        el('p', { class: 'what', text }),
         el('p', { class: 'why', text: explain({ req, status: s }) }),
         s === 'ask' ? el('button', { type: 'button', class: 'textbtn', onclick: e => act(() => { commit(); return askOpen(trial, [...factsIn(req.test)].find(k => !state.facts[k])); }, e.currentTarget), text: 'Answer now' }) : null,
         req.quote ? el('blockquote', { class: 'quote', text: req.quote }) : null));
@@ -911,63 +1073,81 @@ function detail(x) {
   const cant = rows.filter(row => row.req.kind === 'cant');
   const team = r.rows.filter(row => row.status === 'team');
   const sites = trial.sites || [];
+  const kindWord = (trial.kind || '').split(/[:\s]/)[0];
   const aboutRows = [
     ['What it is', trial.summary],
     ['Kind of study', trial.kind],
-    /^Not a medicine study/.test(trial.phase || '') ? null : ['Stage', trial.phase],
+    /^Not a medicine study/.test(trial.phase || '') || (kindWord && (trial.phase || '').startsWith(kindWord)) ? null : ['Stage', trial.phase],
     /no groups/i.test(trial.comparison || '') ? null : ['Groups', [trial.comparison, trial.blinding].filter(Boolean).join(' ')],
     trial.enrollment ? ['Size', `About ${trial.enrollment.toLocaleString('en-CA')} people in total`] : null,
     sites.length > 1 ? ['Sites in Canada', sites.map(s => [s.name, s.city].filter(Boolean).join(', ')).slice(0, 12).join('; ') + (sites.length > 12 ? `; and ${sites.length - 12} more` : '')] : null,
   ].filter(row => row && row[1]);
   const box = el('div', { class: 'tdetail', id: `d-${trial.id}` });
   const quotes = r.rows.some(row => row.req.quote);
+  const close = () => box.closest('.trial')?.querySelector('.trial-toggle')?.click();
   box.append(...[
     SETTING[trial.setting] ? el('p', { class: 'setting', text: SETTING[trial.setting] }) : null,
     el('div', { class: 'actions' },
-      el('a', { class: 'btn primary', href: trial.url, target: '_blank', rel: 'noopener' }, 'How to contact the study', el('span', { 'aria-hidden': 'true', text: ' ↗' }), el('span', { class: 'visually-hidden', text: ' (opens ClinicalTrials.gov)' })),
-      el('button', { type: 'button', class: 'btn', onclick: () => openHandoff(trial, r), text: 'What the study team would see' })),
+      el('a', { class: 'btn primary', href: `${trial.url}#contacts-and-locations`, target: '_blank', rel: 'noopener' }, 'Contact details on ClinicalTrials.gov', el('span', { 'aria-hidden': 'true', text: ' ↗' }), el('span', { class: 'visually-hidden', text: ' (opens in a new tab)' }))),
     need.length ? [el('h4', { text: 'What you need' }), reqList(need, trial)] : null,
     cant.length ? [el('h4', { text: 'What would rule you out' }), reqList(cant, trial)] : null,
     team.length ? el('details', { class: 'fold' }, el('summary', { text: `The study team checks ${plural(team.length, 'more thing')} at screening` }), reqList(team, trial)) : null,
     el('details', { class: 'fold' }, el('summary', { text: 'About this study' }),
       el('dl', { class: 'about' }, aboutRows.map(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]))),
-    quotes ? el('label', { class: 'wording' }, el('input', { type: 'checkbox', onchange: e => box.classList.toggle('show-quotes', e.target.checked) }), 'Show the trial\'s own wording') : null,
+    el('div', { class: 'tfoot' },
+      quotes ? el('label', { class: 'wording' }, el('input', { type: 'checkbox', onchange: e => box.classList.toggle('show-quotes', e.target.checked) }), 'Show the trial\'s own wording') : null,
+      el('button', { type: 'button', class: 'textbtn', onclick: () => openHandoff(trial, r), text: 'Preview what the study team would see (demo)' }),
+      el('button', { type: 'button', class: 'textbtn quiet', onclick: close, text: 'Close' })),
   ].flat(Infinity).filter(Boolean));
   return box;
 }
 
-const listingLink = trial => el('a', { href: trial.url, target: '_blank', rel: 'noopener' }, trial.title, el('span', { 'aria-hidden': 'true', text: ' ↗' }));
+const listingLink = trial => el('a', { href: trial.url, target: '_blank', rel: 'noopener' }, trial.title, el('span', { class: 'ext', 'aria-hidden': 'true', text: ' ↗' }));
 
-// Ruled-out trials, grouped by what ruled them out: "Age (9)", "Diagnosis (12)".
+// A folded list of other trials, in groups, five at a time.
+function outList(title, groups, { open = false, note = null } = {}) {
+  const total = groups.reduce((n, [, items]) => n + items.length, 0);
+  return el('details', { class: 'out', open },
+    el('summary', {}, title, ' ', el('span', { class: 'n', text: `(${total})` })),
+    note ? el('p', { class: 'outnote', text: note }) : null,
+    groups.map(([label, items]) => {
+      const ul = el('ul', { class: 'outlist' }, items.slice(0, 5).map(({ x, why }) => el('li', {}, listingLink(x.trial), el('p', { class: 'reason', text: why }))));
+      const more = items.length > 5 ? el('button', { type: 'button', class: 'textbtn', text: `Show all ${items.length}` }) : null;
+      more?.addEventListener('click', () => { ul.append(...items.slice(5).map(({ x, why }) => el('li', {}, listingLink(x.trial), el('p', { class: 'reason', text: why })))); more.remove(); });
+      return el('section', {}, label ? el('h2', { class: 'outhead' }, label, ' ', el('span', { class: 'n', text: `(${items.length})` })) : null, ul, more);
+    }));
+}
+
+// Ruled-out trials, grouped by what ruled them out: "Your age (9)", "Diagnosis (12)".
+const OUT_LABELS = { age: 'Your age', sex: 'Your sex', dx_main: 'A different diagnosis', other_dx: 'A different diagnosis', area: 'Where you live',
+  english: 'Needs English', mri_ok: 'Needs an MRI', pregnant: 'Pregnancy', healthy: 'Healthy volunteers only', smartphone: 'Needs a smartphone' };
 function notFitList(notFits) {
   const groups = new Map();
   for (const x of notFits) {
     const row = x.result.rows.find(r => r.status === 'notmet');
     const keys = [...failing(row.req.test)];
     const key = keys.find(k => k !== 'other_dx') || keys[0];
-    const label = key === 'dx_main' || key === 'other_dx' ? 'Diagnosis' : factLabel(key);
+    const label = OUT_LABELS[key] || factLabel(key);
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push({ x, why: reason(row.req) });
   }
-  const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
-  return el('details', { class: 'out' },
-    el('summary', {}, 'Not a fit ', el('span', { class: 'n', text: `(${notFits.length})` })),
-    el('p', { class: 'outnote', text: 'Grouped by what rules you out.' }),
-    sorted.map(([label, items]) => el('section', {},
-      el('h3', {}, label, ' ', el('span', { class: 'n', text: `(${items.length})` })),
-      el('ul', { class: 'outlist' }, items.map(({ x, why }) => el('li', {}, listingLink(x.trial), el('p', { class: 'reason', text: why })))))));
+  // Groups of one or two fold into "Other reasons".
+  const big = [...groups.entries()].filter(([, items]) => items.length > 2).sort((a, b) => b[1].length - a[1].length);
+  const small = [...groups.entries()].filter(([, items]) => items.length <= 2).flatMap(([, items]) => items);
+  if (small.length) big.push(['Other reasons', small]);
+  return outList('Not a fit', big, { note: 'Grouped by what rules you out.' });
 }
 
 // ---------- dialogs
 
-function sheet(id, title, ...body) {
+function sheet(id, title, body, { close = true, focus = null } = {}) {
   const dialog = $(id);
-  dialog.replaceChildren(el('div', { class: 'inner' },
-    el('div', { class: 'dhead' }, el('h2', { id: `${id}-title`, text: title }),
-      el('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Close', onclick: () => dialog.close() }, svg(ICON.close))),
-    ...body));
+  dialog.replaceChildren(el('div', { class: 'dhead' }, el('h2', { id: `${id}-title`, tabindex: '-1', text: title }),
+      close ? el('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Close', onclick: () => dialog.close() }, svg(ICON.close)) : null),
+    el('div', { class: 'dbody' }, body));
   dialog.setAttribute('aria-labelledby', `${id}-title`);
   dialog.showModal();
+  (focus ? dialog.querySelector(focus) : dialog.querySelector('h2')).focus();
   return dialog;
 }
 for (const id of ['answers', 'handoff', 'confirm']) {
@@ -977,12 +1157,12 @@ for (const id of ['answers', 'handoff', 'confirm']) {
 
 function openAnswers() {
   const entries = answerEntries();
-  const dialog = sheet('answers', 'Your answers',
+  const dialog = sheet('answers', 'Your answers', [
     el('p', { class: 'note', text: 'They stay in this browser tab. Change any of them and the trials update.' }),
     el('dl', { class: 'facts' }, entries.map(([key, fact]) => el('div', { class: 'fact' },
       el('dt', { text: factLabel(key) }),
-      el('dd', {}, display(key, fact), fact.file ? el('span', { class: 'src', text: ` from your ${fact.source.toLowerCase()}` }) : fact.source === 'You wrote' ? el('span', { class: 'src', text: ' from what you typed' }) : null),
-      el('button', { type: 'button', class: 'textbtn', onclick: () => { dialog.close(); change(key); }, text: 'Change' })))));
+      el('dd', {}, display(key, fact), fact.file ? el('span', { class: 'src', text: `From your ${fact.source.toLowerCase()}` }) : fact.source === 'You wrote' ? el('span', { class: 'src', text: 'From what you typed' }) : null),
+      el('button', { type: 'button', class: 'textbtn', onclick: () => { dialog.close(); change(key); }, text: 'Change' }))))]);
   return dialog;
 }
 
@@ -992,6 +1172,7 @@ function change(key) {
   const wasResults = state.view === 'results';
   commit();
   clearFact(key);
+  state.changing = true;
   const resume = wasResults ? () => showResults() : afterCondition;
   updateTools();
   if (key === 'area') return askProvince(resume);
@@ -1000,50 +1181,64 @@ function change(key) {
 }
 
 function confirmRestart() {
-  const dialog = sheet('confirm', 'Start over?',
+  const dialog = sheet('confirm', 'Start over?', [
     el('p', { text: 'This clears your answers.' }),
     el('div', { class: 'actions' },
       el('button', { type: 'button', class: 'btn primary', onclick: () => { dialog.close(); reset(); }, text: 'Start over' }),
-      el('button', { type: 'button', class: 'btn', onclick: () => dialog.close(), text: 'Cancel' })));
+      el('button', { type: 'button', class: 'btn cancel', onclick: () => dialog.close(), text: 'Cancel' }))], { close: false, focus: '.cancel' });
 }
 
-// The same facts, written for the study team: "HbA1c: 8.1% (blood test results)".
+// The same facts, written for the study team: "HbA1c: 8.1% (family doctor letter)".
+const TEAM_SOURCE = { 'You said': 'patient said', 'You wrote': 'patient typed', 'No other diagnoses': 'said no other diagnoses', 'Your diagnosis': 'from their diagnosis', 'Worked out': 'from their answers' };
 function teamEvidence(req) {
   return [...factsIn(req.test)].filter(k => isKnown(state.facts[k]) && state.facts[k].source !== 'condition')
-    .map(k => `${factLabel(k)}: ${display(k, state.facts[k])} (${state.facts[k].source === 'You said' ? 'they said' : state.facts[k].source.toLowerCase()})`)
+    .map(k => `${factLabel(k)}: ${display(k, state.facts[k])} (${TEAM_SOURCE[state.facts[k].source] || state.facts[k].source.toLowerCase()})`)
     .join('; ');
 }
 
 function openHandoff(trial, r) {
   const list = s => r.rows.filter(x => x.status === s);
   const about = ['age', 'area'].filter(k => isKnown(state.facts[k])).map(k => `${factLabel(k)}: ${display(k, state.facts[k])}`);
-  sheet('handoff', 'What the study team would see',
+  const lower = req => lowerFirst(req.text.replace(/,? as well$/i, ''));
+  sheet('handoff', 'What the study team would see', [
     el('p', { class: 'note', text: 'If you chose to share, the team running this study would get this summary. In this demo nothing is sent.' }),
     el('p', {}, el('strong', { text: trial.title }), ` (${trial.id}). ${r.met} of ${r.total} requirements confirmed, ${r.notmet} not met.`),
     about.length ? el('p', { text: about.join('. ') + '.' }) : null,
     el('h3', { text: `To check at screening (${list('team').length + list('ask').length})` }),
     el('ul', {}, [...list('ask'), ...list('team')].map(x => {
       const facts = [...factsIn(x.req.test)].map(k => state.facts[k]);
-      const note = x.status === 'ask' ? ' (not asked yet)' : facts.some(f => f?.state) ? ' (they skipped this question)' : '';
-      return el('li', { text: (x.req.kind === 'cant' ? 'Check for: ' + lowerFirst(x.req.text) : x.req.text) + note });
+      const note = x.status === 'ask' ? ' (not asked yet)' : facts.some(f => f?.state) ? ' (patient skipped this question)' : '';
+      return el('li', { text: (x.req.kind === 'cant' ? 'Check for: ' + lower(x.req) : x.req.text) + note });
     })),
     el('h3', { text: `Already confirmed (${list('met').length})` }),
-    el('ul', {}, list('met').map(x => el('li', { text: `${x.req.kind === 'cant' ? 'Clear of: ' + lowerFirst(x.req.text) : x.req.text}. ${teamEvidence(x.req)}` }))));
+    el('ul', {}, list('met').map(x => el('li', { text: `${x.req.kind === 'cant' ? 'Clear of: ' + lower(x.req) : x.req.text}. ${teamEvidence(x.req)}` })))]);
 }
 
 // ---------- optional typing, only when an AI endpoint is configured
 
 const TYPE_TROUBLE = {
-  limit: 'Typing has used up today\'s free AI allowance, so it\'s off until tomorrow. You can still tap answers.',
-  busy: 'A lot of people are typing right now. Try again in a minute, or tap an answer.',
-  failed: 'I couldn\'t read that just now. Tap an answer instead.',
+  limit: ['Typing is off until tomorrow.', 'Today\'s free AI allowance is used up. You can still tap answers.'],
+  busy: ['A lot of people are typing right now.', 'Try again in a minute, or tap an answer.'],
+  failed: ['That didn\'t go through.', 'Try again, or tap an answer.'],
 };
 
+// "Or type your answer" stays a quiet link until someone wants it.
+function typeLink() {
+  const link = el('button', { type: 'button', class: 'textbtn quiet', text: 'Or type your answer' });
+  link.addEventListener('click', () => {
+    const form = typeBox();
+    link.closest('.qfoot').after(form);
+    link.remove();
+    form.querySelector('input').focus();
+  });
+  return link;
+}
+
 function typeBox() {
-  const input = el('input', { type: 'text', class: 'typein', placeholder: 'Or type your answer', 'aria-label': 'Or type your answer', maxlength: 1000, autocomplete: 'off', enterkeyhint: 'send' });
+  const input = el('input', { type: 'text', class: 'typein', placeholder: 'Type your answer', 'aria-label': 'Type your answer', maxlength: 1000, autocomplete: 'off', enterkeyhint: 'send' });
   const send = el('button', { type: 'submit', class: 'send', 'aria-label': 'Send', disabled: true }, svg(ICON.send));
-  const note = el('p', { class: 'typenote', hidden: true, text: TYPE_NOTE });
-  input.addEventListener('input', () => { const has = Boolean(input.value.trim()); send.disabled = !has; note.hidden = !has; });
+  const note = el('p', { class: 'typenote', text: TYPE_NOTE });
+  input.addEventListener('input', () => { send.disabled = !input.value.trim(); });
   const form = el('form', { class: 'typeform' }, el('div', { class: 'typerow' }, input, send), note);
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -1069,8 +1264,10 @@ async function readTyped(text) {
   if (mine !== run) return;
   if (reply.error) {
     if (reply.error === 'limit') typingOff = true;
-    state.notice = { warn: true, title: TYPE_TROUBLE[reply.error] };
-    return backTo();
+    const [title, more] = TYPE_TROUBLE[reply.error];
+    state.notice = { warn: true, title, text: more };
+    // On the start screen, keep what they typed so they don't have to type it again.
+    return state.view === 'start' ? startView({ text }) : backTo();
   }
   commit();
   const c = !state.condition && DATA.conditions.find(x => x.id === reply.condition);
@@ -1099,11 +1296,14 @@ async function readTyped(text) {
   }
   if (found.length) state.answered += 1;
   updateTools();
-  state.notice = found.length
-    ? { title: `The AI picked out ${plural(found.length, 'answer')}:`, items: found,
-      foot: 'Anything you didn\'t clearly say is left blank, so you\'ll be asked instead. To fix one, use "Your answers" at the top.' }
-    : { warn: true, title: 'The AI didn\'t find anything it could use in that.', foot: 'Try your age, where you live, your medicines or test results. Or tap an answer.' };
-  if (!found.length) { history.pop(); return backTo(); }
+  if (!found.length) {
+    undoCommit();
+    state.notice = { warn: true, title: 'The AI didn\'t find anything it could use in that.',
+      text: state.view === 'start' ? 'Type the name of your condition in the box, or browse all conditions.' : 'Try saying it another way, or tap an answer.' };
+    return state.view === 'start' ? startView({ text }) : backTo();
+  }
+  state.notice = { title: `The AI picked out ${plural(found.length, 'answer')}:`, items: found,
+    foot: 'I\'ll ask about the rest. Wrong? Change it in "Your answers" at the top.' };
   if (!state.condition) {
     state.notice.foot = 'It couldn\'t tell which condition you have. Type it in the box, or browse.';
     return startView();
@@ -1119,8 +1319,8 @@ $('demo-btn').addEventListener('click', () => {
   if (busy) return;
   run += 1;
   state = fresh();
-  history = [];
-  current = startView;
+  trail = [];
+  current = () => startView();
   commit();
   presetsView();
   updateTools();
