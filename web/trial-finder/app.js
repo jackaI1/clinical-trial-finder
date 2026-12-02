@@ -1266,6 +1266,7 @@ function openHandoff(trial, r) {
 const TYPE_TROUBLE = {
   limit: ['Typing is off until tomorrow.', 'Today\'s free AI allowance is used up. You can still tap answers.'],
   busy: ['A lot of people are typing right now.', 'Try again in a minute, or tap an answer.'],
+  visitor: ['That\'s today\'s typing for you.', 'Typing is shared, so each person gets 15 messages a day. You can still tap answers.'],
   failed: ['That didn\'t go through.', 'Try again, or tap an answer.'],
 };
 
@@ -1310,7 +1311,7 @@ async function readTyped(text) {
   }
   if (mine !== run) return;
   if (reply.error) {
-    if (reply.error === 'limit') typingOff = true;
+    if (reply.error === 'limit' || reply.error === 'visitor') typingOff = true;
     const [title, more] = TYPE_TROUBLE[reply.error];
     state.notice = { warn: true, title, text: more };
     // On the start screen, keep what they typed so they don't have to type it again.

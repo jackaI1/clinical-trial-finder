@@ -4,13 +4,46 @@
 // Guards, besides the ones in understand.js:
 // - only the site's own pages can call it (Origin check), and only with a small JSON body
 // - the questions come from the site's data, never from the request
-// - per-visitor and overall rate limits, so one visitor can't use up the day's free allowance
+// - per-visitor and overall rate limits per minute
+// - with a USAGE database (D1), a daily budget below Cloudflare's free allowance and a daily
+//   cap per visitor, so one person can't use up the day for everyone. Visitors are counted by
+//   a salted hash of their IP address that changes every day, and old days are deleted.
 // - on the Workers Free plan the daily allowance is a hard stop, so it can't run up a bill
 import { MAX_TEXT, buildMessages, guessCondition, parseReply, questionsFor, readFacts, saidNoOthers } from './understand.js';
 
 export const MODEL = '@cf/openai/gpt-oss-120b';
 
-const ERRORS = { origin: 403, method: 405, size: 413, input: 400, busy: 429, limit: 503, failed: 502 };
+// Cloudflare's free allowance is 10,000 neurons a day, reset at 00:00 UTC. Stopping a little
+// short keeps one long message from running past it.
+export const DAILY_NEURONS = 9000;
+export const VISITOR_DAILY = 15; // typed messages per visitor per day
+// gpt-oss-120b costs $0.35 per million input tokens and $0.75 per million output tokens,
+// and a neuron is $0.011 per thousand. Without a usage count, assume a typical call.
+export const neuronsFor = usage => (usage ? (usage.prompt_tokens || 0) * 0.35 / 11 + (usage.completion_tokens || 0) * 0.75 / 11 : 120);
+
+async function visitorId(day, ip, salt = '') {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${day}|${ip}|${salt}`));
+  return [...new Uint8Array(bytes).slice(0, 12)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// 'limit' when today's budget is spent, 'visitor' when this visitor has had their share,
+// otherwise counts the message and returns null.
+async function checkBudget(db, day, who) {
+  const [spent, mine] = await db.batch([
+    db.prepare('SELECT neurons FROM ai_day WHERE day = ?').bind(day),
+    db.prepare('SELECT messages FROM ai_visitor WHERE day = ? AND who = ?').bind(day, who),
+  ]);
+  if ((spent.results[0]?.neurons || 0) >= DAILY_NEURONS) return 'limit';
+  if ((mine.results[0]?.messages || 0) >= VISITOR_DAILY) return 'visitor';
+  await db.batch([
+    db.prepare('INSERT INTO ai_visitor (day, who, messages) VALUES (?, ?, 1) ON CONFLICT (day, who) DO UPDATE SET messages = messages + 1').bind(day, who),
+    db.prepare('DELETE FROM ai_visitor WHERE day < ?').bind(day),
+  ]);
+  return null;
+}
+const spend = (db, day, neurons) => db.prepare('INSERT INTO ai_day (day, neurons) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET neurons = neurons + excluded.neurons').bind(day, neurons).run();
+
+const ERRORS = { origin: 403, method: 405, size: 413, input: 400, busy: 429, visitor: 429, limit: 503, failed: 502 };
 
 function reply(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -45,6 +78,14 @@ export async function understandRequest(request, env, { data, loadChunk, today =
   for (const [limiter, key] of [[env.PER_VISITOR, ip], [env.EVERYONE, 'all']]) {
     if (limiter && !(await limiter.limit({ key })).success) return fail('busy');
   }
+  // The daily budget. If the database itself fails, typing carries on: Cloudflare's own
+  // allowance is still a hard stop behind it.
+  const db = env.USAGE || null;
+  if (db) {
+    let over = null;
+    try { over = await checkBudget(db, today, await visitorId(today, ip, env.VISITOR_SALT)); } catch {}
+    if (over) return fail(over);
+  }
 
   // asked: the question they're replying to, if any. Only ever matched against the site's own questions.
   const read = async (picked, asked = null) => {
@@ -57,6 +98,7 @@ export async function understandRequest(request, env, { data, loadChunk, today =
       temperature: 0,
       reasoning_effort: 'low',
     });
+    if (db) { try { await spend(db, today, neuronsFor(result?.usage)); } catch {} }
     return readFacts(data, questions, parseReply(replyText(result)), { condition: picked });
   };
 
