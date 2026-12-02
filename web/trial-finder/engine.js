@@ -61,6 +61,19 @@ export function noOtherAnswers(questions, main, facts = {}) {
   return out;
 }
 
+// What someone's sex already answers. Saying "male" means a man: he isn't pregnant,
+// can't become pregnant, doesn't identify as a woman, and the questions only about
+// women's bodies are a no. Saying "female" rules out the prostate questions.
+export const SEX_ANSWERS = {
+  male: { pregnant: 'no', b91_can_conceive: 'male', b44_woman: 'no', b71_hrt: 'never', b27_pcos: 'no' },
+  female: { b24_bph: 'no', b02_turp: 'no', b02_prostate_tx: 'none' },
+};
+export function sexAnswers(sex, facts = {}) {
+  const out = {};
+  for (const [key, value] of Object.entries(SEX_ANSWERS[sex] || {})) if (!isKnown(facts[key])) out[key] = { value, source: 'Worked out', from: 'sex' };
+  return out;
+}
+
 // Answers the picked diagnosis already gives ("Which kind of IBD?" for Crohn's disease).
 export function impliedAnswers(questions, main, facts = {}) {
   const out = {};

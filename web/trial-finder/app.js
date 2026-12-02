@@ -1,6 +1,6 @@
 import { DATA } from './data.js';
 import { PRESETS } from './presets.js';
-import { assess, evalTest, factsIn, impliedAnswers, isKnown, nextQuestion, noOtherAnswers, rank, reachKm, reqStatus, trialsFor, trialsInReach } from './engine.js';
+import { assess, evalTest, factsIn, impliedAnswers, isKnown, nextQuestion, noOtherAnswers, rank, reachKm, reqStatus, sexAnswers, trialsFor, trialsInReach } from './engine.js';
 
 // Typing is off unless an AI endpoint is configured (see ai/README.md).
 // Set window.TRIAL_FINDER_AI = 'https://your-worker.example/understand' before this script loads.
@@ -166,8 +166,12 @@ function factLabel(key) {
 }
 function setFact(key, fact) {
   state.facts[key] = fact;
-  // Someone assigned male at birth can't be pregnant or breastfeeding, so don't ask.
-  if (key === 'sex' && fact.value === 'male' && !isKnown(state.facts.pregnant)) state.facts.pregnant = { value: 'no', source: 'Worked out' };
+  // "Male" also answers pregnancy, "do you identify as a woman" and similar. If they
+  // change their answer, the old worked-out answers go with it.
+  if (key === 'sex') {
+    for (const [k, f] of Object.entries(state.facts)) if (f?.from === 'sex') delete state.facts[k];
+    Object.assign(state.facts, sexAnswers(fact.value, state.facts));
+  }
   if (key === 'other_dx' && fact.value === 'none') applyNoOther();
   if (key === 'dx_main') Object.assign(state.facts, impliedAnswers(DATA.questions, fact.value, state.facts));
   // "No organ or bone marrow transplant" also answers the stem cell transplant question.
