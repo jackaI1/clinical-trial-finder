@@ -374,7 +374,7 @@ const TYPE_NOTE = 'What you type is sent securely to Cloudflare\'s AI just to fi
 function startView({ text = '' } = {}) {
   current = () => startView();
   state.view = 'start';
-  const input = el('textarea', { id: 'find', class: 'find', rows: 1, maxlength: 1000, autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search',
+  const input = el('input', { type: 'text', id: 'find', class: 'find', maxlength: 1000, autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search',
     placeholder: 'Like ADHD or asthma', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'suggest', 'aria-autocomplete': 'list' });
   input.value = text;
   const list = el('ul', { id: 'suggest', class: 'suggest', role: 'listbox', 'aria-label': 'Matching conditions', hidden: true });
@@ -389,8 +389,6 @@ function startView({ text = '' } = {}) {
   };
   const close = () => { options = []; list.hidden = true; input.setAttribute('aria-expanded', 'false'); mark(-1); };
   const update = () => {
-    input.style.height = 'auto';
-    input.style.height = `${input.scrollHeight + 4}px`;
     const q = input.value.trim();
     const sentence = q.split(/\s+/).length >= 3;
     const found = q ? matches(q) : [];
