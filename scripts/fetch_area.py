@@ -24,7 +24,7 @@ def km(a, b):
 
 def get(params):
     url = ENDPOINT + '?' + urlencode(params)
-    req = Request(url, headers={'Accept': 'application/json', 'User-Agent': 'clinical-trial-finder/1.0'})
+    req = Request(url, headers={'Accept': 'application/json', 'User-Agent': 'trial-criteria-checker/1.0'})
     for attempt in range(4):
         try:
             with urlopen(req, timeout=60) as r:
