@@ -111,6 +111,8 @@ const ICON = {
   lock: '<path d="M6 8V6a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1Zm2 0h4V6a2 2 0 1 0-4 0v2Z"/>',
   send: '<path d="M3 10.8V9.2h10.2L8.6 4.6 9.7 3.5 16.2 10l-6.5 6.5-1.1-1.1 4.6-4.6H3Z"/>',
   close: '<path d="m5.2 4 4.8 4.8L14.8 4 16 5.2 11.2 10l4.8 4.8-1.2 1.2-4.8-4.8L5.2 16 4 14.8 8.8 10 4 5.2 5.2 4Z"/>',
+  heart: '<path d="M10 17.3 8.9 16.3C4.6 12.4 2 10 2 7.1 2 4.8 3.8 3 6.1 3c1.3 0 2.6.6 3.4 1.6l.5.6.5-.6C11.3 3.6 12.6 3 13.9 3 16.2 3 18 4.8 18 7.1c0 2.9-2.6 5.3-6.9 9.2L10 17.3Z"/>',
+  pen: '<path d="M13.6 2.6a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L7.3 16.5 3 17.5l1-4.3L13.6 2.6Zm-8 11.4-.4 1.6 1.6-.4 8.3-8.3-1.2-1.2L5.6 14Z"/>',
   chev: '<path d="m7.5 4 6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6L7.5 4Z"/>',
 };
 const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-CA')} ${n === 1 ? one : many}`;
@@ -435,14 +437,59 @@ function startView({ text = '' } = {}) {
         el('label', { for: 'find', class: 'label', text: 'What condition do you want a trial for?' }),
         el('div', { class: 'searchwrap' }, svg(ICON.search, 'ico lead'), input),
         list, note),
+      el('p', { class: 'or', text: 'or' }),
+      el('div', { class: 'ways' },
+        healthy ? way({ icon: ICON.heart, tone: 'healthy', title: 'I\'m a healthy volunteer', sub: `${healthy.count.toLocaleString('en-CA')} studies welcome people without a health condition`, run: () => chooseCondition(healthy) }) : null,
+        AI_ENDPOINT ? way({ icon: ICON.pen, title: 'Describe yourself instead', sub: canType() ? 'Write a sentence or two, and AI fills in your answers' : 'Typing is off until tomorrow. You can still search or browse.', off: !canType(), run: () => { commit(); describeView(); } }) : null),
+      el('p', { class: 'alt' },
+        el('button', { type: 'button', class: 'textbtn', onclick: () => act(() => { commit(); browseView(); }), text: 'Browse all conditions' })),
       el('p', { class: 'privacy' }, svg(ICON.lock), el('span', { text: canType()
         ? 'Your answers stay in this browser tab and aren\'t saved or tracked.'
-        : 'Everything stays in this browser tab. Nothing is sent, saved or tracked.' })),
-      el('p', { class: 'alt' },
-        healthy ? el('button', { type: 'button', class: 'textbtn', onclick: () => act(() => chooseCondition(healthy)), text: 'I\'m a healthy volunteer' }) : null,
-        el('button', { type: 'button', class: 'textbtn', onclick: () => act(() => { commit(); browseView(); }), text: 'Browse all conditions' }))),
+        : 'Everything stays in this browser tab. Nothing is sent, saved or tracked.' }))),
   ], { focus: touch ? null : '#find', title: '' });
   if (text) update();
+}
+
+// A big tappable way in, below the search box.
+function way({ icon, tone = '', title, sub, run, off = false }) {
+  return el('button', { type: 'button', class: `way ${tone}`.trim(), disabled: off, onclick: () => act(run) },
+    svg(icon, 'ico way-ico'),
+    el('span', { class: 'way-text' }, el('b', { text: title }), el('small', { text: sub })),
+    svg(ICON.chev, 'ico chev'));
+}
+
+// Describe yourself in a sentence or two; the AI fills in the answers it can.
+function describeView({ text = '' } = {}) {
+  current = () => describeView();
+  state.view = 'describe';
+  const box = el('textarea', { id: 'describe', class: 'describe', rows: 5, maxlength: 1000, 'aria-describedby': 'describe-note',
+    placeholder: 'Like: I\'m 34 and live in Calgary. I\'ve had type 1 diabetes for 10 years and use an insulin pump.' });
+  box.value = text;
+  const go = el('button', { type: 'submit', class: 'btn primary', text: 'Find my trials' });
+  const sync = () => { go.disabled = !box.value.trim() || !canType(); };
+  box.addEventListener('input', sync);
+  box.addEventListener('keydown', event => { if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); form.requestSubmit(); } });
+  const form = el('form', { class: 'searchcard describecard' },
+    el('label', { for: 'describe', class: 'label', text: 'Tell us about yourself' }),
+    el('p', { class: 'hint', text: 'Your condition, age, where you live and any treatments. Anything it fills in, you can check and change.' }),
+    box,
+    el('p', { class: 'typenote', id: 'describe-note', text: TYPE_NOTE }),
+    el('div', { class: 'formrow' }, go,
+      el('button', { type: 'button', class: 'textbtn', onclick: () => goBack(), text: 'Search by condition instead' })));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const t = box.value.trim();
+    if (t && canType()) act(() => readTyped(t));
+  });
+  sync();
+  if (!canType() && !state.notice) state.notice = { warn: true, title: TYPE_TROUBLE.limit[0], text: TYPE_TROUBLE.limit[1] };
+  paint([
+    noticeBox(),
+    el('section', { class: 'hero' },
+      el('h1', { text: 'Describe yourself in your own words' }),
+      el('p', { class: 'lede', text: 'Write a sentence or two. AI reads it, fills in the answers it can, and then you answer only what\'s still missing.' }),
+      form),
+  ], { focus: touch ? null : '#describe', title: 'Describe yourself' });
 }
 
 // Conditions and specific diagnoses matching what someone types, best first. Rows
@@ -1267,7 +1314,7 @@ async function readTyped(text) {
     const [title, more] = TYPE_TROUBLE[reply.error];
     state.notice = { warn: true, title, text: more };
     // On the start screen, keep what they typed so they don't have to type it again.
-    return state.view === 'start' ? startView({ text }) : backTo();
+    return state.view === 'start' ? startView({ text }) : state.view === 'describe' ? describeView({ text }) : backTo();
   }
   commit();
   const c = !state.condition && DATA.conditions.find(x => x.id === reply.condition);
@@ -1300,7 +1347,7 @@ async function readTyped(text) {
     undoCommit();
     state.notice = { warn: true, title: 'The AI didn\'t find anything it could use in that.',
       text: state.view === 'start' ? 'Type the name of your condition in the box, or browse all conditions.' : 'Try saying it another way, or tap an answer.' };
-    return state.view === 'start' ? startView({ text }) : backTo();
+    return state.view === 'start' ? startView({ text }) : state.view === 'describe' ? describeView({ text }) : backTo();
   }
   state.notice = { title: `The AI picked out ${plural(found.length, 'answer')}:`, items: found,
     foot: 'I\'ll ask about the rest. Wrong? Change it in "Your answers" at the top.' };
