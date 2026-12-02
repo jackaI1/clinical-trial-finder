@@ -133,3 +133,53 @@ test('"no other diagnoses" is only taken when the message says it', async () => 
   const yes = await (await understandRequest(post({ text: 'nope', condition: 'ibd', asked: 'other_dx' }), asked, deps)).json();
   assert.deepEqual(yes.facts.other_dx, { value: 'none' });
 });
+
+// A tiny in-memory stand-in for the D1 database, for the five statements the handler runs.
+function fakeDb() {
+  const day = new Map(), visitor = new Map();
+  const exec = ({ sql, args }) => {
+    if (sql.startsWith('SELECT neurons')) return { results: day.has(args[0]) ? [{ neurons: day.get(args[0]) }] : [] };
+    if (sql.startsWith('SELECT messages')) { const k = args.join('|'); return { results: visitor.has(k) ? [{ messages: visitor.get(k) }] : [] }; }
+    if (sql.startsWith('INSERT INTO ai_visitor')) { const k = args.join('|'); visitor.set(k, (visitor.get(k) || 0) + 1); return { results: [] }; }
+    if (sql.startsWith('DELETE FROM ai_visitor')) { for (const k of visitor.keys()) if (k.split('|')[0] < args[0]) visitor.delete(k); return { results: [] }; }
+    if (sql.startsWith('INSERT INTO ai_day')) { day.set(args[0], (day.get(args[0]) || 0) + args[1]); return { results: [] }; }
+    throw new Error('unexpected SQL ' + sql);
+  };
+  const prepare = sql => ({ bind: (...args) => { const st = { sql, args, run: async () => exec(st) }; return st; } });
+  return { day, visitor, prepare, batch: async list => list.map(exec) };
+}
+
+test('a daily budget stops typing before Cloudflare\'s allowance runs out', async () => {
+  const db = fakeDb();
+  const reply = { ...chat({ answers: { age: 58 } }), usage: { prompt_tokens: 2200, completion_tokens: 200 } };
+  const env = fakeEnv(reply, { USAGE: db, VISITOR_SALT: 's' });
+  const ok = await understandRequest(post({ text: "I'm 58", condition: 't2d' }), env, deps);
+  assert.equal(ok.status, 200);
+  assert.ok(Math.abs(db.day.get('2026-11-30') - (2200 * 0.35 / 11 + 200 * 0.75 / 11)) < 1e-9);
+  db.day.set('2026-11-30', 9000);
+  const over = await understandRequest(post({ text: "I'm 58", condition: 't2d' }), env, deps);
+  assert.equal(over.status, 503);
+  assert.deepEqual(await over.json(), { error: 'limit' });
+  assert.equal(env.calls.length, 1);
+  // A new day starts fresh, and yesterday's visitor counts are deleted.
+  const tomorrow = await understandRequest(post({ text: "I'm 58", condition: 't2d' }), env, { ...deps, today: '2026-12-01' });
+  assert.equal(tomorrow.status, 200);
+  assert.ok([...db.visitor.keys()].every(k => k.startsWith('2026-12-01')));
+});
+
+test('each visitor gets a share of the day, and the IP address is never stored', async () => {
+  const db = fakeDb();
+  const env = fakeEnv(chat({ answers: { age: 58 } }), { USAGE: db, VISITOR_SALT: 's' });
+  const from = ip => post({ text: "I'm 58", condition: 't2d' }, { 'cf-connecting-ip': ip });
+  for (let i = 0; i < 15; i++) assert.equal((await understandRequest(from('203.0.113.7'), env, deps)).status, 200);
+  const sixteenth = await understandRequest(from('203.0.113.7'), env, deps);
+  assert.equal(sixteenth.status, 429);
+  assert.deepEqual(await sixteenth.json(), { error: 'visitor' });
+  assert.equal((await understandRequest(from('198.51.100.2'), env, deps)).status, 200);
+  assert.ok([...db.visitor.keys()].every(k => !k.includes('203.0.113.7')));
+});
+
+test('if the budget database fails, typing still works', async () => {
+  const env = fakeEnv(chat({ answers: { age: 58 } }), { USAGE: { prepare: () => ({ bind: () => ({}) }), batch: async () => { throw new Error('d1 down'); } } });
+  assert.equal((await understandRequest(post({ text: "I'm 58", condition: 't2d' }), env, deps)).status, 200);
+});
